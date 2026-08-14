@@ -1,0 +1,9 @@
+{
+  "tool": "vitest",
+  "gate": null,
+  "additionalTools": ["@testing-library/dom"],
+  "e2eTool": "playwright",
+  "testDir": "tests",
+  "filePattern": "*.test.ts",
+  "packageManager": "npm"
+}
