@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = "TokenScope — Multi-Model Tokenizer Playground",
+  title = "TokenMatrix — Multi-Model Tokenizer Playground",
   description = "A fast, beautiful, and interactive tokenizer playground for OpenAI, Meta Llama, Qwen, DeepSeek, and open-source models with live token segmentation and Vercel-inspired aesthetics.",
 } = Astro.props;
 ---
@@ -26,7 +26,7 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="TokenScope" />
+    <meta property="og:site_name" content="TokenMatrix" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,7 +41,9 @@ const {
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-[#fafafa] text-[#171717] antialiased selection:bg-[#171717] selection:text-white flex flex-col justify-between overflow-x-hidden relative">
+  <body
+    class="min-h-screen bg-[#fafafa] text-[#171717] antialiased selection:bg-[#171717] selection:text-white flex flex-col justify-between overflow-x-hidden relative"
+  >
     <!-- Skip to main content for accessibility -->
     <a
       href="#main-content"

@@ -21,13 +21,13 @@ const SAMPLES = {
   "model": "gpt-4o",
   "temperature": 0.7,
   "max_tokens": 4096,
-  "system_fingerprint": "fp_tokenscope_v1",
+  "system_fingerprint": "fp_tokenmatrix_v1",
   "messages": [
-    { "role": "system", "content": "You are TokenScope, a high-performance token analyzer." },
+    { "role": "system", "content": "You are TokenMatrix, a high-performance token analyzer." },
     { "role": "user", "content": "Explain Byte-Pair Encoding in two sentences." }
   ]
 }`,
-  markdown: `# TokenScope System Prompt
+  markdown: `# TokenMatrix System Prompt
 
 You are an expert AI compiler and token engineer.
 - **Accuracy**: Always provide exact byte-accurate token counts.
@@ -40,13 +40,13 @@ Schöne Grüße aus München (German)
 Equation: E = mc² ± ∫ f(x) dx ⚡`
 };
 
-class TokenScopeApp {
+class TokenMatrixApp {
   private currentModel: AllOptions = "gpt-4o";
   private currentMode: "raw" | "chat" = "raw";
   private rawText: string = "";
   private chatMessages: ChatMessage[] = [
     { id: "1", role: "system", name: "", content: "You are a helpful assistant" },
-    { id: "2", role: "user", name: "", content: "Hello! What is TokenScope?" }
+    { id: "2", role: "user", name: "", content: "Hello! What is TokenMatrix?" }
   ];
   private showWhitespace: boolean = false;
   private currentTokenizer: Tokenizer | null = null;
@@ -585,10 +585,10 @@ class TokenScopeApp {
   }
 
   private showToast(msg: string) {
-    let toast = document.getElementById("tokenscope-toast");
+    let toast = document.getElementById("tokenmatrix-toast");
     if (!toast) {
       toast = document.createElement("div");
-      toast.id = "tokenscope-toast";
+      toast.id = "tokenmatrix-toast";
       toast.className = "fixed bottom-6 right-6 z-50 rounded-xl bg-[#171717] px-4 py-2.5 text-xs font-semibold text-white shadow-2xl transition-all duration-300 transform translate-y-12 opacity-0";
       document.body.appendChild(toast);
     }
@@ -602,15 +602,15 @@ class TokenScopeApp {
   }
 }
 
-function initTokenScope() {
-  new TokenScopeApp();
+function initTokenMatrix() {
+  new TokenMatrixApp();
 }
 
 // Instantiate on client safely handling both early and deferred execution
 if (typeof window !== "undefined") {
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initTokenScope);
+    document.addEventListener("DOMContentLoaded", initTokenMatrix);
   } else {
-    initTokenScope();
+    initTokenMatrix();
   }
 }

@@ -1,4 +1,4 @@
-# TokenScope — Multi-Model Tokenizer Playground
+# TokenMatrix — Multi-Model Tokenizer Playground
 
 > A high-performance, interactive multi-model tokenizer playground and prompt visualizer built with **Astro 5**, **Tailwind CSS v4**, and **Pure TypeScript**.
 
@@ -41,8 +41,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/tokenscope.git
-cd tokenscope
+git clone https://github.com/your-username/tokenmatrix.git
+cd tokenmatrix
 
 # Install dependencies
 npm install
@@ -51,7 +51,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321) in your browser to launch TokenScope.
+Open [http://localhost:4321](http://localhost:4321) in your browser to launch TokenMatrix.
 
 ---
 
