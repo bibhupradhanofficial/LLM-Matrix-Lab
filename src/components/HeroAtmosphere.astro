@@ -1,0 +1,22 @@
+---
+// HeroAtmosphere.astro
+---
+
+<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
+  <!-- Mesh Aurora Blobs -->
+  <div class="animate-mesh absolute top-[-160px] left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-35 blur-[90px] filter"
+    style="background: radial-gradient(circle at 20% 30%, #50e3c2 0%, #007cf0 35%, #7928ca 65%, #ff0080 85%, #f9cb28 100%);">
+  </div>
+
+  <!-- Secondary Soft Glow -->
+  <div class="animate-pulse-subtle absolute top-[-60px] right-[10%] h-[300px] w-[450px] rounded-full opacity-20 blur-[80px] filter"
+    style="background: radial-gradient(circle, #7928ca 0%, #ff0080 70%, transparent 100%);">
+  </div>
+
+  <div class="animate-pulse-subtle absolute top-[40px] left-[8%] h-[280px] w-[400px] rounded-full opacity-20 blur-[80px] filter"
+    style="background: radial-gradient(circle, #00dfd8 0%, #007cf0 60%, transparent 100%);">
+  </div>
+
+  <!-- Subtle Grid Pattern Overlay -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+</div>

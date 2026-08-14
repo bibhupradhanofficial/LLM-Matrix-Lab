@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import Workbench from "../components/Workbench.astro";
+import ModelModal from "../components/ModelModal.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="TokenScope — Multi-Model Tokenizer Playground"
+  description="Next-generation interactive tokenizer playground for OpenAI, Meta Llama 3, Qwen, DeepSeek, and open-source models with live token segmentation and Vercel-inspired design."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Tokenizer Workbench -->
+    <Workbench />
+
+    <!-- Model Selection Search Modal Dialog -->
+    <ModelModal />
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../scripts/tokenscope.ts"></script>
+</Layout>

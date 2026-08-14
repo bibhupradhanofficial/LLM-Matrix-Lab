@@ -1,0 +1,137 @@
+---
+import { POPULAR, openSourceModels, oaiEncodings, oaiModels } from "~/models";
+
+const popularList = POPULAR;
+const openSourceList = openSourceModels.options.filter(m => !popularList.includes(m as any));
+const oaiEncList = oaiEncodings.options.filter(m => !popularList.includes(m as any));
+const oaiModelList = oaiModels.options.filter(m => !popularList.includes(m as any));
+---
+
+<!-- Model Selection Dialog -->
+<div
+  id="model-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 md:p-20 overflow-y-auto"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+>
+  <!-- Backdrop -->
+  <div id="model-modal-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"></div>
+
+  <!-- Modal Panel -->
+  <div class="relative w-full max-w-2xl transform rounded-2xl border border-[#ebebeb] bg-white p-0 shadow-2xl transition-all z-10 overflow-hidden animate-slide-down">
+    <!-- Search Bar -->
+    <div class="flex items-center border-b border-[#ebebeb] px-4 py-3 bg-[#fafafa]">
+      <svg class="h-4 w-4 text-[#888888] shrink-0 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        id="model-search-input"
+        type="text"
+        placeholder="Search model or tokenizer (e.g. gpt-4o, llama-3, cl100k)…"
+        class="w-full bg-transparent text-sm text-[#171717] placeholder-[#888888] focus:outline-none"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="hidden sm:inline-block rounded bg-[#ebebeb] px-2 py-0.5 font-mono text-[10px] text-[#666666]">ESC</kbd>
+    </div>
+
+    <!-- Models List with Categories -->
+    <div id="models-list-container" class="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+      <!-- Popular Section -->
+      <div class="model-category-group" data-category="popular">
+        <div class="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#888888]">Popular Models & Encodings</div>
+        <div class="mt-1 grid grid-cols-1 gap-1">
+          {popularList.map((model) => (
+            <button
+              type="button"
+              class="model-option-btn group flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-[#f5f5f5] focus-visible:bg-[#f5f5f5] focus-visible:outline-none"
+              data-model={model}
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform"></span>
+                <span class="font-medium text-[#171717] font-mono text-xs sm:text-sm model-name-text">{model}</span>
+              </div>
+              <span class="text-[11px] text-[#888888] font-mono">Select ↵</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Open Source Section -->
+      <div class="model-category-group" data-category="open-source">
+        <div class="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#888888]">Open Source (HuggingFace / WASM)</div>
+        <div class="mt-1 grid grid-cols-1 gap-1">
+          {openSourceList.map((model) => (
+            <button
+              type="button"
+              class="model-option-btn group flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-[#f5f5f5] focus-visible:bg-[#f5f5f5] focus-visible:outline-none"
+              data-model={model}
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform"></span>
+                <span class="font-medium text-[#171717] font-mono text-xs sm:text-sm model-name-text">{model}</span>
+              </div>
+              <span class="text-[11px] text-[#888888] font-mono">Select ↵</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- OpenAI Encodings Section -->
+      <div class="model-category-group" data-category="encodings">
+        <div class="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#888888]">OpenAI BPE Encodings</div>
+        <div class="mt-1 grid grid-cols-1 gap-1">
+          {oaiEncList.map((model) => (
+            <button
+              type="button"
+              class="model-option-btn group flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-[#f5f5f5] focus-visible:bg-[#f5f5f5] focus-visible:outline-none"
+              data-model={model}
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-purple-500 group-hover:scale-125 transition-transform"></span>
+                <span class="font-medium text-[#171717] font-mono text-xs sm:text-sm model-name-text">{model}</span>
+              </div>
+              <span class="text-[11px] text-[#888888] font-mono">Select ↵</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- OpenAI Models Section -->
+      <div class="model-category-group" data-category="openai">
+        <div class="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#888888]">OpenAI Models</div>
+        <div class="mt-1 grid grid-cols-1 gap-1">
+          {oaiModelList.map((model) => (
+            <button
+              type="button"
+              class="model-option-btn group flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-[#f5f5f5] focus-visible:bg-[#f5f5f5] focus-visible:outline-none"
+              data-model={model}
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform"></span>
+                <span class="font-medium text-[#171717] font-mono text-xs sm:text-sm model-name-text">{model}</span>
+              </div>
+              <span class="text-[11px] text-[#888888] font-mono">Select ↵</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- No Results State -->
+      <div id="no-models-found" class="hidden py-10 text-center text-sm text-[#888888]">
+        <p>No model or encoding matching your query.</p>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="flex items-center justify-between border-t border-[#ebebeb] bg-[#fafafa] px-4 py-2.5 text-xs text-[#888888]">
+      <div class="flex items-center gap-3">
+        <span><kbd class="rounded bg-[#ebebeb] px-1.5 py-0.5 font-mono text-[10px]">↑</kbd> <kbd class="rounded bg-[#ebebeb] px-1.5 py-0.5 font-mono text-[10px]">↓</kbd> Navigate</span>
+        <span><kbd class="rounded bg-[#ebebeb] px-1.5 py-0.5 font-mono text-[10px]">↵</kbd> Select</span>
+      </div>
+      <span>30+ Models Supported</span>
+    </div>
+  </div>
+</div>
