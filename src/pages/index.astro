@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Workbench from "../components/Workbench.astro";
+import ImageWorkbench from "../components/ImageWorkbench.astro";
 import ModelModal from "../components/ModelModal.astro";
 import Footer from "../components/Footer.astro";
 ---
@@ -18,8 +19,14 @@ import Footer from "../components/Footer.astro";
     <!-- Sticky Navigation Bar -->
     <Header />
 
-    <!-- Main Tokenizer Workbench -->
-    <Workbench />
+    <!-- Main Content Area -->
+    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Main Text Tokenizer Workbench -->
+      <Workbench />
+
+      <!-- Image Tokenizer Workbench -->
+      <ImageWorkbench />
+    </main>
 
     <!-- Model Selection Search Modal Dialog -->
     <ModelModal />

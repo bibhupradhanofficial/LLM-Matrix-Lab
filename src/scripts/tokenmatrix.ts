@@ -1,5 +1,7 @@
 import { createTokenizer, type Tokenizer, type TokenizerResult } from "~/models/tokenizer";
 import { isValidOption, type AllOptions } from "~/models";
+import { calculateOpenAIVisionTokens, calculateViTPatchTokens, type VisionTokenResult } from "~/utils/vision-tokenizer";
+import { drawVisionCanvas } from "~/utils/vision-canvas";
 
 interface ChatMessage {
   id: string;
@@ -43,9 +45,19 @@ Equation: E = mc² ± ∫ f(x) dx ⚡`
 class TokenMatrixApp {
   private currentModel: AllOptions = "gpt-4o";
   private currentMode: "raw" | "chat" = "raw";
-  private currentView: "home" | "compare" = "home";
+  private currentView: "home" | "compare" | "image" = "home";
   private compareModels: AllOptions[] = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
   private compareTargetIndex: number | null = null;
+
+  // Image Tokenizer State
+  private currentImage: HTMLImageElement | null = null;
+  private currentImageFilename: string = "image.png";
+  private currentVisionModel: string = "gpt-4o";
+  private currentDetailMode: "high" | "low" | "vit" = "high";
+  private showImageGrid: boolean = true;
+  private showGridNumbers: boolean = true;
+  private hoveredTileIndex: number | null = null;
+  private visionResult: VisionTokenResult | null = null;
 
   private rawText: string = "";
   private chatMessages: ChatMessage[] = [
@@ -83,8 +95,10 @@ class TokenMatrixApp {
   // Views & Compare DOM
   private homeView!: HTMLElement;
   private compareView!: HTMLElement;
+  private imageView!: HTMLElement;
   private navTabHome!: HTMLElement;
   private navTabCompare!: HTMLElement;
+  private navTabImage!: HTMLElement;
   private compareSummaryBadges!: HTMLElement;
   private compareModelsGrid!: HTMLElement;
 
@@ -92,6 +106,7 @@ class TokenMatrixApp {
     this.initDOM();
     this.initInitialState();
     this.attachEventListeners();
+    this.initImageTokenizerEvents();
     this.loadModel(this.currentModel);
   }
 
@@ -121,8 +136,10 @@ class TokenMatrixApp {
     // View elements
     this.homeView = document.getElementById("home-view") as HTMLElement;
     this.compareView = document.getElementById("compare-view") as HTMLElement;
+    this.imageView = document.getElementById("image-view") as HTMLElement;
     this.navTabHome = document.getElementById("nav-tab-home") as HTMLElement;
     this.navTabCompare = document.getElementById("nav-tab-compare") as HTMLElement;
+    this.navTabImage = document.getElementById("nav-tab-image") as HTMLElement;
     this.compareSummaryBadges = document.getElementById("compare-summary-badges") as HTMLElement;
     this.compareModelsGrid = document.getElementById("compare-models-grid") as HTMLElement;
   }
@@ -135,6 +152,11 @@ class TokenMatrixApp {
       this.currentModel = modelParam;
     }
 
+    const tabParam = params.get("tab");
+    if (tabParam === "compare" || tabParam === "image") {
+      this.currentView = tabParam;
+    }
+
     this.rawText = SAMPLES.multilingual;
     if (this.rawTextInput) {
       this.rawTextInput.value = this.rawText;
@@ -145,6 +167,10 @@ class TokenMatrixApp {
 
     this.updateModelLabels();
     this.renderChatMessages();
+
+    if (this.currentView !== "home") {
+      this.switchView(this.currentView);
+    }
   }
 
   private updateModelLabels() {
@@ -153,9 +179,10 @@ class TokenMatrixApp {
   }
 
   private attachEventListeners() {
-    // Navigation Tabs (Home vs Compare)
+    // Navigation Tabs (Home, Compare, Image)
     this.navTabHome?.addEventListener("click", () => this.switchView("home"));
     this.navTabCompare?.addEventListener("click", () => this.switchView("compare"));
+    this.navTabImage?.addEventListener("click", () => this.switchView("image"));
 
     // Textarea inputs sync
     this.rawTextInput?.addEventListener("input", () => {
@@ -306,22 +333,379 @@ class TokenMatrixApp {
     });
   }
 
-  private switchView(view: "home" | "compare") {
+  private switchView(view: "home" | "compare" | "image") {
     this.currentView = view;
 
-    if (view === "home") {
-      this.navTabHome.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-      this.navTabCompare.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
-      this.homeView?.classList.remove("hidden");
-      this.compareView?.classList.add("hidden");
+    const activeTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+    const inactiveTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+
+    if (this.navTabHome) this.navTabHome.className = view === "home" ? activeTabClass : inactiveTabClass;
+    if (this.navTabCompare) this.navTabCompare.className = view === "compare" ? activeTabClass : inactiveTabClass;
+    if (this.navTabImage) this.navTabImage.className = view === "image" ? activeTabClass : inactiveTabClass;
+
+    if (this.homeView) this.homeView.classList.toggle("hidden", view !== "home");
+    if (this.compareView) this.compareView.classList.toggle("hidden", view !== "compare");
+    if (this.imageView) this.imageView.classList.toggle("hidden", view !== "image");
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", view);
+    window.history.replaceState({}, "", url.toString());
+
+    if (view === "image") {
+      if (!this.currentImage) {
+        this.loadSampleImagePreset("diagram");
+      } else {
+        this.recalculateVisionTokens();
+      }
     } else {
-      this.navTabCompare.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-      this.navTabHome.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
-      this.compareView?.classList.remove("hidden");
-      this.homeView?.classList.add("hidden");
+      this.tokenizeCurrent();
+    }
+  }
+
+  private initImageTokenizerEvents() {
+    // Vision model selector
+    const visionModelSelect = document.getElementById("vision-model-select") as HTMLSelectElement;
+    visionModelSelect?.addEventListener("change", (e) => {
+      this.currentVisionModel = (e.target as HTMLSelectElement).value;
+      if (this.currentVisionModel.startsWith("vit") || this.currentVisionModel.startsWith("clip")) {
+        this.switchVisionDetailMode("vit");
+      } else {
+        this.recalculateVisionTokens();
+      }
+    });
+
+    // Detail mode buttons
+    document.querySelectorAll(".vision-detail-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const detail = (e.currentTarget as HTMLElement).dataset.detail as "high" | "low" | "vit";
+        if (detail) this.switchVisionDetailMode(detail);
+      });
+    });
+
+    // Display toggles
+    const gridCheck = document.getElementById("show-image-grid-checkbox") as HTMLInputElement;
+    gridCheck?.addEventListener("change", (e) => {
+      this.showImageGrid = (e.target as HTMLInputElement).checked;
+      this.renderVisionCanvas();
+    });
+
+    const numbersCheck = document.getElementById("show-grid-numbers-checkbox") as HTMLInputElement;
+    numbersCheck?.addEventListener("change", (e) => {
+      this.showGridNumbers = (e.target as HTMLInputElement).checked;
+      this.renderVisionCanvas();
+    });
+
+    // File input & Drag and Drop
+    const fileInput = document.getElementById("image-file-input") as HTMLInputElement;
+    const dropZone = document.getElementById("image-drop-zone");
+    const browseBtn = document.getElementById("browse-files-btn");
+
+    browseBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput?.click();
+    });
+
+    dropZone?.addEventListener("click", () => fileInput?.click());
+
+    fileInput?.addEventListener("change", (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) this.processImageFile(file);
+    });
+
+    dropZone?.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("border-[#171717]", "bg-[#fafafa]");
+    });
+
+    dropZone?.addEventListener("dragleave", () => {
+      dropZone.classList.remove("border-[#171717]", "bg-[#fafafa]");
+    });
+
+    dropZone?.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-[#171717]", "bg-[#fafafa]");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) this.processImageFile(file);
+    });
+
+    // Clipboard Paste Listener
+    window.addEventListener("paste", (e) => {
+      if (this.currentView !== "image") return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of Array.from(items)) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            this.processImageFile(file);
+            this.showToast("Pasted image from clipboard!");
+          }
+          break;
+        }
+      }
+    });
+
+    // Remove Image button
+    document.getElementById("remove-image-btn")?.addEventListener("click", () => {
+      this.clearLoadedImage();
+    });
+
+    // Sample Image Presets
+    const sampleImgBtn = document.getElementById("sample-image-btn");
+    const sampleImgMenu = document.getElementById("sample-image-menu");
+    sampleImgBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sampleImgMenu?.classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".sample-img-item").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const preset = (e.currentTarget as HTMLElement).dataset.preset;
+        if (preset) {
+          this.loadSampleImagePreset(preset);
+          sampleImgMenu?.classList.add("hidden");
+        }
+      });
+    });
+
+    // Resize redraw listener
+    window.addEventListener("resize", () => {
+      if (this.currentView === "image") {
+        this.renderVisionCanvas();
+      }
+    });
+  }
+
+  private processImageFile(file: File) {
+    if (!file.type.startsWith("image/")) {
+      this.showToast("Please select a valid image file (PNG, JPEG, WebP, GIF).");
+      return;
     }
 
-    this.tokenizeCurrent();
+    if (file.size > 15 * 1024 * 1024) {
+      this.showToast("Image size exceeds 15MB limit.");
+      return;
+    }
+
+    this.currentImageFilename = file.name;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const src = evt.target?.result as string;
+      this.loadLoadedImageSrc(src);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  private loadLoadedImageSrc(src: string) {
+    const img = new Image();
+    img.onload = () => {
+      this.currentImage = img;
+      this.showCanvasView(true);
+      this.recalculateVisionTokens();
+    };
+    img.onerror = () => {
+      this.showToast("Failed to decode image data.");
+    };
+    img.src = src;
+  }
+
+  private showCanvasView(showCanvas: boolean) {
+    const dropZone = document.getElementById("image-drop-zone");
+    const canvasContainer = document.getElementById("image-canvas-container");
+    const filenameLabel = document.getElementById("image-filename-label");
+    const dimBadge = document.getElementById("image-dim-badge");
+
+    if (dropZone) dropZone.classList.toggle("hidden", showCanvas);
+    if (canvasContainer) canvasContainer.classList.toggle("hidden", !showCanvas);
+
+    if (showCanvas && this.currentImage) {
+      if (filenameLabel) filenameLabel.textContent = this.currentImageFilename;
+      if (dimBadge) dimBadge.textContent = `${this.currentImage.naturalWidth}x${this.currentImage.naturalHeight}`;
+    }
+  }
+
+  private clearLoadedImage() {
+    this.currentImage = null;
+    this.visionResult = null;
+    this.showCanvasView(false);
+    this.resetVisionStats();
+  }
+
+  private switchVisionDetailMode(detail: "high" | "low" | "vit") {
+    this.currentDetailMode = detail;
+    const activeClass = "vision-detail-btn rounded-lg bg-white px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+    const inactiveClass = "vision-detail-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+
+    const btnHigh = document.getElementById("detail-high-btn");
+    const btnLow = document.getElementById("detail-low-btn");
+    const btnVit = document.getElementById("detail-vit-btn");
+
+    if (btnHigh) btnHigh.className = detail === "high" ? activeClass : inactiveClass;
+    if (btnLow) btnLow.className = detail === "low" ? activeClass : inactiveClass;
+    if (btnVit) btnVit.className = detail === "vit" ? activeClass : inactiveClass;
+
+    this.recalculateVisionTokens();
+  }
+
+  private recalculateVisionTokens() {
+    if (!this.currentImage) return;
+
+    const w = this.currentImage.naturalWidth;
+    const h = this.currentImage.naturalHeight;
+
+    if (this.currentDetailMode === "vit" || this.currentVisionModel.startsWith("vit") || this.currentVisionModel.startsWith("clip")) {
+      const patchSize = this.currentVisionModel.includes("clip") ? 14 : 16;
+      this.visionResult = calculateViTPatchTokens(w, h, patchSize, this.currentVisionModel);
+    } else {
+      this.visionResult = calculateOpenAIVisionTokens(w, h, this.currentDetailMode as "high" | "low", this.currentVisionModel);
+    }
+
+    this.updateVisionStats(this.visionResult);
+    this.renderVisionCanvas();
+  }
+
+  private updateVisionStats(res: VisionTokenResult) {
+    const totalEl = document.getElementById("image-stat-total-tokens");
+    const costEl = document.getElementById("image-stat-cost");
+    const baseEl = document.getElementById("image-stat-base-tokens");
+    const tileEl = document.getElementById("image-stat-tile-tokens");
+
+    const origSizeEl = document.getElementById("image-info-original-size");
+    const scaledSizeEl = document.getElementById("image-info-scaled-size");
+    const gridConfigEl = document.getElementById("image-info-grid-config");
+    const totalTilesEl = document.getElementById("image-info-total-tiles");
+    const tileListEl = document.getElementById("image-tile-list");
+
+    if (totalEl) totalEl.textContent = res.totalTokens.toLocaleString();
+    if (costEl) costEl.textContent = `~$${res.estimatedCostUsd.toFixed(6)} USD`;
+    if (baseEl) baseEl.textContent = res.baseTokens.toString();
+    if (tileEl) tileEl.textContent = res.tileTokens.toString();
+
+    if (origSizeEl) origSizeEl.textContent = `${res.originalWidth} × ${res.originalHeight} px`;
+    if (scaledSizeEl) scaledSizeEl.textContent = `${res.scaledWidth} × ${res.scaledHeight} px`;
+    if (gridConfigEl) gridConfigEl.textContent = `${res.cols} cols × ${res.rows} rows`;
+    if (totalTilesEl) totalTilesEl.textContent = `${res.totalTiles} tiles (${res.detail} detail)`;
+
+    // Render tile inspection list
+    if (tileListEl) {
+      if (res.tiles.length === 0) {
+        tileListEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">No grid tiles</span>`;
+      } else {
+        const maxDisplay = 100;
+        const displayTiles = res.tiles.slice(0, maxDisplay);
+        tileListEl.innerHTML = displayTiles
+          .map(
+            (t) => `
+              <div
+                class="vision-tile-item flex items-center justify-between p-1.5 rounded-lg border border-[#ebebeb] bg-[#fafafa] hover:border-[#171717] transition-colors cursor-pointer"
+                data-tile-idx="${t.index}"
+              >
+                <span class="font-bold text-[#171717]">Tile #${t.index}</span>
+                <span class="text-[#888888] text-[11px]">${t.width}×${t.height} @ (${t.x}, ${t.y})</span>
+              </div>
+            `
+          )
+          .join("") + (res.tiles.length > maxDisplay ? `<div class="text-[10px] text-[#888888] text-center pt-1">+ ${res.tiles.length - maxDisplay} more tiles</div>` : "");
+
+        tileListEl.querySelectorAll(".vision-tile-item").forEach((item) => {
+          item.addEventListener("mouseenter", (e) => {
+            const idx = parseInt((e.currentTarget as HTMLElement).dataset.tileIdx || "0", 10);
+            this.hoveredTileIndex = idx;
+            this.renderVisionCanvas();
+          });
+          item.addEventListener("mouseleave", () => {
+            this.hoveredTileIndex = null;
+            this.renderVisionCanvas();
+          });
+        });
+      }
+    }
+  }
+
+  private resetVisionStats() {
+    const totalEl = document.getElementById("image-stat-total-tokens");
+    const costEl = document.getElementById("image-stat-cost");
+    const baseEl = document.getElementById("image-stat-base-tokens");
+    const tileEl = document.getElementById("image-stat-tile-tokens");
+    const tileListEl = document.getElementById("image-tile-list");
+
+    if (totalEl) totalEl.textContent = "0";
+    if (costEl) costEl.textContent = "~$0.0000 USD";
+    if (baseEl) baseEl.textContent = "0";
+    if (tileEl) tileEl.textContent = "0";
+    if (tileListEl) tileListEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">Upload an image to inspect grid tiles…</span>`;
+  }
+
+  private renderVisionCanvas() {
+    const canvas = document.getElementById("vision-visualizer-canvas") as HTMLCanvasElement;
+    if (!canvas || !this.currentImage || !this.visionResult) return;
+
+    drawVisionCanvas({
+      canvas,
+      image: this.currentImage,
+      result: this.visionResult,
+      showGrid: this.showImageGrid,
+      showNumbers: this.showGridNumbers,
+      hoverIndex: this.hoveredTileIndex
+    });
+  }
+
+  private loadSampleImagePreset(preset: string) {
+    let w = 1920;
+    let h = 1080;
+    let title = "Architecture Diagram";
+
+    if (preset === "photo") {
+      w = 2048;
+      h = 1536;
+      title = "High-Res Photograph";
+    } else if (preset === "square") {
+      w = 512;
+      h = 512;
+      title = "Square Avatar";
+    }
+
+    const offCanvas = document.createElement("canvas");
+    offCanvas.width = w;
+    offCanvas.height = h;
+    const ctx = offCanvas.getContext("2d");
+
+    if (ctx) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      if (preset === "diagram") {
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(1, "#fafafa");
+      } else if (preset === "photo") {
+        grad.addColorStop(0, "#0070f3");
+        grad.addColorStop(0.5, "#7928ca");
+        grad.addColorStop(1, "#ff0080");
+      } else {
+        grad.addColorStop(0, "#50e3c2");
+        grad.addColorStop(1, "#00dfd8");
+      }
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(23, 23, 23, 0.15)";
+      ctx.lineWidth = 2;
+
+      for (let x = 0; x < w; x += 120) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = preset === "photo" ? "#ffffff" : "#171717";
+      ctx.font = `bold ${Math.floor(w * 0.04)}px Geist, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${title} (${w}×${h})`, w / 2, h / 2);
+    }
+
+    this.currentImageFilename = `${preset}-sample-${w}x${h}.png`;
+    this.loadLoadedImageSrc(offCanvas.toDataURL("image/png"));
   }
 
   private trimPrompt() {

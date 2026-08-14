@@ -1,0 +1,246 @@
+---
+// ImageWorkbench.astro
+---
+
+<section id="image-view" class="hidden w-full space-y-6 animate-fade-in">
+  <!-- Top Bar: Image Tokenizer Controls -->
+  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm">
+    <!-- Model & Detail Selectors -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <!-- Model Dropdown Selector -->
+      <div class="flex items-center gap-2">
+        <label for="vision-model-select" class="text-xs font-mono font-medium text-[#888888]">Model:</label>
+        <select
+          id="vision-model-select"
+          class="rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-semibold text-[#171717] focus:border-[#171717] focus:outline-none transition-colors"
+        >
+          <option value="gpt-4o" selected>GPT-4o Vision (Tile Grid)</option>
+          <option value="gpt-4-turbo">GPT-4 Turbo Vision (Tile Grid)</option>
+          <option value="vit-base-patch16">ViT-Base/16 (16x16 Spatial Patches)</option>
+          <option value="clip-vit-b34">CLIP ViT-B/34 (14x14 Spatial Patches)</option>
+        </select>
+      </div>
+
+      <div class="h-4 w-px bg-[#ebebeb] hidden sm:block"></div>
+
+      <!-- Detail Mode Selector -->
+      <div class="flex items-center gap-1 bg-[#f5f5f5] p-1 rounded-xl border border-[#ebebeb]">
+        <button
+          type="button"
+          id="detail-high-btn"
+          class="vision-detail-btn rounded-lg bg-white px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all"
+          data-detail="high"
+        >
+          High Detail (Grid)
+        </button>
+        <button
+          type="button"
+          id="detail-low-btn"
+          class="vision-detail-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all"
+          data-detail="low"
+        >
+          Low Detail (85)
+        </button>
+        <button
+          type="button"
+          id="detail-vit-btn"
+          class="vision-detail-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all"
+          data-detail="vit"
+        >
+          ViT Patches
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Controls: Presets & Display Toggles -->
+    <div class="flex items-center gap-2">
+      <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-[#4d4d4d]">
+        <input
+          type="checkbox"
+          id="show-image-grid-checkbox"
+          checked
+          class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+        />
+        <span>Show Grid</span>
+      </label>
+
+      <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-[#4d4d4d]">
+        <input
+          type="checkbox"
+          id="show-grid-numbers-checkbox"
+          checked
+          class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+        />
+        <span>Show Tile #</span>
+      </label>
+
+      <!-- Sample Images Dropdown -->
+      <div class="relative">
+        <button
+          type="button"
+          id="sample-image-btn"
+          class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#ebebeb] bg-white px-3 text-xs font-medium text-[#4d4d4d] shadow-sm transition-colors hover:border-[#171717] hover:text-[#171717]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Sample Images</span>
+        </button>
+
+        <div
+          id="sample-image-menu"
+          class="hidden absolute right-0 mt-2 w-48 origin-top-right rounded-xl border border-[#ebebeb] bg-white p-1.5 shadow-xl z-50 animate-slide-down"
+        >
+          <button
+            type="button"
+            class="sample-img-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
+            data-preset="diagram"
+          >
+            Architecture Diagram (1920x1080)
+          </button>
+          <button
+            type="button"
+            class="sample-img-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
+            data-preset="photo"
+          >
+            High-Res Photo (2048x1536)
+          </button>
+          <button
+            type="button"
+            class="sample-img-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
+            data-preset="square"
+          >
+            Square Avatar (512x512)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Image Tokenizer Workbench Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left Column: Drag & Drop Zone + Canvas Display -->
+    <div class="lg:col-span-8 space-y-4">
+      <!-- Upload Drop Zone (Visible when no image selected) -->
+      <div
+        id="image-drop-zone"
+        class="relative flex flex-col items-center justify-center min-h-[320px] rounded-2xl border-2 border-dashed border-[#ebebeb] bg-white p-8 text-center transition-all hover:border-[#171717] cursor-pointer group"
+      >
+        <input
+          type="file"
+          id="image-file-input"
+          accept="image/png, image/jpeg, image/webp, image/gif"
+          class="hidden"
+        />
+
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fafafa] border border-[#ebebeb] text-[#171717] shadow-sm group-hover:scale-105 transition-transform mb-4">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+
+        <h3 class="text-sm font-semibold text-[#171717] mb-1">
+          Upload or drag & drop an image
+        </h3>
+        <p class="text-xs text-[#888888] max-w-sm mb-4">
+          PNG, JPEG, WebP, or GIF up to 10MB. Or paste directly from clipboard (Ctrl+V / Cmd+V).
+        </p>
+
+        <button
+          type="button"
+          id="browse-files-btn"
+          class="inline-flex items-center gap-2 rounded-full bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-black transition-all"
+        >
+          Select Image File
+        </button>
+      </div>
+
+      <!-- Canvas Visualizer Container (Visible when image is loaded) -->
+      <div id="image-canvas-container" class="hidden relative flex flex-col items-center rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between w-full pb-3 mb-3 border-b border-[#f5f5f5]">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span id="image-filename-label" class="text-xs font-mono font-semibold text-[#171717]">image.png</span>
+            <span id="image-dim-badge" class="rounded-full bg-[#fafafa] border border-[#ebebeb] px-2 py-0.5 text-[10px] font-mono text-[#666666]">1920x1080</span>
+          </div>
+
+          <button
+            type="button"
+            id="remove-image-btn"
+            class="inline-flex items-center gap-1 text-xs font-medium text-[#888888] hover:text-red-600 transition-colors"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Change Image</span>
+          </button>
+        </div>
+
+        <!-- Canvas Element -->
+        <div class="relative flex justify-center items-center w-full min-h-[300px] bg-[#fafafa] rounded-xl overflow-hidden p-2 border border-[#ebebeb]">
+          <canvas id="vision-visualizer-canvas" class="max-w-full rounded-lg shadow-sm"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Image Token Statistics & Tile Breakdown -->
+    <div class="lg:col-span-4 space-y-4">
+      <!-- Total Tokens Stat Hero Card -->
+      <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-3">
+        <span class="block text-[11px] font-mono uppercase font-semibold text-[#888888]">Total Image Tokens</span>
+        <div class="flex items-baseline justify-between">
+          <span id="image-stat-total-tokens" class="font-mono text-3xl font-bold tracking-tight text-[#171717]">0</span>
+          <span id="image-stat-cost" class="font-mono text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full border border-emerald-200">~$0.0000 USD</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#f5f5f5]">
+          <div class="bg-[#fafafa] p-2.5 rounded-xl border border-[#ebebeb]">
+            <span class="block text-[10px] font-mono text-[#888888]">Base Tokens</span>
+            <span id="image-stat-base-tokens" class="font-mono text-sm font-semibold text-[#171717]">85</span>
+          </div>
+          <div class="bg-[#fafafa] p-2.5 rounded-xl border border-[#ebebeb]">
+            <span class="block text-[10px] font-mono text-[#888888]">Tile Tokens</span>
+            <span id="image-stat-tile-tokens" class="font-mono text-sm font-semibold text-[#171717]">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tile Grid Structure Breakdown -->
+      <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-3">
+        <h4 class="text-xs font-mono uppercase font-semibold text-[#888888]">Grid & Tile Breakdown</h4>
+
+        <div class="space-y-2 text-xs font-mono">
+          <div class="flex justify-between py-1 border-b border-[#f5f5f5]">
+            <span class="text-[#666666]">Original Size:</span>
+            <span id="image-info-original-size" class="font-semibold text-[#171717]">-</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-[#f5f5f5]">
+            <span class="text-[#666666]">Scaled Calculation Size:</span>
+            <span id="image-info-scaled-size" class="font-semibold text-[#171717]">-</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-[#f5f5f5]">
+            <span class="text-[#666666]">Grid Configuration:</span>
+            <span id="image-info-grid-config" class="font-semibold text-[#171717]">-</span>
+          </div>
+          <div class="flex justify-between py-1">
+            <span class="text-[#666666]">Total Grid Tiles:</span>
+            <span id="image-info-total-tiles" class="font-semibold text-[#171717]">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tile List Hover Inspection -->
+      <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-3">
+        <h4 class="text-xs font-mono uppercase font-semibold text-[#888888]">Tile Inspection List</h4>
+        <div id="image-tile-list" class="max-h-[180px] overflow-y-auto space-y-1 pr-1 font-mono text-xs">
+          <span class="text-[#888888] italic text-[11px]">Upload an image to inspect grid tiles…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
