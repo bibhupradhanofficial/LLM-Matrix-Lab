@@ -148,7 +148,7 @@ class TokenMatrixApp {
     this.compareModels = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
     
     const pathname = window.location.pathname;
-    if (pathname.startsWith("/compare")) {
+    if (pathname.startsWith("/text-tokenizer-comparing") || pathname.startsWith("/compare")) {
       this.currentView = "compare";
     } else if (pathname.startsWith("/image-tokenizer")) {
       this.currentView = "image";

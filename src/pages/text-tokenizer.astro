@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import Workbench from "../components/Workbench.astro";
+import ModelModal from "../components/ModelModal.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Text Tokenizer — TokenMatrix"
+  description="Explore single model Byte-Pair Encoding (BPE), token segmentation, and character-to-token ratio across OpenAI, Meta Llama, Qwen, and DeepSeek models."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/" class="hover:text-[#171717] transition-colors">Home</a>
+          <span>/</span>
+          <span class="font-semibold text-[#171717]">Text Tokenizer</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a href="/text-tokenizer-comparing" class="text-[#666666] hover:text-[#171717] transition-colors">Compare Models →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Main Single Model Text Tokenizer Workbench -->
+      <Workbench />
+    </main>
+
+    <!-- Model Selection Search Modal Dialog -->
+    <ModelModal />
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../scripts/tokenmatrix.ts"></script>
+</Layout>

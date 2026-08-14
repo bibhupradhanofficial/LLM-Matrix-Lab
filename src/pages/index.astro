@@ -2,14 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
-import Workbench from "../components/Workbench.astro";
-import ModelModal from "../components/ModelModal.astro";
 import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title="TokenMatrix — Multi-Model Tokenizer Playground"
-  description="Next-generation interactive tokenizer playground for OpenAI, Meta Llama 3, Qwen, DeepSeek, and open-source models with live token segmentation and Vercel-inspired design."
+  title="TokenMatrix — Multi-Model Tokenizer & Vision Visualizer Console"
+  description="Interactive developer console for OpenAI, Meta Llama 3, Qwen, DeepSeek, and open-source models with live token segmentation and Vision tile visualizers."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -18,19 +16,184 @@ import Footer from "../components/Footer.astro";
     <!-- Sticky Navigation Bar -->
     <Header />
 
-    <!-- Main Content Area -->
-    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6">
-      <!-- Main Text Tokenizer Workbench -->
-      <Workbench />
-    </main>
+    <!-- Main Content Area: Landing Console -->
+    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <!-- Hero Section -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm">
+          <span class="flex h-2 w-2 rounded-full bg-purple-500"></span>
+          <span>Multi-Model AI Tokenizer & Vision Visualizer</span>
+        </div>
 
-    <!-- Model Selection Search Modal Dialog -->
-    <ModelModal />
+        <h1 class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]">
+          Master AI Prompt Tokens & Vision Patch Grids
+        </h1>
+
+        <p class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg">
+          TokenMatrix is a fast, interactive developer console. Explore Byte-Pair Encoding (BPE) segmentation, compare model efficiency side-by-side, and visualize OpenAI Vision 512x512 tile breakdowns in real-time.
+        </p>
+
+        <!-- Feature Badges Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-mono text-[#666666]">
+          <span class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs">
+            ⚡ WebAssembly Speed
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs">
+            🔒 100% Client-Side Privacy
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs">
+            🤖 Multi-Model BPE Support
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs">
+            🖼️ Vision Tile & Patch Canvas
+          </span>
+        </div>
+      </section>
+
+      <!-- Three Core Tokenizer Tool Launch Cards Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
+        <!-- Card 1: Text Tokenizer -->
+        <div class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-200 transition-transform group-hover:scale-105">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
+                <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
+                <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
+                <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
+                <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+              </svg>
+            </div>
+
+            <div class="space-y-1.5">
+              <h2 class="text-xl font-bold tracking-tight text-[#171717]">Text Tokenizer</h2>
+              <p class="text-xs font-mono text-[#888888]">Route: /text-tokenizer</p>
+            </div>
+
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Explore single model Byte-Pair Encoding (BPE), live token segmentation, whitespace visibility toggles, and chat message template builders across OpenAI, Llama 3, DeepSeek, and Qwen models.
+            </p>
+          </div>
+
+          <div class="pt-6">
+            <a
+              href="/text-tokenizer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+            >
+              <span>Launch Text Tokenizer</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Text Tokenizer Comparing -->
+        <div class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 transition-transform group-hover:scale-105">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="18" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="18" rx="1.5"></rect>
+              </svg>
+            </div>
+
+            <div class="space-y-1.5">
+              <h2 class="text-xl font-bold tracking-tight text-[#171717]">Text Tokenizer Comparing</h2>
+              <p class="text-xs font-mono text-[#888888]">Route: /text-tokenizer-comparing</p>
+            </div>
+
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Compare token efficiency, character-to-token ratios, and estimated API costs side-by-side across up to 6 AI models simultaneously with live prompt editing.
+            </p>
+          </div>
+
+          <div class="pt-6">
+            <a
+              href="/text-tokenizer-comparing"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+            >
+              <span>Launch Comparison Console</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Image Tokenizer -->
+        <div class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 transition-transform group-hover:scale-105">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+
+            <div class="space-y-1.5">
+              <h2 class="text-xl font-bold tracking-tight text-[#171717]">Image Tokenizer</h2>
+              <p class="text-xs font-mono text-[#888888]">Route: /image-tokenizer</p>
+            </div>
+
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Upload or paste images to visualize how vision models tokenize images into OpenAI 512x512 tile grids and ViT 16x16 / 14x14 spatial patch canvas overlays.
+            </p>
+          </div>
+
+          <div class="pt-6">
+            <a
+              href="/image-tokenizer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+            >
+              <span>Launch Image Tokenizer</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Overview Details Box -->
+      <section class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-6">
+        <div class="space-y-2 border-b border-[#f5f5f5] pb-6">
+          <span class="text-xs font-mono uppercase font-semibold text-purple-600 tracking-wider">Project Overview</span>
+          <h2 class="text-2xl font-bold tracking-tight text-[#171717]">What TokenMatrix Does</h2>
+          <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
+            TokenMatrix solves token transparency for AI engineers, prompt architects, and multimodal developers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#4d4d4d] leading-relaxed">
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-black"></span>
+              <span>Why Tokenization Matters</span>
+            </h3>
+            <p>
+              Large Language Models (LLMs) do not read raw strings directly. They break text into subword token vectors using Byte-Pair Encoding (BPE). Different models (GPT-4o vs Llama 3 vs DeepSeek) use completely different token vocabularies, meaning the exact same prompt can vary dramatically in token length and cost.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-black"></span>
+              <span>Multimodal Vision Patch Analysis</span>
+            </h3>
+            <p>
+              Vision models like GPT-4o Vision and Vision Transformers (ViT) divide images into spatial tiles or patches. OpenAI scales images into 512x512 pixel tiles plus 85 base tokens, while ViTs slice images into 16x16 spatial patches. TokenMatrix visualizes tile boundaries live on an interactive canvas overlay.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Minimalist Footer -->
     <Footer />
   </div>
-
-  <!-- Client-side Interactive Logic -->
-  <script src="../scripts/tokenmatrix.ts"></script>
 </Layout>
