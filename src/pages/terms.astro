@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Terms of Service — TokenMatrix"
+  description="Review the Terms of Service governing your use of TokenMatrix, an open-source multi-model AI tokenizer and visualizer."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Sticky Table of Contents Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-24 space-y-3 rounded-2xl border border-[#ebebeb] bg-white/80 p-5 backdrop-blur-md shadow-sm">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">On This Page</h3>
+            <nav class="flex flex-col space-y-2 text-xs font-medium text-[#666666]">
+              <a href="#acceptance" class="hover:text-[#171717] transition-colors">1. Acceptance of Terms</a>
+              <a href="#permitted-use" class="hover:text-[#171717] transition-colors">2. Permitted Use</a>
+              <a href="#accuracy" class="hover:text-[#171717] transition-colors">3. Accuracy & Estimation</a>
+              <a href="#intellectual-property" class="hover:text-[#171717] transition-colors">4. Intellectual Property</a>
+              <a href="#liability" class="hover:text-[#171717] transition-colors">5. Limitation of Liability</a>
+              <a href="#modifications" class="hover:text-[#171717] transition-colors">6. Modifications</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8">
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]">
+              <span>Legal Terms</span>
+              <span>•</span>
+              <span>Last Updated: August 14, 2026</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-[#171717]">Terms of Service</h1>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              These Terms of Service govern your access to and use of TokenMatrix, an interactive multi-model tokenizer console.
+            </p>
+          </div>
+
+          <!-- Section 1: Acceptance -->
+          <section id="acceptance" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">1. Acceptance of Terms</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              By accessing or using TokenMatrix, you agree to be bound by these Terms of Service. If you do not agree to these terms, please refrain from using the application.
+            </p>
+          </section>
+
+          <!-- Section 2: Permitted Use -->
+          <section id="permitted-use" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">2. Permitted Use</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              TokenMatrix is provided for educational, research, and developer utility purposes. You may use the service to analyze prompt token counts, inspect byte segmentations, and calculate vision model tile breakdowns.
+            </p>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              You agree not to misuse the service or attempt to disrupt its client-side operation.
+            </p>
+          </section>
+
+          <!-- Section 3: Accuracy -->
+          <section id="accuracy" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">3. Accuracy & Cost Estimations</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              TokenMatrix uses official BPE vocabularies and standard vision scaling algorithms to provide accurate token counts and cost estimates. However, token pricing and API rates set by AI model providers (such as OpenAI, Meta, Google, or Anthropic) are subject to change. Estimated cost figures are provided for informational guidance only.
+            </p>
+          </section>
+
+          <!-- Section 4: Intellectual Property -->
+          <section id="intellectual-property" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">4. Intellectual Property</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              TokenMatrix software code and design assets are open-source. Model names, trademarks, and logos (such as OpenAI GPT-4o, Meta Llama, Google Gemma, DeepSeek, Qwen) belong to their respective owners and are referenced strictly for identification and compatibility analysis.
+            </p>
+          </section>
+
+          <!-- Section 5: Liability -->
+          <section id="liability" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">5. Limitation of Liability</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              TokenMatrix is provided "as is" without warranty of any kind, express or implied. In no event shall the authors or copyright holders be liable for any claims, damages, or liabilities arising from your use of the application.
+            </p>
+          </section>
+
+          <!-- Section 6: Modifications -->
+          <section id="modifications" class="space-y-3 border-t border-[#ebebeb] pt-6">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">6. Modifications to Terms</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              We reserve the right to modify these Terms of Service at any time. Changes will be effective upon posting the updated date. Continued use of TokenMatrix indicates acceptance of updated terms.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

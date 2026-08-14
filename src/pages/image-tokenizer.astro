@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import ImageWorkbench from "../components/ImageWorkbench.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="TokenMatrix — Image Tokenizer Visualizer"
+  description="Visualize image tokenization, OpenAI 512x512 tile breakdowns, and ViT spatial patch grids with interactive canvas overlays and cost calculators."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Area -->
+    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Image Tokenizer Workbench -->
+      <ImageWorkbench />
+    </main>
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../scripts/tokenmatrix.ts"></script>
+</Layout>

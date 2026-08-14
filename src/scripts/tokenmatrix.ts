@@ -146,6 +146,16 @@ class TokenMatrixApp {
 
   private initInitialState() {
     this.compareModels = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
+    
+    const pathname = window.location.pathname;
+    if (pathname.startsWith("/compare")) {
+      this.currentView = "compare";
+    } else if (pathname.startsWith("/image-tokenizer")) {
+      this.currentView = "image";
+    } else {
+      this.currentView = "home";
+    }
+
     const params = new URLSearchParams(window.location.search);
     const modelParam = params.get("model");
     if (modelParam && isValidOption(modelParam)) {
@@ -168,9 +178,7 @@ class TokenMatrixApp {
     this.updateModelLabels();
     this.renderChatMessages();
 
-    if (this.currentView !== "home") {
-      this.switchView(this.currentView);
-    }
+    this.switchView(this.currentView);
   }
 
   private updateModelLabels() {
@@ -179,11 +187,6 @@ class TokenMatrixApp {
   }
 
   private attachEventListeners() {
-    // Navigation Tabs (Home, Compare, Image)
-    this.navTabHome?.addEventListener("click", () => this.switchView("home"));
-    this.navTabCompare?.addEventListener("click", () => this.switchView("compare"));
-    this.navTabImage?.addEventListener("click", () => this.switchView("image"));
-
     // Textarea inputs sync
     this.rawTextInput?.addEventListener("input", () => {
       this.rawText = this.rawTextInput.value;
@@ -346,10 +349,6 @@ class TokenMatrixApp {
     if (this.homeView) this.homeView.classList.toggle("hidden", view !== "home");
     if (this.compareView) this.compareView.classList.toggle("hidden", view !== "compare");
     if (this.imageView) this.imageView.classList.toggle("hidden", view !== "image");
-
-    const url = new URL(window.location.href);
-    url.searchParams.set("tab", view);
-    window.history.replaceState({}, "", url.toString());
 
     if (view === "image") {
       if (!this.currentImage) {
@@ -1237,4 +1236,5 @@ if (typeof window !== "undefined") {
   } else {
     initTokenMatrix();
   }
+  document.addEventListener("astro:page-load", initTokenMatrix);
 }
