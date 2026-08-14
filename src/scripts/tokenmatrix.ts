@@ -43,6 +43,10 @@ Equation: E = mc² ± ∫ f(x) dx ⚡`
 class TokenMatrixApp {
   private currentModel: AllOptions = "gpt-4o";
   private currentMode: "raw" | "chat" = "raw";
+  private currentView: "home" | "compare" = "home";
+  private compareModels: AllOptions[] = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
+  private compareTargetIndex: number | null = null;
+
   private rawText: string = "";
   private chatMessages: ChatMessage[] = [
     { id: "1", role: "system", name: "", content: "You are a helpful assistant" },
@@ -55,6 +59,7 @@ class TokenMatrixApp {
 
   // DOM Elements
   private rawTextInput!: HTMLTextAreaElement;
+  private compareTextInput!: HTMLTextAreaElement;
   private tokenSegmentsDisplay!: HTMLElement;
   private tokenIdsDisplay!: HTMLElement;
   private activeHoverInfo!: HTMLElement;
@@ -75,6 +80,14 @@ class TokenMatrixApp {
   private tabRawBtn!: HTMLElement;
   private tabChatBtn!: HTMLElement;
 
+  // Views & Compare DOM
+  private homeView!: HTMLElement;
+  private compareView!: HTMLElement;
+  private navTabHome!: HTMLElement;
+  private navTabCompare!: HTMLElement;
+  private compareSummaryBadges!: HTMLElement;
+  private compareModelsGrid!: HTMLElement;
+
   constructor() {
     this.initDOM();
     this.initInitialState();
@@ -84,6 +97,7 @@ class TokenMatrixApp {
 
   private initDOM() {
     this.rawTextInput = document.getElementById("raw-text-input") as HTMLTextAreaElement;
+    this.compareTextInput = document.getElementById("compare-text-input") as HTMLTextAreaElement;
     this.tokenSegmentsDisplay = document.getElementById("token-segments-display") as HTMLElement;
     this.tokenIdsDisplay = document.getElementById("token-ids-display") as HTMLElement;
     this.activeHoverInfo = document.getElementById("active-hover-info") as HTMLElement;
@@ -103,9 +117,18 @@ class TokenMatrixApp {
     this.chatMessagesList = document.getElementById("chat-messages-list") as HTMLElement;
     this.tabRawBtn = document.getElementById("tab-raw") as HTMLElement;
     this.tabChatBtn = document.getElementById("tab-chat") as HTMLElement;
+
+    // View elements
+    this.homeView = document.getElementById("home-view") as HTMLElement;
+    this.compareView = document.getElementById("compare-view") as HTMLElement;
+    this.navTabHome = document.getElementById("nav-tab-home") as HTMLElement;
+    this.navTabCompare = document.getElementById("nav-tab-compare") as HTMLElement;
+    this.compareSummaryBadges = document.getElementById("compare-summary-badges") as HTMLElement;
+    this.compareModelsGrid = document.getElementById("compare-models-grid") as HTMLElement;
   }
 
   private initInitialState() {
+    this.compareModels = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
     const params = new URLSearchParams(window.location.search);
     const modelParam = params.get("model");
     if (modelParam && isValidOption(modelParam)) {
@@ -115,6 +138,9 @@ class TokenMatrixApp {
     this.rawText = SAMPLES.multilingual;
     if (this.rawTextInput) {
       this.rawTextInput.value = this.rawText;
+    }
+    if (this.compareTextInput) {
+      this.compareTextInput.value = this.rawText;
     }
 
     this.updateModelLabels();
@@ -127,13 +153,24 @@ class TokenMatrixApp {
   }
 
   private attachEventListeners() {
-    // Textarea input
+    // Navigation Tabs (Home vs Compare)
+    this.navTabHome?.addEventListener("click", () => this.switchView("home"));
+    this.navTabCompare?.addEventListener("click", () => this.switchView("compare"));
+
+    // Textarea inputs sync
     this.rawTextInput?.addEventListener("input", () => {
       this.rawText = this.rawTextInput.value;
+      if (this.compareTextInput) this.compareTextInput.value = this.rawText;
       this.scheduleTokenize();
     });
 
-    // Mode tabs
+    this.compareTextInput?.addEventListener("input", () => {
+      this.rawText = this.compareTextInput.value;
+      if (this.rawTextInput) this.rawTextInput.value = this.rawText;
+      this.scheduleTokenize();
+    });
+
+    // Mode tabs (Raw vs Chat)
     this.tabRawBtn?.addEventListener("click", () => this.switchMode("raw"));
     this.tabChatBtn?.addEventListener("click", () => this.switchMode("chat"));
 
@@ -148,26 +185,19 @@ class TokenMatrixApp {
     document.getElementById("clear-all-btn")?.addEventListener("click", () => {
       this.rawText = "";
       if (this.rawTextInput) this.rawTextInput.value = "";
+      if (this.compareTextInput) this.compareTextInput.value = "";
       this.chatMessages = [{ id: Date.now().toString(), role: "user", name: "", content: "" }];
       this.renderChatMessages();
       this.tokenizeCurrent();
     });
 
-    // Trim / format button
-    document.getElementById("format-prompt-btn")?.addEventListener("click", () => {
-      if (this.currentMode === "raw") {
-        this.rawText = this.rawText.trim();
-        if (this.rawTextInput) this.rawTextInput.value = this.rawText;
-        this.scheduleTokenize();
-      }
-    });
+    // Trim / format buttons
+    document.getElementById("format-prompt-btn")?.addEventListener("click", () => this.trimPrompt());
+    document.getElementById("compare-trim-btn")?.addEventListener("click", () => this.trimPrompt());
 
-    // Copy Prompt Button
-    document.getElementById("copy-input-btn")?.addEventListener("click", () => {
-      const textToCopy = this.currentMode === "raw" ? this.rawText : this.buildChatString();
-      navigator.clipboard.writeText(textToCopy);
-      this.showToast("Prompt copied to clipboard!");
-    });
+    // Copy Prompt Buttons
+    document.getElementById("copy-input-btn")?.addEventListener("click", () => this.copyPromptText());
+    document.getElementById("compare-copy-btn")?.addEventListener("click", () => this.copyPromptText());
 
     // Copy Token IDs Button
     document.getElementById("copy-token-ids-btn")?.addEventListener("click", () => {
@@ -201,6 +231,7 @@ class TokenMatrixApp {
         if (type && SAMPLES[type]) {
           this.rawText = SAMPLES[type];
           if (this.rawTextInput) this.rawTextInput.value = this.rawText;
+          if (this.compareTextInput) this.compareTextInput.value = this.rawText;
           if (this.currentMode === "chat") {
             this.switchMode("raw");
           }
@@ -224,9 +255,21 @@ class TokenMatrixApp {
     });
 
     // Model Modal Openers
-    const openModal = () => this.openModelModal();
-    document.getElementById("header-model-trigger")?.addEventListener("click", openModal);
-    document.getElementById("workbench-model-btn")?.addEventListener("click", openModal);
+    const openModalForHome = () => {
+      this.compareTargetIndex = null;
+      this.openModelModal();
+    };
+    document.getElementById("workbench-model-btn")?.addEventListener("click", openModalForHome);
+
+    // Add Compare Model Button
+    document.getElementById("add-compare-model-btn")?.addEventListener("click", () => {
+      if (this.compareModels.length >= 6) {
+        this.showToast("Maximum 6 models can be compared at once.");
+        return;
+      }
+      this.compareTargetIndex = this.compareModels.length;
+      this.openModelModal();
+    });
 
     // Modal Close
     this.modelModalBackdrop?.addEventListener("click", () => this.closeModelModal());
@@ -235,8 +278,9 @@ class TokenMatrixApp {
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
+        this.compareTargetIndex = null;
         this.openModelModal();
-      } else if (e.key === "Escape" && !this.modelModal.classList.contains("hidden")) {
+      } else if (e.key === "Escape" && this.modelModal && !this.modelModal.classList.contains("hidden")) {
         this.closeModelModal();
       }
     });
@@ -251,11 +295,46 @@ class TokenMatrixApp {
       btn.addEventListener("click", (e) => {
         const model = (e.currentTarget as HTMLElement).dataset.model as AllOptions;
         if (model && isValidOption(model)) {
-          this.changeModel(model);
+          if (this.compareTargetIndex !== null) {
+            this.setCompareModel(this.compareTargetIndex, model);
+          } else {
+            this.changeModel(model);
+          }
           this.closeModelModal();
         }
       });
     });
+  }
+
+  private switchView(view: "home" | "compare") {
+    this.currentView = view;
+
+    if (view === "home") {
+      this.navTabHome.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+      this.navTabCompare.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+      this.homeView?.classList.remove("hidden");
+      this.compareView?.classList.add("hidden");
+    } else {
+      this.navTabCompare.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+      this.navTabHome.className = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+      this.compareView?.classList.remove("hidden");
+      this.homeView?.classList.add("hidden");
+    }
+
+    this.tokenizeCurrent();
+  }
+
+  private trimPrompt() {
+    this.rawText = this.rawText.trim();
+    if (this.rawTextInput) this.rawTextInput.value = this.rawText;
+    if (this.compareTextInput) this.compareTextInput.value = this.rawText;
+    this.scheduleTokenize();
+  }
+
+  private copyPromptText() {
+    const textToCopy = this.currentMode === "raw" ? this.rawText : this.buildChatString();
+    navigator.clipboard.writeText(textToCopy);
+    this.showToast("Prompt copied to clipboard!");
   }
 
   private openModelModal() {
@@ -271,6 +350,7 @@ class TokenMatrixApp {
   private closeModelModal() {
     this.modelModal?.classList.add("hidden");
     this.modelModal?.classList.remove("flex");
+    this.compareTargetIndex = null;
   }
 
   private filterModels(query: string) {
@@ -283,7 +363,6 @@ class TokenMatrixApp {
       if (isMatch) matches++;
     });
 
-    // Category group headers
     document.querySelectorAll(".model-category-group").forEach((group) => {
       const hasVisible = Array.from(group.querySelectorAll(".model-option-btn")).some(
         (b) => (b as HTMLElement).style.display !== "none"
@@ -301,12 +380,29 @@ class TokenMatrixApp {
     this.currentModel = model;
     this.updateModelLabels();
 
-    // Update query params without reload
     const url = new URL(window.location.href);
     url.searchParams.set("model", model);
     window.history.pushState({}, "", url.toString());
 
     await this.loadModel(model);
+  }
+
+  private setCompareModel(index: number, model: AllOptions) {
+    if (index >= 0 && index < this.compareModels.length) {
+      this.compareModels[index] = model;
+    } else {
+      this.compareModels.push(model);
+    }
+    this.tokenizeCurrent();
+  }
+
+  private removeCompareModel(index: number) {
+    if (this.compareModels.length <= 2) {
+      this.showToast("At least 2 models are required for comparison.");
+      return;
+    }
+    this.compareModels.splice(index, 1);
+    this.tokenizeCurrent();
   }
 
   private async loadModel(model: AllOptions) {
@@ -332,19 +428,15 @@ class TokenMatrixApp {
   private switchMode(mode: "raw" | "chat") {
     this.currentMode = mode;
     if (mode === "raw") {
-      this.tabRawBtn.classList.add("bg-white", "text-[#171717]", "font-semibold", "shadow-sm");
-      this.tabRawBtn.classList.remove("text-[#666666]", "font-medium");
-      this.tabChatBtn.classList.remove("bg-white", "text-[#171717]", "font-semibold", "shadow-sm");
-      this.tabChatBtn.classList.add("text-[#666666]", "font-medium");
+      this.tabRawBtn.className = "mode-tab-btn rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+      this.tabChatBtn.className = "mode-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
       this.rawInputContainer.classList.remove("hidden");
       this.rawInputContainer.classList.add("flex");
       this.chatInputContainer.classList.add("hidden");
       this.chatInputContainer.classList.remove("flex");
     } else {
-      this.tabChatBtn.classList.add("bg-white", "text-[#171717]", "font-semibold", "shadow-sm");
-      this.tabChatBtn.classList.remove("text-[#666666]", "font-medium");
-      this.tabRawBtn.classList.remove("bg-white", "text-[#171717]", "font-semibold", "shadow-sm");
-      this.tabRawBtn.classList.add("text-[#666666]", "font-medium");
+      this.tabChatBtn.className = "mode-tab-btn rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+      this.tabRawBtn.className = "mode-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
       this.chatInputContainer.classList.remove("hidden");
       this.chatInputContainer.classList.add("flex");
       this.rawInputContainer.classList.add("hidden");
@@ -376,16 +468,172 @@ class TokenMatrixApp {
   }
 
   private tokenizeCurrent() {
-    if (!this.currentTokenizer) return;
+    if (this.currentView === "home") {
+      if (!this.currentTokenizer) return;
+      const textToTokenize = this.currentMode === "raw" ? this.rawText : this.buildChatString();
 
-    const textToTokenize = this.currentMode === "raw" ? this.rawText : this.buildChatString();
+      try {
+        this.currentResult = this.currentTokenizer.tokenize(textToTokenize);
+        this.updateStats(textToTokenize, this.currentResult);
+        this.renderTokenVisuals();
+      } catch (err: any) {
+        console.error("Tokenization error", err);
+      }
+    } else {
+      this.tokenizeCompare();
+    }
+  }
 
-    try {
-      this.currentResult = this.currentTokenizer.tokenize(textToTokenize);
-      this.updateStats(textToTokenize, this.currentResult);
-      this.renderTokenVisuals();
-    } catch (err: any) {
-      console.error("Tokenization error", err);
+  private async tokenizeCompare() {
+    if (!this.compareModelsGrid) return;
+    const textToTokenize = this.rawText;
+
+    // Render skeleton cards first if needed
+    let gridHtml = "";
+    this.compareModels.forEach((model, i) => {
+      gridHtml += `
+        <section class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-4" data-compare-idx="${i}">
+          <div class="flex items-center justify-between gap-2 border-b border-[#f5f5f5] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <button
+                type="button"
+                class="change-compare-model-btn font-mono text-xs font-bold text-[#171717] hover:underline flex items-center gap-1.5"
+                data-compare-idx="${i}"
+              >
+                <span>${model}</span>
+                <svg class="h-3 w-3 text-[#888888]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+            ${this.compareModels.length > 2 ? `
+              <button
+                type="button"
+                class="remove-compare-model-btn rounded p-1 text-[#888888] hover:bg-[#f5f5f5] hover:text-red-600 transition-colors"
+                data-compare-idx="${i}"
+                title="Remove model"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            ` : ""}
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center bg-[#fafafa] rounded-xl p-2.5 border border-[#ebebeb]">
+            <div>
+              <span class="block text-[10px] font-mono uppercase text-[#888888]">Tokens</span>
+              <span class="compare-card-tokens font-mono text-base font-bold text-[#171717]" id="comp-tokens-${i}">…</span>
+            </div>
+            <div>
+              <span class="block text-[10px] font-mono uppercase text-[#888888]">Chars</span>
+              <span class="compare-card-chars font-mono text-base font-semibold text-[#171717]">${textToTokenize.length}</span>
+            </div>
+            <div>
+              <span class="block text-[10px] font-mono uppercase text-[#888888]">Bytes</span>
+              <span class="compare-card-bytes font-mono text-base font-semibold text-[#171717]">${new TextEncoder().encode(textToTokenize).length}</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block mb-1 text-[10px] font-mono uppercase font-semibold text-[#888888]">Token Segments</span>
+            <div
+              id="comp-segments-${i}"
+              class="min-h-[140px] max-h-[220px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs leading-relaxed text-[#171717] break-words"
+            >
+              <span class="text-[#888888] italic text-[11px]">Tokenizing…</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block mb-1 text-[10px] font-mono uppercase font-semibold text-[#888888]">Token IDs</span>
+            <div
+              id="comp-ids-${i}"
+              class="min-h-[90px] max-h-[160px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-2.5 font-mono text-[11px] flex flex-wrap gap-1 content-start"
+            >
+              <span class="text-[#888888] italic text-[11px]">IDs…</span>
+            </div>
+          </div>
+        </section>
+      `;
+    });
+
+    this.compareModelsGrid.innerHTML = gridHtml;
+
+    // Attach card event listeners
+    this.compareModelsGrid.querySelectorAll(".change-compare-model-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt((e.currentTarget as HTMLElement).dataset.compareIdx || "0", 10);
+        this.compareTargetIndex = idx;
+        this.openModelModal();
+      });
+    });
+
+    this.compareModelsGrid.querySelectorAll(".remove-compare-model-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt((e.currentTarget as HTMLElement).dataset.compareIdx || "0", 10);
+        this.removeCompareModel(idx);
+      });
+    });
+
+    // Tokenize each model asynchronously in parallel
+    const summaryData: { model: string; count: number }[] = [];
+
+    await Promise.all(
+      this.compareModels.map(async (model, idx) => {
+        try {
+          const tokenizer = await createTokenizer(model);
+          const result = tokenizer.tokenize(textToTokenize);
+          summaryData[idx] = { model, count: result.count };
+
+          const countEl = document.getElementById(`comp-tokens-${idx}`);
+          if (countEl) countEl.textContent = result.count.toLocaleString();
+
+          const segEl = document.getElementById(`comp-segments-${idx}`);
+          const idsEl = document.getElementById(`comp-ids-${idx}`);
+
+          if (result.segments && result.segments.length > 0) {
+            if (segEl) {
+              segEl.innerHTML = result.segments
+                .map((seg, sIdx) => {
+                  const displayText = this.showWhitespace ? this.encodeWhitespace(seg.text) : seg.text;
+                  return `<span class="token-segment token-c-${sIdx % 16}">${this.escapeHtml(displayText)}</span>`;
+                })
+                .join("");
+            }
+
+            if (idsEl) {
+              let idsHtml = "";
+              result.segments.forEach((seg) => {
+                seg.tokens.forEach((t) => {
+                  idsHtml += `<span class="token-id-chip">${t.id}</span>`;
+                });
+              });
+              idsEl.innerHTML = idsHtml;
+            }
+          } else {
+            if (segEl) segEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">No text to tokenize</span>`;
+            if (idsEl) idsEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">No tokens</span>`;
+          }
+        } catch (err: any) {
+          console.error(`Compare tokenization failed for ${model}`, err);
+          summaryData[idx] = { model, count: 0 };
+          const segEl = document.getElementById(`comp-segments-${idx}`);
+          if (segEl) segEl.innerHTML = `<span class="text-red-500 italic text-[11px]">Error loading tokenizer</span>`;
+        }
+      })
+    );
+
+    // Update top summary bar
+    if (this.compareSummaryBadges) {
+      this.compareSummaryBadges.innerHTML = summaryData
+        .filter(Boolean)
+        .map(
+          (d) => `
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#ebebeb] bg-[#fafafa] px-2.5 py-1 text-xs font-mono">
+              <span class="font-semibold text-[#171717]">${this.escapeHtml(d.model)}:</span>
+              <span class="font-bold text-emerald-600">${d.count} tokens</span>
+            </span>
+          `
+        )
+        .join("");
     }
   }
 
@@ -422,7 +670,6 @@ class TokenMatrixApp {
 
     const segments = this.currentResult.segments;
 
-    // Render Text Segments
     let segmentsHtml = "";
     segments.forEach((seg, idx) => {
       const colorClass = `token-c-${idx % 16}`;
@@ -432,7 +679,6 @@ class TokenMatrixApp {
     });
     this.tokenSegmentsDisplay.innerHTML = segmentsHtml;
 
-    // Render Token ID Chips
     let idsHtml = "";
     segments.forEach((seg, segIdx) => {
       seg.tokens.forEach((t) => {
@@ -441,7 +687,6 @@ class TokenMatrixApp {
     });
     this.tokenIdsDisplay.innerHTML = idsHtml;
 
-    // Attach Hover Synchronization
     this.tokenSegmentsDisplay.querySelectorAll(".token-segment").forEach((el) => {
       el.addEventListener("mouseenter", (e) => {
         const segIdx = parseInt((e.currentTarget as HTMLElement).dataset.segmentIdx || "-1", 10);
@@ -467,19 +712,16 @@ class TokenMatrixApp {
     if (segIdx < 0 || !this.currentResult?.segments?.[segIdx]) return;
     const seg = this.currentResult.segments[segIdx];
 
-    // Highlight segments
     this.tokenSegmentsDisplay.querySelectorAll(".token-segment").forEach((el) => {
       const idx = parseInt((el as HTMLElement).dataset.segmentIdx || "-1", 10);
       el.classList.toggle("is-active", idx === segIdx);
     });
 
-    // Highlight chips
     this.tokenIdsDisplay.querySelectorAll(".token-id-chip").forEach((el) => {
       const idx = parseInt((el as HTMLElement).dataset.segmentIdx || "-1", 10);
       el.classList.toggle("is-active", idx === segIdx);
     });
 
-    // Update active hover info
     if (this.activeHoverInfo) {
       const tokenIds = seg.tokens.map((t) => t.id).join(", ");
       const byteLen = new TextEncoder().encode(seg.text).length;
@@ -542,7 +784,6 @@ class TokenMatrixApp {
       `)
       .join("");
 
-    // Attach row event listeners
     this.chatMessagesList.querySelectorAll(".chat-role-select").forEach((sel) => {
       sel.addEventListener("change", (e) => {
         const idx = parseInt((e.target as HTMLSelectElement).dataset.msgIdx || "0", 10);
@@ -606,7 +847,6 @@ function initTokenMatrix() {
   new TokenMatrixApp();
 }
 
-// Instantiate on client safely handling both early and deferred execution
 if (typeof window !== "undefined") {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initTokenMatrix);
