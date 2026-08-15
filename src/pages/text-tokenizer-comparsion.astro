@@ -19,22 +19,32 @@ import Footer from "../components/Footer.astro";
     <Header />
 
     <!-- Tool Header Breadcrumb Navigation Bar -->
-    <div class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8">
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
       <div class="mx-auto flex max-w-[1400px] items-center justify-between">
         <div class="flex items-center gap-2 text-xs text-[#666666]">
           <a href="/" class="hover:text-[#171717] transition-colors">Home</a>
           <span>/</span>
-          <span class="font-semibold text-[#171717]">Text Tokenizer Comparing</span>
+          <span class="font-semibold text-[#171717]"
+            >Text Tokenizer Comparsion</span
+          >
         </div>
 
         <div class="flex items-center gap-3 text-xs font-medium">
-          <a href="/text-tokenizer" class="text-[#666666] hover:text-[#171717] transition-colors">← Single Tokenizer</a>
+          <a
+            href="/text-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >← Single Tokenizer</a
+          >
         </div>
       </div>
     </div>
 
     <!-- Main Content Area -->
-    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6">
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6"
+    >
       <!-- Main Text Tokenizer Comparison Workbench -->
       <Workbench />
     </main>

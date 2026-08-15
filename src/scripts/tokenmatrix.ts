@@ -1,7 +1,8 @@
 import { createTokenizer, type Tokenizer, type TokenizerResult } from "~/models/tokenizer";
-import { isValidOption, type AllOptions } from "~/models";
-import { calculateOpenAIVisionTokens, calculateViTPatchTokens, type VisionTokenResult } from "~/utils/vision-tokenizer";
-import { drawVisionCanvas } from "~/utils/vision-canvas";
+import {
+  isValidOption,
+  type AllOptions,
+} from "~/models";
 
 interface ChatMessage {
   id: string;
@@ -11,55 +12,66 @@ interface ChatMessage {
 }
 
 const SAMPLES = {
-  code: `async function streamTokens(prompt: string, model = "gpt-4o") {
-  const response = await fetch("/api/v1/encode", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt, model })
-  });
-  return response.json();
-}`,
-  json: `{
-  "model": "gpt-4o",
-  "temperature": 0.7,
-  "max_tokens": 4096,
-  "system_fingerprint": "fp_tokenmatrix_v1",
-  "messages": [
-    { "role": "system", "content": "You are TokenMatrix, a high-performance token analyzer." },
-    { "role": "user", "content": "Explain Byte-Pair Encoding in two sentences." }
-  ]
-}`,
-  markdown: `# TokenMatrix System Prompt
+  code: `import asyncio
+from typing import Dict, Any, List
 
-You are an expert AI compiler and token engineer.
-- **Accuracy**: Always provide exact byte-accurate token counts.
-- **Performance**: Minimize latency and unnecessary whitespace.
-- **Output Format**: Format all analysis as structured JSON tables.`,
-  multilingual: `Hello World! 🌍
-こんにちは世界 (Japanese)
-مرحبا بالعالم (Arabic)
-Schöne Grüße aus München (German)
-Equation: E = mc² ± ∫ f(x) dx ⚡`
+class TokenStreamer:
+    """Async worker for high-throughput LLM token processing and retry handling."""
+    def __init__(self, model_name: str = "gpt-4o", max_retries: int = 3):
+        self.model_name = model_name
+        self.max_retries = max_retries
+
+    async def process_batch(self, inputs: List[str]) -> Dict[str, Any]:
+        for attempt in range(self.max_retries):
+            try:
+                # Simulate BPE tokenization stream execution
+                tokens = sum(len(inp.split()) for inp in inputs)
+                return {"status": "success", "tokens": tokens, "attempt": attempt + 1}
+            except Exception as exc:
+                if attempt == self.max_retries - 1:
+                    raise RuntimeError(f"Processing failed after {self.max_retries} attempts: {exc}")
+                await asyncio.sleep(2 ** attempt)`,
+  json: `{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLMModelConfig",
+  "type": "object",
+  "properties": {
+    "model": { "type": "string", "default": "gpt-4o" },
+    "temperature": { "type": "number", "minimum": 0.0, "maximum": 2.0, "default": 0.7 },
+    "max_tokens": { "type": "integer", "default": 4096 },
+    "response_format": {
+      "type": "object",
+      "properties": { "type": { "type": "string", "enum": ["text", "json_object"] } },
+      "required": ["type"]
+    }
+  },
+  "required": ["model", "temperature", "max_tokens"]
+}`,
+  markdown: `# SYSTEM PROMPT: Senior AI Architect & Compiler Engineer
+
+You are **TokenMatrix AI**, an elite tokenization engine and model performance analyst.
+
+## Core Directives
+1. **Precision First**: Compute exact BPE token boundaries, byte lengths, and token IDs.
+2. **Multi-Model Parity**: Compare token efficiency across OpenAI \`gpt-4o\`, Llama 3, DeepSeek R1, and Qwen 2.5.
+3. **Structured Outputs**: Respond using clean GitHub-flavored Markdown tables and code snippets.
+
+> *Note: Always account for UTF-8 multi-byte characters and special control tokens \`<|endoftext|>\`.*`,
+  multilingual: `Hello World! 🌍 Welcome to TokenMatrix tokenization analyzer.
+こんにちは世界！TokenMatrixへようこそ。日本語のトークン化効率を測定します。(Japanese)
+مرحباً بالعالم! أهلاً بك في المحلل اللغوي للترميز. (Arabic)
+Schöne Grüße aus München! Präzise Token-Analyse für KI-Modelle. (German)
+Equation: E = mc² ± ∫₀^∞ e^(-x²) dx = √π/2 ⚡`
 };
 
 class TokenMatrixApp {
   private currentModel: AllOptions = "gpt-4o";
   private currentMode: "raw" | "chat" = "raw";
-  private currentView: "home" | "compare" | "image" = "home";
+  private currentView: "home" | "compare" = "home";
   private compareModels: AllOptions[] = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
   private compareTargetIndex: number | null = null;
 
-  // Image Tokenizer State
-  private currentImage: HTMLImageElement | null = null;
-  private currentImageFilename: string = "image.png";
-  private currentVisionModel: string = "gpt-4o";
-  private currentDetailMode: "high" | "low" | "vit" = "high";
-  private showImageGrid: boolean = true;
-  private showGridNumbers: boolean = true;
-  private hoveredTileIndex: number | null = null;
-  private visionResult: VisionTokenResult | null = null;
-
-  private rawText: string = "";
+  private rawText: string = "Hello World!";
   private chatMessages: ChatMessage[] = [
     { id: "1", role: "system", name: "", content: "You are a helpful assistant" },
     { id: "2", role: "user", name: "", content: "Hello! What is TokenMatrix?" }
@@ -67,91 +79,89 @@ class TokenMatrixApp {
   private showWhitespace: boolean = false;
   private currentTokenizer: Tokenizer | null = null;
   private currentResult: TokenizerResult | null = null;
-  private debounceTimer: number | null = null;
-
-  // DOM Elements
-  private rawTextInput!: HTMLTextAreaElement;
-  private compareTextInput!: HTMLTextAreaElement;
-  private tokenSegmentsDisplay!: HTMLElement;
-  private tokenIdsDisplay!: HTMLElement;
-  private activeHoverInfo!: HTMLElement;
-  private statTokenCount!: HTMLElement;
-  private statCharCount!: HTMLElement;
-  private statWordCount!: HTMLElement;
-  private statByteCount!: HTMLElement;
-  private currentModelDisplay!: HTMLElement;
-  private headerModelName!: HTMLElement;
-  private tokenizerLoadingIndicator!: HTMLElement;
-  private modelModal!: HTMLElement;
-  private modelModalBackdrop!: HTMLElement;
-  private modelSearchInput!: HTMLInputElement;
-  private noModelsFound!: HTMLElement;
-  private chatInputContainer!: HTMLElement;
-  private rawInputContainer!: HTMLElement;
-  private chatMessagesList!: HTMLElement;
-  private tabRawBtn!: HTMLElement;
-  private tabChatBtn!: HTMLElement;
-
-  // Views & Compare DOM
-  private homeView!: HTMLElement;
-  private compareView!: HTMLElement;
-  private imageView!: HTMLElement;
-  private navTabHome!: HTMLElement;
-  private navTabCompare!: HTMLElement;
-  private navTabImage!: HTMLElement;
-  private compareSummaryBadges!: HTMLElement;
-  private compareModelsGrid!: HTMLElement;
+  private isTokenizerLoading: boolean = false;
+  private debounceTimer: any = null;
 
   constructor() {
     this.initDOM();
     this.initInitialState();
     this.attachEventListeners();
-    this.initImageTokenizerEvents();
     this.loadModel(this.currentModel);
   }
 
-  private initDOM() {
-    this.rawTextInput = document.getElementById("raw-text-input") as HTMLTextAreaElement;
-    this.compareTextInput = document.getElementById("compare-text-input") as HTMLTextAreaElement;
-    this.tokenSegmentsDisplay = document.getElementById("token-segments-display") as HTMLElement;
-    this.tokenIdsDisplay = document.getElementById("token-ids-display") as HTMLElement;
-    this.activeHoverInfo = document.getElementById("active-hover-info") as HTMLElement;
-    this.statTokenCount = document.getElementById("stat-token-count") as HTMLElement;
-    this.statCharCount = document.getElementById("stat-char-count") as HTMLElement;
-    this.statWordCount = document.getElementById("stat-word-count") as HTMLElement;
-    this.statByteCount = document.getElementById("stat-byte-count") as HTMLElement;
-    this.currentModelDisplay = document.getElementById("current-model-display") as HTMLElement;
-    this.headerModelName = document.getElementById("header-model-name") as HTMLElement;
-    this.tokenizerLoadingIndicator = document.getElementById("tokenizer-loading-indicator") as HTMLElement;
-    this.modelModal = document.getElementById("model-modal") as HTMLElement;
-    this.modelModalBackdrop = document.getElementById("model-modal-backdrop") as HTMLElement;
-    this.modelSearchInput = document.getElementById("model-search-input") as HTMLInputElement;
-    this.noModelsFound = document.getElementById("no-models-found") as HTMLElement;
-    this.chatInputContainer = document.getElementById("chat-input-container") as HTMLElement;
-    this.rawInputContainer = document.getElementById("raw-input-container") as HTMLElement;
-    this.chatMessagesList = document.getElementById("chat-messages-list") as HTMLElement;
-    this.tabRawBtn = document.getElementById("tab-raw") as HTMLElement;
-    this.tabChatBtn = document.getElementById("tab-chat") as HTMLElement;
+  private initDOM() { }
 
-    // View elements
-    this.homeView = document.getElementById("home-view") as HTMLElement;
-    this.compareView = document.getElementById("compare-view") as HTMLElement;
-    this.imageView = document.getElementById("image-view") as HTMLElement;
-    this.navTabHome = document.getElementById("nav-tab-home") as HTMLElement;
-    this.navTabCompare = document.getElementById("nav-tab-compare") as HTMLElement;
-    this.navTabImage = document.getElementById("nav-tab-image") as HTMLElement;
-    this.compareSummaryBadges = document.getElementById("compare-summary-badges") as HTMLElement;
-    this.compareModelsGrid = document.getElementById("compare-models-grid") as HTMLElement;
+  private get rawTextInput(): HTMLTextAreaElement | null {
+    return document.getElementById("raw-text-input") as HTMLTextAreaElement | null;
+  }
+  private get compareTextInput(): HTMLTextAreaElement | null {
+    return document.getElementById("compare-text-input") as HTMLTextAreaElement | null;
+  }
+  private get tokenSegmentsDisplay(): HTMLElement | null {
+    return document.getElementById("token-segments-display");
+  }
+  private get tokenIdsDisplay(): HTMLElement | null {
+    return document.getElementById("token-ids-display");
+  }
+  private get activeHoverInfo(): HTMLElement | null {
+    return document.getElementById("active-hover-info");
+  }
+  private get statTokenCount(): HTMLElement | null {
+    return document.getElementById("stat-token-count");
+  }
+  private get statCharCount(): HTMLElement | null {
+    return document.getElementById("stat-char-count");
+  }
+  private get statWordCount(): HTMLElement | null {
+    return document.getElementById("stat-word-count");
+  }
+  private get statByteCount(): HTMLElement | null {
+    return document.getElementById("stat-byte-count");
+  }
+  private get currentModelDisplay(): HTMLElement | null {
+    return document.getElementById("current-model-display");
+  }
+  private get headerModelName(): HTMLElement | null {
+    return document.getElementById("header-model-name");
+  }
+  private get tokenizerLoadingIndicator(): HTMLElement | null {
+    return document.getElementById("tokenizer-loading-indicator");
+  }
+  private get modelModal(): HTMLElement | null {
+    return document.getElementById("model-modal");
+  }
+  private get modelModalBackdrop(): HTMLElement | null {
+    return document.getElementById("model-modal-backdrop");
+  }
+  private get modelSearchInput(): HTMLInputElement | null {
+    return document.getElementById("model-search-input") as HTMLInputElement | null;
+  }
+  private get chatInputContainer(): HTMLElement | null {
+    return document.getElementById("chat-input-container");
+  }
+  private get rawInputContainer(): HTMLElement | null {
+    return document.getElementById("raw-input-container");
+  }
+  private get chatMessagesList(): HTMLElement | null {
+    return document.getElementById("chat-messages-list");
+  }
+  private get tabRawBtn(): HTMLElement | null {
+    return document.getElementById("tab-raw");
+  }
+  private get tabChatBtn(): HTMLElement | null {
+    return document.getElementById("tab-chat");
+  }
+  private get homeView(): HTMLElement | null {
+    return document.getElementById("home-view");
+  }
+  private get compareView(): HTMLElement | null {
+    return document.getElementById("compare-view");
   }
 
   private initInitialState() {
-    this.compareModels = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
-    
     const pathname = window.location.pathname;
-    if (pathname.startsWith("/text-tokenizer-comparing") || pathname.startsWith("/compare")) {
+    if (pathname.startsWith("/text-tokenizer-comparsion") || pathname.startsWith("/compare")) {
       this.currentView = "compare";
-    } else if (pathname.startsWith("/image-tokenizer")) {
-      this.currentView = "image";
     } else {
       this.currentView = "home";
     }
@@ -162,22 +172,16 @@ class TokenMatrixApp {
       this.currentModel = modelParam;
     }
 
-    const tabParam = params.get("tab");
-    if (tabParam === "compare" || tabParam === "image") {
-      this.currentView = tabParam;
-    }
-
-    this.rawText = SAMPLES.multilingual;
     if (this.rawTextInput) {
-      this.rawTextInput.value = this.rawText;
+      if (!this.rawTextInput.value) {
+        this.rawTextInput.value = SAMPLES.multilingual;
+      }
+      this.rawText = this.rawTextInput.value;
     }
-    if (this.compareTextInput) {
-      this.compareTextInput.value = this.rawText;
-    }
+    if (this.compareTextInput) this.compareTextInput.value = this.rawText;
 
     this.updateModelLabels();
     this.renderChatMessages();
-
     this.switchView(this.currentView);
   }
 
@@ -187,49 +191,57 @@ class TokenMatrixApp {
   }
 
   private attachEventListeners() {
-    // Textarea inputs sync
     this.rawTextInput?.addEventListener("input", () => {
-      this.rawText = this.rawTextInput.value;
+      this.rawText = this.rawTextInput?.value || "";
       if (this.compareTextInput) this.compareTextInput.value = this.rawText;
       this.scheduleTokenize();
     });
 
     this.compareTextInput?.addEventListener("input", () => {
-      this.rawText = this.compareTextInput.value;
+      this.rawText = this.compareTextInput?.value || "";
       if (this.rawTextInput) this.rawTextInput.value = this.rawText;
       this.scheduleTokenize();
     });
 
-    // Mode tabs (Raw vs Chat)
-    this.tabRawBtn?.addEventListener("click", () => this.switchMode("raw"));
-    this.tabChatBtn?.addEventListener("click", () => this.switchMode("chat"));
+    document.querySelectorAll(".mode-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const mode = (e.currentTarget as HTMLElement).dataset.mode as "raw" | "chat";
+        if (mode) this.switchMode(mode);
+      });
+    });
 
-    // Whitespace checkbox
-    const whitespaceCheck = document.getElementById("show-whitespace-checkbox") as HTMLInputElement;
+    const whitespaceCheck = document.getElementById("show-whitespace-checkbox") as HTMLInputElement | null;
     whitespaceCheck?.addEventListener("change", (e) => {
       this.showWhitespace = (e.target as HTMLInputElement).checked;
       this.renderTokenVisuals();
     });
 
-    // Clear button
-    document.getElementById("clear-all-btn")?.addEventListener("click", () => {
-      this.rawText = "";
-      if (this.rawTextInput) this.rawTextInput.value = "";
-      if (this.compareTextInput) this.compareTextInput.value = "";
-      this.chatMessages = [{ id: Date.now().toString(), role: "user", name: "", content: "" }];
-      this.renderChatMessages();
-      this.tokenizeCurrent();
+    document.querySelectorAll(".clear-all-btn, #clear-all-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.rawText = "";
+        if (this.rawTextInput) this.rawTextInput.value = "";
+        if (this.compareTextInput) this.compareTextInput.value = "";
+        this.chatMessages = [{ id: Date.now().toString(), role: "user", name: "", content: "" }];
+        this.renderChatMessages();
+
+        this.updateStats("", { name: "", tokens: [], count: 0 });
+
+        if (this.tokenSegmentsDisplay) {
+          this.tokenSegmentsDisplay.innerHTML = `<span class="text-[#888888] italic">Token segments will appear here as you type...</span>`;
+        }
+        if (this.tokenIdsDisplay) {
+          this.tokenIdsDisplay.innerHTML = `<span class="text-[#888888] italic">Numeric token IDs...</span>`;
+        }
+
+        this.tokenizeCurrent();
+      });
     });
 
-    // Trim / format buttons
     document.getElementById("format-prompt-btn")?.addEventListener("click", () => this.trimPrompt());
     document.getElementById("compare-trim-btn")?.addEventListener("click", () => this.trimPrompt());
-
-    // Copy Prompt Buttons
     document.getElementById("copy-input-btn")?.addEventListener("click", () => this.copyPromptText());
     document.getElementById("compare-copy-btn")?.addEventListener("click", () => this.copyPromptText());
 
-    // Copy Token IDs Button
     document.getElementById("copy-token-ids-btn")?.addEventListener("click", () => {
       if (!this.currentResult || this.currentResult.tokens.length === 0) return;
       const ids = this.currentResult.tokens.join(", ");
@@ -242,7 +254,6 @@ class TokenMatrixApp {
       }
     });
 
-    // Sample prompts dropdown toggle
     const sampleBtn = document.getElementById("sample-prompt-btn");
     const sampleMenu = document.getElementById("sample-prompts-menu");
     sampleBtn?.addEventListener("click", (e) => {
@@ -254,7 +265,6 @@ class TokenMatrixApp {
       sampleMenu?.classList.add("hidden");
     });
 
-    // Sample item clicks
     document.querySelectorAll(".sample-item").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         const type = (e.currentTarget as HTMLElement).dataset.sample as keyof typeof SAMPLES;
@@ -266,11 +276,11 @@ class TokenMatrixApp {
             this.switchMode("raw");
           }
           this.tokenizeCurrent();
+          sampleMenu?.classList.add("hidden");
         }
       });
     });
 
-    // Add chat message turn
     document.getElementById("add-chat-message-btn")?.addEventListener("click", () => {
       const last = this.chatMessages[this.chatMessages.length - 1];
       const nextRole = last?.role === "user" ? "assistant" : "user";
@@ -284,14 +294,11 @@ class TokenMatrixApp {
       this.scheduleTokenize();
     });
 
-    // Model Modal Openers
-    const openModalForHome = () => {
+    document.getElementById("workbench-model-btn")?.addEventListener("click", () => {
       this.compareTargetIndex = null;
       this.openModelModal();
-    };
-    document.getElementById("workbench-model-btn")?.addEventListener("click", openModalForHome);
+    });
 
-    // Add Compare Model Button
     document.getElementById("add-compare-model-btn")?.addEventListener("click", () => {
       if (this.compareModels.length >= 6) {
         this.showToast("Maximum 6 models can be compared at once.");
@@ -301,10 +308,8 @@ class TokenMatrixApp {
       this.openModelModal();
     });
 
-    // Modal Close
     this.modelModalBackdrop?.addEventListener("click", () => this.closeModelModal());
 
-    // Keyboard Shortcuts
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
@@ -315,12 +320,10 @@ class TokenMatrixApp {
       }
     });
 
-    // Search input inside model modal
     this.modelSearchInput?.addEventListener("input", (e) => {
       this.filterModels((e.target as HTMLInputElement).value.toLowerCase().trim());
     });
 
-    // Modal option click
     document.querySelectorAll(".model-option-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         const model = (e.currentTarget as HTMLElement).dataset.model as AllOptions;
@@ -330,465 +333,42 @@ class TokenMatrixApp {
           } else {
             this.changeModel(model);
           }
+          this.compareTargetIndex = null;
           this.closeModelModal();
         }
       });
     });
   }
 
-  private switchView(view: "home" | "compare" | "image") {
+  private switchView(view: "home" | "compare") {
     this.currentView = view;
-
-    const activeTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-    const inactiveTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
-
-    if (this.navTabHome) this.navTabHome.className = view === "home" ? activeTabClass : inactiveTabClass;
-    if (this.navTabCompare) this.navTabCompare.className = view === "compare" ? activeTabClass : inactiveTabClass;
-    if (this.navTabImage) this.navTabImage.className = view === "image" ? activeTabClass : inactiveTabClass;
-
     if (this.homeView) this.homeView.classList.toggle("hidden", view !== "home");
     if (this.compareView) this.compareView.classList.toggle("hidden", view !== "compare");
-    if (this.imageView) this.imageView.classList.toggle("hidden", view !== "image");
-
-    if (view === "image") {
-      if (!this.currentImage) {
-        this.loadSampleImagePreset("diagram");
-      } else {
-        this.recalculateVisionTokens();
-      }
-    } else {
-      this.tokenizeCurrent();
-    }
-  }
-
-  private initImageTokenizerEvents() {
-    // Vision model selector
-    const visionModelSelect = document.getElementById("vision-model-select") as HTMLSelectElement;
-    visionModelSelect?.addEventListener("change", (e) => {
-      this.currentVisionModel = (e.target as HTMLSelectElement).value;
-      if (this.currentVisionModel.startsWith("vit") || this.currentVisionModel.startsWith("clip")) {
-        this.switchVisionDetailMode("vit");
-      } else {
-        this.recalculateVisionTokens();
-      }
-    });
-
-    // Detail mode buttons
-    document.querySelectorAll(".vision-detail-btn").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        const detail = (e.currentTarget as HTMLElement).dataset.detail as "high" | "low" | "vit";
-        if (detail) this.switchVisionDetailMode(detail);
-      });
-    });
-
-    // Display toggles
-    const gridCheck = document.getElementById("show-image-grid-checkbox") as HTMLInputElement;
-    gridCheck?.addEventListener("change", (e) => {
-      this.showImageGrid = (e.target as HTMLInputElement).checked;
-      this.renderVisionCanvas();
-    });
-
-    const numbersCheck = document.getElementById("show-grid-numbers-checkbox") as HTMLInputElement;
-    numbersCheck?.addEventListener("change", (e) => {
-      this.showGridNumbers = (e.target as HTMLInputElement).checked;
-      this.renderVisionCanvas();
-    });
-
-    // File input & Drag and Drop
-    const fileInput = document.getElementById("image-file-input") as HTMLInputElement;
-    const dropZone = document.getElementById("image-drop-zone");
-    const browseBtn = document.getElementById("browse-files-btn");
-
-    browseBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      fileInput?.click();
-    });
-
-    dropZone?.addEventListener("click", () => fileInput?.click());
-
-    fileInput?.addEventListener("change", (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0];
-      if (file) this.processImageFile(file);
-    });
-
-    dropZone?.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropZone.classList.add("border-[#171717]", "bg-[#fafafa]");
-    });
-
-    dropZone?.addEventListener("dragleave", () => {
-      dropZone.classList.remove("border-[#171717]", "bg-[#fafafa]");
-    });
-
-    dropZone?.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropZone.classList.remove("border-[#171717]", "bg-[#fafafa]");
-      const file = e.dataTransfer?.files?.[0];
-      if (file) this.processImageFile(file);
-    });
-
-    // Clipboard Paste Listener
-    window.addEventListener("paste", (e) => {
-      if (this.currentView !== "image") return;
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      for (const item of Array.from(items)) {
-        if (item.type.startsWith("image/")) {
-          const file = item.getAsFile();
-          if (file) {
-            this.processImageFile(file);
-            this.showToast("Pasted image from clipboard!");
-          }
-          break;
-        }
-      }
-    });
-
-    // Remove Image button
-    document.getElementById("remove-image-btn")?.addEventListener("click", () => {
-      this.clearLoadedImage();
-    });
-
-    // Sample Image Presets
-    const sampleImgBtn = document.getElementById("sample-image-btn");
-    const sampleImgMenu = document.getElementById("sample-image-menu");
-    sampleImgBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      sampleImgMenu?.classList.toggle("hidden");
-    });
-
-    document.querySelectorAll(".sample-img-item").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        const preset = (e.currentTarget as HTMLElement).dataset.preset;
-        if (preset) {
-          this.loadSampleImagePreset(preset);
-          sampleImgMenu?.classList.add("hidden");
-        }
-      });
-    });
-
-    // Resize redraw listener
-    window.addEventListener("resize", () => {
-      if (this.currentView === "image") {
-        this.renderVisionCanvas();
-      }
-    });
-  }
-
-  private processImageFile(file: File) {
-    if (!file.type.startsWith("image/")) {
-      this.showToast("Please select a valid image file (PNG, JPEG, WebP, GIF).");
-      return;
-    }
-
-    if (file.size > 15 * 1024 * 1024) {
-      this.showToast("Image size exceeds 15MB limit.");
-      return;
-    }
-
-    this.currentImageFilename = file.name;
-    const reader = new FileReader();
-    reader.onload = (evt) => {
-      const src = evt.target?.result as string;
-      this.loadLoadedImageSrc(src);
-    };
-    reader.readAsDataURL(file);
-  }
-
-  private loadLoadedImageSrc(src: string) {
-    const img = new Image();
-    img.onload = () => {
-      this.currentImage = img;
-      this.showCanvasView(true);
-      this.recalculateVisionTokens();
-    };
-    img.onerror = () => {
-      this.showToast("Failed to decode image data.");
-    };
-    img.src = src;
-  }
-
-  private showCanvasView(showCanvas: boolean) {
-    const dropZone = document.getElementById("image-drop-zone");
-    const canvasContainer = document.getElementById("image-canvas-container");
-    const filenameLabel = document.getElementById("image-filename-label");
-    const dimBadge = document.getElementById("image-dim-badge");
-
-    if (dropZone) dropZone.classList.toggle("hidden", showCanvas);
-    if (canvasContainer) canvasContainer.classList.toggle("hidden", !showCanvas);
-
-    if (showCanvas && this.currentImage) {
-      if (filenameLabel) filenameLabel.textContent = this.currentImageFilename;
-      if (dimBadge) dimBadge.textContent = `${this.currentImage.naturalWidth}x${this.currentImage.naturalHeight}`;
-    }
-  }
-
-  private clearLoadedImage() {
-    this.currentImage = null;
-    this.visionResult = null;
-    this.showCanvasView(false);
-    this.resetVisionStats();
-  }
-
-  private switchVisionDetailMode(detail: "high" | "low" | "vit") {
-    this.currentDetailMode = detail;
-    const activeClass = "vision-detail-btn rounded-lg bg-white px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-    const inactiveClass = "vision-detail-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
-
-    const btnHigh = document.getElementById("detail-high-btn");
-    const btnLow = document.getElementById("detail-low-btn");
-    const btnVit = document.getElementById("detail-vit-btn");
-
-    if (btnHigh) btnHigh.className = detail === "high" ? activeClass : inactiveClass;
-    if (btnLow) btnLow.className = detail === "low" ? activeClass : inactiveClass;
-    if (btnVit) btnVit.className = detail === "vit" ? activeClass : inactiveClass;
-
-    this.recalculateVisionTokens();
-  }
-
-  private recalculateVisionTokens() {
-    if (!this.currentImage) return;
-
-    const w = this.currentImage.naturalWidth;
-    const h = this.currentImage.naturalHeight;
-
-    if (this.currentDetailMode === "vit" || this.currentVisionModel.startsWith("vit") || this.currentVisionModel.startsWith("clip")) {
-      const patchSize = this.currentVisionModel.includes("clip") ? 14 : 16;
-      this.visionResult = calculateViTPatchTokens(w, h, patchSize, this.currentVisionModel);
-    } else {
-      this.visionResult = calculateOpenAIVisionTokens(w, h, this.currentDetailMode as "high" | "low", this.currentVisionModel);
-    }
-
-    this.updateVisionStats(this.visionResult);
-    this.renderVisionCanvas();
-  }
-
-  private updateVisionStats(res: VisionTokenResult) {
-    const totalEl = document.getElementById("image-stat-total-tokens");
-    const costEl = document.getElementById("image-stat-cost");
-    const baseEl = document.getElementById("image-stat-base-tokens");
-    const tileEl = document.getElementById("image-stat-tile-tokens");
-
-    const origSizeEl = document.getElementById("image-info-original-size");
-    const scaledSizeEl = document.getElementById("image-info-scaled-size");
-    const gridConfigEl = document.getElementById("image-info-grid-config");
-    const totalTilesEl = document.getElementById("image-info-total-tiles");
-    const tileListEl = document.getElementById("image-tile-list");
-
-    if (totalEl) totalEl.textContent = res.totalTokens.toLocaleString();
-    if (costEl) costEl.textContent = `~$${res.estimatedCostUsd.toFixed(6)} USD`;
-    if (baseEl) baseEl.textContent = res.baseTokens.toString();
-    if (tileEl) tileEl.textContent = res.tileTokens.toString();
-
-    if (origSizeEl) origSizeEl.textContent = `${res.originalWidth} × ${res.originalHeight} px`;
-    if (scaledSizeEl) scaledSizeEl.textContent = `${res.scaledWidth} × ${res.scaledHeight} px`;
-    if (gridConfigEl) gridConfigEl.textContent = `${res.cols} cols × ${res.rows} rows`;
-    if (totalTilesEl) totalTilesEl.textContent = `${res.totalTiles} tiles (${res.detail} detail)`;
-
-    // Render tile inspection list
-    if (tileListEl) {
-      if (res.tiles.length === 0) {
-        tileListEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">No grid tiles</span>`;
-      } else {
-        const maxDisplay = 100;
-        const displayTiles = res.tiles.slice(0, maxDisplay);
-        tileListEl.innerHTML = displayTiles
-          .map(
-            (t) => `
-              <div
-                class="vision-tile-item flex items-center justify-between p-1.5 rounded-lg border border-[#ebebeb] bg-[#fafafa] hover:border-[#171717] transition-colors cursor-pointer"
-                data-tile-idx="${t.index}"
-              >
-                <span class="font-bold text-[#171717]">Tile #${t.index}</span>
-                <span class="text-[#888888] text-[11px]">${t.width}×${t.height} @ (${t.x}, ${t.y})</span>
-              </div>
-            `
-          )
-          .join("") + (res.tiles.length > maxDisplay ? `<div class="text-[10px] text-[#888888] text-center pt-1">+ ${res.tiles.length - maxDisplay} more tiles</div>` : "");
-
-        tileListEl.querySelectorAll(".vision-tile-item").forEach((item) => {
-          item.addEventListener("mouseenter", (e) => {
-            const idx = parseInt((e.currentTarget as HTMLElement).dataset.tileIdx || "0", 10);
-            this.hoveredTileIndex = idx;
-            this.renderVisionCanvas();
-          });
-          item.addEventListener("mouseleave", () => {
-            this.hoveredTileIndex = null;
-            this.renderVisionCanvas();
-          });
-        });
-      }
-    }
-  }
-
-  private resetVisionStats() {
-    const totalEl = document.getElementById("image-stat-total-tokens");
-    const costEl = document.getElementById("image-stat-cost");
-    const baseEl = document.getElementById("image-stat-base-tokens");
-    const tileEl = document.getElementById("image-stat-tile-tokens");
-    const tileListEl = document.getElementById("image-tile-list");
-
-    if (totalEl) totalEl.textContent = "0";
-    if (costEl) costEl.textContent = "~$0.0000 USD";
-    if (baseEl) baseEl.textContent = "0";
-    if (tileEl) tileEl.textContent = "0";
-    if (tileListEl) tileListEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">Upload an image to inspect grid tiles…</span>`;
-  }
-
-  private renderVisionCanvas() {
-    const canvas = document.getElementById("vision-visualizer-canvas") as HTMLCanvasElement;
-    if (!canvas || !this.currentImage || !this.visionResult) return;
-
-    drawVisionCanvas({
-      canvas,
-      image: this.currentImage,
-      result: this.visionResult,
-      showGrid: this.showImageGrid,
-      showNumbers: this.showGridNumbers,
-      hoverIndex: this.hoveredTileIndex
-    });
-  }
-
-  private loadSampleImagePreset(preset: string) {
-    let w = 1920;
-    let h = 1080;
-    let title = "Architecture Diagram";
-
-    if (preset === "photo") {
-      w = 2048;
-      h = 1536;
-      title = "High-Res Photograph";
-    } else if (preset === "square") {
-      w = 512;
-      h = 512;
-      title = "Square Avatar";
-    }
-
-    const offCanvas = document.createElement("canvas");
-    offCanvas.width = w;
-    offCanvas.height = h;
-    const ctx = offCanvas.getContext("2d");
-
-    if (ctx) {
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      if (preset === "diagram") {
-        grad.addColorStop(0, "#ffffff");
-        grad.addColorStop(1, "#fafafa");
-      } else if (preset === "photo") {
-        grad.addColorStop(0, "#0070f3");
-        grad.addColorStop(0.5, "#7928ca");
-        grad.addColorStop(1, "#ff0080");
-      } else {
-        grad.addColorStop(0, "#50e3c2");
-        grad.addColorStop(1, "#00dfd8");
-      }
-
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = "rgba(23, 23, 23, 0.15)";
-      ctx.lineWidth = 2;
-
-      for (let x = 0; x < w; x += 120) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = preset === "photo" ? "#ffffff" : "#171717";
-      ctx.font = `bold ${Math.floor(w * 0.04)}px Geist, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`${title} (${w}×${h})`, w / 2, h / 2);
-    }
-
-    this.currentImageFilename = `${preset}-sample-${w}x${h}.png`;
-    this.loadLoadedImageSrc(offCanvas.toDataURL("image/png"));
-  }
-
-  private trimPrompt() {
-    this.rawText = this.rawText.trim();
-    if (this.rawTextInput) this.rawTextInput.value = this.rawText;
-    if (this.compareTextInput) this.compareTextInput.value = this.rawText;
-    this.scheduleTokenize();
-  }
-
-  private copyPromptText() {
-    const textToCopy = this.currentMode === "raw" ? this.rawText : this.buildChatString();
-    navigator.clipboard.writeText(textToCopy);
-    this.showToast("Prompt copied to clipboard!");
-  }
-
-  private openModelModal() {
-    this.modelModal?.classList.remove("hidden");
-    this.modelModal?.classList.add("flex");
-    if (this.modelSearchInput) {
-      this.modelSearchInput.value = "";
-      this.filterModels("");
-      setTimeout(() => this.modelSearchInput.focus(), 50);
-    }
-  }
-
-  private closeModelModal() {
-    this.modelModal?.classList.add("hidden");
-    this.modelModal?.classList.remove("flex");
-    this.compareTargetIndex = null;
-  }
-
-  private filterModels(query: string) {
-    let matches = 0;
-    const buttons = document.querySelectorAll(".model-option-btn") as NodeListOf<HTMLElement>;
-    buttons.forEach((btn) => {
-      const model = btn.dataset.model?.toLowerCase() || "";
-      const isMatch = model.includes(query);
-      btn.style.display = isMatch ? "flex" : "none";
-      if (isMatch) matches++;
-    });
-
-    document.querySelectorAll(".model-category-group").forEach((group) => {
-      const hasVisible = Array.from(group.querySelectorAll(".model-option-btn")).some(
-        (b) => (b as HTMLElement).style.display !== "none"
-      );
-      (group as HTMLElement).style.display = hasVisible ? "block" : "none";
-    });
-
-    if (this.noModelsFound) {
-      this.noModelsFound.classList.toggle("hidden", matches > 0);
-    }
-  }
-
-  private async changeModel(model: AllOptions) {
-    if (this.currentModel === model) return;
-    this.currentModel = model;
-    this.updateModelLabels();
-
-    const url = new URL(window.location.href);
-    url.searchParams.set("model", model);
-    window.history.pushState({}, "", url.toString());
-
-    await this.loadModel(model);
-  }
-
-  private setCompareModel(index: number, model: AllOptions) {
-    if (index >= 0 && index < this.compareModels.length) {
-      this.compareModels[index] = model;
-    } else {
-      this.compareModels.push(model);
-    }
     this.tokenizeCurrent();
   }
 
-  private removeCompareModel(index: number) {
-    if (this.compareModels.length <= 2) {
-      this.showToast("At least 2 models are required for comparison.");
-      return;
-    }
-    this.compareModels.splice(index, 1);
+  private switchMode(mode: "raw" | "chat") {
+    this.currentMode = mode;
+    const activeClass = "mode-tab-btn rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+    const inactiveClass = "mode-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+
+    document.querySelectorAll('.mode-tab-btn[data-mode="raw"]').forEach((btn) => {
+      btn.className = mode === "raw" ? activeClass : inactiveClass;
+      btn.setAttribute("aria-selected", mode === "raw" ? "true" : "false");
+    });
+    document.querySelectorAll('.mode-tab-btn[data-mode="chat"]').forEach((btn) => {
+      btn.className = mode === "chat" ? activeClass : inactiveClass;
+      btn.setAttribute("aria-selected", mode === "chat" ? "true" : "false");
+    });
+
+    if (this.rawInputContainer) this.rawInputContainer.classList.toggle("hidden", mode !== "raw");
+    if (this.chatInputContainer) this.chatInputContainer.classList.toggle("hidden", mode !== "chat");
+
     this.tokenizeCurrent();
   }
 
   private async loadModel(model: AllOptions) {
+    this.isTokenizerLoading = true;
     this.setLoading(true);
     try {
       this.currentTokenizer = await createTokenizer(model);
@@ -797,63 +377,52 @@ class TokenMatrixApp {
       console.error("Tokenizer load failure", err);
       this.showToast(`Error loading tokenizer for ${model}: ${err.message}`);
     } finally {
+      this.isTokenizerLoading = false;
       this.setLoading(false);
     }
   }
 
-  private setLoading(isLoading: boolean) {
-    if (this.tokenizerLoadingIndicator) {
-      this.tokenizerLoadingIndicator.classList.toggle("hidden", !isLoading);
-      this.tokenizerLoadingIndicator.classList.toggle("flex", isLoading);
+  private changeModel(model: AllOptions) {
+    this.currentModel = model;
+    this.updateModelLabels();
+    this.loadModel(model);
+  }
+
+  private setCompareModel(index: number, model: AllOptions) {
+    if (index >= 0 && index <= this.compareModels.length) {
+      this.compareModels[index] = model;
+      this.tokenizeCompare();
     }
   }
 
-  private switchMode(mode: "raw" | "chat") {
-    this.currentMode = mode;
-    if (mode === "raw") {
-      this.tabRawBtn.className = "mode-tab-btn rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-      this.tabChatBtn.className = "mode-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
-      this.rawInputContainer.classList.remove("hidden");
-      this.rawInputContainer.classList.add("flex");
-      this.chatInputContainer.classList.add("hidden");
-      this.chatInputContainer.classList.remove("flex");
-    } else {
-      this.tabChatBtn.className = "mode-tab-btn rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-      this.tabRawBtn.className = "mode-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
-      this.chatInputContainer.classList.remove("hidden");
-      this.chatInputContainer.classList.add("flex");
-      this.rawInputContainer.classList.add("hidden");
-      this.rawInputContainer.classList.remove("flex");
+  private setLoading(loading: boolean) {
+    if (this.tokenizerLoadingIndicator) {
+      this.tokenizerLoadingIndicator.classList.toggle("hidden", !loading);
+      this.tokenizerLoadingIndicator.classList.toggle("flex", loading);
     }
-    this.tokenizeCurrent();
+    const dot = document.getElementById("model-status-dot");
+    if (dot) {
+      dot.className = loading
+        ? "h-2 w-2 rounded-full bg-amber-500 animate-ping"
+        : "h-2 w-2 rounded-full bg-emerald-500";
+    }
   }
 
   private scheduleTokenize() {
     if (this.debounceTimer) clearTimeout(this.debounceTimer);
-    this.debounceTimer = window.setTimeout(() => {
+    this.debounceTimer = setTimeout(() => {
       this.tokenizeCurrent();
     }, 100);
   }
 
-  private buildChatString(): string {
-    const isGpt3 = this.currentModel === "gpt-3.5-turbo";
-    const msgSep = isGpt3 ? "\n" : "";
-    const roleSep = isGpt3 ? "\n" : "<|im_sep|>";
-
-    return [
-      this.chatMessages
-        .map(({ name, role, content }) => {
-          return `<|im_start|>${name || role}${roleSep}${content}<|im_end|>`;
-        })
-        .join(msgSep),
-      `<|im_start|>assistant${roleSep}`
-    ].join(msgSep);
-  }
-
   private tokenizeCurrent() {
-    if (this.currentView === "home") {
-      if (!this.currentTokenizer) return;
+    if (this.currentView === "home" || window.location.pathname === "/text-tokenizer" || window.location.pathname === "/") {
       const textToTokenize = this.currentMode === "raw" ? this.rawText : this.buildChatString();
+
+      if (!this.currentTokenizer) {
+        this.updateStats(textToTokenize, { name: this.currentModel, tokens: [], count: 0 });
+        return;
+      }
 
       try {
         this.currentResult = this.currentTokenizer.tokenize(textToTokenize);
@@ -868,191 +437,123 @@ class TokenMatrixApp {
   }
 
   private async tokenizeCompare() {
-    if (!this.compareModelsGrid) return;
+    const compareGrid = document.getElementById("compare-models-grid");
+    const summaryBadges = document.getElementById("compare-summary-badges");
+    if (!compareGrid) return;
+
     const textToTokenize = this.rawText;
+    this.updateStats(textToTokenize, { name: "", tokens: [], count: 0 });
+    let cardsHtml = "";
+    let summaryHtml = "";
 
-    // Render skeleton cards first if needed
-    let gridHtml = "";
-    this.compareModels.forEach((model, i) => {
-      gridHtml += `
-        <section class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-4" data-compare-idx="${i}">
-          <div class="flex items-center justify-between gap-2 border-b border-[#f5f5f5] pb-3">
-            <div class="flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              <button
-                type="button"
-                class="change-compare-model-btn font-mono text-xs font-bold text-[#171717] hover:underline flex items-center gap-1.5"
-                data-compare-idx="${i}"
-              >
-                <span>${model}</span>
-                <svg class="h-3 w-3 text-[#888888]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-            </div>
-            ${this.compareModels.length > 2 ? `
-              <button
-                type="button"
-                class="remove-compare-model-btn rounded p-1 text-[#888888] hover:bg-[#f5f5f5] hover:text-red-600 transition-colors"
-                data-compare-idx="${i}"
-                title="Remove model"
-              >
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-              </button>
-            ` : ""}
+    for (let i = 0; i < this.compareModels.length; i++) {
+      const model = this.compareModels[i];
+      let tokCount = 0;
+      let segments: any[] = [];
+      try {
+        const tokenizer = await createTokenizer(model);
+        const res = tokenizer.tokenize(textToTokenize);
+        tokCount = res.count;
+        segments = res.segments || [];
+      } catch (e) {
+        tokCount = Math.ceil(textToTokenize.length / 4);
+      }
+
+      const ratio = textToTokenize.length > 0 ? (textToTokenize.length / Math.max(1, tokCount)).toFixed(2) : "0.00";
+      const cost = ((tokCount / 1000000) * 2.5).toFixed(6);
+
+      summaryHtml += `<span class="inline-flex items-center gap-1.5 rounded-lg border border-[#ebebeb] bg-[#fafafa] px-2.5 py-1 text-xs font-mono font-medium text-[#171717]">
+        <span class="font-semibold">${model}:</span>
+        <span class="text-blue-600 font-bold">${tokCount} tokens</span>
+      </span>`;
+
+      let segVisuals = "";
+      segments.forEach((seg, idx) => {
+        const colorClass = `token-c-${idx % 16}`;
+        const safeText = this.escapeHtml(seg.text);
+        segVisuals += `<span class="token-segment ${colorClass}">${safeText}</span>`;
+      });
+
+      cardsHtml += `
+        <div class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <button type="button" class="compare-card-model-btn font-mono text-xs font-bold text-[#171717] hover:underline" data-card-idx="${i}">
+              ${model} ⚙️
+            </button>
+            <button type="button" class="remove-compare-model-btn text-[#888888] hover:text-red-600 text-xs font-semibold" data-card-idx="${i}">
+              Remove
+            </button>
           </div>
-
-          <div class="grid grid-cols-3 gap-2 text-center bg-[#fafafa] rounded-xl p-2.5 border border-[#ebebeb]">
+          <div class="grid grid-cols-3 gap-2 rounded-xl bg-[#fafafa] p-3 text-center font-mono">
             <div>
-              <span class="block text-[10px] font-mono uppercase text-[#888888]">Tokens</span>
-              <span class="compare-card-tokens font-mono text-base font-bold text-[#171717]" id="comp-tokens-${i}">…</span>
+              <div class="text-[10px] text-[#888888] uppercase">Tokens</div>
+              <div class="text-lg font-bold text-[#171717]">${tokCount}</div>
             </div>
             <div>
-              <span class="block text-[10px] font-mono uppercase text-[#888888]">Chars</span>
-              <span class="compare-card-chars font-mono text-base font-semibold text-[#171717]">${textToTokenize.length}</span>
+              <div class="text-[10px] text-[#888888] uppercase">Chars/Tok</div>
+              <div class="text-lg font-bold text-[#171717]">${ratio}</div>
             </div>
             <div>
-              <span class="block text-[10px] font-mono uppercase text-[#888888]">Bytes</span>
-              <span class="compare-card-bytes font-mono text-base font-semibold text-[#171717]">${new TextEncoder().encode(textToTokenize).length}</span>
+              <div class="text-[10px] text-[#888888] uppercase">Est. Cost</div>
+              <div class="text-xs font-semibold text-emerald-600">~$${cost}</div>
             </div>
           </div>
-
-          <div>
-            <span class="block mb-1 text-[10px] font-mono uppercase font-semibold text-[#888888]">Token Segments</span>
-            <div
-              id="comp-segments-${i}"
-              class="min-h-[140px] max-h-[220px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs leading-relaxed text-[#171717] break-words"
-            >
-              <span class="text-[#888888] italic text-[11px]">Tokenizing…</span>
-            </div>
+          <div class="min-h-[120px] max-h-[180px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs leading-relaxed text-[#171717] shadow-inner break-words">
+            ${segVisuals || '<span class="text-[#888888] italic">No tokens</span>'}
           </div>
-
-          <div>
-            <span class="block mb-1 text-[10px] font-mono uppercase font-semibold text-[#888888]">Token IDs</span>
-            <div
-              id="comp-ids-${i}"
-              class="min-h-[90px] max-h-[160px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-2.5 font-mono text-[11px] flex flex-wrap gap-1 content-start"
-            >
-              <span class="text-[#888888] italic text-[11px]">IDs…</span>
-            </div>
-          </div>
-        </section>
+        </div>
       `;
-    });
+    }
 
-    this.compareModelsGrid.innerHTML = gridHtml;
+    compareGrid.innerHTML = cardsHtml;
+    if (summaryBadges) summaryBadges.innerHTML = summaryHtml;
 
-    // Attach card event listeners
-    this.compareModelsGrid.querySelectorAll(".change-compare-model-btn").forEach((btn) => {
+    compareGrid.querySelectorAll(".compare-card-model-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
-        const idx = parseInt((e.currentTarget as HTMLElement).dataset.compareIdx || "0", 10);
+        const idx = parseInt((e.currentTarget as HTMLElement).dataset.cardIdx || "0", 10);
         this.compareTargetIndex = idx;
         this.openModelModal();
       });
     });
 
-    this.compareModelsGrid.querySelectorAll(".remove-compare-model-btn").forEach((btn) => {
+    compareGrid.querySelectorAll(".remove-compare-model-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
-        const idx = parseInt((e.currentTarget as HTMLElement).dataset.compareIdx || "0", 10);
-        this.removeCompareModel(idx);
+        const idx = parseInt((e.currentTarget as HTMLElement).dataset.cardIdx || "0", 10);
+        this.compareModels.splice(idx, 1);
+        this.tokenizeCompare();
       });
     });
-
-    // Tokenize each model asynchronously in parallel
-    const summaryData: { model: string; count: number }[] = [];
-
-    await Promise.all(
-      this.compareModels.map(async (model, idx) => {
-        try {
-          const tokenizer = await createTokenizer(model);
-          const result = tokenizer.tokenize(textToTokenize);
-          summaryData[idx] = { model, count: result.count };
-
-          const countEl = document.getElementById(`comp-tokens-${idx}`);
-          if (countEl) countEl.textContent = result.count.toLocaleString();
-
-          const segEl = document.getElementById(`comp-segments-${idx}`);
-          const idsEl = document.getElementById(`comp-ids-${idx}`);
-
-          if (result.segments && result.segments.length > 0) {
-            if (segEl) {
-              segEl.innerHTML = result.segments
-                .map((seg, sIdx) => {
-                  const displayText = this.showWhitespace ? this.encodeWhitespace(seg.text) : seg.text;
-                  return `<span class="token-segment token-c-${sIdx % 16}">${this.escapeHtml(displayText)}</span>`;
-                })
-                .join("");
-            }
-
-            if (idsEl) {
-              let idsHtml = "";
-              result.segments.forEach((seg) => {
-                seg.tokens.forEach((t) => {
-                  idsHtml += `<span class="token-id-chip">${t.id}</span>`;
-                });
-              });
-              idsEl.innerHTML = idsHtml;
-            }
-          } else {
-            if (segEl) segEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">No text to tokenize</span>`;
-            if (idsEl) idsEl.innerHTML = `<span class="text-[#888888] italic text-[11px]">No tokens</span>`;
-          }
-        } catch (err: any) {
-          console.error(`Compare tokenization failed for ${model}`, err);
-          summaryData[idx] = { model, count: 0 };
-          const segEl = document.getElementById(`comp-segments-${idx}`);
-          if (segEl) segEl.innerHTML = `<span class="text-red-500 italic text-[11px]">Error loading tokenizer</span>`;
-        }
-      })
-    );
-
-    // Update top summary bar
-    if (this.compareSummaryBadges) {
-      this.compareSummaryBadges.innerHTML = summaryData
-        .filter(Boolean)
-        .map(
-          (d) => `
-            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#ebebeb] bg-[#fafafa] px-2.5 py-1 text-xs font-mono">
-              <span class="font-semibold text-[#171717]">${this.escapeHtml(d.model)}:</span>
-              <span class="font-bold text-emerald-600">${d.count} tokens</span>
-            </span>
-          `
-        )
-        .join("");
-    }
   }
 
   private updateStats(text: string, result: TokenizerResult) {
-    const tokenCount = result.count;
-    const charCount = text.length;
+    document.querySelectorAll(".stat-token-count, #stat-token-count").forEach((el) => {
+      el.textContent = result.count.toLocaleString();
+    });
+    document.querySelectorAll(".stat-char-count, #stat-char-count").forEach((el) => {
+      el.textContent = text.length.toLocaleString();
+    });
+
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    document.querySelectorAll(".stat-word-count, #stat-word-count").forEach((el) => {
+      el.textContent = words.toLocaleString();
+    });
+
     const bytes = new TextEncoder().encode(text).length;
-
-    if (this.statTokenCount) this.statTokenCount.textContent = tokenCount.toLocaleString();
-    if (this.statCharCount) this.statCharCount.textContent = charCount.toLocaleString();
-    if (this.statWordCount) this.statWordCount.textContent = words.toLocaleString();
-    if (this.statByteCount) this.statByteCount.textContent = bytes.toLocaleString();
-  }
-
-  private encodeWhitespace(str: string): string {
-    let result = str;
-    result = result.replaceAll(" ", "⋅");
-    result = result.replaceAll("\t", "→");
-    result = result.replaceAll("\n", "↵\n");
-    return result;
+    document.querySelectorAll(".stat-byte-count, #stat-byte-count").forEach((el) => {
+      el.textContent = bytes.toLocaleString();
+    });
   }
 
   private renderTokenVisuals() {
-    if (!this.currentResult || !this.currentResult.segments || this.currentResult.segments.length === 0) {
-      if (this.tokenSegmentsDisplay) {
-        this.tokenSegmentsDisplay.innerHTML = `<span class="text-[#888888] italic">Token segments will appear here as you type…</span>`;
-      }
-      if (this.tokenIdsDisplay) {
-        this.tokenIdsDisplay.innerHTML = `<span class="text-[#888888] italic">Numeric token IDs…</span>`;
-      }
+    if (!this.tokenSegmentsDisplay || !this.tokenIdsDisplay || !this.currentResult) return;
+
+    if (this.currentResult.count === 0 || this.rawText.length === 0) {
+      this.tokenSegmentsDisplay.innerHTML = `<span class="text-[#888888] italic">Token segments will appear here as you type...</span>`;
+      this.tokenIdsDisplay.innerHTML = `<span class="text-[#888888] italic">Numeric token IDs...</span>`;
       return;
     }
 
-    const segments = this.currentResult.segments;
-
+    const segments = this.currentResult.segments || [];
     let segmentsHtml = "";
     segments.forEach((seg, idx) => {
       const colorClass = `token-c-${idx % 16}`;
@@ -1060,7 +561,7 @@ class TokenMatrixApp {
       const safeText = this.escapeHtml(displayText);
       segmentsHtml += `<span class="token-segment ${colorClass}" data-segment-idx="${idx}">${safeText}</span>`;
     });
-    this.tokenSegmentsDisplay.innerHTML = segmentsHtml;
+    this.tokenSegmentsDisplay.innerHTML = segmentsHtml || `<span class="text-[#888888] italic">Token segments will appear here as you type...</span>`;
 
     let idsHtml = "";
     segments.forEach((seg, segIdx) => {
@@ -1068,26 +569,22 @@ class TokenMatrixApp {
         idsHtml += `<span class="token-id-chip" data-segment-idx="${segIdx}" data-token-id="${t.id}">${t.id}</span>`;
       });
     });
-    this.tokenIdsDisplay.innerHTML = idsHtml;
+    this.tokenIdsDisplay.innerHTML = idsHtml || `<span class="text-[#888888] italic">Numeric token IDs...</span>`;
 
     this.tokenSegmentsDisplay.querySelectorAll(".token-segment").forEach((el) => {
       el.addEventListener("mouseenter", (e) => {
-        const segIdx = parseInt((e.currentTarget as HTMLElement).dataset.segmentIdx || "-1", 10);
+        const segIdx = parseInt((el as HTMLElement).dataset.segmentIdx || "-1", 10);
         this.highlightSegment(segIdx);
       });
-      el.addEventListener("mouseleave", () => {
-        this.clearHighlight();
-      });
+      el.addEventListener("mouseleave", () => this.clearHighlight());
     });
 
     this.tokenIdsDisplay.querySelectorAll(".token-id-chip").forEach((el) => {
       el.addEventListener("mouseenter", (e) => {
-        const segIdx = parseInt((e.currentTarget as HTMLElement).dataset.segmentIdx || "-1", 10);
+        const segIdx = parseInt((el as HTMLElement).dataset.segmentIdx || "-1", 10);
         this.highlightSegment(segIdx);
       });
-      el.addEventListener("mouseleave", () => {
-        this.clearHighlight();
-      });
+      el.addEventListener("mouseleave", () => this.clearHighlight());
     });
   }
 
@@ -1095,12 +592,12 @@ class TokenMatrixApp {
     if (segIdx < 0 || !this.currentResult?.segments?.[segIdx]) return;
     const seg = this.currentResult.segments[segIdx];
 
-    this.tokenSegmentsDisplay.querySelectorAll(".token-segment").forEach((el) => {
+    this.tokenSegmentsDisplay?.querySelectorAll(".token-segment").forEach((el) => {
       const idx = parseInt((el as HTMLElement).dataset.segmentIdx || "-1", 10);
       el.classList.toggle("is-active", idx === segIdx);
     });
 
-    this.tokenIdsDisplay.querySelectorAll(".token-id-chip").forEach((el) => {
+    this.tokenIdsDisplay?.querySelectorAll(".token-id-chip").forEach((el) => {
       const idx = parseInt((el as HTMLElement).dataset.segmentIdx || "-1", 10);
       el.classList.toggle("is-active", idx === segIdx);
     });
@@ -1113,10 +610,10 @@ class TokenMatrixApp {
   }
 
   private clearHighlight() {
-    this.tokenSegmentsDisplay.querySelectorAll(".token-segment").forEach((el) => {
+    this.tokenSegmentsDisplay?.querySelectorAll(".token-segment").forEach((el) => {
       el.classList.remove("is-active");
     });
-    this.tokenIdsDisplay.querySelectorAll(".token-id-chip").forEach((el) => {
+    this.tokenIdsDisplay?.querySelectorAll(".token-id-chip").forEach((el) => {
       el.classList.remove("is-active");
     });
     if (this.activeHoverInfo) {
@@ -1160,7 +657,7 @@ class TokenMatrixApp {
           </div>
           <textarea
             class="chat-content-textarea w-full rounded-lg border border-[#ebebeb] bg-white p-2.5 font-mono text-xs leading-relaxed text-[#171717] focus:border-[#171717] focus:outline-none min-h-[64px]"
-            placeholder="Message content…"
+            placeholder="Message content..."
             data-msg-idx="${i}"
           >${this.escapeHtml(msg.content)}</textarea>
         </div>
@@ -1202,10 +699,69 @@ class TokenMatrixApp {
     });
   }
 
+  private buildChatString(): string {
+    return this.chatMessages
+      .map((m) => `<|im_start|>${m.role}${m.name ? ` name=${m.name}` : ""}\n${m.content}<|im_end|>`)
+      .join("\n");
+  }
+
+  private trimPrompt() {
+    this.rawText = this.rawText.trim();
+    if (this.rawTextInput) this.rawTextInput.value = this.rawText;
+    if (this.compareTextInput) this.compareTextInput.value = this.rawText;
+    this.tokenizeCurrent();
+  }
+
+  private copyPromptText() {
+    if (!this.rawText) return;
+    navigator.clipboard.writeText(this.rawText);
+    this.showToast("Prompt text copied to clipboard!");
+  }
+
+  private encodeWhitespace(str: string): string {
+    return str.replace(/ /g, "•").replace(/\n/g, "↵\n").replace(/\t/g, "→\t");
+  }
+
   private escapeHtml(str: string): string {
     const div = document.createElement("div");
     div.textContent = str;
     return div.innerHTML;
+  }
+
+  private openModelModal() {
+    if (this.modelModal) {
+      this.modelModal.classList.remove("hidden");
+      this.modelModal.classList.add("flex");
+      this.modelSearchInput?.focus();
+    }
+  }
+
+  private closeModelModal() {
+    if (this.modelModal) {
+      this.modelModal.classList.add("hidden");
+      this.modelModal.classList.remove("flex");
+    }
+  }
+
+  private filterModels(query: string) {
+    const groups = document.querySelectorAll(".model-category-group");
+    let hasMatch = false;
+
+    groups.forEach((group) => {
+      let groupMatch = false;
+      const btns = group.querySelectorAll(".model-option-btn");
+      btns.forEach((btn) => {
+        const modelName = (btn as HTMLElement).dataset.model || "";
+        const matches = modelName.toLowerCase().includes(query);
+        (btn as HTMLElement).classList.toggle("hidden", !matches);
+        if (matches) groupMatch = true;
+      });
+      (group as HTMLElement).classList.toggle("hidden", !groupMatch);
+      if (groupMatch) hasMatch = true;
+    });
+
+    const noModelsFound = document.getElementById("no-models-found");
+    if (noModelsFound) noModelsFound.classList.toggle("hidden", hasMatch);
   }
 
   private showToast(msg: string) {

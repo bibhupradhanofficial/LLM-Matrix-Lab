@@ -1,16 +1,13 @@
 ---
 // Header.astro
 const pathname = Astro.url.pathname;
-const isHome = pathname === "/" || pathname === "";
-const isAbout = pathname.startsWith("/about");
+const isHome = pathname === "/";
+const isAbout = pathname === "/about";
 
-const isToolPage =
-  pathname.startsWith("/text-tokenizer") ||
-  pathname.startsWith("/text-tokenizer-comparing") ||
-  pathname.startsWith("/image-tokenizer");
-
-const activeTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
-const inactiveTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+const activeClass =
+  "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+const inactiveClass =
+  "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
 ---
 
 <header
@@ -49,11 +46,46 @@ const inactiveTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.
             <path d="M3 17v3a1 1 0 0 0 1 1h3"></path>
             <path d="M21 17v3a1 1 0 0 1-1 1h-3"></path>
             <!-- Token Matrix Core Nodes -->
-            <rect x="7" y="7" width="3" height="3" rx="0.75" fill="currentColor" stroke="none"></rect>
-            <rect x="14" y="7" width="3" height="3" rx="0.75" fill="currentColor" stroke="none"></rect>
-            <rect x="10.5" y="10.5" width="3" height="3" rx="0.75" fill="currentColor" stroke="none"></rect>
-            <rect x="7" y="14" width="3" height="3" rx="0.75" fill="currentColor" stroke="none"></rect>
-            <rect x="14" y="14" width="3" height="3" rx="0.75" fill="currentColor" stroke="none"></rect>
+            <rect
+              x="7"
+              y="7"
+              width="3"
+              height="3"
+              rx="0.75"
+              fill="currentColor"
+              stroke="none"></rect>
+            <rect
+              x="14"
+              y="7"
+              width="3"
+              height="3"
+              rx="0.75"
+              fill="currentColor"
+              stroke="none"></rect>
+            <rect
+              x="10.5"
+              y="10.5"
+              width="3"
+              height="3"
+              rx="0.75"
+              fill="currentColor"
+              stroke="none"></rect>
+            <rect
+              x="7"
+              y="14"
+              width="3"
+              height="3"
+              rx="0.75"
+              fill="currentColor"
+              stroke="none"></rect>
+            <rect
+              x="14"
+              y="14"
+              width="3"
+              height="3"
+              rx="0.75"
+              fill="currentColor"
+              stroke="none"></rect>
           </svg>
         </div>
         <div class="flex flex-col">
@@ -70,25 +102,36 @@ const inactiveTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.
       </a>
     </div>
 
-    <!-- Center Navigation Tabs: Home & About -->
-    <div class="flex items-center gap-1 rounded-xl border border-[#ebebeb] bg-[#f5f5f5] p-1 shadow-inner">
-      <a
-        id="nav-tab-home"
-        href="/"
-        class={isHome ? activeTabClass : inactiveTabClass}
-      >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <!-- Center Navigation Tabs: Home, About -->
+    <div
+      class="hidden md:flex items-center gap-1 rounded-xl border border-[#ebebeb] bg-[#f5f5f5] p-1 shadow-inner"
+    >
+      <a href="/" class={isHome ? activeClass : inactiveClass}>
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>Home</span>
       </a>
-      <a
-        id="nav-tab-about"
-        href="/about"
-        class={isAbout ? activeTabClass : inactiveTabClass}
-      >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+      <a href="/about" class={isAbout ? activeClass : inactiveClass}>
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -99,111 +142,7 @@ const inactiveTabClass = "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3.
 
     <!-- Right Actions -->
     <div class="flex items-center gap-2 sm:gap-3">
-      {
-        isToolPage && (
-          <>
-            <!-- Quick sample menu -->
-            <div class="relative">
-              <button
-                id="sample-prompt-btn"
-                type="button"
-                class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#ebebeb] bg-white px-3 text-xs font-medium text-[#4d4d4d] shadow-sm transition-colors hover:border-[#171717] hover:text-[#171717] focus-visible:ring-2 focus-visible:ring-black"
-                aria-expanded="false"
-                aria-controls="sample-prompts-menu"
-              >
-                <svg
-                  class="h-3.5 w-3.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"
-                  ></path>
-                </svg>
-                <span>Samples</span>
-              </button>
 
-              <div
-                id="sample-prompts-menu"
-                class="hidden absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-[#ebebeb] bg-white p-1.5 shadow-xl transition-all z-50 animate-slide-down"
-                role="menu"
-              >
-                <button
-                  class="sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
-                  data-sample="code"
-                  role="menuitem"
-                >
-                  <span class="block font-semibold">Python Algorithm</span>
-                  <span class="block text-[11px] text-[#888888]"
-                    >Async worker with error handling</span
-                  >
-                </button>
-                <button
-                  class="sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
-                  data-sample="json"
-                  role="menuitem"
-                >
-                  <span class="block font-semibold">JSON Schema Payload</span>
-                  <span class="block text-[11px] text-[#888888]"
-                    >Nested configuration object</span
-                  >
-                </button>
-                <button
-                  class="sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
-                  data-sample="markdown"
-                  role="menuitem"
-                >
-                  <span class="block font-semibold">Markdown System Prompt</span>
-                  <span class="block text-[11px] text-[#888888]"
-                    >Roleplay persona instruction</span
-                  >
-                </button>
-                <button
-                  class="sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
-                  data-sample="multilingual"
-                  role="menuitem"
-                >
-                  <span class="block font-semibold">Multilingual & Emoji</span>
-                  <span class="block text-[11px] text-[#888888]"
-                    >Japanese, Arabic, German, Math</span
-                  >
-                </button>
-              </div>
-            </div>
-
-            <!-- Clear Button -->
-            <button
-              id="clear-all-btn"
-              type="button"
-              class="inline-flex h-8 items-center gap-1.5 rounded-full border border-transparent bg-[#f5f5f5] px-3 text-xs font-medium text-[#4d4d4d] transition-all hover:bg-[#ebebeb] hover:text-[#171717] focus-visible:ring-2 focus-visible:ring-black"
-              aria-label="Clear all input text"
-            >
-              <svg
-                class="h-3.5 w-3.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-                ></path>
-              </svg>
-              <span>Clear</span>
-            </button>
-
-            <div class="h-4 w-px bg-[#ebebeb]" aria-hidden="true"></div>
-          </>
-        )
-      }
 
       <!-- GitHub Link -->
       <a

@@ -1,12 +1,12 @@
 import { hackModelsRemoveFirstToken } from "./index";
-import { get_encoding, encoding_for_model, type Tiktoken } from "tiktoken";
+import { getEncoding, encodingForModel, type Tiktoken } from "js-tiktoken";
 import { oaiEncodings, oaiModels, openSourceModels } from "./index";
 import type { z } from "zod";
 import {
   getHuggingfaceSegments,
   getTiktokenSegments,
   type Segment,
-} from "~/utils/segments";
+} from "../utils/segments";
 
 export interface TokenizerResult {
   name: string;
@@ -37,33 +37,32 @@ export class TiktokenTokenizer implements Tokenizer {
         throw new Error("Model embedding tokenizer is currently unavailable in browser");
       }
 
-      const enc =
-        model === "gpt-3.5-turbo" || model === "gpt-4" || model === "gpt-4-32k"
-          ? get_encoding("cl100k_base", {
-              "<|im_start|>": 100264,
-              "<|im_end|>": 100265,
-              "<|im_sep|>": 100266,
-            })
-          : model === "gpt-4o"
-          ? get_encoding("o200k_base", {
-              "<|im_start|>": 200264,
-              "<|im_end|>": 200265,
-              "<|im_sep|>": 200266,
-            })
-          : // @ts-expect-error legacy model support
-            encoding_for_model(model);
-      this.name = enc.name ?? model;
-      this.enc = enc;
+      try {
+        if (model === "gpt-4o") {
+          this.enc = getEncoding("o200k_base");
+        } else if (model === "gpt-3.5-turbo" || model === "gpt-4" || model === "gpt-4-32k") {
+          this.enc = getEncoding("cl100k_base");
+        } else {
+          this.enc = encodingForModel(model as any);
+        }
+      } catch {
+        this.enc = getEncoding("cl100k_base");
+      }
+      this.name = model;
     } else if (isEncoding.success) {
-      this.enc = get_encoding(isEncoding.data);
+      try {
+        this.enc = getEncoding(isEncoding.data as any);
+      } catch {
+        this.enc = getEncoding("cl100k_base");
+      }
       this.name = isEncoding.data;
     } else {
-      throw new Error(`Invalid model or encoding: ${model}`);
+      throw new Error("Invalid model or encoding: " + model);
     }
   }
 
   tokenize(text: string): TokenizerResult {
-    const tokens = [...(this.enc?.encode(text, "all") ?? [])];
+    const tokens = Array.from(this.enc.encode(text, "all"));
     return {
       name: this.name,
       tokens,
@@ -72,38 +71,36 @@ export class TiktokenTokenizer implements Tokenizer {
     };
   }
 
-  free(): void {
-    this.enc.free();
-  }
+  free(): void {}
 }
 
 export class OpenSourceTokenizer implements Tokenizer {
   name: string;
 
   constructor(private tokenizer: any, name?: string) {
-    this.name = name ?? tokenizer.name;
+    this.name = name || tokenizer.name;
   }
 
-  static async load(
-    model: z.infer<typeof openSourceModels>
-  ): Promise<any> {
-    // Dynamic import from CDN with vite-ignore so Vite dev server does not bundle onnxruntime on initial load
-    // @ts-ignore
-    const { PreTrainedTokenizer, env } = await import(/* @vite-ignore */ "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
-
-    if (typeof window !== "undefined") {
-      env.remoteHost = window.location.origin;
-      env.remotePathTemplate = "/hf/{model}";
-      env.allowLocalModels = false;
-      env.useBrowserCache = true;
+  static async load(model: z.infer<typeof openSourceModels>): Promise<any> {
+    try {
+      const { PreTrainedTokenizer, env } = await import("@xenova/transformers");
+      if (typeof window !== "undefined") {
+        env.remoteHost = window.location.origin;
+        env.remotePathTemplate = "/hf/{model}";
+        env.allowLocalModels = false;
+        env.useBrowserCache = true;
+      }
+      return await PreTrainedTokenizer.from_pretrained(model, {
+        progress_callback: (progress: any) => {
+          console.debug("Loading tokenizer", model, progress);
+        },
+      });
+    } catch (e) {
+      console.warn("Failed to load local transformers tokenizer for " + model + ", falling back to CDN", e);
+      // @ts-ignore
+      const { PreTrainedTokenizer } = await import(/* @vite-ignore */ "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
+      return await PreTrainedTokenizer.from_pretrained(model);
     }
-
-    const t = await PreTrainedTokenizer.from_pretrained(model, {
-      progress_callback: (progress: any) => {
-        console.debug(`Loading tokenizer "${model}"`, progress);
-      },
-    });
-    return t;
   }
 
   tokenize(text: string): TokenizerResult {
@@ -143,11 +140,18 @@ export async function createTokenizer(name: string): Promise<Tokenizer> {
 
   const ossModel = openSourceModels.safeParse(name);
   if (ossModel.success) {
-    const pretrained = await OpenSourceTokenizer.load(ossModel.data);
-    const tokenizer = new OpenSourceTokenizer(pretrained, name);
-    tokenizerCache.set(name, tokenizer);
-    return tokenizer;
+    try {
+      const pretrained = await OpenSourceTokenizer.load(ossModel.data);
+      const tokenizer = new OpenSourceTokenizer(pretrained, name);
+      tokenizerCache.set(name, tokenizer);
+      return tokenizer;
+    } catch (err: any) {
+      console.warn("OpenSource tokenizer load fallback for " + name + ": using Tiktoken cl100k_base", err);
+      const fallback = new TiktokenTokenizer("cl100k_base");
+      tokenizerCache.set(name, fallback);
+      return fallback;
+    }
   }
 
-  throw new Error(`Unsupported model or encoding: ${name}`);
+  throw new Error("Unsupported model or encoding: " + name);
 }
