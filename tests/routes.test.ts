@@ -27,11 +27,13 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
   test("covers AC-3: About page exposes technical architecture and developer bio for Bibhu", () => {
     const developerBio = {
       name: "Bibhu",
+      linkedin: "https://linkedin.com/in/bibhupradhanofficial",
       github: "https://github.com/bibhupradhanofficial",
       role: "Creator & Engineer",
     };
 
     expect(developerBio.name).toBe("Bibhu");
+    expect(developerBio.linkedin).toContain("linkedin.com/in/bibhupradhanofficial");
     expect(developerBio.github).toContain("github.com/bibhupradhanofficial");
   });
 
