@@ -68,6 +68,11 @@ import Footer from "../components/Footer.astro";
           >
             🖼️ Vision Tile & Patch Canvas
           </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🎙️ Audio Waveform & RVQ Tokenizer
+          </span>
         </div>
       </section>
 
@@ -133,7 +138,7 @@ import Footer from "../components/Footer.astro";
           </div>
         </div>
 
-        <!-- Card 2: Text Tokenizer Comparsion -->
+        <!-- Card 2: Text Tokenizer Comparison -->
         <div
           class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1"
         >
@@ -155,10 +160,10 @@ import Footer from "../components/Footer.astro";
 
             <div class="space-y-1.5">
               <h2 class="text-xl font-bold tracking-tight text-[#171717]">
-                Text Tokenizer Comparsion
+                Text Tokenizer Comparison
               </h2>
               <p class="text-xs font-mono text-[#888888]">
-                Route: /text-tokenizer-comparsion
+                Route: /text-tokenizer-comparison
               </p>
             </div>
 
@@ -171,7 +176,7 @@ import Footer from "../components/Footer.astro";
 
           <div class="pt-6">
             <a
-              href="/text-tokenizer-comparsion"
+              href="/text-tokenizer-comparison"
               class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
             >
               <span>Launch Comparison Console</span>
@@ -247,6 +252,99 @@ import Footer from "../components/Footer.astro";
         </div>
       </section>
 
+      <!-- Dedicated Audio Tokenizer Launch Card (Placed below the 3 cards without decreasing their width) -->
+      <section class="pt-2">
+        <div
+          class="group relative flex flex-col md:flex-row items-start md:items-center justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 sm:p-8 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-0.5 gap-6"
+        >
+          <div class="space-y-4 max-w-3xl">
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 transition-transform group-hover:scale-105"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"
+                  ></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+              </div>
+
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl font-bold tracking-tight text-[#171717]">
+                    Audio Tokenizer
+                  </h2>
+                  <span
+                    class="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-mono font-semibold text-amber-700"
+                  >
+                    New Multimodal
+                  </span>
+                </div>
+                <p class="text-xs font-mono text-[#888888]">
+                  Route: /audio-tokenizer
+                </p>
+              </div>
+            </div>
+
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Upload or record audio to explore acoustic frame tokenization,
+              50Hz Mel-spectrogram strides, and multi-codebook Residual Vector
+              Quantization (RVQ) across OpenAI Whisper, GPT-4o Audio, Meta
+              EnCodec, Wav2Vec 2.0, Descript DAC, and Google Gemini.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span
+                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d]"
+              >
+                🎙️ OpenAI Whisper (50Hz)
+              </span>
+              <span
+                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d]"
+              >
+                ⚡ GPT-4o Audio (25Hz)
+              </span>
+              <span
+                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d]"
+              >
+                📦 Meta EnCodec (8 RVQ)
+              </span>
+              <span
+                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d]"
+              >
+                🎵 Descript DAC (9 RVQ)
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full md:w-auto shrink-0 pt-2 md:pt-0">
+            <a
+              href="/audio-tokenizer"
+              class="inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-6 py-3 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+            >
+              <span>Launch Audio Tokenizer</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Project Overview Details Box -->
       <section
         class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-6"
@@ -261,12 +359,13 @@ import Footer from "../components/Footer.astro";
           </h2>
           <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
             TokenMatrix solves token transparency for AI engineers, prompt
-            architects, and multimodal developers.
+            architects, and multimodal developers across Text, Vision, and
+            Audio.
           </p>
         </div>
 
         <div
-          class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#4d4d4d] leading-relaxed"
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#4d4d4d] leading-relaxed"
         >
           <div class="space-y-3">
             <h3
@@ -297,6 +396,21 @@ import Footer from "../components/Footer.astro";
               into 512x512 pixel tiles plus 85 base tokens, while ViTs slice
               images into 16x16 spatial patches. TokenMatrix visualizes tile
               boundaries live on an interactive canvas overlay.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3
+              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
+            >
+              <span class="h-2 w-2 rounded-full bg-black"></span>
+              <span>Audio Acoustic & RVQ Tokenization</span>
+            </h3>
+            <p>
+              Speech models like OpenAI Whisper convert audio into 50Hz
+              Mel-spectrogram frames, while neural audio codecs like Meta
+              EnCodec and Descript DAC quantize audio into multi-layer Residual
+              Vector Quantization (RVQ) discrete codebooks at 75–86 tokens/sec.
             </p>
           </div>
         </div>

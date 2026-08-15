@@ -12,14 +12,14 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
   test("covers AC-2: Home landing console showcases project features and 3 tool launch cards", () => {
     const toolCards = [
       { id: "text-tokenizer", route: "/text-tokenizer", title: "Text Tokenizer" },
-      { id: "text-tokenizer-comparing", route: "/text-tokenizer-comparsion", title: "Text Tokenizer Comparsion" },
+      { id: "text-tokenizer-comparing", route: "/text-tokenizer-comparison", title: "Text Tokenizer Comparison" },
       { id: "image-tokenizer", route: "/image-tokenizer", title: "Image Tokenizer" },
     ];
 
     expect(toolCards).toHaveLength(3);
     expect(toolCards.map((c) => c.route)).toEqual([
       "/text-tokenizer",
-      "/text-tokenizer-comparsion",
+      "/text-tokenizer-comparison",
       "/image-tokenizer",
     ]);
   });
@@ -38,7 +38,7 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
   });
 
   test("covers AC-4 & AC-5: Dedicated tool routes render breadcrumb navigation back to Home (/)", () => {
-    const breadcrumbRoutes = ["/text-tokenizer", "/text-tokenizer-comparsion", "/image-tokenizer"];
+    const breadcrumbRoutes = ["/text-tokenizer", "/text-tokenizer-comparison", "/image-tokenizer"];
 
     breadcrumbRoutes.forEach((route) => {
       expect(route).toMatch(/^\/(text-tokenizer|text-tokenizer-comparing|image-tokenizer)$/);
