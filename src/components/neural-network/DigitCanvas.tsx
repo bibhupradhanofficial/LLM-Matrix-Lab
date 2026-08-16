@@ -18,7 +18,7 @@ export const DigitCanvas: React.FC<DigitCanvasProps> = ({ onDraw, prediction }) 
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    ctx.fillStyle = '#0f172a'; // Dark slate background
+    ctx.fillStyle = '#171717'; // Vercel dark ink background
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     extractPixels();
   };
@@ -96,20 +96,20 @@ export const DigitCanvas: React.FC<DigitCanvasProps> = ({ onDraw, prediction }) 
   const maxPredictedDigit = prediction ? prediction.indexOf(Math.max(...prediction)) : null;
 
   return (
-    <div className="flex flex-col items-center gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-      <div className="flex items-center justify-between w-full">
-        <span className="text-xs font-semibold text-gray-700 uppercase tracking-wide">
+    <div className="flex flex-col items-center gap-3 bg-white p-5 rounded-2xl border border-[#ebebeb] shadow-sm font-sans">
+      <div className="flex items-center justify-between w-full gap-4">
+        <span className="text-xs font-semibold text-[#171717] font-mono uppercase tracking-wide">
           Draw Digit (0-9)
         </span>
         <button
           onClick={clearCanvas}
-          className="text-xs px-2.5 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium transition-colors"
+          className="text-xs px-3 py-1 rounded-full bg-white border border-[#ebebeb] hover:bg-[#fafafa] text-[#171717] font-medium transition-colors"
         >
           Clear Canvas
         </button>
       </div>
 
-      <div className="relative border-2 border-indigo-200 rounded-lg overflow-hidden cursor-crosshair">
+      <div className="relative border border-[#ebebeb] rounded-xl overflow-hidden cursor-crosshair shadow-sm">
         <canvas
           ref={canvasRef}
           width={160}
@@ -118,17 +118,17 @@ export const DigitCanvas: React.FC<DigitCanvasProps> = ({ onDraw, prediction }) 
           onPointerMove={draw}
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
-          className="touch-none bg-slate-900"
+          className="touch-none bg-[#171717]"
         />
       </div>
 
       {maxPredictedDigit !== null && (
         <div className="flex items-center gap-2 mt-1">
-          <span className="text-xs text-gray-500 font-medium">Model Prediction:</span>
-          <span className="text-base font-bold text-indigo-600 px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 font-mono">
+          <span className="text-xs text-[#888888] font-sans">Model Prediction:</span>
+          <span className="text-sm font-bold text-[#0070f3] px-2.5 py-0.5 rounded-full bg-[#f5f5f5] border border-[#ebebeb] font-mono">
             {maxPredictedDigit}
           </span>
-          <span className="text-xs text-gray-400 font-mono">
+          <span className="text-xs text-[#888888] font-mono">
             ({((prediction?.[maxPredictedDigit] || 0) * 100).toFixed(1)}% confidence)
           </span>
         </div>

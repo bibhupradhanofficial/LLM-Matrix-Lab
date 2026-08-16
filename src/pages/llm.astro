@@ -11,40 +11,41 @@ import { LayerView } from "../components/llm-viz/LayerView";
   description="Interactive 3D animated visualization of a Large Language Model (GPT-style Transformer architecture) with a step-by-step mathematical walkthrough."
 >
   <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
     <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
     <Header />
-    <main class="w-full flex-1 flex flex-col relative z-10">
-      <section
-        class="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-8 pb-4"
-      >
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
         <div
-          class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#ebebeb] pb-6"
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
         >
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span
-                class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-mono font-medium text-emerald-700 border border-emerald-200"
-              >
-                <span
-                  class="h-1.5 w-1.5 rounded-full bg-emerald-500 mr-1.5 animate-pulse"
-                ></span>
-                Interactive 3D Engine
-              </span>
-            </div>
-            <h1
-              class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
-            >
-              3D LLM Visualization
-            </h1>
-            <p class="text-sm text-[#666666] max-w-3xl">
-              Explore how GPT Transformer models process tokens, calculate
-              self-attention, project query/key/value vectors, and compute
-              next-token probability distributions step-by-step.
-            </p>
-          </div>
+          <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>Interactive 3D LLM Engine</span>
         </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          3D LLM Visualization
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Explore how GPT Transformer models process tokens, calculate
+          self-attention, project query/key/value vectors, and compute
+          next-token probability distributions step-by-step.
+        </p>
       </section>
 
+      <!-- 3D WebGL Canvas & Walkthrough Container -->
       <section
         class="w-full flex-1 min-h-[700px] h-[calc(100vh-180px)] relative overflow-hidden mb-12 lg:mb-16"
       >
@@ -61,7 +62,10 @@ import { LayerView } from "../components/llm-viz/LayerView";
       }
     </style>
 
+    <!-- Portal Container for Tooltips and Modals -->
     <div id="portal-container"></div>
+
+    <!-- Footer -->
     <Footer />
   </div>
 </Layout>

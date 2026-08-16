@@ -3,6 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "verbatimModuleSyntax": false,
+    "types": ["@webgpu/types"],
     "paths": {
       "~/*": ["src/*"],
       "@/*": ["*"]

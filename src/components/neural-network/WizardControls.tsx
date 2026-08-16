@@ -76,7 +76,7 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6">
       {/* Step Indicator Header */}
-      <div className="flex items-center justify-between overflow-x-auto pb-2 border-b border-gray-200">
+      <div className="flex items-center justify-between overflow-x-auto pb-2 border-b border-[#ebebeb]">
         <div className="flex items-center gap-2 sm:gap-4 min-w-max">
           {steps.map((step, idx) => {
             const isActive = currentStep === step.num;
@@ -85,17 +85,17 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
               <React.Fragment key={step.num}>
                 <button
                   onClick={() => setStep(step.num)}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-all ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-200'
+                      ? 'bg-[#171717] text-white shadow-sm'
                       : isCompleted
-                      ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
-                      : 'bg-gray-100 text-gray-400 hover:bg-gray-200'
+                      ? 'bg-[#f5f5f5] text-[#171717] hover:bg-[#ebebeb]'
+                      : 'bg-white text-[#888888] border border-[#ebebeb] hover:bg-[#fafafa]'
                   }`}
                 >
                   <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-gray-300 text-gray-700'
+                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-mono ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-[#ebebeb] text-[#171717]'
                     }`}
                   >
                     {step.num}
@@ -103,26 +103,26 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                   {step.label}
                 </button>
                 {idx < steps.length - 1 && (
-                  <div className="h-px w-6 bg-gray-200 flex-shrink-0" />
+                  <div className="h-px w-6 bg-[#ebebeb] flex-shrink-0" />
                 )}
               </React.Fragment>
             );
           })}
         </div>
 
-        <span className="text-xs font-mono font-medium text-gray-500 hidden md:inline-block">
-          Epoch: <strong className="text-indigo-600">{epoch}</strong>
+        <span className="text-xs font-mono font-medium text-[#4d4d4d] hidden md:inline-block">
+          Epoch: <strong className="text-[#0070f3]">{epoch}</strong>
         </span>
       </div>
 
       {/* Wizard Step Body */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm transition-all">
+      <div className="bg-white border border-[#ebebeb] rounded-2xl p-5 sm:p-6 shadow-sm transition-all">
         {/* STEP 1: PICK DATASET */}
         {currentStep === 1 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Choose a dataset</h2>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+              <h2 className="text-xl font-semibold text-[#171717] tracking-tight font-sans">Choose a dataset.</h2>
+              <p className="text-xs sm:text-sm text-[#4d4d4d] mt-1 font-sans">
                 The dataset defines what problem the neural network learns to solve.
               </p>
             </div>
@@ -134,35 +134,35 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                   <button
                     key={ds.id}
                     onClick={() => onSelectDataset(ds)}
-                    className={`text-left p-4 rounded-xl border-2 transition-all flex flex-col justify-between ${
+                    className={`text-left p-4 rounded-xl border transition-all flex flex-col justify-between ${
                       isSelected
-                        ? 'border-indigo-600 bg-indigo-50/50 shadow-sm'
-                        : 'border-gray-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/20'
+                        ? 'border-[#171717] bg-[#fafafa] shadow-sm'
+                        : 'border-[#ebebeb] bg-white hover:border-[#a1a1a1] hover:bg-[#fafafa]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="font-bold text-sm text-gray-900 capitalize font-mono">
+                        <span className="font-semibold text-sm text-[#171717] capitalize font-mono">
                           {ds.name}
                         </span>
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
+                          className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-medium ${
                             ds.type === 'regression'
-                              ? 'bg-amber-100 text-amber-800'
+                              ? 'bg-[#ffefcf] text-[#ab570a] border border-[#f5a623]/30'
                               : ds.type === 'mnist'
-                              ? 'bg-purple-100 text-purple-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-[#d8ccf1] text-[#4c2889] border border-[#7928ca]/30'
+                              : 'bg-[#d3e5ff] text-[#0761d1] border border-[#0070f3]/30'
                           }`}
                         >
                           {ds.type}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-600 leading-relaxed">
+                      <p className="text-xs text-[#4d4d4d] leading-relaxed font-sans">
                         {ds.description}
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400">
+                    <div className="mt-3 pt-2 border-t border-[#ebebeb] flex items-center justify-between text-[11px] font-mono text-[#888888]">
                       <span>{ds.inputSize} inputs → {ds.outputSize} outputs</span>
                       <span>{ds.inputs.length} samples</span>
                     </div>
@@ -172,23 +172,23 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
             </div>
 
             {/* Selected Dataset Detail Box */}
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+            <div className="bg-[#fafafa] border border-[#ebebeb] rounded-xl p-4 text-xs space-y-2">
               <div className="flex flex-wrap gap-y-2 justify-between">
                 <div>
-                  <span className="font-semibold text-gray-400 uppercase tracking-wide">Inputs ({selectedDataset.inputSize}):</span>
+                  <span className="font-semibold text-[#888888] uppercase tracking-wide font-mono text-[11px]">Inputs ({selectedDataset.inputSize}):</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {selectedDataset.inputNames.map((name, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded bg-white border border-gray-200 text-gray-700">
+                      <span key={i} className="px-2 py-0.5 rounded bg-white border border-[#ebebeb] text-[#171717] font-mono text-[11px]">
                         {name}
                       </span>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <span className="font-semibold text-gray-400 uppercase tracking-wide">Outputs ({selectedDataset.outputSize}):</span>
+                  <span className="font-semibold text-[#888888] uppercase tracking-wide font-mono text-[11px]">Outputs ({selectedDataset.outputSize}):</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {selectedDataset.outputNames.map((name, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded bg-white border border-gray-200 text-gray-700">
+                      <span key={i} className="px-2 py-0.5 rounded bg-white border border-[#ebebeb] text-[#171717] font-mono text-[11px]">
                         {name}
                       </span>
                     ))}
@@ -200,7 +200,7 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setStep(2)}
-                className="px-5 py-2 rounded-lg bg-indigo-600 text-white font-medium text-xs sm:text-sm hover:bg-indigo-700 transition-colors shadow-sm"
+                className="px-5 py-2 rounded-full bg-[#171717] text-white font-medium text-xs sm:text-sm hover:bg-black transition-all shadow-sm"
               >
                 Next: Configure Network →
               </button>
@@ -212,8 +212,8 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
         {currentStep === 2 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Configure Neural Network Architecture</h2>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+              <h2 className="text-xl font-semibold text-[#171717] tracking-tight font-sans">Configure network architecture.</h2>
+              <p className="text-xs sm:text-sm text-[#4d4d4d] mt-1 font-sans">
                 Customize the hidden layers, neuron counts, and activation functions.
               </p>
             </div>
@@ -222,21 +222,21 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
               {/* Hidden Layers Selector */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gray-700 uppercase tracking-wide">
+                  <span className="text-xs font-semibold text-[#171717] font-mono uppercase tracking-wide">
                     Hidden Layers ({hiddenSizes.length})
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={handleRemoveHiddenLayer}
                       disabled={hiddenSizes.length <= 1}
-                      className="px-2.5 py-1 text-xs rounded bg-gray-100 hover:bg-gray-200 disabled:opacity-40 font-bold text-gray-700"
+                      className="px-3 py-1 text-xs rounded-full bg-white border border-[#ebebeb] hover:bg-[#fafafa] disabled:opacity-40 font-medium text-[#171717]"
                     >
                       - Layer
                     </button>
                     <button
                       onClick={handleAddHiddenLayer}
                       disabled={hiddenSizes.length >= 4}
-                      className="px-2.5 py-1 text-xs rounded bg-gray-100 hover:bg-gray-200 disabled:opacity-40 font-bold text-gray-700"
+                      className="px-3 py-1 text-xs rounded-full bg-[#171717] text-white hover:bg-black disabled:opacity-40 font-medium"
                     >
                       + Layer
                     </button>
@@ -245,8 +245,8 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
 
                 <div className="space-y-3">
                   {hiddenSizes.map((neurons, idx) => (
-                    <div key={idx} className="bg-gray-50 p-3 rounded-lg border border-gray-200 flex items-center justify-between">
-                      <span className="text-xs font-medium text-gray-700">
+                    <div key={idx} className="bg-[#fafafa] p-3 rounded-xl border border-[#ebebeb] flex items-center justify-between">
+                      <span className="text-xs font-medium text-[#171717] font-sans">
                         Hidden Layer {idx + 1}
                       </span>
                       <div className="flex items-center gap-3">
@@ -256,9 +256,9 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                           max="8"
                           value={neurons}
                           onChange={(e) => handleUpdateLayerNeurons(idx, parseInt(e.target.value))}
-                          className="w-24 accent-indigo-600 cursor-pointer"
+                          className="w-24 accent-[#171717] cursor-pointer"
                         />
-                        <span className="w-6 text-center font-mono font-bold text-xs text-indigo-600 bg-white border border-gray-200 py-0.5 rounded">
+                        <span className="w-6 text-center font-mono font-bold text-xs text-[#0070f3] bg-white border border-[#ebebeb] py-0.5 rounded">
                           {neurons}
                         </span>
                       </div>
@@ -270,7 +270,7 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
               {/* Activation Functions & Hyperparameters */}
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-gray-700 uppercase tracking-wide block mb-2">
+                  <label className="text-xs font-semibold text-[#171717] font-mono uppercase tracking-wide block mb-2">
                     Hidden Activation Function
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -280,8 +280,8 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                         onClick={() => setHiddenActivation(act)}
                         className={`py-2 px-3 rounded-lg border text-xs font-mono font-bold capitalize transition-all ${
                           hiddenActivation === act
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                            : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                            ? 'bg-[#171717] text-white border-[#171717] shadow-sm'
+                            : 'bg-white text-[#171717] border-[#ebebeb] hover:bg-[#fafafa]'
                         }`}
                       >
                         {act}
@@ -291,14 +291,14 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                 </div>
 
                 {/* Architecture Overview */}
-                <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs space-y-1.5 text-indigo-900">
-                  <div className="font-semibold text-indigo-700">Network Shape Overview:</div>
+                <div className="bg-[#fafafa] border border-[#ebebeb] rounded-xl p-4 text-xs space-y-1.5 text-[#171717] font-mono">
+                  <div className="font-semibold text-[#171717]">Network Shape Overview:</div>
                   <div>
                     Inputs: <strong>{selectedDataset.inputSize}</strong> → Hidden: [
                     <strong>{hiddenSizes.join(', ')}</strong>] → Outputs: <strong>{selectedDataset.outputSize}</strong>
                   </div>
-                  <div>
-                    Total Parameters: <strong>{totalParams}</strong> (Weights + Biases)
+                  <div className="text-[#4d4d4d]">
+                    Total Parameters: <strong className="text-[#0070f3]">{totalParams}</strong> (Weights + Biases)
                   </div>
                 </div>
               </div>
@@ -307,13 +307,13 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
             <div className="flex justify-between pt-2">
               <button
                 onClick={() => setStep(1)}
-                className="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-xs sm:text-sm font-medium hover:bg-gray-200 transition-colors"
+                className="px-4 py-2 rounded-full bg-white border border-[#ebebeb] text-[#171717] text-xs sm:text-sm font-medium hover:bg-[#fafafa] transition-colors"
               >
                 ← Back
               </button>
               <button
                 onClick={() => setStep(3)}
-                className="px-5 py-2 rounded-lg bg-indigo-600 text-white font-medium text-xs sm:text-sm hover:bg-indigo-700 transition-colors shadow-sm"
+                className="px-5 py-2 rounded-full bg-[#171717] text-white font-medium text-xs sm:text-sm hover:bg-black transition-colors shadow-sm"
               >
                 Next: Initialize →
               </button>
@@ -325,35 +325,35 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
         {currentStep === 3 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Initialize Network Parameters</h2>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+              <h2 className="text-xl font-semibold text-[#171717] tracking-tight font-sans">Initialize network parameters.</h2>
+              <p className="text-xs sm:text-sm text-[#4d4d4d] mt-1 font-sans">
                 Initialize random weight matrices and bias vectors before training.
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                <div className="bg-white p-3 rounded-lg border border-gray-200">
-                  <div className="text-[10px] text-gray-400 font-semibold uppercase">Dataset</div>
-                  <div className="text-sm font-bold text-gray-900 uppercase font-mono mt-0.5">
+            <div className="bg-[#fafafa] border border-[#ebebeb] rounded-xl p-5 space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center font-mono">
+                <div className="bg-white p-3 rounded-xl border border-[#ebebeb]">
+                  <div className="text-[10px] text-[#888888] font-semibold uppercase">Dataset</div>
+                  <div className="text-sm font-bold text-[#171717] uppercase mt-0.5">
                     {selectedDataset.name}
                   </div>
                 </div>
-                <div className="bg-white p-3 rounded-lg border border-gray-200">
-                  <div className="text-[10px] text-gray-400 font-semibold uppercase">Activation</div>
-                  <div className="text-sm font-bold text-indigo-600 uppercase font-mono mt-0.5">
+                <div className="bg-white p-3 rounded-xl border border-[#ebebeb]">
+                  <div className="text-[10px] text-[#888888] font-semibold uppercase">Activation</div>
+                  <div className="text-sm font-bold text-[#0070f3] uppercase mt-0.5">
                     {hiddenActivation}
                   </div>
                 </div>
-                <div className="bg-white p-3 rounded-lg border border-gray-200">
-                  <div className="text-[10px] text-gray-400 font-semibold uppercase">Loss Function</div>
-                  <div className="text-sm font-bold text-emerald-600 font-mono uppercase mt-0.5">
+                <div className="bg-white p-3 rounded-xl border border-[#ebebeb]">
+                  <div className="text-[10px] text-[#888888] font-semibold uppercase">Loss Function</div>
+                  <div className="text-sm font-bold text-[#50e3c2] uppercase mt-0.5">
                     {selectedDataset.defaultLoss}
                   </div>
                 </div>
-                <div className="bg-white p-3 rounded-lg border border-gray-200">
-                  <div className="text-[10px] text-gray-400 font-semibold uppercase">Total Params</div>
-                  <div className="text-sm font-bold text-purple-600 font-mono mt-0.5">
+                <div className="bg-white p-3 rounded-xl border border-[#ebebeb]">
+                  <div className="text-[10px] text-[#888888] font-semibold uppercase">Total Params</div>
+                  <div className="text-sm font-bold text-[#7928ca] mt-0.5">
                     {totalParams}
                   </div>
                 </div>
@@ -362,11 +362,11 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <button
                   onClick={onReset}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white hover:bg-[#fafafa] text-[#171717] border border-[#ebebeb] font-medium text-xs transition-colors flex items-center justify-center gap-2 shadow-sm font-sans"
                 >
                   ↻ Re-Initialize Random Weights
                 </button>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-[#888888] font-sans">
                   Weights initialized using He/Xavier gaussian distribution.
                 </span>
               </div>
@@ -375,13 +375,13 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
             <div className="flex justify-between pt-2">
               <button
                 onClick={() => setStep(2)}
-                className="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-xs sm:text-sm font-medium hover:bg-gray-200 transition-colors"
+                className="px-4 py-2 rounded-full bg-white border border-[#ebebeb] text-[#171717] text-xs sm:text-sm font-medium hover:bg-[#fafafa] transition-colors"
               >
                 ← Back
               </button>
               <button
                 onClick={() => setStep(4)}
-                className="px-6 py-2 rounded-lg bg-indigo-600 text-white font-medium text-xs sm:text-sm hover:bg-indigo-700 transition-colors shadow-sm"
+                className="px-6 py-2 rounded-full bg-[#171717] text-white font-medium text-xs sm:text-sm hover:bg-black transition-colors shadow-sm"
               >
                 Next: Start Training →
               </button>
@@ -394,8 +394,8 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-gray-900">Training Controls</h2>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <h2 className="text-lg font-semibold text-[#171717] font-sans">Training controls.</h2>
+                <p className="text-xs text-[#4d4d4d] mt-0.5 font-sans">
                   Execute gradient descent epoch updates and watch weights reorganize.
                 </p>
               </div>
@@ -403,10 +403,10 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={onToggleTraining}
-                  className={`px-5 py-2 rounded-lg font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2 ${
+                  className={`px-5 py-2 rounded-full font-medium text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2 ${
                     isTraining
-                      ? 'bg-amber-500 hover:bg-amber-600 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      ? 'bg-[#f5a623] hover:bg-[#ab570a] text-white'
+                      : 'bg-[#171717] hover:bg-black text-white'
                   }`}
                 >
                   {isTraining ? '❚❚ Pause Training' : '▶ Play Training'}
@@ -415,14 +415,14 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                 <button
                   onClick={onStepEpoch}
                   disabled={isTraining}
-                  className="px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-40 text-gray-700 font-semibold text-xs transition-colors"
+                  className="px-3.5 py-2 rounded-full bg-white border border-[#ebebeb] hover:bg-[#fafafa] disabled:opacity-40 text-[#171717] font-medium text-xs transition-colors"
                 >
                   Step 1 Epoch
                 </button>
 
                 <button
                   onClick={onReset}
-                  className="px-3.5 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-600 font-medium text-xs transition-colors"
+                  className="px-3.5 py-2 rounded-full border border-[#ebebeb] hover:bg-[#fafafa] text-[#888888] font-medium text-xs transition-colors"
                 >
                   Reset
                 </button>
@@ -430,11 +430,11 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
             </div>
 
             {/* Sliders Bar */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#fafafa] p-4 rounded-xl border border-[#ebebeb] text-xs font-sans">
               <div>
-                <div className="flex justify-between text-gray-700 font-semibold mb-1">
+                <div className="flex justify-between text-[#171717] font-semibold mb-1">
                   <span>Learning Rate (η):</span>
-                  <span className="font-mono text-indigo-600">{learningRate.toFixed(3)}</span>
+                  <span className="font-mono text-[#0070f3]">{learningRate.toFixed(3)}</span>
                 </div>
                 <input
                   type="range"
@@ -443,14 +443,14 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                   step="0.005"
                   value={learningRate}
                   onChange={(e) => setLearningRate(parseFloat(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
+                  className="w-full accent-[#171717] cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-gray-700 font-semibold mb-1">
+                <div className="flex justify-between text-[#171717] font-semibold mb-1">
                   <span>Training Speed:</span>
-                  <span className="font-mono text-indigo-600">{epochSpeed} epochs/sec</span>
+                  <span className="font-mono text-[#0070f3]">{epochSpeed} epochs/sec</span>
                 </div>
                 <input
                   type="range"
@@ -459,7 +459,7 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
                   step="1"
                   value={epochSpeed}
                   onChange={(e) => setEpochSpeed(parseInt(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
+                  className="w-full accent-[#171717] cursor-pointer"
                 />
               </div>
             </div>

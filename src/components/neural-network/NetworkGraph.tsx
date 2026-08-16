@@ -52,24 +52,24 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
   });
 
   return (
-    <div className="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
+    <div className="w-full bg-[#171717] border border-[#333333] rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden font-sans">
       {/* Topology Header Info */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-3 border-b border-slate-800 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#888888] mb-3 border-b border-[#262626] pb-3 font-sans">
         <div className="flex items-center gap-4">
-          <span className="font-semibold text-slate-200">Neural Network Topology</span>
-          <span className="font-mono bg-slate-800 text-indigo-400 px-2 py-0.5 rounded">
+          <span className="font-semibold text-white">Neural Network Topology</span>
+          <span className="font-mono bg-[#262626] text-[#50e3c2] px-2.5 py-0.5 rounded-full text-xs">
             {layerSizes.join(' → ')}
           </span>
         </div>
-        <div className="flex items-center gap-4 text-[11px]">
+        <div className="flex items-center gap-4 text-[11px] font-mono">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> Input
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0070f3] inline-block"></span> Input
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-slate-400 inline-block"></span> Hidden
+            <span className="w-2.5 h-2.5 rounded-full bg-[#a1a1a1] inline-block"></span> Hidden
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Output
+            <span className="w-2.5 h-2.5 rounded-full bg-[#50e3c2] inline-block"></span> Output
           </span>
         </div>
       </div>
@@ -80,17 +80,6 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-full preserve-3d select-none"
         >
-          <defs>
-            <radialGradient id="nodeGlowBlue" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#2563eb" stopOpacity="0.2" />
-            </radialGradient>
-            <radialGradient id="nodeGlowEmerald" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#34d399" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#059669" stopOpacity="0.2" />
-            </radialGradient>
-          </defs>
-
           {/* LAYER 1: Draw Connection Edges */}
           {snapshot.weights.map((layerW, lIdx) => {
             const fromCoords = neuronCoords[lIdx];
@@ -109,8 +98,8 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
                 const absW = Math.abs(weightVal);
                 const strokeWidth = Math.max(0.75, Math.min(6, absW * 2.5));
                 const strokeColor = isPositive
-                  ? `rgba(99, 102, 241, ${Math.min(1, 0.25 + absW * 0.5)})` // Indigo positive
-                  : `rgba(249, 115, 22, ${Math.min(1, 0.25 + absW * 0.5)})`; // Orange negative
+                  ? `rgba(0, 112, 243, ${Math.min(1, 0.3 + absW * 0.5)})` // Vercel link blue positive
+                  : `rgba(255, 77, 77, ${Math.min(1, 0.3 + absW * 0.5)})`; // Vercel ship coral negative
 
                 const gradW = snapshot.gradientsW?.[lIdx]?.[j]?.[i] || 0;
 
@@ -123,7 +112,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
                     y2={toPoint.y}
                     stroke={strokeColor}
                     strokeWidth={strokeWidth}
-                    className="transition-all duration-150 cursor-pointer hover:stroke-yellow-400"
+                    className="transition-all duration-150 cursor-pointer hover:stroke-[#f5a623]"
                     onMouseEnter={() => {
                       setHovered({
                         type: 'edge',
@@ -150,19 +139,20 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
             const layerActivations = snapshot.activations[lIdx] || [];
 
             return layerNeurons.map((pt, nIdx) => {
+              if (!pt) return null;
               const actVal = layerActivations[nIdx] ?? 0;
               const zVal = snapshot.zValues[lIdx - 1]?.[nIdx] ?? actVal;
               const biasVal = snapshot.biases[lIdx - 1]?.[nIdx] ?? 0;
 
               // Node radius
               const radius = isInput || isOutput ? 18 : 16;
-              const fillOpacity = Math.max(0.15, Math.min(1, actVal));
+              const fillOpacity = Math.max(0.2, Math.min(1, actVal));
 
               const fillColor = isInput
-                ? '#3b82f6'
+                ? '#0070f3'
                 : isOutput
-                ? '#10b981'
-                : '#94a3b8';
+                ? '#50e3c2'
+                : '#a1a1a1';
 
               const nodeLabel = isInput
                 ? dataset.inputNames[nIdx] || `X${nIdx + 1}`
@@ -195,7 +185,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
                     cy={pt.y}
                     r={radius + 4}
                     fill={fillColor}
-                    opacity={fillOpacity * 0.4}
+                    opacity={fillOpacity * 0.35}
                   />
 
                   {/* Main Node Circle */}
@@ -207,7 +197,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
                     fillOpacity={fillOpacity}
                     stroke="#ffffff"
                     strokeWidth={2}
-                    className="transition-all duration-200 group-hover:stroke-yellow-400 group-hover:r-[20px]"
+                    className="transition-all duration-200 group-hover:stroke-[#50e3c2] group-hover:r-[20px]"
                   />
 
                   {/* Activation Value Text */}
@@ -215,7 +205,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
                     x={pt.x}
                     y={pt.y + 4}
                     textAnchor="middle"
-                    fill="#ffffff"
+                    fill={isOutput ? '#171717' : '#ffffff'}
                     fontSize={10}
                     fontWeight="bold"
                     fontFamily="monospace"
@@ -229,9 +219,9 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
                     x={pt.x}
                     y={pt.y + radius + 14}
                     textAnchor="middle"
-                    fill="#94a3b8"
+                    fill="#888888"
                     fontSize={10}
-                    fontFamily="sans-serif"
+                    fontFamily="monospace"
                     pointerEvents="none"
                   >
                     {nodeLabel}
@@ -245,7 +235,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
         {/* Hover Tooltip Overlay */}
         {hovered && (
           <div
-            className="absolute z-20 bg-slate-950/95 text-white border border-slate-700 px-3 py-2 rounded-lg text-xs font-mono shadow-2xl backdrop-blur-md pointer-events-none transform -translate-x-1/2 -translate-y-full mb-2"
+            className="absolute z-20 bg-[#0a0a0a]/95 text-white border border-[#333333] px-3.5 py-2.5 rounded-xl text-xs font-mono shadow-2xl backdrop-blur-md pointer-events-none transform -translate-x-1/2 -translate-y-full mb-2"
             style={{
               left: `${(hovered.x / width) * 100}%`,
               top: `${(hovered.y / height) * 100}%`,
@@ -253,19 +243,19 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
           >
             {hovered.type === 'node' ? (
               <div>
-                <div className="font-bold text-indigo-400">
+                <div className="font-bold text-[#50e3c2]">
                   Layer {hovered.layerIdx} · Neuron {hovered.neuronIdx! + 1}
                 </div>
                 <div>Activation (a): {hovered.val.toFixed(4)}</div>
-                {hovered.extraInfo && <div className="text-slate-400 text-[11px]">{hovered.extraInfo}</div>}
+                {hovered.extraInfo && <div className="text-[#888888] text-[11px] mt-0.5">{hovered.extraInfo}</div>}
               </div>
             ) : (
               <div>
-                <div className="font-bold text-amber-400">
+                <div className="font-bold text-[#f5a623]">
                   Weight W[{hovered.layerIdx}][{hovered.toNeuronIdx}][{hovered.fromNeuronIdx}]
                 </div>
                 <div>Weight Value: {hovered.val.toFixed(4)}</div>
-                {hovered.extraInfo && <div className="text-slate-400 text-[11px]">{hovered.extraInfo}</div>}
+                {hovered.extraInfo && <div className="text-[#888888] text-[11px] mt-0.5">{hovered.extraInfo}</div>}
               </div>
             )}
           </div>
@@ -273,15 +263,15 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({ snapshot, dataset, h
       </div>
 
       {/* Legend Footer */}
-      <div className="flex flex-wrap items-center justify-center gap-4 mt-2 text-[11px] text-slate-400 pt-2 border-t border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-center gap-4 mt-2 text-[11px] font-mono text-[#888888] pt-2.5 border-t border-[#262626]">
         <div className="flex items-center gap-1.5">
-          <span className="w-5 h-1 bg-indigo-500 rounded"></span> Positive Weight (W &gt; 0)
+          <span className="w-5 h-1 bg-[#0070f3] rounded"></span> Positive Weight (W &gt; 0)
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-5 h-1 bg-orange-500 rounded"></span> Negative Weight (W &lt; 0)
+          <span className="w-5 h-1 bg-[#ff4d4d] rounded"></span> Negative Weight (W &lt; 0)
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span> Node Opacity = Activation (a)
+          <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#888888]"></span> Node Opacity = Activation (a)
         </div>
       </div>
     </div>

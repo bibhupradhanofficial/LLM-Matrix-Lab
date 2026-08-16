@@ -27,7 +27,7 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
     ctx.clearRect(0, 0, width, height);
 
     // Background grid
-    ctx.strokeStyle = '#f1f5f9';
+    ctx.strokeStyle = '#ebebeb';
     ctx.lineWidth = 1;
     for (let y = 20; y < height; y += 30) {
       ctx.beginPath();
@@ -37,8 +37,8 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
     }
 
     if (lossHistory.length < 2) {
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '12px sans-serif';
+      ctx.fillStyle = '#888888';
+      ctx.font = '12px Geist Mono, ui-monospace, monospace';
       ctx.fillText('Start training to plot loss curve...', 20, height / 2);
       return;
     }
@@ -47,7 +47,7 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
     const minLoss = Math.min(...lossHistory, 0);
 
     ctx.beginPath();
-    ctx.strokeStyle = '#6366f1'; // Indigo stroke
+    ctx.strokeStyle = '#0070f3'; // Vercel link blue stroke
     ctx.lineWidth = 2.5;
 
     lossHistory.forEach((loss, i) => {
@@ -74,7 +74,7 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
     ctx.clearRect(0, 0, width, height);
 
     // Background grid
-    ctx.strokeStyle = '#f1f5f9';
+    ctx.strokeStyle = '#ebebeb';
     ctx.lineWidth = 1;
     for (let y = 20; y < height; y += 30) {
       ctx.beginPath();
@@ -84,8 +84,8 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
     }
 
     if (accuracyHistory.length < 2) {
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '12px sans-serif';
+      ctx.fillStyle = '#888888';
+      ctx.font = '12px Geist Mono, ui-monospace, monospace';
       ctx.fillText('Start training to plot metrics...', 20, height / 2);
       return;
     }
@@ -94,7 +94,7 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
     const minVal = 0;
 
     ctx.beginPath();
-    ctx.strokeStyle = isClassification ? '#10b981' : '#f59e0b'; // Emerald for accuracy, amber for MAE
+    ctx.strokeStyle = isClassification ? '#50e3c2' : '#f5a623'; // Cyan for accuracy, amber for MAE
     ctx.lineWidth = 2.5;
 
     accuracyHistory.forEach((val, i) => {
@@ -112,41 +112,41 @@ export const MetricsCharts: React.FC<MetricsChartsProps> = ({
   const currentAcc = accuracyHistory[accuracyHistory.length - 1] ?? 0;
 
   return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+    <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 font-sans">
       {/* Loss Chart Card */}
-      <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#ebebeb] shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-gray-900">Training Loss Curve</h3>
-            <p className="text-xs text-gray-400">Decreasing curve indicates neural network learning</p>
+            <h3 className="text-sm font-semibold text-[#171717] font-sans tracking-tight">Training Loss Curve</h3>
+            <p className="text-xs text-[#888888] font-sans">Decreasing curve indicates neural network learning</p>
           </div>
-          <span className="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded">
+          <span className="font-mono text-xs font-bold text-[#0070f3] bg-[#fafafa] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
             Loss: {currentLoss.toFixed(4)}
           </span>
         </div>
-        <div className="h-44 w-full bg-slate-50/50 rounded-xl overflow-hidden border border-gray-100 p-1">
+        <div className="h-44 w-full bg-[#fafafa] rounded-xl overflow-hidden border border-[#ebebeb] p-1">
           <canvas ref={lossCanvasRef} width={400} height={170} className="w-full h-full" />
         </div>
       </div>
 
       {/* Accuracy / Error Chart Card */}
-      <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#ebebeb] shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-gray-900">
+            <h3 className="text-sm font-semibold text-[#171717] font-sans tracking-tight">
               {isClassification ? 'Classification Accuracy (%)' : 'Mean Absolute Error (MAE)'}
             </h3>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#888888] font-sans">
               {isClassification ? 'Higher accuracy = better predictions' : 'Lower MAE = predictions closer to actual target'}
             </p>
           </div>
-          <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded border ${
-            isClassification ? 'text-emerald-600 bg-emerald-50 border-emerald-100' : 'text-amber-600 bg-amber-50 border-amber-100'
+          <span className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border ${
+            isClassification ? 'text-[#0761d1] bg-[#d3e5ff] border-[#0070f3]/30' : 'text-[#ab570a] bg-[#ffefcf] border-[#f5a623]/30'
           }`}>
             {isClassification ? `${currentAcc.toFixed(1)}%` : currentAcc.toFixed(4)}
           </span>
         </div>
-        <div className="h-44 w-full bg-slate-50/50 rounded-xl overflow-hidden border border-gray-100 p-1">
+        <div className="h-44 w-full bg-[#fafafa] rounded-xl overflow-hidden border border-[#ebebeb] p-1">
           <canvas ref={accCanvasRef} width={400} height={170} className="w-full h-full" />
         </div>
       </div>

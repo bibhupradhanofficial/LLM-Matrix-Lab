@@ -16,27 +16,28 @@ export const SampleInspector: React.FC<SampleInspectorProps> = ({
   setSampleIndex,
 }) => {
   const totalSamples = dataset.inputs.length;
+  const safeSampleIndex = sampleIndex < totalSamples ? sampleIndex : 0;
 
   const handlePrev = () => {
-    setSampleIndex((sampleIndex - 1 + totalSamples) % totalSamples);
+    setSampleIndex((safeSampleIndex - 1 + totalSamples) % totalSamples);
   };
 
   const handleNext = () => {
-    setSampleIndex((sampleIndex + 1) % totalSamples);
+    setSampleIndex((safeSampleIndex + 1) % totalSamples);
   };
 
-  const currentLabel = dataset.sampleLabels?.[sampleIndex] || `Sample #${sampleIndex + 1}`;
+  const currentLabel = dataset.sampleLabels?.[safeSampleIndex] || `Sample #${safeSampleIndex + 1}`;
 
   return (
     <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       {/* CARD 1: Data Sample & Prediction Distribution */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
-        <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+      <div className="bg-white border border-[#ebebeb] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4 font-sans">
+        <div className="flex items-center justify-between border-b border-[#ebebeb] pb-3">
           <div>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+            <span className="text-xs font-semibold text-[#888888] font-mono uppercase tracking-wide">
               Data Sample Inspection
             </span>
-            <h3 className="text-sm sm:text-base font-bold text-gray-900 mt-0.5">
+            <h3 className="text-sm sm:text-base font-semibold text-[#171717] tracking-tight mt-0.5">
               {currentLabel}
             </h3>
           </div>
@@ -45,17 +46,17 @@ export const SampleInspector: React.FC<SampleInspectorProps> = ({
           <div className="flex items-center gap-1">
             <button
               onClick={handlePrev}
-              className="w-7 h-7 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-[#f5f5f5] hover:bg-[#ebebeb] text-[#171717] font-bold flex items-center justify-center transition-colors text-sm"
               title="Previous Sample"
             >
               ‹
             </button>
-            <span className="text-xs font-mono font-bold text-gray-700 px-2">
-              {sampleIndex + 1} / {totalSamples}
+            <span className="text-xs font-mono font-semibold text-[#171717] px-2">
+              {safeSampleIndex + 1} / {totalSamples}
             </span>
             <button
               onClick={handleNext}
-              className="w-7 h-7 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-[#f5f5f5] hover:bg-[#ebebeb] text-[#171717] font-bold flex items-center justify-center transition-colors text-sm"
               title="Next Sample"
             >
               ›
@@ -65,29 +66,29 @@ export const SampleInspector: React.FC<SampleInspectorProps> = ({
 
         {/* Inputs & Targets Table */}
         <div className="grid grid-cols-2 gap-3 text-xs">
-          <div className="bg-gray-50 p-3 rounded-xl border border-gray-200">
-            <span className="font-semibold text-gray-500 uppercase tracking-wider block mb-1">
+          <div className="bg-[#fafafa] p-3 rounded-xl border border-[#ebebeb]">
+            <span className="font-semibold text-[#888888] font-mono uppercase tracking-wider block mb-1">
               Sample Inputs (x)
             </span>
             <div className="space-y-1 font-mono">
               {snapshot.inputs.map((val, i) => (
-                <div key={i} className="flex justify-between text-gray-700">
-                  <span className="text-gray-400">{dataset.inputNames[i] || `x${i + 1}`}:</span>
+                <div key={i} className="flex justify-between text-[#171717]">
+                  <span className="text-[#888888]">{dataset.inputNames[i] || `x${i + 1}`}:</span>
                   <span className="font-bold">{val.toFixed(3)}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-gray-50 p-3 rounded-xl border border-gray-200">
-            <span className="font-semibold text-gray-500 uppercase tracking-wider block mb-1">
+          <div className="bg-[#fafafa] p-3 rounded-xl border border-[#ebebeb]">
+            <span className="font-semibold text-[#888888] font-mono uppercase tracking-wider block mb-1">
               Target Output (y)
             </span>
             <div className="space-y-1 font-mono">
               {snapshot.targets.map((val, i) => (
-                <div key={i} className="flex justify-between text-gray-700">
-                  <span className="text-gray-400">{dataset.outputNames[i] || `y${i + 1}`}:</span>
-                  <span className="font-bold text-indigo-600">{val.toFixed(3)}</span>
+                <div key={i} className="flex justify-between text-[#171717]">
+                  <span className="text-[#888888]">{dataset.outputNames[i] || `y${i + 1}`}:</span>
+                  <span className="font-bold text-[#0070f3]">{val.toFixed(3)}</span>
                 </div>
               ))}
             </div>
@@ -95,8 +96,8 @@ export const SampleInspector: React.FC<SampleInspectorProps> = ({
         </div>
 
         {/* Prediction Probabilities Confidence Bar */}
-        <div className="space-y-2 pt-2 border-t border-gray-100">
-          <span className="text-xs font-semibold text-gray-700 uppercase tracking-wide block">
+        <div className="space-y-2 pt-2 border-t border-[#ebebeb]">
+          <span className="text-xs font-semibold text-[#171717] font-mono uppercase tracking-wide block">
             Model Prediction Output Confidence
           </span>
           <div className="space-y-2">
@@ -108,14 +109,14 @@ export const SampleInspector: React.FC<SampleInspectorProps> = ({
               return (
                 <div key={i} className="space-y-1 text-xs">
                   <div className="flex justify-between font-mono">
-                    <span className="font-medium text-gray-700">
-                      {label} {targetVal > 0.5 && <strong className="text-emerald-600 text-[10px] ml-1">(Target)</strong>}
+                    <span className="font-medium text-[#171717]">
+                      {label} {targetVal > 0.5 && <strong className="text-[#50e3c2] text-[10px] ml-1">(Target)</strong>}
                     </span>
-                    <span className="font-bold text-indigo-600">{pct.toFixed(1)}%</span>
+                    <span className="font-bold text-[#0070f3]">{pct.toFixed(1)}%</span>
                   </div>
-                  <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#f5f5f5] rounded-full overflow-hidden border border-[#ebebeb]">
                     <div
-                      className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300 rounded-full"
+                      className="h-full bg-gradient-to-r from-[#0070f3] to-[#50e3c2] transition-all duration-300 rounded-full"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -127,60 +128,60 @@ export const SampleInspector: React.FC<SampleInspectorProps> = ({
       </div>
 
       {/* CARD 2: Step by Step Mathematics Panel */}
-      <div className="bg-slate-900 text-white border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4 font-mono text-xs flex flex-col justify-between">
+      <div className="bg-[#171717] text-white border border-[#333333] rounded-2xl p-4 sm:p-5 shadow-sm space-y-4 font-mono text-xs flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-            <span className="text-xs font-bold text-indigo-400 uppercase tracking-wide">
+          <div className="flex items-center justify-between border-b border-[#262626] pb-3 mb-3">
+            <span className="text-xs font-bold text-[#50e3c2] uppercase tracking-wide">
               Step by Step Mathematical Breakdown
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#262626] text-white border border-[#333333]">
               Loss: {snapshot.loss.toFixed(6)}
             </span>
           </div>
 
           <div className="space-y-3 text-slate-300">
             {/* Step 1: Forward Weighted Sum */}
-            <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1">
-              <div className="text-amber-400 font-bold text-[11px]">
+            <div className="bg-[#0a0a0a] p-3 rounded-xl border border-[#262626] space-y-1">
+              <div className="text-[#f5a623] font-bold text-[11px]">
                 1. Linear Weighted Combination (z)
               </div>
-              <p className="text-[11px] text-slate-400 font-sans">
+              <p className="text-[11px] text-[#888888] font-sans">
                 For each neuron j in layer l:
               </p>
-              <div className="text-indigo-300 text-xs">
+              <div className="text-[#0070f3] text-xs font-mono">
                 z<sup>(l)</sup><sub>j</sub> = ∑ (W<sup>(l)</sup><sub>j,i</sub> · a<sup>(l-1)</sup><sub>i</sub>) + b<sup>(l)</sup><sub>j</sub>
               </div>
             </div>
 
             {/* Step 2: Non-linear Activation */}
-            <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1">
-              <div className="text-emerald-400 font-bold text-[11px]">
+            <div className="bg-[#0a0a0a] p-3 rounded-xl border border-[#262626] space-y-1">
+              <div className="text-[#50e3c2] font-bold text-[11px]">
                 2. Non-linear Activation Mapping (a)
               </div>
-              <p className="text-[11px] text-slate-400 font-sans">
+              <p className="text-[11px] text-[#888888] font-sans">
                 Applies non-linear activation function σ:
               </p>
-              <div className="text-emerald-300 text-xs">
+              <div className="text-[#50e3c2] text-xs font-mono">
                 a<sup>(l)</sup><sub>j</sub> = σ( z<sup>(l)</sup><sub>j</sub> )
               </div>
             </div>
 
             {/* Step 3: Gradient Descent Update */}
-            <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1">
-              <div className="text-indigo-400 font-bold text-[11px]">
+            <div className="bg-[#0a0a0a] p-3 rounded-xl border border-[#262626] space-y-1">
+              <div className="text-[#ff0080] font-bold text-[11px]">
                 3. Backpropagation Gradient Descent
               </div>
-              <p className="text-[11px] text-slate-400 font-sans">
+              <p className="text-[11px] text-[#888888] font-sans">
                 Adjusts weight parameters proportionally to error derivative:
               </p>
-              <div className="text-slate-200 text-xs">
+              <div className="text-white text-xs font-mono">
                 W<sup>(l)</sup><sub>new</sub> = W<sup>(l)</sup><sub>old</sub> - η · (∂L / ∂W<sup>(l)</sup>)
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pt-2 border-t border-slate-800 text-[10px] text-slate-500 font-sans flex justify-between">
+        <div className="pt-2.5 border-t border-[#262626] text-[10px] text-[#888888] font-mono flex justify-between">
           <span>Backprop Chain Rule</span>
           <span>Zero external framework dependencies</span>
         </div>
