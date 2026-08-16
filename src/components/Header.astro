@@ -2,6 +2,13 @@
 // Header.astro
 const pathname = Astro.url.pathname;
 const isHome = pathname === "/";
+const isAiTokenizer =
+  pathname.startsWith("/ai-tokenizer") ||
+  pathname.startsWith("/text-tokenizer") ||
+  pathname.startsWith("/image-tokenizer") ||
+  pathname.startsWith("/audio-tokenizer") ||
+  pathname.startsWith("/token-efficiency") ||
+  pathname.startsWith("/compare");
 const isAbout = pathname === "/about";
 const isLlmViz = pathname === "/llm-visualization" || pathname === "/llm";
 
@@ -103,7 +110,7 @@ const inactiveClass =
       </a>
     </div>
 
-    <!-- Center Navigation Tabs: Home, LLM Visualization, About -->
+    <!-- Center Navigation Tabs: Home, AI Tokenizer, LLM Visualization, About -->
     <div
       class="hidden md:flex items-center gap-1 rounded-xl border border-[#ebebeb] bg-[#f5f5f5] p-1 shadow-inner"
     >
@@ -121,6 +128,25 @@ const inactiveClass =
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>Home</span>
+      </a>
+
+      <a href="/ai-tokenizer" class={isAiTokenizer ? activeClass : inactiveClass}>
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
+          <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
+          <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
+          <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
+          <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+        </svg>
+        <span>AI Tokenizer</span>
       </a>
 
       <a href="/llm-visualization" class={isLlmViz ? activeClass : inactiveClass}>

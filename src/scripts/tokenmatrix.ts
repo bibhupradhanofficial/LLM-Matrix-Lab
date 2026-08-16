@@ -172,17 +172,33 @@ class TokenMatrixApp {
       this.currentModel = modelParam;
     }
 
-    if (this.rawTextInput) {
-      if (!this.rawTextInput.value) {
-        this.rawTextInput.value = SAMPLES.multilingual;
+    if (this.currentView === "compare") {
+      if (this.compareTextInput) {
+        if (!this.compareTextInput.value) {
+          this.compareTextInput.value = SAMPLES.multilingual;
+        }
+        this.rawText = this.compareTextInput.value;
       }
-      this.rawText = this.rawTextInput.value;
+      if (this.rawTextInput) this.rawTextInput.value = this.rawText;
+    } else {
+      if (this.rawTextInput) {
+        if (!this.rawTextInput.value) {
+          this.rawTextInput.value = SAMPLES.multilingual;
+        }
+        this.rawText = this.rawTextInput.value;
+      }
+      if (this.compareTextInput) this.compareTextInput.value = this.rawText;
     }
-    if (this.compareTextInput) this.compareTextInput.value = this.rawText;
 
     this.updateModelLabels();
     this.renderChatMessages();
     this.switchView(this.currentView);
+  }
+
+  public reinit() {
+    this.initInitialState();
+    this.attachEventListeners();
+    this.loadModel(this.currentModel);
   }
 
   private updateModelLabels() {
@@ -417,7 +433,7 @@ class TokenMatrixApp {
   }
 
   private tokenizeCurrent() {
-    if (this.currentView === "home" || window.location.pathname === "/text-tokenizer" || window.location.pathname === "/") {
+    if (this.currentView === "home") {
       const textToTokenize = this.currentMode === "raw" ? this.rawText : this.buildChatString();
 
       if (!this.currentTokenizer) {
@@ -442,24 +458,32 @@ class TokenMatrixApp {
     const summaryBadges = document.getElementById("compare-summary-badges");
     if (!compareGrid) return;
 
+    if (this.compareTextInput && this.compareTextInput.value) {
+      this.rawText = this.compareTextInput.value;
+    }
     const textToTokenize = this.rawText;
     this.updateStats(textToTokenize, { name: "", tokens: [], count: 0 });
+
+    const modelResults = await Promise.all(
+      this.compareModels.map(async (model) => {
+        let tokCount = 0;
+        let segments: any[] = [];
+        try {
+          const tokenizer = await createTokenizer(model);
+          const res = tokenizer.tokenize(textToTokenize);
+          tokCount = res.count;
+          segments = res.segments || [];
+        } catch (e) {
+          tokCount = Math.ceil(textToTokenize.length / 4);
+        }
+        return { model, tokCount, segments };
+      })
+    );
+
     let cardsHtml = "";
     let summaryHtml = "";
 
-    for (let i = 0; i < this.compareModels.length; i++) {
-      const model = this.compareModels[i];
-      let tokCount = 0;
-      let segments: any[] = [];
-      try {
-        const tokenizer = await createTokenizer(model);
-        const res = tokenizer.tokenize(textToTokenize);
-        tokCount = res.count;
-        segments = res.segments || [];
-      } catch (e) {
-        tokCount = Math.ceil(textToTokenize.length / 4);
-      }
-
+    modelResults.forEach(({ model, tokCount, segments }, i) => {
       const ratio = textToTokenize.length > 0 ? (textToTokenize.length / Math.max(1, tokCount)).toFixed(2) : "0.00";
       const cost = ((tokCount / 1000000) * 2.5).toFixed(6);
 
@@ -478,10 +502,10 @@ class TokenMatrixApp {
       cardsHtml += `
         <div class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-4 min-h-[300px]">
           <div class="flex items-center justify-between">
-            <button type="button" class="compare-card-model-btn font-mono text-xs font-bold text-[#171717] hover:underline" data-card-idx="${i}">
+            <button type="button" class="compare-card-model-btn font-mono text-xs font-bold text-[#171717] hover:underline cursor-pointer" data-card-idx="${i}">
               ${model} ⚙️
             </button>
-            <button type="button" class="remove-compare-model-btn text-[#888888] hover:text-red-600 text-xs font-semibold" data-card-idx="${i}">
+            <button type="button" class="remove-compare-model-btn text-[#888888] hover:text-red-600 text-xs font-semibold cursor-pointer" data-card-idx="${i}">
               Remove
             </button>
           </div>
@@ -504,7 +528,7 @@ class TokenMatrixApp {
           </div>
         </div>
       `;
-    }
+    });
 
     compareGrid.innerHTML = cardsHtml;
     if (summaryBadges) summaryBadges.innerHTML = summaryHtml;
@@ -783,8 +807,14 @@ class TokenMatrixApp {
   }
 }
 
+let appInstance: TokenMatrixApp | null = null;
+
 function initTokenMatrix() {
-  new TokenMatrixApp();
+  if (!appInstance) {
+    appInstance = new TokenMatrixApp();
+  } else {
+    appInstance.reinit();
+  }
 }
 
 if (typeof window !== "undefined") {
