@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import wasm from "vite-plugin-wasm";
 import topLevelAwait from "vite-plugin-top-level-await";
+import react from "@astrojs/react";
 import { fileURLToPath } from "url";
 import path from "path";
 
@@ -10,6 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
+  integrations: [react()],
   vite: {
     plugins: [tailwindcss(), wasm(), topLevelAwait()],
     optimizeDeps: {
@@ -21,7 +23,10 @@ export default defineConfig({
     resolve: {
       alias: {
         "~": path.resolve(__dirname, "./src"),
+        "@/src": path.resolve(__dirname, "./src"),
+        "@": path.resolve(__dirname, "."),
       },
     },
   },
 });
+
