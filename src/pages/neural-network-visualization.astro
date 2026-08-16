@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import Footer from "../components/Footer.astro";
+import { NeuralNetworkVisualizer } from "../components/neural-network/NeuralNetworkVisualizer";
+---
+
+<Layout
+  title="NN Visualization - TokenMatrix"
+  description="Interactive tool for understanding how neural networks learn. Configure hidden layers, train on datasets, and watch forward pass and backpropagation in real time."
+>
+  <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main class="w-full flex-1 flex flex-col relative z-10">
+      <!-- Section Header -->
+      <section
+        class="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-8 pb-4"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#ebebeb] pb-6"
+        >
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span
+                class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-mono font-medium text-indigo-700 border border-indigo-200"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-indigo-500 mr-1.5 animate-pulse"
+                ></span>
+                Interactive Deep Learning Engine
+              </span>
+            </div>
+            <h1
+              class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+            >
+              Neural Network Visualization
+            </h1>
+            <p class="text-sm text-[#666666] max-w-3xl">
+              Configure hidden layers, train on real datasets, and watch forward
+              propagation and backpropagation step by step in real time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Visualizer Component -->
+      <section class="w-full flex-1 mb-12">
+        <NeuralNetworkVisualizer client:only="react" />
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>
