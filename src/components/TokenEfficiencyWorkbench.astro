@@ -1,0 +1,288 @@
+---
+// TokenEfficiencyWorkbench.astro
+import PromptDiffViewer from "./PromptDiffViewer.astro";
+---
+
+<section id="token-efficiency-workbench-view" class="w-full space-y-6 animate-fade-in">
+  <!-- Top Bar: Tool Controls & Option Toggles -->
+  <div
+    class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm"
+  >
+    <!-- Left: Model Selector & View Switcher -->
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- Model Dropdown -->
+      <div class="flex items-center gap-2">
+        <label
+          for="eff-model-select"
+          class="text-xs font-mono font-medium text-[#888888]">Model:</label
+        >
+        <select
+          id="eff-model-select"
+          class="rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-semibold text-[#171717] focus:border-[#171717] focus:outline-none transition-colors"
+        >
+          <option value="gpt-4o" selected>OpenAI GPT-4o (o200k_base)</option>
+          <option value="cl100k_base">OpenAI GPT-4 / GPT-3.5 (cl100k_base)</option>
+          <option value="meta-llama/Meta-Llama-3-8B-Instruct">Meta Llama 3 (128k BPE)</option>
+          <option value="deepseek-ai/DeepSeek-R1">DeepSeek R1 (128k Vocabulary)</option>
+        </select>
+      </div>
+
+      <div class="h-4 w-px bg-[#ebebeb] hidden sm:block"></div>
+
+      <!-- Workbench View Mode Switcher -->
+      <div
+        class="flex items-center gap-1 bg-[#f5f5f5] p-1 rounded-xl border border-[#ebebeb]"
+      >
+        <button
+          type="button"
+          id="eff-tab-diff-btn"
+          class="eff-tab-btn rounded-lg bg-white px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all"
+          data-tab="diff"
+        >
+          Visual Prompt Diff
+        </button>
+        <button
+          type="button"
+          id="eff-tab-bench-btn"
+          class="eff-tab-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all"
+          data-tab="benchmarks"
+        >
+          Format Benchmarking
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Controls: Presets, Rule Toggles & Clear -->
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Rule Checkboxes Dropdown / Trigger -->
+      <div class="relative">
+        <button
+          type="button"
+          id="eff-rules-dropdown-btn"
+          class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#ebebeb] bg-white px-3 text-xs font-medium text-[#4d4d4d] shadow-sm transition-colors hover:border-[#171717] hover:text-[#171717]"
+        >
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Optimization Rules</span>
+        </button>
+
+        <div
+          id="eff-rules-menu"
+          class="hidden absolute right-0 mt-2 w-64 origin-top-right rounded-xl border border-[#ebebeb] bg-white p-3 shadow-xl z-50 animate-slide-down space-y-2 text-xs"
+        >
+          <label class="flex items-center gap-2 text-[#171717] cursor-pointer">
+            <input
+              type="checkbox"
+              id="rule-trim-whitespace"
+              checked
+              class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+            />
+            <span>Trim Trailing Whitespace</span>
+          </label>
+          <label class="flex items-center gap-2 text-[#171717] cursor-pointer">
+            <input
+              type="checkbox"
+              id="rule-normalize-spaces"
+              checked
+              class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+            />
+            <span>Normalize Consecutive Spaces</span>
+          </label>
+          <label class="flex items-center gap-2 text-[#171717] cursor-pointer">
+            <input
+              type="checkbox"
+              id="rule-collapse-newlines"
+              checked
+              class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+            />
+            <span>Collapse 3+ Newlines</span>
+          </label>
+          <label class="flex items-center gap-2 text-[#171717] cursor-pointer">
+            <input
+              type="checkbox"
+              id="rule-smart-quotes"
+              checked
+              class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+            />
+            <span>Convert Smart Quotes</span>
+          </label>
+          <label class="flex items-center gap-2 text-[#171717] cursor-pointer">
+            <input
+              type="checkbox"
+              id="rule-redundant-punct"
+              class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+            />
+            <span>Remove Duplicate Punctuation</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Sample Prompts Dropdown -->
+      <div class="relative">
+        <button
+          type="button"
+          id="eff-sample-btn"
+          class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#ebebeb] bg-white px-3 text-xs font-medium text-[#4d4d4d] shadow-sm transition-colors hover:border-[#171717] hover:text-[#171717]"
+        >
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>Sample Prompts</span>
+        </button>
+
+        <div
+          id="eff-sample-menu"
+          class="hidden absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-[#ebebeb] bg-white p-1.5 shadow-xl z-50 animate-slide-down"
+        >
+          <button
+            type="button"
+            class="eff-sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
+            data-sample="verbose"
+          >
+            📄 Verbose System Prompt
+          </button>
+          <button
+            type="button"
+            class="eff-sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
+            data-sample="whitespace"
+          >
+            🔍 Whitespace & Smart Quotes
+          </button>
+          <button
+            type="button"
+            class="eff-sample-item w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-[#171717] hover:bg-[#f5f5f5] transition-colors"
+            data-sample="json"
+          >
+            ⚙️ Structured JSON Context
+          </button>
+        </div>
+      </div>
+
+      <!-- Clear Button -->
+      <button
+        type="button"
+        id="eff-clear-btn"
+        class="inline-flex h-8 items-center gap-1 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 text-xs font-medium text-[#4d4d4d] hover:bg-[#ebebeb] hover:text-[#171717] transition-all"
+        title="Clear prompt text"
+      >
+        <svg
+          class="h-3 w-3"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+          ></path>
+        </svg>
+        <span>Clear</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Input Prompt Textarea -->
+  <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-3">
+    <div class="flex items-center justify-between">
+      <label
+        for="eff-prompt-textarea"
+        class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]"
+      >
+        Enter or Paste Prompt Text
+      </label>
+      <span id="eff-input-counter" class="text-xs font-mono text-[#888888]"
+        >0 characters</span
+      >
+    </div>
+
+    <textarea
+      id="eff-prompt-textarea"
+      rows="5"
+      class="w-full rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 text-xs font-mono leading-relaxed text-[#171717] placeholder-[#888888] focus:border-[#171717] focus:bg-white focus:outline-none transition-colors"
+      placeholder="Type or paste your prompt text here to analyze token waste and optimize efficiency..."
+    ></textarea>
+  </div>
+
+  <!-- TAB 1: Visual Prompt Diff View -->
+  <div id="eff-tab-diff-content" class="w-full">
+    <PromptDiffViewer />
+  </div>
+
+  <!-- TAB 2: Data Format Benchmarking View -->
+  <div id="eff-tab-bench-content" class="hidden w-full space-y-4">
+    <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-[#171717]">
+            Data Format Token Benchmarking
+          </h3>
+          <p class="text-xs text-[#666666]">
+            Compare token consumption across structural formats (JSON, YAML, Markdown, XML) for equivalent data payloads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Format Benchmarks Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <!-- JSON Card -->
+        <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-[#171717]">JSON Format</span>
+            <span id="bench-token-json" class="rounded-full bg-white px-2.5 py-0.5 border border-[#ebebeb] font-mono text-xs font-semibold text-[#171717]">
+              0 Tokens
+            </span>
+          </div>
+          <pre id="bench-code-json" class="max-h-48 overflow-y-auto font-mono text-[11px] text-[#4d4d4d] bg-white p-2.5 rounded-lg border border-[#ebebeb] select-text">Loading JSON benchmark...</pre>
+        </div>
+
+        <!-- YAML Card -->
+        <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-emerald-700">YAML Format (Lean)</span>
+            <span id="bench-token-yaml" class="rounded-full bg-emerald-50 border border-emerald-500/30 font-mono text-xs font-bold text-emerald-700 px-2.5 py-0.5">
+              0 Tokens
+            </span>
+          </div>
+          <pre id="bench-code-yaml" class="max-h-48 overflow-y-auto font-mono text-[11px] text-[#4d4d4d] bg-white p-2.5 rounded-lg border border-[#ebebeb] select-text">Loading YAML benchmark...</pre>
+        </div>
+
+        <!-- Markdown Card -->
+        <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-blue-700">Markdown Format</span>
+            <span id="bench-token-markdown" class="rounded-full bg-blue-50 border border-blue-500/30 font-mono text-xs font-semibold text-blue-700 px-2.5 py-0.5">
+              0 Tokens
+            </span>
+          </div>
+          <pre id="bench-code-markdown" class="max-h-48 overflow-y-auto font-mono text-[11px] text-[#4d4d4d] bg-white p-2.5 rounded-lg border border-[#ebebeb] select-text">Loading Markdown benchmark...</pre>
+        </div>
+
+        <!-- XML Card -->
+        <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-amber-700">XML Format</span>
+            <span id="bench-token-xml" class="rounded-full bg-amber-50 border border-amber-500/30 font-mono text-xs font-semibold text-amber-700 px-2.5 py-0.5">
+              0 Tokens
+            </span>
+          </div>
+          <pre id="bench-code-xml" class="max-h-48 overflow-y-auto font-mono text-[11px] text-[#4d4d4d] bg-white p-2.5 rounded-lg border border-[#ebebeb] select-text">Loading XML benchmark...</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

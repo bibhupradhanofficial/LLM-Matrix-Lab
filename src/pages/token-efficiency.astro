@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import TokenEfficiencyWorkbench from "../components/TokenEfficiencyWorkbench.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Token Efficiency Assistant - TokenMatrix"
+  description="Analyze prompt text for token waste, inspect whitespace and unicode overhead, compare data format efficiency across JSON, YAML, Markdown, and XML, and view side-by-side visual diffs."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/" class="hover:text-[#171717] transition-colors">Home</a>
+          <span>/</span>
+          <span class="font-semibold text-[#171717]"
+            >Token Efficiency Assistant</span
+          >
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a
+            href="/text-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >Text Tokenizer →</a
+          >
+          <a
+            href="/image-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >Image Tokenizer →</a
+          >
+          <a
+            href="/audio-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >Audio Tokenizer →</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6"
+    >
+      <!-- Token Efficiency Assistant Workbench -->
+      <TokenEfficiencyWorkbench />
+    </main>
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../scripts/tokenefficiency.ts"></script>
+</Layout>

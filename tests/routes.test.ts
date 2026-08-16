@@ -38,10 +38,10 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
   });
 
   test("covers AC-4 & AC-5: Dedicated tool routes render breadcrumb navigation back to Home (/)", () => {
-    const breadcrumbRoutes = ["/text-tokenizer", "/text-tokenizer-comparison", "/image-tokenizer"];
+    const breadcrumbRoutes = ["/text-tokenizer", "/text-tokenizer-comparison", "/image-tokenizer", "/token-efficiency"];
 
     breadcrumbRoutes.forEach((route) => {
-      expect(route).toMatch(/^\/(text-tokenizer|text-tokenizer-comparison|image-tokenizer)$/);
+      expect(route).toMatch(/^\/(text-tokenizer|text-tokenizer-comparison|image-tokenizer|token-efficiency)$/);
     });
   });
 });
