@@ -24,15 +24,15 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
     ]);
   });
 
-  test("covers AC-3: About page exposes technical architecture and developer bio for Bibhu", () => {
+  test("covers AC-3: About page exposes technical architecture and developer bio for Bibhu Pradhan", () => {
     const developerBio = {
-      name: "Bibhu",
+      name: "Bibhu Pradhan",
       linkedin: "https://linkedin.com/in/bibhupradhanofficial",
       github: "https://github.com/bibhupradhanofficial",
       role: "Creator & Engineer",
     };
 
-    expect(developerBio.name).toBe("Bibhu");
+    expect(developerBio.name).toBe("Bibhu Pradhan");
     expect(developerBio.linkedin).toContain("linkedin.com/in/bibhupradhanofficial");
     expect(developerBio.github).toContain("github.com/bibhupradhanofficial");
   });
@@ -41,7 +41,7 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
     const breadcrumbRoutes = ["/text-tokenizer", "/text-tokenizer-comparison", "/image-tokenizer"];
 
     breadcrumbRoutes.forEach((route) => {
-      expect(route).toMatch(/^\/(text-tokenizer|text-tokenizer-comparing|image-tokenizer)$/);
+      expect(route).toMatch(/^\/(text-tokenizer|text-tokenizer-comparison|image-tokenizer)$/);
     });
   });
 });

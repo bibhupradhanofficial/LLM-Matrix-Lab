@@ -222,7 +222,7 @@
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <!-- LEFT PANEL: Editor Input -->
       <section
-        class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm transition-all"
+        class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm transition-all min-h-[500px]"
       >
         <!-- Section Header -->
         <div class="mb-3 flex items-center justify-between">
@@ -281,7 +281,7 @@
         <div id="raw-input-container" class="flex flex-1 flex-col">
           <textarea
             id="raw-text-input"
-            class="w-full flex-1 min-h-[360px] resize-y rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 font-mono text-sm leading-relaxed text-[#171717] placeholder-[#888888] transition-all focus:border-[#171717] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
+            class="w-full flex-1 min-h-[420px] resize-y rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 font-mono text-sm leading-relaxed text-[#171717] placeholder-[#888888] transition-all focus:border-[#171717] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
             placeholder="Type or paste text here to see real-time token breakdown, segments, and IDs…"
             spellcheck="false"></textarea>
         </div>
@@ -317,7 +317,7 @@
 
       <!-- RIGHT PANEL: Token Visualizer -->
       <section
-        class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm transition-all"
+        class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm transition-all min-h-[500px]"
       >
         <!-- Section Header with Whitespace toggle and Copy -->
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -372,7 +372,7 @@
           <!-- Colored Text Segments Display -->
           <div
             id="token-segments-display"
-            class="min-h-[190px] max-h-[300px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 font-mono text-sm leading-relaxed text-[#171717] shadow-inner select-text break-words"
+            class="min-h-[220px] max-h-[340px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 font-mono text-sm leading-relaxed text-[#171717] shadow-inner select-text break-words"
             tabindex="0"
             aria-label="Color-coded token segments"
           >
@@ -396,7 +396,7 @@
 
             <div
               id="token-ids-display"
-              class="min-h-[120px] max-h-[220px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs shadow-inner flex flex-wrap gap-1.5 items-start content-start"
+              class="min-h-[140px] max-h-[240px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs shadow-inner flex flex-wrap gap-1.5 items-start content-start"
               tabindex="0"
               aria-label="List of numeric token IDs"
             >
@@ -521,7 +521,7 @@
     </div>
     <!-- Shared Prompt Input Panel -->
     <section
-      class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm"
+      class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm min-h-[220px]"
     >
       <div class="mb-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -574,7 +574,7 @@
 
       <textarea
         id="compare-text-input"
-        class="w-full min-h-[120px] resize-y rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 font-mono text-sm leading-relaxed text-[#171717] placeholder-[#888888] transition-all focus:border-[#171717] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
+        class="w-full min-h-[150px] resize-y rounded-xl border border-[#ebebeb] bg-[#fafafa] p-4 font-mono text-sm leading-relaxed text-[#171717] placeholder-[#888888] transition-all focus:border-[#171717] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
         placeholder="Type or paste text here to compare tokenization across multiple AI models simultaneously…"
         spellcheck="false"></textarea>
     </section>

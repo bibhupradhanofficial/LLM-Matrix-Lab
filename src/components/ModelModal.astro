@@ -30,11 +30,30 @@ const oaiModelList = oaiModels.options.filter(m => !popularList.includes(m as an
         id="model-search-input"
         type="text"
         placeholder="Search model or tokenizer (e.g. gpt-4o, llama-3, cl100k)…"
-        class="w-full bg-transparent text-sm text-[#171717] placeholder-[#888888] focus:outline-none"
+        class="flex-1 mr-2 bg-transparent text-sm text-[#171717] placeholder-[#888888] focus:outline-none"
         autocomplete="off"
         spellcheck="false"
       />
-      <kbd class="hidden sm:inline-block rounded bg-[#ebebeb] px-2 py-0.5 font-mono text-[10px] text-[#666666]">ESC</kbd>
+      <button
+        id="close-model-modal-btn"
+        type="button"
+        class="rounded-lg p-1.5 text-[#888888] hover:bg-[#ebebeb] hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+        aria-label="Close modal"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
 
     <!-- Models List with Categories -->

@@ -309,6 +309,7 @@ class TokenMatrixApp {
     });
 
     this.modelModalBackdrop?.addEventListener("click", () => this.closeModelModal());
+    document.getElementById("close-model-modal-btn")?.addEventListener("click", () => this.closeModelModal());
 
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -475,7 +476,7 @@ class TokenMatrixApp {
       });
 
       cardsHtml += `
-        <div class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-4">
+        <div class="flex flex-col rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm space-y-4 min-h-[300px]">
           <div class="flex items-center justify-between">
             <button type="button" class="compare-card-model-btn font-mono text-xs font-bold text-[#171717] hover:underline" data-card-idx="${i}">
               ${model} ⚙️
@@ -498,7 +499,7 @@ class TokenMatrixApp {
               <div class="text-xs font-semibold text-emerald-600">~$${cost}</div>
             </div>
           </div>
-          <div class="min-h-[120px] max-h-[180px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs leading-relaxed text-[#171717] shadow-inner break-words">
+          <div class="min-h-[140px] max-h-[220px] overflow-y-auto rounded-xl border border-[#ebebeb] bg-[#fafafa] p-3 font-mono text-xs leading-relaxed text-[#171717] shadow-inner break-words">
             ${segVisuals || '<span class="text-[#888888] italic">No tokens</span>'}
           </div>
         </div>
