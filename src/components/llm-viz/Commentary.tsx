@@ -404,10 +404,10 @@ export function walkthroughToParagraphs(wt: IWalkthrough, nodes: INode[]) {
 
                 return <div key={i} className={s.commentaryBreak} data-nid={i} style={{ opacity, filter: `blur(${blur}px)` }}>
                     {showLine && <>
-                        <button className={clsx(s.jump, 'btn')} onClick={handleArrowTo}>
+                        <button className={clsx(s.jump, s.btn)} onClick={handleArrowTo} title="Jump to section">
                             <FontAwesomeIcon icon={faArrowDown} />
                         </button>
-                        <button className={clsx(s.playPause, 'btn')} onClick={handlePlayPause}>
+                        <button className={clsx(s.playPause, s.btn)} onClick={handlePlayPause} title={wt.running && inRange ? "Pause" : "Play step"}>
                             <FontAwesomeIcon icon={wt.running && inRange ? faPause : faPlay} />
                         </button>
                         <PhaseTimelineHoriz times={n.times!} />

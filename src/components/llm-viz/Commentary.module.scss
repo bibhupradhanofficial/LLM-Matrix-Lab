@@ -4,13 +4,15 @@
     margin: 8px 0;
     font-size: 1.2rem;
     text-align: center;
-    font-style: italic;
-    // font-family: 'Merriweather', serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
 }
 
 .tocBackground {
-    background-color: rgba(black, 0.03);
-    border-bottom: 1px solid #ccc;
+    background-color: var(--color-canvas-soft-2);
+    border-bottom: 1px solid var(--color-hairline);
     padding: 0 20px;
     margin-bottom: 10px;
 }
@@ -37,37 +39,36 @@
     right: 10px;
     content: ' ';
     pointer-events: none;
-    box-shadow: inset 0 0 5px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 5px 0 rgba(0, 0, 0, 0.05);
     z-index: 1;
 }
 
 .walkthroughText {
     flex: 1;
-    // padding: 0 40px 0 20px;
-    text-align: justify;
-    font-size: 1rem;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-family: var(--font-sans);
+    color: var(--color-body);
     display: flex;
     flex-direction: column;
     justify-content: stretch;
     overflow-y: auto;
     overflow-x: hidden;
     position: relative;
-    scrollbar-width: 10px;
-    scrollbar-color: rgb(133, 133, 133) #cfcfcf;
+    scrollbar-width: 6px;
+    scrollbar-color: var(--color-hairline-strong) transparent;
     outline: none;
-
 }
 
 .walkthroughText::-webkit-scrollbar {
-    width: 10px;
-    border-radius: 20px;;
-    background-color: #cfcfcf;
+    width: 6px;
+    background-color: transparent;
 }
 
 .walkthroughText::-webkit-scrollbar-thumb {
-    /* width: 10px; */
-    background-color: rgb(133, 133, 133);
-    border-radius: 20px;
+    background-color: var(--color-hairline-strong);
+    border-radius: var(--radius-full);
     cursor: pointer;
 }
 
@@ -78,6 +79,7 @@
 
     p {
         margin: 10px 0;
+        color: var(--color-body);
     }
 }
 
@@ -92,7 +94,10 @@
 
 .chapterTitle {
     flex: 1 0 auto;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
     text-align: center;
 }
 
@@ -102,19 +107,35 @@
     flex-direction: row;
     padding: 10px 0;
     justify-content: center;
+    gap: 8px;
 }
 
 .btn {
-    font-size: 1.0em;
-    border: 1px solid rgba(black, 0.3);
-    border-radius: 4px;
-    padding: 0 8px;
-    height: 30px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    padding: 0 14px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        border-color: var(--color-primary);
+    }
 }
 
 .prevNextBtn {
     flex: 0 1 auto;
-    width: 60px;
+    min-width: 64px;
 }
 
 .commentaryBreak {
@@ -123,42 +144,48 @@
     align-items: center;
     flex: 1;
     margin: 16px 0;
-
-    /* margin: 20px 20%; */
-    /* border-bottom: 1px solid #cfcfcf; */
 }
 
 
-.playPause {
-    color: #8d8d8d;
-    width: 20px;
-    margin-right: 15px;
-}
-
+.playPause,
 .jump {
-    color: #8d8d8d;
-    width: 20px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
     margin-right: 10px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-canvas);
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        border-color: var(--color-primary);
+    }
 }
 
 .dividerLine {
     position: absolute;
     left: 0;
     right: 0;
-    height: 2px;
-    background-color: rgba(189, 208, 245, 0.9);
+    height: 1px;
+    background-color: var(--color-hairline);
     margin: 5px 0;
-    box-shadow: 0 0 2px 0 rgba(189, 208, 245, 0.9);
-
 }
 
 .activeRange {
     position: absolute;
     left: -10px;
     right: -10px;
-    background-color: rgba(blue, 0.2);
-    border: 1px solid blue;
-    border-radius: 5px;
+    background-color: var(--color-link-bg-soft);
+    border: 1px solid var(--color-link);
+    border-radius: var(--radius-sm);
 }
 
 .beadOfLight {

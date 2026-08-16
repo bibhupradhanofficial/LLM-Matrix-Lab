@@ -2,11 +2,16 @@
 .modalWindow {
     width: 900px;
     overflow: hidden;
-    // animation: opacityFadeIn 2s;
+    background-color: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-hairline);
+    box-shadow: var(--shadow-level-5);
+    font-family: var(--font-sans);
 }
 
 .modalWindowBackdrop {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
     animation: opacityFadeIn 300ms;
 }
 
@@ -17,38 +22,46 @@
 
 .header {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    padding: 4px 10px;
-    border-bottom: 1px solid #ccc;
-    background-color: #3b435e;
-    color: white;
-    font-size: 24px;
-    height: 50px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--color-hairline);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    height: 52px;
 }
 
 .body {
-    padding: 4px 10px;
+    padding: 16px 20px;
     display: flex;
+    color: var(--color-body);
 }
 
 .image {
-    height: 400px;
+    height: 380px;
     flex: 0 0 auto;
     margin: 10px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
 
     img {
         width: 100%;
         height: 100%;
+        object-fit: contain;
     }
 }
 
 .text {
     align-self: center;
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-body);
 
     p {
-        margin: 6px 10px;
+        margin: 8px 10px;
     }
 }
 
@@ -56,9 +69,10 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding: 4px 10px;
-    border-top: 1px solid #ccc;
-    height: 50px;
+    padding: 0 20px;
+    border-top: 1px solid var(--color-hairline);
+    background-color: var(--color-canvas-soft);
+    height: 54px;
 }
 
 .infoBtn {

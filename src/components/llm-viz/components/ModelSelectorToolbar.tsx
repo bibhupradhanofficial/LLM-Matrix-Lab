@@ -26,7 +26,7 @@ export const ModelSelectorToolbar: React.FC<{
             progState.markDirty();
         }
 
-        return <div className={clsx('m-2 px-2 py-1 rounded shadow cursor-pointer hover:bg-blue-300', isActive ? 'bg-blue-200' : 'bg-white')} onClick={handleClick}>
+        return <div className={clsx('m-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-all duration-150 cursor-pointer shadow-xs select-none', isActive ? 'bg-[#171717] text-white border-[#171717]' : 'bg-white text-[#171717] border-[#ebebeb] hover:bg-[#fafafa] hover:border-[#a1a1a1]')} onClick={handleClick}>
             {example.name}
         </div>;
     }
@@ -58,19 +58,19 @@ export const ModelSelectorToolbar: React.FC<{
 
     }
 
-    return <div className='absolute top-0 left-0 flex flex-col'>
-        <div className='mt-2 ml-2 flex flex-row'>
+    return <div className='absolute top-2 left-2 flex flex-col z-20 font-sans'>
+        <div className='flex flex-row flex-wrap items-center'>
             {makeButton(0)}
             {makeButton(-1)}
             {makeButton(1)}
             {makeButton(2)}
         </div>
-        <div className='ml-2 flex flex-row'>
-            <div className={clsx('m-2 p-2 bg-white min-w-[2rem] flex justify-center rounded shadow cursor-pointer hover:bg-blue-300')} onClick={onExpandClick}>
-                <FontAwesomeIcon icon={faExpand} />
+        <div className='flex flex-row items-center mt-0.5'>
+            <div className={clsx('m-1.5 p-2 bg-white text-[#171717] border border-[#ebebeb] min-w-[2.25rem] h-[2.25rem] flex items-center justify-center rounded-full shadow-xs transition-all duration-150 cursor-pointer hover:bg-[#171717] hover:text-white hover:border-[#171717]')} onClick={onExpandClick} title="Fit View">
+                <FontAwesomeIcon icon={faExpand} className="w-3.5 h-3.5" />
             </div>
-            <div className={clsx('m-2 p-2 bg-white min-w-[2rem] flex justify-center rounded shadow cursor-pointer hover:bg-blue-300')} onClick={onMagnifyClick}>
-                <FontAwesomeIcon icon={faMagnifyingGlass} />
+            <div className={clsx('m-1.5 p-2 bg-white text-[#171717] border border-[#ebebeb] min-w-[2.25rem] h-[2.25rem] flex items-center justify-center rounded-full shadow-xs transition-all duration-150 cursor-pointer hover:bg-[#171717] hover:text-white hover:border-[#171717]')} onClick={onMagnifyClick} title="Zoom Focus">
+                <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5" />
             </div>
         </div>
     </div>;

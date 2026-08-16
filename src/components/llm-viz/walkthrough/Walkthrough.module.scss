@@ -4,45 +4,55 @@
     align-items: center;
     flex-direction: column;
     margin: 16px 0;
+    font-family: var(--font-sans);
 }
 
 
 .table {
     border-collapse: collapse;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
 }
 
 .table :global(th) {
     text-align: center;
-    padding: 4px 8px;
-    color: #777;
-    font-weight: normal;
-    font-style: italic;
-
+    padding: 6px 12px;
+    color: var(--color-mute);
+    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .table :global(thead) {
-    border-bottom: 1px solid #999;
+    border-bottom: 1px solid var(--color-hairline);
+    background-color: var(--color-canvas-soft-2);
 }
 
 .table :global(td) {
-    padding: 2px 8px;
+    padding: 6px 12px;
     text-align: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-ink);
 }
 
 .table tr th {
-    border-right: 1px solid #999;
+    border-right: 1px solid var(--color-hairline);
 }
 
 .table tr:first-child th, .table tr:first-child td {
-    border-bottom: 1px solid #999;
+    border-bottom: 1px solid var(--color-hairline);
 }
 
 .tokString td {
-    color: #3a3;
+    color: var(--color-link);
 }
 
 .tokIndex {
-    color: #333;
+    color: var(--color-body);
 }
 
 .cellInfoCols {
@@ -72,12 +82,15 @@
     justify-content: center;
     width: 30px;
     height: 30px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border-radius: var(--radius-xs);
 }
 
 .cellCircle {
     width: 20px;
     height: 20px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
 }
 
 .graph {
@@ -104,12 +117,15 @@
     position: absolute;
     left: 4px;
     right: 4px;
-    background-color: #f00;
+    background-color: var(--color-link);
+    border-radius: var(--radius-xs);
 }
 
 .graphBarLabel {
     position: absolute;
     font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--color-ink);
 }
 
 .graphBarHit {
@@ -131,14 +147,18 @@
     right: 0;
     margin: auto 0;
     height: 1px;
-    background-color: #999;
+    background-color: var(--color-hairline);
     z-index: -1;
 }
 
 .externalLink {
-    color: rgb(89, 89, 211);
+    color: var(--color-link);
     text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+
     &:hover {
         text-decoration: underline;
+        color: var(--color-link-deep);
     }
 }

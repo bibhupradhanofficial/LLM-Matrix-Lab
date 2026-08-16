@@ -1,15 +1,10 @@
 
 .tocDiagram {
     display: flex;
-
-    svg {
-        // flex: 1;
-        // background-color: rgba(red, 0.1);
-    }
+    font-family: var(--font-sans);
 }
 
 .toc {
-    // width: 180px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -17,36 +12,49 @@
 }
 
 .tocTitle {
-    font-size: 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.28px;
+    color: var(--color-ink);
     text-align: center;
     margin: 10px 0 4px;
 }
 
 .tocGroupTitle {
-    font-size: 0.8rem;
-    opacity: 0.8;
-    padding: 4px 0 0;
-    border-bottom: 1px solid #ccc;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-mute);
+    padding: 6px 0 2px;
+    border-bottom: 1px solid var(--color-hairline);
     margin-bottom: 4px;
 }
 
 .menuEntry {
     cursor: pointer;
-    padding: 4px 4px 4px 12px;
+    padding: 4px 8px 4px 12px;
+    font-size: 13px;
+    color: var(--color-body);
+    border-radius: var(--radius-xs);
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
-    &.active {
-        background-color: lightblue;
+    &:hover {
+        background-color: var(--color-canvas-soft-2);
+        color: var(--color-ink);
     }
 
-    &.hover {
-        background-color: #338;
-        color: white;
+    &.active {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        font-weight: 500;
     }
 }
 
 .dataPath {
     stroke-width: 1.5;
-    stroke: rgba(black, 0.8);
+    stroke: var(--color-ink);
     fill: none;
 }
 

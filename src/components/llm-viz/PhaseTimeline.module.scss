@@ -2,134 +2,164 @@
 .timelineBase {
     position: relative;
     flex: 1;
-    /* background-color: rgba(0, 255, 0, 0.1); */
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     pointer-events: none;
+    width: 100%;
+    overflow: visible;
 }
 
 .timelineLine {
-    width: 5px;
-    border-radius: 8px;
+    width: 6px;
+    border-radius: var(--radius-full);
     flex: 1;
-    background-color: rgb(204, 204, 223);
+    background-color: #d4d4d4;
+    border: 1px solid #a3a3a3;
 }
 
 .timelineCaret {
     position: absolute;
-    transform: translateY(-50%);
-    background-color: rgb(12, 111, 223);
-    width: 10px;
-    height: 10px;
-    border-radius: 40px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #0070f3;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    z-index: 20;
+    box-shadow: 0 0 0 2.5px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s ease;
 }
 
 .timelineCaretHit {
     position: absolute;
-    transform: translateY(-50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
     cursor: pointer;
     background-color: rgba(0,0,0,0);
-    width: 32px;
-    height: 32px;
-    border-radius: 40px;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
     pointer-events: auto;
+    z-index: 21;
 }
 
 .timelineEvt {
     position: absolute;
-    /* transform: translateY(-50%); */
-    background-color: #a1a1a1;
-    width: 1px;
-    border-radius: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #525252;
+    width: 3px;
+    border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     flex-direction: column;
+    z-index: 5;
 }
 
 .timelineEvtStart {
     position: absolute;
-    transform: translateY(-50%);
-    background-color: #a1a1a1;
-    width: 5px;
-    height: 5px;
-    border-radius: 40px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #171717;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
 }
 
 .timelineEvtEnd {
     position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     bottom: 0;
-    background-color: #a1a1a1;
-    width: 5px;
-    height: 1px;
+    background-color: #171717;
+    width: 8px;
+    height: 3px;
 }
 
 /* ---------   Everything repeated but *Horiz   --------- */
 .timelineBaseHoriz {
     position: relative;
     flex: 1;
-    // background-color: rgba(0, 255, 0, 0.1);
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: row;
     cursor: pointer;
-    height: 14px;
-    // pointer-events: none;
+    height: 24px;
+    min-width: 100px;
+    background-color: var(--color-canvas-soft-2);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    padding: 0 12px;
+    margin: 0 8px;
+    overflow: visible;
 }
 
 .timelineLineHoriz {
-    height: 5px;
-    border-radius: 8px;
-    flex: 1;
-    background-color: rgb(204, 204, 223);
+    height: 6px;
+    border-radius: var(--radius-full);
+    width: 100%;
+    background-color: #d4d4d4;
+    border: 1px solid #a3a3a3;
 }
 
 .timelineCaretHoriz {
     position: absolute;
-    transform: translateX(-50%);
-    background-color: rgb(12, 111, 223);
-    width: 10px;
-    height: 10px;
-    border-radius: 40px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #0070f3;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    z-index: 20;
+    box-shadow: 0 0 0 2.5px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s ease;
 }
 
 .timelineCaretHitHoriz {
     position: absolute;
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
     cursor: pointer;
     background-color: rgba(0,0,0,0);
-    width: 32px;
-    height: 32px;
-    border-radius: 40px;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
     pointer-events: auto;
+    z-index: 21;
 }
 
 .timelineEvtHoriz {
     position: absolute;
-    /* transform: translateY(-50%); */
-    background-color: #a1a1a1;
-    height: 1px;
-    border-radius: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #525252;
+    height: 3px;
+    border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     flex-direction: row;
+    z-index: 5;
 }
 
 .timelineEvtStartHoriz {
     position: absolute;
-    transform: translateX(-50%);
-    background-color: #a1a1a1;
-    width: 5px;
-    height: 5px;
-    border-radius: 40px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #171717;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
 }
 
 .timelineEvtEndHoriz {
     position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     right: 0;
-    background-color: #a1a1a1;
-    width: 1px;
-    height: 5px;
+    background-color: #171717;
+    width: 3px;
+    height: 8px;
 }
