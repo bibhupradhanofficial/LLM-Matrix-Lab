@@ -29,7 +29,6 @@ import Footer from "../components/Footer.astro";
               <a href="#storage-cookies" class="hover:text-[#171717] transition-colors">Local Storage & Cookies</a>
               <a href="#third-party" class="hover:text-[#171717] transition-colors">Third-Party APIs & Libraries</a>
               <a href="#user-rights" class="hover:text-[#171717] transition-colors">Your Rights & Control</a>
-              <a href="#contact" class="hover:text-[#171717] transition-colors">Contact Us</a>
             </nav>
           </div>
         </aside>
@@ -53,7 +52,7 @@ import Footer from "../components/Footer.astro";
           <section id="overview" class="space-y-3">
             <h2 class="text-lg font-semibold text-[#171717] tracking-tight">1. Overview & Commitment</h2>
             <p class="text-sm text-[#4d4d4d] leading-relaxed">
-              TokenMatrix is built with privacy as a core principle. All text encoding, token segmentation, byte representation calculations, and image patch grid analysis occur <strong>entirely within your web browser</strong> session. We do not transmit, log, or store your text prompts or uploaded images on remote servers.
+              TokenMatrix is built with privacy as a core principle. All text encoding, token segmentation, byte representation calculations, image patch grid analysis, audio spectrogram tokenization, 3D WebGL rendering, and neural network training occur <strong>entirely within your web browser</strong> session. We do not transmit, log, or store your text prompts, uploaded images, audio samples, or drawn canvas data on remote servers.
             </p>
           </section>
 
@@ -61,12 +60,15 @@ import Footer from "../components/Footer.astro";
           <section id="data-collection" class="space-y-3">
             <h2 class="text-lg font-semibold text-[#171717] tracking-tight">2. Data Collection & Processing</h2>
             <p class="text-sm text-[#4d4d4d] leading-relaxed">
-              We do not collect personal identifying information. Here is how your inputs are handled:
+              We do not collect personal identifying information. Here is how your inputs across our tools are handled:
             </p>
-            <ul class="list-disc pl-5 text-sm text-[#4d4d4d] space-y-1">
+            <ul class="list-disc pl-5 text-sm text-[#4d4d4d] space-y-1.5">
               <li><strong>Text Inputs:</strong> Processed in real-time via WebAssembly (Tiktoken WASM) or local JavaScript tokenizer algorithms.</li>
               <li><strong>Image Uploads:</strong> Processed strictly using client-side HTML5 Canvas API elements for spatial patch calculation.</li>
-              <li><strong>Chat Formats:</strong> Formatted locally without server submission.</li>
+              <li><strong>Audio Samples:</strong> Analyzed 100% in-browser using HTML5 Web Audio API for acoustic codebook and spectrogram breakdown.</li>
+              <li><strong>Neural Network & MNIST Drawing Canvas:</strong> Neural network weights, backpropagation steps, and user-drawn digits execute strictly within browser RAM memory without remote logging.</li>
+              <li><strong>Prompt Efficiency & Visual Diffs:</strong> Evaluated locally with zero external API calls.</li>
+              <li><strong>3D WebGL Transformer Engine:</strong> Rendered on your local device GPU via WebGL shaders.</li>
             </ul>
           </section>
 
@@ -79,7 +81,8 @@ import Footer from "../components/Footer.astro";
             <ul class="list-disc pl-5 text-sm text-[#4d4d4d] space-y-1">
               <li>Selected model choice (e.g., `gpt-4o`, `deepseek-ai/DeepSeek-R1`)</li>
               <li>Whitespace visibility preference toggle</li>
-              <li>Editor display preferences</li>
+              <li>Neural Network architecture configuration presets (learning rate, activation function, hidden layers)</li>
+              <li>Editor and 3D visualizer display preferences</li>
             </ul>
             <p class="text-sm text-[#4d4d4d] leading-relaxed">
               No tracking cookies or third-party analytics cookies are set by TokenMatrix.
@@ -99,14 +102,6 @@ import Footer from "../components/Footer.astro";
             <h2 class="text-lg font-semibold text-[#171717] tracking-tight">5. Your Rights & Control</h2>
             <p class="text-sm text-[#4d4d4d] leading-relaxed">
               Since all data remains on your local machine, you have complete control over your data. You can clear your browser storage or cache at any time to remove saved preferences.
-            </p>
-          </section>
-
-          <!-- Section 6: Contact -->
-          <section id="contact" class="space-y-3 border-t border-[#ebebeb] pt-6">
-            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">6. Contact & Open Source</h2>
-            <p class="text-sm text-[#4d4d4d] leading-relaxed">
-              If you have questions about this privacy policy or wish to review the open-source codebase, please visit our <a href="https://github.com/bibhupradhanofficial" target="_blank" rel="noopener noreferrer" class="font-medium text-[#171717] underline hover:text-black">GitHub repository</a>.
             </p>
           </section>
         </article>
