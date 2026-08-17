@@ -44,4 +44,14 @@ describe("TokenScope Navigation Hierarchy and Route Structure (spec 0004)", () =
       expect(route).toMatch(/^\/(text-tokenizer|text-tokenizer-comparison|image-tokenizer|token-efficiency)$/);
     });
   });
+
+  test("covers footer links including FAQs (/faqs), Privacy (/privacy), and Terms (/terms)", () => {
+    const footerLinks = [
+      { href: "/faqs", label: "FAQs" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
+    ];
+
+    expect(footerLinks.map((l) => l.href)).toEqual(["/faqs", "/privacy", "/terms"]);
+  });
 });

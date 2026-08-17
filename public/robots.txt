@@ -1,0 +1,9 @@
+# Robots.txt for LLM Matrix Lab (https://llmmatrixlab.com)
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /500
+Disallow: /_astro/
+
+# Sitemap Location
+Sitemap: https://llmmatrixlab.com/sitemap.xml

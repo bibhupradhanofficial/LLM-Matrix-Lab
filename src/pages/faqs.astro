@@ -1,0 +1,896 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import Footer from "../components/Footer.astro";
+
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is LLM Matrix Lab?",
+      text: "What capabilities and tools does LLM Matrix Lab provide for AI developers?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM Matrix Lab is an open-source visual workbench and developer console designed for multi-model AI tokenization (Text, Vision, Audio), interactive 3D WebGL LLM Transformer architecture visualization, and neural network learning sandboxes.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is an LLM (Large Language Model)?",
+      text: "What is a Large Language Model and how does it generate natural language?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A Large Language Model (LLM) is an artificial intelligence algorithm trained on vast text corpora using deep neural network Transformer architectures. LLMs model statistical language patterns to generate human-like text, write code, translate languages, and answer complex reasoning prompts.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are Neural Networks?",
+      text: "What are artificial neural networks and how do they process data?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Neural Networks are computational models inspired by biological human brains. They consist of interconnected layers of artificial nodes (neurons) that transform input data through weighted mathematical operations and non-linear activation functions to recognize patterns, extract features, and make predictions.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a Tokenizer?",
+      text: "What is an AI tokenizer and what role does it play in machine learning pipelines?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A Tokenizer is a pre-processing component that translates raw unstructured text into discrete numeric tokens (subwords, words, or characters) that a neural network can process. It maps input strings to vocabulary integer IDs using algorithms like Byte-Pair Encoding (BPE) or WordPiece.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a Token in LLMs and why does token counting matter?",
+      text: "What is an AI token and why are token counts critical for LLM prompt optimization and API costs?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Tokens are the basic atomic units of text processed by Large Language Models. A single token corresponds to roughly 4 characters or 0.75 words in English. Understanding token counts is critical because AI API providers charge per token and model context windows have hard token limits.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does client-side tokenization work in LLM Matrix Lab?",
+      text: "Does LLM Matrix Lab send my text prompts or uploaded media to external servers during tokenization?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "All text encoding, token segmentation, byte representation calculations, vision patch grid calculations, audio spectrogram tokenization, and 3D WebGL rendering run 100% locally within your web browser using WebAssembly (Tiktoken WASM) and HTML5 Canvas/Audio APIs. Zero prompt data leaves your device.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between BPE, WordPiece, and SentencePiece tokenizers?",
+      text: "How do subword tokenization algorithms differ across OpenAI, Google, and Meta models?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Byte-Pair Encoding (BPE), used by OpenAI GPT models, iteratively merges frequent byte pairs. WordPiece, used by BERT, selects merges maximizing language model likelihood. SentencePiece treats raw text as a byte stream without whitespace pre-tokenization, used widely in Llama and T5 models. LLM Matrix Lab visually highlights subword byte boundaries across these tokenization schemes.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which AI models and encodings are supported?",
+      text: "What model families can I analyze for token counts and cost comparison?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM Matrix Lab supports OpenAI encodings (o200k_base, cl100k_base, p50k_base, r50k_base, gpt2) across models like GPT-4o, GPT-4, and GPT-3.5-turbo, alongside open-source Hugging Face models including Llama 3, CodeLlama, Qwen 2.5, DeepSeek R1, Phi-2, Gemma, Falcon, Yi, and Whisper.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do system prompts, chat templates, and special tokens affect API cost?",
+      text: "Why do chat formats and special control tokens add hidden token overhead?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Chat APIs wrap conversations in structured ChatML templates with control tokens like <|im_start|>role and <|im_end|>. Every turn adds role markers, whitespace formatting, and system prompt tokens. LLM Matrix Lab's Chat Template Builder itemizes exact token consumption per role in real time.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does the 3D LLM Transformer Visualizer work?",
+      text: "How can users inspect Large Language Model internal layers in 3D?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Our 3D WebGL Transformer engine provides a step-by-step interactive walkthrough of internal LLM neural mechanics, illustrating embedding projections, multi-head self-attention matrices, feedforward activations, layer normalization, residual connections, and token generation logit probabilities.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does the Vision Tokenizer calculate image patch tiles?",
+      text: "How are image token counts and API pricing calculated for vision models?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The Vision Tokenizer calculates tile grids based on official provider scaling rules. OpenAI scales images into 512x512 pixel tiles plus 85 base tokens, while Vision Transformers (ViT) divide images into 16x16 spatial patches. The interactive canvas displays patch grid boundaries and cost estimates live.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the Neural Network Visualizer and how does training work?",
+      text: "How does the in-browser neural network sandbox compute forward passes and backpropagation?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The Neural Network Visualizer is an interactive educational sandbox where you can configure hidden layers, activation functions (ReLU, Sigmoid, Tanh), learning rates, and loss metrics. It visually animates forward propagation and gradient backpropagation in real time across synthetic datasets and user-drawn digits.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are Activation Functions (ReLU, GELU, Sigmoid, Tanh) and why is GELU used in Transformers?",
+      text: "Why do modern LLM Transformer architectures prefer GELU or SwiGLU over traditional ReLU or Sigmoid?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Activation functions introduce non-linearity into neural networks, enabling them to learn complex non-linear patterns. While traditional networks used Sigmoid or ReLU, modern Large Language Models (GPT-4, Llama) use GELU (Gaussian Error Linear Unit) or SwiGLU. GELU weights inputs by their probability under a Gaussian cumulative distribution, providing smooth gradient flow without dying neuron problems.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do Backpropagation and Gradient Descent update neural network weights?",
+      text: "How do neural networks learn from loss errors using the chain rule?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "During training, forward propagation computes output predictions and loss error. Backpropagation then applies the mathematical chain rule to calculate partial derivatives of loss with respect to every weight in the network. Gradient descent steps each weight in the direction of steepest loss reduction to minimize prediction error.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between Feedforward (MLP) layers and Self-Attention layers in LLMs?",
+      text: "How do attention layers and feedforward layers divide work in a Transformer?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In a Transformer block, Multi-Head Self-Attention layers operate across token sequence positions to mix spatial context and calculate inter-word relationships. Feedforward (MLP) layers operate independently on each individual token vector, expanding representations into higher dimensions to store factual knowledge and refine feature representations.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a Loss Function (MSE vs Cross-Entropy) and how does it measure error?",
+      text: "How do loss functions guide neural network training convergence?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A Loss Function measures how far a neural network's predictions deviate from ground-truth target labels. Mean Squared Error (MSE) computes average squared numeric differences for regression tasks. Cross-Entropy Loss measures distance between predicted probability distributions and true categorical labels, making it the standard loss metric for LLM next-token prediction.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do Learning Rates and Optimizers (Adam, AdamW, SGD) work?",
+      text: "Why are adaptive optimizers like AdamW essential for training neural networks?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The learning rate sets weight update step sizes. Adaptive optimizers like Adam and AdamW track running averages of first and second gradient moments per weight to automatically scale step sizes. AdamW adds decoupled weight decay regularization, preventing overfitting and exploding gradients during deep neural network training.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does Token Efficiency optimization reduce prompt waste?",
+      text: "How do formatting choices (JSON vs YAML vs Markdown) impact prompt token efficiency?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Token Efficiency analysis identifies redundant whitespace, non-ASCII character overhead, and structural syntax bloat. Switching data payloads from verbose JSON to YAML or compact Markdown often reduces prompt token counts by 15% to 30%, directly lowering API latency and costs.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do Audio Tokenizers convert speech into acoustic tokens?",
+      text: "How do neural audio codecs like Whisper and EnCodec process audio frames?",
+      answerCount: 1,
+      datePublished: "2026-08-17T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Audio tokenizers compute log-mel spectrograms from raw audio waveforms and quantization streams using Residual Vector Quantization (RVQ). Models like Whisper and EnCodec compress continuous audio into discrete acoustic token codebooks. LLM Matrix Lab visualizes mel filterbanks and audio frame rates live.",
+        datePublished: "2026-08-17T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  title="Frequently Asked Questions — LLM Matrix Lab"
+  description="Find answers to common questions about Large Language Models (LLMs), Neural Networks, Tokenizers, 3D WebGL Transformer visualizers, backpropagation, and prompt optimization."
+>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(faqStructuredData)}
+  />
+
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-10"
+    >
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Sticky Table of Contents Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div
+            class="sticky top-24 space-y-3 rounded-2xl border border-[#ebebeb] bg-white/80 p-5 backdrop-blur-md shadow-sm"
+          >
+            <h3
+              class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]"
+            >
+              Frequently Asked
+            </h3>
+            <nav
+              class="flex flex-col space-y-2 text-xs font-medium text-[#666666]"
+            >
+              <a
+                href="#what-is-llm-matrix-lab"
+                class="hover:text-[#171717] transition-colors"
+                >1. What is LLM Matrix Lab?</a
+              >
+              <a
+                href="#what-is-an-llm"
+                class="hover:text-[#171717] transition-colors"
+                >2. What is an LLM?</a
+              >
+              <a
+                href="#what-are-neural-networks"
+                class="hover:text-[#171717] transition-colors"
+                >3. What are Neural Networks?</a
+              >
+              <a
+                href="#what-is-a-tokenizer"
+                class="hover:text-[#171717] transition-colors"
+                >4. What is a Tokenizer?</a
+              >
+              <a
+                href="#what-is-a-token"
+                class="hover:text-[#171717] transition-colors"
+                >5. What is a Token?</a
+              >
+              <a
+                href="#client-side-privacy"
+                class="hover:text-[#171717] transition-colors"
+                >6. Client-Side Privacy</a
+              >
+              <a
+                href="#bpe-vs-wordpiece"
+                class="hover:text-[#171717] transition-colors"
+                >7. BPE vs WordPiece</a
+              >
+              <a
+                href="#supported-models"
+                class="hover:text-[#171717] transition-colors"
+                >8. Supported Models</a
+              >
+              <a
+                href="#chat-templates"
+                class="hover:text-[#171717] transition-colors"
+                >9. Chat Templates & Control Tokens</a
+              >
+              <a
+                href="#3d-transformer-visualizer"
+                class="hover:text-[#171717] transition-colors"
+                >10. 3D LLM Visualizer</a
+              >
+              <a
+                href="#vision-tokenizer"
+                class="hover:text-[#171717] transition-colors"
+                >11. Vision Patch Grids</a
+              >
+              <a
+                href="#neural-network-visualizer"
+                class="hover:text-[#171717] transition-colors"
+                >12. Neural Network Sandbox</a
+              >
+              <a
+                href="#activation-functions"
+                class="hover:text-[#171717] transition-colors"
+                >13. Activation Functions & GELU</a
+              >
+              <a
+                href="#backpropagation"
+                class="hover:text-[#171717] transition-colors"
+                >14. Backpropagation & Gradients</a
+              >
+              <a
+                href="#mlp-vs-attention"
+                class="hover:text-[#171717] transition-colors"
+                >15. MLP vs Attention Layers</a
+              >
+              <a
+                href="#loss-functions"
+                class="hover:text-[#171717] transition-colors"
+                >16. Loss Functions (MSE / Cross-Entropy)</a
+              >
+              <a
+                href="#learning-rates-adam"
+                class="hover:text-[#171717] transition-colors"
+                >17. Learning Rates & AdamW</a
+              >
+              <a
+                href="#token-efficiency"
+                class="hover:text-[#171717] transition-colors"
+                >18. Token Efficiency</a
+              >
+              <a
+                href="#audio-tokenizer"
+                class="hover:text-[#171717] transition-colors"
+                >19. Audio Codecs</a
+              >
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article
+          class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8"
+        >
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]"
+            >
+              <span>Knowledge Base</span>
+              <span>•</span>
+              <span>Technical Guide</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-[#171717]">
+              Frequently Asked Questions
+            </h1>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              Everything you need to know about LLM Matrix Lab: Large Language
+              Models, Neural Networks, Tokenizers, 3D WebGL Transformer
+              mechanics, backpropagation, and client-side privacy.
+            </p>
+          </div>
+
+          <!-- Section 1 -->
+          <section id="what-is-llm-matrix-lab" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              1. What is LLM Matrix Lab?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab is a high-performance visual workbench and
+              developer console designed to give AI engineers, prompt
+              architects, and researchers deep clarity into how modern AI
+              systems process inputs across modalities (Text, Vision, Audio) and
+              generate response tokens. It combines multi-model Byte-Pair
+              Encoding (BPE) segmentation with an interactive 3D WebGL
+              Transformer architecture visualizer and a neural network learning
+              sandbox.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="what-is-an-llm" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              2. What is an LLM (Large Language Model)?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              A Large Language Model (LLM) is an artificial intelligence
+              algorithm trained on vast text corpora using deep neural network
+              Transformer architectures. LLMs model statistical language
+              patterns to generate human-like text, write code, translate
+              languages, and answer complex reasoning prompts.
+            </p>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="what-are-neural-networks" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              3. What are Neural Networks?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Neural Networks are computational models inspired by biological
+              human brains. They consist of interconnected layers of artificial
+              nodes (neurons) that transform input data through weighted
+              mathematical operations and non-linear activation functions to
+              recognize patterns, extract features, and make predictions.
+            </p>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="what-is-a-tokenizer" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              4. What is a Tokenizer?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              A Tokenizer is a pre-processing component that translates raw
+              unstructured text into discrete numeric tokens (subwords, words,
+              or characters) that a neural network can process. It maps input
+              strings to vocabulary integer IDs using algorithms like Byte-Pair
+              Encoding (BPE) or WordPiece.
+            </p>
+          </section>
+
+          <!-- Section 5 -->
+          <section id="what-is-a-token" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              5. What is a Token in LLMs and why does token counting matter?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Tokens are the basic atomic units of text processed by Large
+              Language Models. A single token corresponds to roughly 4
+              characters or 0.75 words in English. Understanding token counts is
+              critical because AI API providers charge per token and model
+              context windows have hard token limits.
+            </p>
+          </section>
+
+          <!-- Section 6 -->
+          <section id="client-side-privacy" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              6. How does client-side tokenization work in LLM Matrix Lab?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab runs <strong>entirely within your browser</strong> session.
+              Text subword tokenization executes locally via WebAssembly (Tiktoken
+              WASM) or native client-side algorithms. Image patch tile calculations
+              and audio spectrogram codebook breakdowns use HTML5 Canvas and Web Audio
+              APIs locally. Zero prompt text, image uploads, or audio samples are
+              ever sent to remote servers.
+            </p>
+          </section>
+
+          <!-- Section 7 -->
+          <section id="bpe-vs-wordpiece" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              7. What is the difference between BPE, WordPiece, and
+              SentencePiece tokenizers?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Byte-Pair Encoding (BPE), used by OpenAI GPT models, iteratively
+              merges frequent byte pairs. WordPiece, used by BERT, selects
+              merges maximizing language model likelihood. SentencePiece treats
+              raw text as a byte stream without whitespace pre-tokenization,
+              used widely in Llama and T5 models. LLM Matrix Lab visually
+              highlights subword byte boundaries across these tokenization
+              schemes.
+            </p>
+          </section>
+
+          <!-- Section 8 -->
+          <section id="supported-models" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              8. Which AI models and encodings are supported?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              We support a comprehensive list of proprietary and open-source
+              models:
+            </p>
+            <ul class="list-disc pl-5 text-sm text-[#4d4d4d] space-y-1.5">
+              <li>
+                <strong>OpenAI Encodings:</strong>
+                <code>o200k_base</code> (GPT-4o), <code>cl100k_base</code> (GPT-4
+                / GPT-3.5-Turbo), <code>p50k_base</code>, <code>r50k_base</code
+                >, and <code>gpt2</code>.
+              </li>
+              <li>
+                <strong>Open-Source Hugging Face Models:</strong> Meta Llama 3, CodeLlama,
+                Qwen 2.5, DeepSeek R1, Phi-2, Google Gemma, Falcon, Yi, and OpenAI
+                Whisper.
+              </li>
+            </ul>
+          </section>
+
+          <!-- Section 9 -->
+          <section id="chat-templates" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              9. How do system prompts, chat templates, and special tokens
+              affect API cost?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Chat APIs wrap conversations in structured ChatML templates with
+              control tokens like <code>&lt;|im_start|&gt;role</code> and <code
+                >&lt;|im_end|&gt;</code
+              >. Every turn adds role markers, whitespace formatting, and system
+              prompt tokens. LLM Matrix Lab's Chat Template Builder itemizes
+              exact token consumption per role in real time.
+            </p>
+          </section>
+
+          <!-- Section 10 -->
+          <section id="3d-transformer-visualizer" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              10. How does the 3D LLM Transformer Visualizer work?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Our 3D WebGL Transformer engine provides a step-by-step
+              mathematical and visual walkthrough of Large Language Model
+              internals. Step inside the model to inspect embedding projections,
+              multi-head self-attention weight matrices, feedforward network
+              (FFN/MLP) activations, layer normalization, residual connections,
+              and token generation probability distributions.
+            </p>
+          </section>
+
+          <!-- Section 11 -->
+          <section id="vision-tokenizer" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              11. How does the Vision Tokenizer calculate image patch tiles?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Vision models slice images into spatial patches. OpenAI Vision
+              scales images into 512x512 pixel tiles plus 85 base tokens, while
+              Vision Transformers (ViT) slice images into 16x16 spatial patches.
+              The Vision Tokenizer renders patch grid boundaries live on an
+              interactive canvas overlay alongside cost estimates for GPT-4o,
+              Claude 3.5 Sonnet, and Gemini 1.5 Pro.
+            </p>
+          </section>
+
+          <!-- Section 12 -->
+          <section id="neural-network-visualizer" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              12. What is the Neural Network Visualizer and how does training
+              work?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              The Neural Network Visualizer is an interactive educational
+              sandbox where you can configure hidden layers, activation
+              functions (ReLU, Sigmoid, Tanh), learning rates, and loss metrics.
+              It visually animates forward propagation and gradient
+              backpropagation in real time across synthetic datasets and
+              user-drawn digits.
+            </p>
+          </section>
+
+          <!-- Section 13 -->
+          <section id="activation-functions" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              13. What are Activation Functions (ReLU, GELU, Sigmoid, Tanh) and
+              why is GELU used in Transformers?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Activation functions introduce non-linearity into neural networks,
+              enabling them to learn complex non-linear patterns. While
+              traditional networks used Sigmoid or ReLU, modern Large Language
+              Models (GPT-4, Llama) use <strong
+                >GELU (Gaussian Error Linear Unit)</strong
+              > or SwiGLU. GELU weights inputs by their probability under a Gaussian
+              cumulative distribution, providing smooth gradient flow without dying
+              neuron problems.
+            </p>
+          </section>
+
+          <!-- Section 14 -->
+          <section id="backpropagation" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              14. How do Backpropagation and Gradient Descent update neural
+              network weights?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              During training, forward propagation computes output predictions
+              and loss error. Backpropagation then applies the mathematical <em
+                >chain rule</em
+              > to calculate partial derivatives of loss with respect to every weight
+              in the network. Gradient descent steps each weight in the direction
+              of steepest loss reduction to minimize prediction error.
+            </p>
+          </section>
+
+          <!-- Section 15 -->
+          <section id="mlp-vs-attention" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              15. What is the difference between Feedforward (MLP) layers and
+              Self-Attention layers in LLMs?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              In a Transformer block, Multi-Head Self-Attention layers operate
+              across token sequence positions to mix spatial context and
+              calculate inter-word relationships. Feedforward (MLP) layers
+              operate independently on each individual token vector, expanding
+              representations into higher dimensions to store factual knowledge
+              and refine feature representations.
+            </p>
+          </section>
+
+          <!-- Section 16 -->
+          <section id="loss-functions" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              16. What is a Loss Function (MSE vs Cross-Entropy) and how does it
+              measure error?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              A Loss Function measures how far a neural network's predictions
+              deviate from ground-truth target labels. Mean Squared Error (MSE)
+              computes average squared numeric differences for regression tasks.
+              Cross-Entropy Loss measures distance between predicted probability
+              distributions and true categorical labels, making it the standard
+              loss metric for LLM next-token prediction.
+            </p>
+          </section>
+
+          <!-- Section 17 -->
+          <section id="learning-rates-adam" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              17. How do Learning Rates and Optimizers (Adam, AdamW, SGD) work?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              The learning rate sets weight update step sizes. Adaptive
+              optimizers like Adam and AdamW track running averages of first and
+              second gradient moments per weight to automatically scale step
+              sizes. AdamW adds decoupled weight decay regularization,
+              preventing overfitting and exploding gradients during deep neural
+              network training.
+            </p>
+          </section>
+
+          <!-- Section 18 -->
+          <section id="token-efficiency" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              18. How does Token Efficiency optimization reduce prompt waste?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Token Efficiency analysis identifies redundant whitespace,
+              non-ASCII character overhead, and structural syntax bloat.
+              Switching data payloads from verbose JSON to YAML or compact
+              Markdown often reduces prompt token counts by 15% to 30%, directly
+              lowering API latency and costs.
+            </p>
+          </section>
+
+          <!-- Section 19 -->
+          <section id="audio-tokenizer" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              19. How do Audio Tokenizers convert speech into acoustic tokens?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Audio tokenizers compute log-mel spectrograms from raw audio
+              waveforms and quantization streams using Residual Vector
+              Quantization (RVQ). Models like Whisper and EnCodec compress
+              continuous audio into discrete acoustic token codebooks. LLM
+              Matrix Lab visualizes mel filterbanks and audio frame rates live.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>
