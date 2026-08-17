@@ -283,7 +283,7 @@ class ImageTokenMatrixApp {
       ctx.font = `bold ${Math.floor(w * 0.032)}px Geist, sans-serif`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText('TokenMatrix Vision Sample: ' + preset.toUpperCase(), 80, 80);
+      ctx.fillText('LLM Matrix Lab Vision Sample: ' + preset.toUpperCase(), 80, 80);
 
       ctx.fillStyle = preset === 'photo' ? 'rgba(255, 255, 255, 0.8)' : '#666666';
       ctx.font = `${Math.floor(w * 0.02)}px Geist Mono, monospace`;

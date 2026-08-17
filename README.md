@@ -1,6 +1,6 @@
-# TokenMatrix — Multi-Model Tokenizer Playground
+# LLM Matrix Lab — Multi-Model AI Tokenizer & 3D LLM Playground
 
-> A high-performance, interactive multi-model tokenizer playground and prompt visualizer built with **Astro 5**, **Tailwind CSS v4**, and **Pure TypeScript**.
+> A high-performance, interactive multi-model AI tokenizer playground, prompt analyzer, and 3D LLM Transformer visualizer built with **Astro 5**, **Tailwind CSS v4**, and **Pure TypeScript**.
 
 ---
 
@@ -41,8 +41,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/tokenmatrix.git
-cd tokenmatrix
+git clone https://github.com/your-username/llm-matrix-lab.git
+cd llm-matrix-lab
 
 # Install dependencies
 npm install
@@ -51,7 +51,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321) in your browser to launch TokenMatrix.
+Open [http://localhost:4321](http://localhost:4321) in your browser to launch LLM Matrix Lab.
 
 ---
 

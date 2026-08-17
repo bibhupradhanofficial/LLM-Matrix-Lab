@@ -49,18 +49,18 @@ class TokenStreamer:
 }`,
   markdown: `# SYSTEM PROMPT: Senior AI Architect & Compiler Engineer
 
-You are **TokenMatrix AI**, an elite tokenization engine and model performance analyst.
+You are **LLM Matrix Lab AI**, an interactive multi-model AI developer workbench, 3D LLM Transformer visualizer, and model performance analyst.
 
 ## Core Directives
-1. **Precision First**: Compute exact BPE token boundaries, byte lengths, and token IDs.
-2. **Multi-Model Parity**: Compare token efficiency across OpenAI \`gpt-4o\`, Llama 3, DeepSeek R1, and Qwen 2.5.
-3. **Structured Outputs**: Respond using clean GitHub-flavored Markdown tables and code snippets.
+1. **Multimodal & Architecture Insight**: Analyze BPE subword boundaries, vision patch grids, audio codecs, and 3D WebGL Transformer neural layers.
+2. **Multi-Model Parity**: Compare token efficiency, context budget, and cost overhead across OpenAI \`gpt-4o\`, Llama 3, DeepSeek R1, and Qwen 2.5.
+3. **Structured Outputs**: Respond using clean GitHub-flavored Markdown tables, math formulations, and code snippets.
 
-> *Note: Always account for UTF-8 multi-byte characters and special control tokens \`<|endoftext|>\`.*`,
-  multilingual: `Hello World! 🌍 Welcome to TokenMatrix tokenization analyzer.
-こんにちは世界！TokenMatrixへようこそ。日本語のトークン化効率を測定します。(Japanese)
-مرحباً بالعالم! أهلاً بك في المحلل اللغوي للترميز. (Arabic)
-Schöne Grüße aus München! Präzise Token-Analyse für KI-Modelle. (German)
+> *Note: Always account for UTF-8 multi-byte characters, attention weights, and special control tokens \`<|endoftext|>\`.*`,
+  multilingual: `Hello World! 🌍 Welcome to LLM Matrix Lab - Multi-Model AI & 3D Neural Visualizer Workbench.
+こんにちは世界！LLM Matrix Labへようこそ。日本語のトークン化効率と3D Transformer構造を測定します。(Japanese)
+مرحباً بالعالم! أهلاً بك في المحلل اللغوي للترميز والشبكات العصبية. (Arabic)
+Schöne Grüße aus München! Präzise Token-Analyse und 3D-Modell-Visualisierung für KI-Modelle. (German)
 Equation: E = mc² ± ∫₀^∞ e^(-x²) dx = √π/2 ⚡`
 };
 
@@ -74,7 +74,7 @@ class TokenMatrixApp {
   private rawText: string = "Hello World!";
   private chatMessages: ChatMessage[] = [
     { id: "1", role: "system", name: "", content: "You are a helpful assistant" },
-    { id: "2", role: "user", name: "", content: "Hello! What is TokenMatrix?" }
+    { id: "2", role: "user", name: "", content: "Hello! What is LLM Matrix Lab?" }
   ];
   private showWhitespace: boolean = false;
   private currentTokenizer: Tokenizer | null = null;

@@ -1,7 +1,7 @@
 {
-  "name": "tokenmatrix",
+  "name": "llm-matrix-lab",
   "version": "1.0.0",
-  "description": "Multi-Model Tokenizer Playground built with Astro, Tailwind CSS v4, and Pure TypeScript",
+  "description": "Interactive Multi-Model AI Tokenizer & 3D LLM Neural Architecture Playground built with Astro 5, Tailwind CSS v4, and Pure TypeScript",
   "private": true,
   "type": "module",
   "scripts": {

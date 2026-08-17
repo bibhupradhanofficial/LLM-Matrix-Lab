@@ -4,13 +4,13 @@ import { createTokenizer } from "../src/models/tokenizer";
 describe("Tokenizer Model Factory & Segments", () => {
   test("tokenizes text with gpt-4o model using o200k_base encoding", async () => {
     const tokenizer = await createTokenizer("gpt-4o");
-    const result = tokenizer.tokenize("Hello, TokenMatrix!");
+    const result = tokenizer.tokenize("Hello, LLM Matrix Lab!");
 
     expect(result.name).toBe("gpt-4o");
     expect(result.count).toBeGreaterThan(0);
     expect(result.tokens).toBeInstanceOf(Array);
     expect(result.segments?.length).toBeGreaterThan(0);
-    expect(result.segments?.map(s => s.text).join("")).toBe("Hello, TokenMatrix!");
+    expect(result.segments?.map(s => s.text).join("")).toBe("Hello, LLM Matrix Lab!");
   });
 
   test("tokenizes text with cl100k_base encoding", async () => {
