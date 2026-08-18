@@ -4,11 +4,31 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { NeuralNetworkVisualizer } from "../components/neural-network/NeuralNetworkVisualizer";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Interactive Neural Network Training & Backpropagation Sandbox",
+  description: "In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.",
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+  proficiencyLevel: "Beginner-To-Advanced",
+  articleBody: "Configure hidden layers, activation functions (ReLU, GELU, Sigmoid, Tanh), learning rates, loss functions (MSE, Cross-Entropy), and observe gradient updates live.",
+};
 ---
 
 <Layout
-  title="Neural Network - LLM Matrix Lab"
+  title="Neural Network Visualizer & Training Sandbox - LLM Matrix Lab"
   description="Interactive tool for understanding how neural networks learn. Configure hidden layers, train on datasets, and watch forward pass and backpropagation in real time."
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -42,6 +62,14 @@ import { NeuralNetworkVisualizer } from "../components/neural-network/NeuralNetw
           Configure hidden layers, train on real datasets, and observe forward
           propagation and backpropagation step by step in real time.
         </p>
+
+        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
+        <div class="sr-only">
+          <h2>Direct Answer: What is the Neural Network Visualizer?</h2>
+          <p>
+            The <strong>Neural Network Visualizer</strong> is an interactive educational sandbox where you can build multi-layer perceptron (MLP) architectures, adjust hidden neurons, select activation functions (ReLU, GELU, Sigmoid, Tanh), and step through gradient backpropagation (gradient updates dL/dW) live on synthetic classification data or user-drawn MNIST digits.
+          </p>
+        </div>
       </section>
 
       <!-- Main Visualizer Component -->

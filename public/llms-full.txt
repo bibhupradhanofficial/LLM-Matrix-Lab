@@ -1,0 +1,176 @@
+# LLM Matrix Lab - Full Technical Specification & Machine-Readable Knowledge Base
+
+Website: https://llmmatrixlab.com
+Author: Bibhu Pradhan (https://github.com/bibhupradhanofficial)
+Repository: https://github.com/bibhupradhanofficial/token-matrix
+License: MIT License
+Privacy: 100% In-Browser Execution (WebAssembly Tiktoken WASM + WebGL + Canvas API)
+
+---
+
+# SECTION 1: ARCHITECTURE OVERVIEW & PLATFORM CAPABILITIES
+
+LLM Matrix Lab is a visual developer console and learning sandbox for Large Language Model (LLM) subword tokenization, multimodal codecs (Vision & Audio), 3D Transformer neural architecture visualization, and deep learning training dynamics.
+
+All computation runs locally in the user's web browser using client-side WebAssembly, HTML5 Canvas, and WebGL. Zero prompt text, image files, or audio recordings are uploaded to remote servers, providing total enterprise privacy and zero-latency performance.
+
+---
+
+# SECTION 2: SUBWORD TOKENIZATION ALGORITHMS (BPE, WORDPIECE, SENTENCEPIECE)
+
+## 2.1 What is a Tokenizer?
+A tokenizer translates raw, unstructured text strings into discrete numerical integer sequences (vocabulary token IDs) that artificial neural networks can process.
+
+## 2.2 Byte-Pair Encoding (BPE)
+- **Used By**: OpenAI (GPT-4o, GPT-4, GPT-3.5-Turbo), Meta (Llama 2, Llama 3).
+- **Algorithm**:
+  1. Starts with a base vocabulary of individual bytes (256 values) or characters.
+  2. Iteratively counts adjacent token pairs in a training corpus.
+  3. Replaces the most frequent adjacent pair with a new merged token.
+  4. Repeats until reaching target vocabulary size (e.g. 100,000 or 200,000 tokens).
+
+## 2.3 OpenAI Encoding Vocabularies
+- `o200k_base` (GPT-4o, GPT-4o-mini): 200,000 token vocabulary. Optimized for non-English languages, reducing multilingual token counts by 15–30%.
+- `cl100k_base` (GPT-4, GPT-3.5-Turbo): 100,000 token vocabulary.
+- `p50k_base` / `r50k_base`: 50,000 token vocabularies used by legacy GPT-3 and Codex models.
+
+## 2.4 Open-Source Model Encodings
+- **Meta Llama 3**: 128,000 token BPE vocabulary built on BPE with native UTF-8 byte fallbacks.
+- **Qwen 2.5**: 151,643 token BPE vocabulary optimized for code and multilingual text.
+- **DeepSeek R1 / DeepSeek V3**: 128,000 token BPE vocabulary with specialized reasoning control tokens (`<thought>`, `</thought>`).
+
+## 2.5 ChatML Templates & Special Tokens
+Chat APIs structure conversations into ChatML templates:
+`<|im_start|>system\nYou are a helpful AI.<|im_end|>\n<|im_start|>user\nHello!<|im_end|>\n<|im_start|>assistant\n`
+Every conversation turn adds role markers, structural formatting tokens, and special control tokens (`<|endoftext|>`, `<|im_start|>`, `<|im_end|>`).
+
+---
+
+# SECTION 3: MULTIMODAL TOKENIZATION (VISION & AUDIO)
+
+## 3.1 Vision Tile & Patch Grids
+Vision Language Models (VLMs) process image inputs by converting pixel arrays into token embeddings.
+
+### OpenAI Vision Scaling Rules (GPT-4o / GPT-4 Vision):
+1. **High-Resolution Mode**:
+   - Rescale image to fit within a 2048x2048 square.
+   - Scale shortest side to 768px.
+   - Count number of 512x512 pixel tiles required to cover the image.
+   - Each 512x512 tile costs 170 tokens.
+   - Add 85 base tokens for the overview image.
+   - Total Cost Formula: `Total Tokens = (Number of 512x512 Tiles * 170) + 85`.
+
+2. **Low-Resolution Mode**:
+   - Fixed cost of 85 tokens regardless of image dimensions.
+
+### Vision Transformers (ViT / CLIP):
+- Image size `H x W` is divided into non-overlapping spatial patches of size `P x P` (typically `16x16` or `14x14`).
+- Number of Patches = `(H / P) * (W / P)`.
+- Each patch is flattened into a vector of length `P * P * C` (where C is channels) and linearly projected into the model embedding space.
+
+## 3.2 Audio Speech Codecs
+Speech models process continuous audio waveforms by slicing them into discrete acoustic frames.
+
+1. **OpenAI Whisper**:
+   - Computes 80-channel log-mel spectrograms from 16kHz audio.
+   - Uses a 25ms window with 10ms frame shift, producing 100 spectrogram frames per second.
+   - Convolutions reduce frame rate to 50Hz (50 audio tokens per second of speech).
+
+2. **Residual Vector Quantization (RVQ) Codecs (EnCodec & Descript DAC)**:
+   - Uses an encoder neural network to compress raw audio into low-rate continuous embeddings.
+   - Applies multi-stage Residual Vector Quantization (RVQ) across N codebooks (e.g. 8 to 9 codebook layers).
+   - Generates discrete acoustic tokens at 75–86Hz for high-fidelity speech synthesis and audio language modeling.
+
+---
+
+# SECTION 4: 3D TRANSFORMER NEURAL ARCHITECTURE
+
+The 3D LLM Visualizer in LLM Matrix Lab animates the exact layer-by-layer forward pass of a GPT-style autoregressive Transformer:
+
+1. **Input Tokenization & Embedding Lookup**:
+   - Discrete token integer IDs are mapped to dense embedding vectors of dimension `d_model` (e.g., 768, 4096).
+
+2. **Positional Encoding / RoPE (Rotary Position Embedding)**:
+   - Adds spatial/sequential order awareness to token vectors using sinusoidal functions or complex rotation matrices.
+
+3. **Multi-Head Self-Attention (MHSA)**:
+   - Computes Query ($Q$), Key ($K$), and Value ($V$) projections:
+     $$Q = X W_Q, \quad K = X W_K, \quad V = X W_V$$
+   - Attention Weights:
+     $$\text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V$$
+   - Multi-head projections allow the model to simultaneously attend to information from different representation subspaces at different sequence positions.
+
+4. **Layer Normalization & Residual Connections**:
+   - Pre-LN or Post-LN stabilizes gradient flow:
+     $$X_{\text{out}} = \text{LayerNorm}(X + \text{SubLayer}(X))$$
+
+5. **Feed-Forward Network (FFN / MLP)**:
+   - Expands embedding dimension (typically $4 \times d_{\text{model}}$) using non-linear activation functions:
+     $$\text{FFN}(X) = \text{GELU}(X W_1 + b_1) W_2 + b_2$$
+   - GELU (Gaussian Error Linear Unit) smooths activations compared to ReLU, preventing dead neurons.
+
+6. **Logits & Softmax Token Sampling**:
+   - Final hidden layer state is projected onto the vocabulary dimension ($V$).
+   - Softmax computes probability distribution $P(w_i | w_{<i})$:
+     $$P(w_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
+   - Temperature ($T$), Top-K, and Top-P (Nucleus) sampling select the output token.
+
+---
+
+# SECTION 5: NEURAL NETWORK TRAINING & BACKPROPAGATION
+
+The Neural Network Visualizer provides an in-browser sandbox for multi-layer perceptrons (MLP):
+
+1. **Forward Pass**:
+   - $z^{[l]} = W^{[l]} a^{[l-1]} + b^{[l]}$
+   - $a^{[l]} = g(z^{[l]})$ where $g(\cdot)$ is ReLU, GELU, Sigmoid, or Tanh.
+
+2. **Loss Functions**:
+   - Mean Squared Error (MSE): $L = \frac{1}{2} \sum (y - \hat{y})^2$
+   - Binary / Categorical Cross-Entropy: $L = -\sum y \log(\hat{y})$
+
+3. **Backpropagation via Calculus Chain Rule**:
+   - Output Layer Error: $\delta^{[L]} = \nabla_a L \odot g'(z^{[L]})$
+   - Hidden Layer Error: $\delta^{[l]} = (W^{[l+1]})^T \delta^{[l+1]} \odot g'(z^{[l]})$
+   - Weight Gradient: $\frac{\partial L}{\partial W^{[l]}} = \delta^{[l]} (a^{[l-1]})^T$
+   - Bias Gradient: $\frac{\partial L}{\partial b^{[l]}} = \delta^{[l]}$
+
+4. **Optimizers**:
+   - SGD: $W \leftarrow W - \eta \frac{\partial L}{\partial W}$
+   - AdamW: Adaptive moment estimation with decoupled weight decay regularization.
+
+---
+
+# SECTION 6: PROMPT TOKEN EFFICIENCY GUIDELINES
+
+1. **Whitespace & Formatting**:
+   - Extra spaces, repeated newlines, and trailing tabs add unnecessary tokens.
+   - Non-ASCII punctuation (smart quotes `“ ”`, em-dashes `—`) can split single tokens into multiple byte tokens in older encodings.
+
+2. **Data Payload Structures**:
+   - **JSON**: Verbose syntax (`"key": "value"`, brackets, quotes). High token overhead.
+   - **YAML**: Clean key-value pairs without quotes or brackets. Typically 15–25% fewer tokens than JSON.
+   - **Markdown / CSV**: Compact tabular formatting for list items and tabular data. Highest token density.
+
+3. **System Prompt Optimization**:
+   - Reusable instructions should be placed in system messages to leverage prompt caching in modern API providers (Anthropic, OpenAI, DeepSeek).
+
+---
+
+# SECTION 7: CANONICAL ROUTES & NAVIGATION
+
+- `/` - Home Overview & Primary Showcase Launchers
+- `/ai-tokenizer` - AI Tokenizer Suite Console
+- `/text-tokenizer` - Single-Model BPE Text Tokenizer & ChatML Builder
+- `/text-tokenizer-comparison` - Multi-Model Efficiency & Cost Comparison Console
+- `/image-tokenizer` - Vision Patch Grid Canvas Visualizer
+- `/audio-tokenizer` - Acoustic Audio & RVQ Tokenizer Visualizer
+- `/token-efficiency` - Prompt Optimization & Format Token Cleaner
+- `/llm-visualization` - Interactive 3D WebGL LLM Transformer Engine
+- `/neural-network` - In-Browser Neural Network Training & Backprop Sandbox
+- `/faqs` - Technical Knowledge Base & Answer Engine Reference
+- `/about` - Platform Architecture & Developer Credits
+- `/privacy` - 100% Client-Side Privacy Policy
+- `/terms` - Terms of Service
+
+Copyright (c) 2026 Bibhu Pradhan. All rights reserved.

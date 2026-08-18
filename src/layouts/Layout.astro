@@ -6,13 +6,127 @@ interface Props {
   title?: string;
   description?: string;
   canonicalUrl?: string;
+  image?: string;
+  type?: string;
+  schemaJson?: Record<string, any> | Record<string, any>[];
 }
 
 const {
-  title = "LLM Matrix Lab: Multi-Model Tokenizer Playground",
-  description = "A fast, beautiful, and interactive tokenizer playground for OpenAI, Meta Llama, Qwen, DeepSeek, and open-source models with live token segmentation and Vercel-inspired aesthetics.",
+  title = "LLM Matrix Lab: Multi-Model AI Tokenizer & 3D LLM Visualizer",
+  description = "An interactive developer console featuring multi-model AI tokenizers (Text, Vision, Audio, Prompt Efficiency) and a 3D animated LLM Transformer visualizer.",
   canonicalUrl = Astro.url.href,
+  image = "https://llmmatrixlab.com/favicon.svg",
+  type = "website",
+  schemaJson,
 } = Astro.props;
+
+const siteUrl = "https://llmmatrixlab.com";
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "G-H4D39SMTTZ";
+
+// Build Breadcrumb List based on current pathname
+const pathname = Astro.url.pathname.replace(/\/$/, "");
+const pathSegments = pathname.split("/").filter(Boolean);
+
+const breadcrumbItems = [
+  {
+    "@type": "ListItem",
+    position: 1,
+    name: "Home",
+    item: siteUrl,
+  },
+];
+
+let accumulatedPath = "";
+pathSegments.forEach((segment, index) => {
+  accumulatedPath += `/${segment}`;
+  const formattedName = segment
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+  breadcrumbItems.push({
+    "@type": "ListItem",
+    position: index + 2,
+    name: formattedName,
+    item: `${siteUrl}${accumulatedPath}`,
+  });
+});
+
+// Global Organization & WebSite JSON-LD
+const globalSiteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "LLM Matrix Lab",
+      description: "Interactive Multi-Model AI Tokenizer & 3D LLM Neural Architecture Playground",
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      inLanguage: "en-US",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${siteUrl}/faqs?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "LLM Matrix Lab",
+      url: siteUrl,
+      logo: `${siteUrl}/favicon.svg`,
+      founder: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+        sameAs: [
+          "https://github.com/bibhupradhanofficial",
+          "https://linkedin.com/in/bibhupradhanofficial",
+        ],
+      },
+      sameAs: [
+        "https://github.com/bibhupradhanofficial/token-matrix",
+        "https://linkedin.com/in/bibhupradhanofficial",
+      ],
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${siteUrl}/#webapplication`,
+      name: "LLM Matrix Lab Console",
+      url: siteUrl,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires WebAssembly and WebGL support",
+      offers: {
+        "@type": "Offer",
+        price: "0.00",
+        priceCurrency: "USD",
+      },
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      featureList: [
+        "Byte-Pair Encoding (BPE) subword tokenization for OpenAI, Llama 3, DeepSeek, and Qwen",
+        "Interactive 3D WebGL Transformer neural network visualization",
+        "Vision model 512x512 tile grid and ViT 16x16 patch overlay analyzer",
+        "Acoustic audio Mel-spectrogram and RVQ codebook tokenizer",
+        "In-browser neural network training sandbox with backpropagation animation",
+        "Prompt token efficiency optimization and whitespace cleaner",
+        "100% client-side privacy with WebAssembly speed",
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${siteUrl}${pathname}/#breadcrumb`,
+      itemListElement: breadcrumbItems,
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -23,19 +137,39 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Bibhu Pradhan" />
+    <meta
+      name="keywords"
+      content="AI Tokenizer, LLM Tokenizer, BPE Tokenizer, OpenAI Tiktoken, Llama 3 Tokenizer, DeepSeek Tokenizer, 3D LLM Visualization, Transformer Neural Network, Vision Tokenizer, Audio Tokenizer, Prompt Optimization, WebAssembly AI, Client-Side Privacy"
+    />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#171717" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <!-- Search Engine Directives -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="LLM Matrix Lab" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:site" content="@bibhupradhan" />
+    <meta name="twitter:creator" content="@bibhupradhan" />
 
     <!-- Fonts: Geist Sans and Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,6 +181,42 @@ const {
 
     <!-- Astro View Transitions Client Router -->
     <ClientRouter />
+
+    <!-- Global Structured Data (JSON-LD) -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(globalSiteSchema)}
+    />
+
+    <!-- Page Specific Structured Data (JSON-LD) if provided -->
+    {schemaJson && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schemaJson)}
+      />
+    )}
+
+    <!-- Google Analytics (gtag.js) -->
+    {gaId && (
+      <>
+        <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', gaId);
+
+          document.addEventListener('astro:page-load', () => {
+            gtag('config', gaId, {
+              page_path: window.location.pathname,
+            });
+          });
+        </script>
+      </>
+    )}
   </head>
   <body
     class="min-h-screen bg-[#fafafa] text-[#171717] antialiased selection:bg-[#171717] selection:text-white flex flex-col justify-between overflow-x-hidden relative"
@@ -62,3 +232,4 @@ const {
     <slot />
   </body>
 </html>
+

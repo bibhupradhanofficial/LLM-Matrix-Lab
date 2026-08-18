@@ -1,0 +1,50 @@
+# LLM Matrix Lab
+
+> Interactive Multi-Model AI Tokenizer & 3D LLM Neural Architecture Playground
+
+LLM Matrix Lab is an open-source visual developer console designed for AI engineers, prompt architects, and researchers. It provides real-time client-side subword tokenization (BPE/WordPiece/SentencePiece) across OpenAI, Llama 3, DeepSeek, and Qwen model families, interactive 3D WebGL Transformer neural network visualization, vision tile canvas analysis, acoustic audio codec tokenization, and in-browser neural network training sandboxes.
+
+- Website: https://llmmatrixlab.com
+- Full Documentation: https://llmmatrixlab.com/llms-full.txt
+- Author: Bibhu Pradhan (https://github.com/bibhupradhanofficial)
+- GitHub Repository: https://github.com/bibhupradhanofficial/token-matrix
+- Privacy: 100% Client-Side WebAssembly processing (zero prompt or data egress)
+
+## Developer Tools & Routes
+
+- [AI Tokenizer Suite](https://llmmatrixlab.com/ai-tokenizer): Comprehensive console featuring Text BPE tokenization, multi-model efficiency comparisons, vision patch grids, and acoustic audio codebooks.
+- [Text Tokenizer](https://llmmatrixlab.com/text-tokenizer): Single-model Byte-Pair Encoding (BPE) segmentation with live token coloring, byte representation, and ChatML template builder.
+- [Model Comparison Console](https://llmmatrixlab.com/text-tokenizer-comparison): Side-by-side prompt token count, character-to-token ratio, and API cost comparison across up to 6 models simultaneously.
+- [Vision Tokenizer](https://llmmatrixlab.com/image-tokenizer): Image tokenization analyzer visualizer supporting OpenAI 512x512 tile grid scaling and ViT 16x16 / 14x14 spatial patch canvas overlays.
+- [Audio Tokenizer](https://llmmatrixlab.com/audio-tokenizer): Acoustic speech tokenization visualizer analyzing 50Hz Mel-spectrogram strides and Residual Vector Quantization (RVQ) codebooks for OpenAI Whisper, EnCodec, and Descript DAC.
+- [Token Efficiency Assistant](https://llmmatrixlab.com/token-efficiency): Prompt optimization suite featuring whitespace/unicode sanitization, payload syntax comparisons (JSON vs YAML vs Markdown vs XML), and token savings visual diffs.
+- [3D LLM Visualizer](https://llmmatrixlab.com/llm-visualization): Step-by-step interactive 3D WebGL animation of GPT-style Transformer neural networks (Token Embedding, QKV Self-Attention, Feedforward MLP, Softmax Probabilities).
+- [Neural Network Visualizer](https://llmmatrixlab.com/neural-network-visualization): In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.
+- [Technical FAQs & Knowledge Base](https://llmmatrixlab.com/faqs): Comprehensive reference guide covering LLM mechanics, subword algorithms, GELU activation functions, backpropagation math, and chat template token overhead.
+
+## Supported Model Vocabularies & Encodings
+
+- **OpenAI Encodings**: `o200k_base` (GPT-4o, GPT-4o-mini), `cl100k_base` (GPT-4, GPT-3.5-Turbo), `p50k_base` (Codex), `r50k_base` (GPT-3), `gpt2`.
+- **Open-Source Encodings**: Meta Llama 3 (128k vocabulary), CodeLlama, Qwen 2.5 (151k vocabulary), DeepSeek R1 / DeepSeek V3, Google Gemma, Phi-2, Falcon, Yi, and OpenAI Whisper.
+
+## Key Technical Specifications
+
+1. **Subword Tokenization (BPE vs WordPiece vs SentencePiece)**:
+   - Byte-Pair Encoding (BPE) merges frequent byte pairs.
+   - WordPiece optimizes language model likelihood.
+   - SentencePiece operates on raw byte streams without whitespace pre-tokenization.
+
+2. **Vision Tile & Patch Formulas**:
+   - OpenAI Vision: Rescales image into max 2048x2048, scales short side to 768px, counts 512x512 tiles (170 tokens/tile) + 85 base tokens.
+   - Vision Transformer (ViT): Divides image into (H/P) x (W/P) patches (where patch size P = 16 or 14).
+
+3. **Audio Speech Codecs**:
+   - OpenAI Whisper: 80-channel log-mel spectrogram, 10ms frame shift, 50Hz token rate.
+   - Residual Vector Quantization (RVQ): Multi-stage codebook quantization for discrete neural audio representation.
+
+4. **3D LLM Transformer Architecture**:
+   - Input Sequence -> Token Embedding -> Positional Encoding -> Multi-Head Self-Attention (Q, K, V projection -> Softmax(QK^T / sqrt(d_k)) V) -> LayerNorm -> Feed-Forward MLP (GELU) -> Logits -> Softmax Output Tokens.
+
+## License & Usage
+
+LLM Matrix Lab is licensed under the MIT License. All code execution runs client-side in the browser via WebAssembly (Tiktoken WASM) and WebGL.

@@ -4,11 +4,31 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { LayerView } from "../components/llm-viz/LayerView";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "3D LLM Transformer Neural Network Visualization",
+  description: "Step-by-step interactive 3D WebGL animation of Large Language Model (GPT-style Transformer architecture) internal layers.",
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+  proficiencyLevel: "Expert",
+  articleBody: "Visual interactive breakdown of token embeddings, positional encodings, multi-head self-attention query-key-value math, layer normalization, feed-forward MLP layers, and softmax output probabilities.",
+};
 ---
 
 <Layout
   title="3D LLM Visualization - LLM Matrix Lab"
   description="Interactive 3D animated visualization of a Large Language Model (GPT-style Transformer architecture) with a step-by-step mathematical walkthrough."
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -43,6 +63,14 @@ import { LayerView } from "../components/llm-viz/LayerView";
           self-attention, project query/key/value vectors, and compute
           next-token probability distributions step-by-step.
         </p>
+
+        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
+        <div class="sr-only">
+          <h2>Direct Answer: How does the 3D LLM Visualizer work?</h2>
+          <p>
+            The <strong>3D LLM Visualizer</strong> is an interactive WebGL engine that renders the internal layer-by-layer forward pass of a GPT Transformer. Step inside the neural network to inspect token embedding lookups, multi-head self-attention QKV vector matrix math (Softmax(QK^T / sqrt(d_k))V), GELU feedforward expansions, layer norm, and output logit probabilities.
+          </p>
+        </div>
       </section>
 
       <!-- 3D WebGL Canvas & Walkthrough Container -->
