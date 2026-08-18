@@ -2,7 +2,7 @@
 
 > Interactive Multi-Model AI Tokenizer & 3D LLM Neural Architecture Playground
 
-LLM Matrix Lab is an open-source visual developer console designed for AI engineers, prompt architects, and researchers. It provides real-time client-side subword tokenization (BPE/WordPiece/SentencePiece) across OpenAI, Llama 3, DeepSeek, and Qwen model families, interactive 3D WebGL Transformer neural network visualization, vision tile canvas analysis, acoustic audio codec tokenization, and in-browser neural network training sandboxes.
+LLM Matrix Lab is a visual developer console designed for AI engineers, prompt architects, and researchers. It provides real-time client-side subword tokenization (BPE/WordPiece/SentencePiece) across OpenAI, Llama 3, DeepSeek, and Qwen model families, interactive 3D WebGL Transformer neural network visualization, vision tile canvas analysis, acoustic audio codec tokenization, and in-browser neural network training sandboxes.
 
 - Website: https://llmmatrixlab.com
 - Full Documentation: https://llmmatrixlab.com/llms-full.txt
@@ -45,6 +45,6 @@ LLM Matrix Lab is an open-source visual developer console designed for AI engine
 4. **3D LLM Transformer Architecture**:
    - Input Sequence -> Token Embedding -> Positional Encoding -> Multi-Head Self-Attention (Q, K, V projection -> Softmax(QK^T / sqrt(d_k)) V) -> LayerNorm -> Feed-Forward MLP (GELU) -> Logits -> Softmax Output Tokens.
 
-## License & Usage
+## Privacy & Usage
 
-LLM Matrix Lab is licensed under the MIT License. All code execution runs client-side in the browser via WebAssembly (Tiktoken WASM) and WebGL.
+All code execution runs client-side in the browser via WebAssembly (Tiktoken WASM) and WebGL with zero prompt or data egress.

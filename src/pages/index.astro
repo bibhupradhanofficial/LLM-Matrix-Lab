@@ -38,10 +38,10 @@ import Footer from "../components/Footer.astro";
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          LLM Matrix Lab gives AI engineers, researchers, and developers real-time
-          clarity into model tokenization across Text, Vision, and Audio,
-          alongside interactive 3D WebGL visualizations of GPT Transformer
-          neural architectures.
+          LLM Matrix Lab gives AI engineers, researchers, and developers
+          real-time clarity into model tokenization across Text, Vision, and
+          Audio, alongside interactive 3D WebGL visualizations of GPT
+          Transformer neural architectures.
         </p>
 
         <!-- Feature Badges Bar -->
@@ -79,7 +79,11 @@ import Footer from "../components/Footer.astro";
         <div class="sr-only">
           <h2>Direct Answer: What is LLM Matrix Lab?</h2>
           <p>
-            <strong>LLM Matrix Lab</strong> is an open-source visual developer console for multi-model AI subword tokenization (OpenAI Tiktoken BPE, Llama 3, DeepSeek R1, Qwen 2.5), 3D WebGL LLM Transformer neural network visualization, vision patch canvas overlays, and acoustic audio codec analysis. Operating 100% in-browser via WebAssembly, it delivers zero-latency calculations with absolute privacy.
+            <strong>LLM Matrix Lab</strong> is a visual developer console for multi-model
+            AI subword tokenization (OpenAI Tiktoken BPE, Llama 3, DeepSeek R1, Qwen
+            2.5), 3D WebGL LLM Transformer neural network visualization, vision patch
+            canvas overlays, and acoustic audio codec analysis. Operating 100% in-browser
+            via WebAssembly, it delivers zero-latency calculations with absolute privacy.
           </p>
         </div>
       </section>
@@ -184,105 +188,7 @@ import Footer from "../components/Footer.astro";
           </div>
         </div>
 
-        <!-- Showcase Card 2: LLM Visualization -->
-        <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1"
-        >
-          <div class="space-y-6">
-            <div class="flex items-center justify-between">
-              <div
-                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 transition-transform group-hover:scale-110"
-              >
-                <svg
-                  class="h-7 w-7"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
-                  ></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-              </div>
-              <span
-                class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-mono font-semibold text-emerald-700"
-              >
-                3D Interactive Engine
-              </span>
-            </div>
-
-            <div class="space-y-2">
-              <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
-                LLM Visualization
-              </h2>
-              <p class="text-xs font-mono text-[#888888]">
-                Route: /llm-visualization
-              </p>
-              <p class="text-sm text-[#666666] leading-relaxed">
-                Step-by-step interactive 3D WebGL animation of a GPT-style
-                Transformer neural network. Visualize token embedding
-                projections, self-attention query-key-value matrix math, and
-                final output probabilities.
-              </p>
-            </div>
-
-            <!-- Features Included -->
-            <div class="space-y-2 pt-2 border-t border-[#f5f5f5]">
-              <span
-                class="text-xs font-mono font-semibold text-[#888888] uppercase tracking-wider"
-                >Key Architecture Layers:</span
-              >
-              <div
-                class="grid grid-cols-2 gap-2 text-xs font-mono text-[#4d4d4d]"
-              >
-                <div class="flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  <span>Token Embedding</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  <span>Self-Attention (Q, K, V)</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  <span>Feed-Forward MLP</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  <span>Softmax Probabilities</span>
-                </div>
-                <div class="flex items-center gap-1.5 col-span-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  <span>Interactive 3D Camera Controls</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-8">
-            <a
-              href="/llm-visualization"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
-            >
-              <span>Launch 3D LLM Visualizer</span>
-              <svg
-                class="h-4.5 w-4.5 transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Showcase Card 3: Neural Network Visualization -->
+        <!-- Showcase Card 2: Neural Network Visualization -->
         <div
           class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:-translate-y-1"
         >
@@ -384,6 +290,104 @@ import Footer from "../components/Footer.astro";
             </a>
           </div>
         </div>
+
+        <!-- Showcase Card 3: LLM Visualization -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  ></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-mono font-semibold text-emerald-700"
+              >
+                3D Interactive Engine
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
+                LLM Visualization
+              </h2>
+              <p class="text-xs font-mono text-[#888888]">
+                Route: /llm-visualization
+              </p>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                Step-by-step interactive 3D WebGL animation of a GPT-style
+                Transformer neural network. Visualize token embedding
+                projections, self-attention query-key-value matrix math, and
+                final output probabilities.
+              </p>
+            </div>
+
+            <!-- Features Included -->
+            <div class="space-y-2 pt-2 border-t border-[#f5f5f5]">
+              <span
+                class="text-xs font-mono font-semibold text-[#888888] uppercase tracking-wider"
+                >Key Architecture Layers:</span
+              >
+              <div
+                class="grid grid-cols-2 gap-2 text-xs font-mono text-[#4d4d4d]"
+              >
+                <div class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Token Embedding</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Self-Attention (Q, K, V)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Feed-Forward MLP</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Softmax Probabilities</span>
+                </div>
+                <div class="flex items-center gap-1.5 col-span-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Interactive 3D Camera Controls</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/llm-visualization"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+            >
+              <span>Launch 3D LLM Visualizer</span>
+              <svg
+                class="h-4.5 w-4.5 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- Comprehensive Project Overview Details Box -->
@@ -399,8 +403,8 @@ import Footer from "../components/Footer.astro";
             Empowering Developers with Model Transparency
           </h2>
           <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
-            LLM Matrix Lab is an open-source visual workbench designed to demystify
-            how modern AI systems process inputs across modalities and generate
+            LLM Matrix Lab is a visual workbench designed to demystify how
+            modern AI systems process inputs across modalities and generate
             response tokens.
           </p>
         </div>

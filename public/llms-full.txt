@@ -3,7 +3,6 @@
 Website: https://llmmatrixlab.com
 Author: Bibhu Pradhan (https://github.com/bibhupradhanofficial)
 Repository: https://github.com/bibhupradhanofficial/token-matrix
-License: MIT License
 Privacy: 100% In-Browser Execution (WebAssembly Tiktoken WASM + WebGL + Canvas API)
 
 ---

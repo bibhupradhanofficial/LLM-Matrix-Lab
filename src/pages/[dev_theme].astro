@@ -1,0 +1,654 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+
+export function getStaticPaths() {
+  // Exclude from production static builds entirely
+  if (import.meta.env.PROD) {
+    return [];
+  }
+  return [{ params: { dev_theme: "design-theme" } }];
+}
+
+const { dev_theme } = Astro.params;
+
+// Security guard: Only serve when requested as 'design-theme' in development
+if (dev_theme !== "design-theme" || import.meta.env.PROD) {
+  return Astro.redirect("/404");
+}
+
+const coreColors = [
+  { name: "Primary / Ink", hex: "#171717", varName: "--color-primary", usage: "Main headlines, primary buttons, borders" },
+  { name: "Canvas / White", hex: "#ffffff", varName: "--color-canvas", usage: "Card backgrounds, pure white elements" },
+  { name: "Canvas Soft", hex: "#fafafa", varName: "--color-canvas-soft", usage: "Page default background" },
+  { name: "Canvas Soft 2", hex: "#f5f5f5", varName: "--color-canvas-soft-2", usage: "Subtle card fills, code block backgrounds" },
+  { name: "Canvas Soft 3", hex: "#efefef", varName: "--color-canvas-soft-3", usage: "Input fills, secondary surfaces" },
+  { name: "Body Text", hex: "#4d4d4d", varName: "--color-body", usage: "Secondary body paragraphs, descriptions" },
+  { name: "Mute Text", hex: "#888888", varName: "--color-mute", usage: "Metadata, timestamps, subtle labels" },
+  { name: "Hairline Border", hex: "#ebebeb", varName: "--color-hairline", usage: "Card borders, section dividers" },
+  { name: "Hairline Strong", hex: "#a1a1a1", varName: "--color-hairline-strong", usage: "High-contrast borders, focus rings" },
+];
+
+const accentColors = [
+  { name: "Link / Brand Blue", hex: "#0070f3", soft: "#d3e5ff", deep: "#0761d1", varName: "--color-link" },
+  { name: "Success / Cyan", hex: "#50e3c2", soft: "#aaffec", deep: "#29bc9b", varName: "--color-cyan" },
+  { name: "Violet / Accent", hex: "#7928ca", soft: "#d8ccf1", deep: "#4c2889", varName: "--color-violet" },
+  { name: "Pink / Highlight", hex: "#ff0080", soft: "#fbcfe8", deep: "#eb367f", varName: "--color-pink" },
+  { name: "Warning / Amber", hex: "#f5a623", soft: "#ffefcf", deep: "#ab570a", varName: "--color-warning" },
+  { name: "Error / Red", hex: "#ee0000", soft: "#f7d4d6", deep: "#c50000", varName: "--color-error" },
+];
+
+const tokenPalette = [
+  { id: 0, bg: "#bae6fd", text: "#0369a1", border: "#7dd3fc", name: "Sky" },
+  { id: 1, bg: "#fef08a", text: "#854d0e", border: "#fde047", name: "Yellow" },
+  { id: 2, bg: "#bbf7d0", text: "#15803d", border: "#86efac", name: "Emerald" },
+  { id: 3, bg: "#fed7aa", text: "#c2410c", border: "#fdba74", name: "Orange" },
+  { id: 4, bg: "#e9d5ff", text: "#6b21a8", border: "#d8b4fe", name: "Purple" },
+  { id: 5, bg: "#a5f3fc", text: "#0e7490", border: "#67e8f9", name: "Cyan" },
+  { id: 6, bg: "#fbcfe8", text: "#9d174d", border: "#f472b6", name: "Pink" },
+  { id: 7, bg: "#ddd6fe", text: "#4338ca", border: "#c4b5fd", name: "Violet" },
+  { id: 8, bg: "#d9f99d", text: "#3f6212", border: "#bef264", name: "Lime" },
+  { id: 9, bg: "#fecdd3", text: "#9f1239", border: "#fda4af", name: "Rose" },
+  { id: 10, bg: "#c7d2fe", text: "#3730a3", border: "#a5b4fc", name: "Indigo" },
+  { id: 11, bg: "#99f6e4", text: "#115e59", border: "#5eead4", name: "Teal" },
+  { id: 12, bg: "#fef3c7", text: "#92400e", border: "#fde68a", name: "Amber" },
+  { id: 13, bg: "#f5d0fe", text: "#86198f", border: "#f0abfc", name: "Fuchsia" },
+  { id: 14, bg: "#e2e8f0", text: "#334155", border: "#cbd5e1", name: "Slate" },
+  { id: 15, bg: "#fed7aa", text: "#9a3412", border: "#fb923c", name: "Rust" },
+];
+
+const typographyScale = [
+  { level: "Display XL", size: "48px / 3rem", leading: "1.1", weight: "800 / Extrabold", sample: "LLM Matrix Lab Visualizer", usage: "Hero primary headlines" },
+  { level: "Display LG", size: "32px / 2rem", leading: "1.2", weight: "700 / Bold", sample: "Subword Tokenization Suite", usage: "Page titles, major sections" },
+  { level: "Display MD", size: "24px / 1.5rem", leading: "1.3", weight: "700 / Bold", sample: "3D Transformer Attention", usage: "Section headers, card groups" },
+  { level: "Display SM", size: "20px / 1.25rem", leading: "1.4", weight: "600 / Semibold", sample: "Byte-Pair Encoding Algorithms", usage: "Modal titles, subsection titles" },
+  { level: "Body LG", size: "18px / 1.125rem", leading: "1.6", weight: "400 / Regular", sample: "High-performance interactive AI tokenizer and 3D visualizer.", usage: "Lead hero subheadings" },
+  { level: "Body MD", size: "16px / 1rem", leading: "1.5", weight: "400 / Regular", sample: "Calculates token counts, byte boundaries, and API costs in real time.", usage: "Standard body paragraphs" },
+  { level: "Body SM", size: "14px / 0.875rem", leading: "1.5", weight: "400 / Regular", sample: "Operating 100% in-browser via WebAssembly with zero data egress.", usage: "Secondary notes, form labels" },
+  { level: "Caption XS", size: "12px / 0.75rem", leading: "1.4", weight: "500 / Medium", sample: "O200K_BASE • 200,000 VOCABULARY TOKENS", usage: "Tags, timestamps, table headers" },
+  { level: "Mono Code", size: "13px / 0.8125rem", leading: "1.5", weight: "500 / Medium (Geist Mono)", sample: 'const tokens = tiktoken.encode("Hello World");', usage: "Code blocks, tokenizer chips, numerical values" },
+];
+
+const shadows = [
+  { name: "Level 1 (Subtle border)", css: "0 0 0 1px rgba(0, 0, 0, 0.08)" },
+  { name: "Level 2 (Pill / Chip)", css: "0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)" },
+  { name: "Level 3 (Card Default)", css: "0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.06)" },
+  { name: "Level 4 (Hover Card)", css: "0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04), 0 12px 24px -4px rgba(0, 0, 0, 0.08)" },
+  { name: "Level 5 (Modal / Overlay)", css: "0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.06), 0 24px 48px -8px rgba(0, 0, 0, 0.12)" },
+];
+---
+
+<Layout
+  title="Design System & Theme Tokens - LLM Matrix Lab (Local Dev Only)"
+  description="Internal design system, branding guidelines, font hierarchy, and token specifications for LLM Matrix Lab. Local development only."
+>
+  <!-- Dev-only security indicator tag -->
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <HeroAtmosphere />
+    <Header />
+
+    <main class="mx-auto w-full max-w-[1300px] flex-1 px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+      
+      <!-- Top Development Environment Notice Banner -->
+      <div class="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 sm:p-5 text-amber-900 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-200/80 text-lg">🛠️</span>
+          <div>
+            <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-800">
+              <span>Local Dev Mode Only</span>
+              <span>•</span>
+              <span class="rounded bg-amber-200/60 px-1.5 py-0.5 text-[10px]">Route: /design-theme</span>
+            </div>
+            <p class="text-xs text-amber-900/80 mt-0.5">
+              This page is excluded from production builds (<code class="font-mono font-semibold">astro build</code>) and is only visible in local development.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 border border-emerald-300 px-3 py-1 text-xs font-mono font-semibold text-emerald-800">
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>DEV SERVER ACTIVE</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero Header Section -->
+      <header class="space-y-4 border-b border-[#ebebeb] pb-8">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1 text-xs font-mono font-semibold text-[#666666] shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+          <span>Design System & Theme Tokens</span>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl">
+          LLM Matrix Lab Brand & UI System
+        </h1>
+        <p class="text-base text-[#666666] max-w-3xl leading-relaxed">
+          Comprehensive specification of brand logos, vector assets, typography scales, color palettes, subword token matrices, elevation tiers, and interactive UI components.
+        </p>
+
+        <!-- Quick Jump Navigation -->
+        <nav class="flex flex-wrap gap-2 pt-2">
+          <a href="#logos" class="rounded-lg border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#4d4d4d] hover:text-[#171717] hover:border-[#171717] transition-all shadow-2xs">1. Logo & Brand Mark</a>
+          <a href="#colors" class="rounded-lg border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#4d4d4d] hover:text-[#171717] hover:border-[#171717] transition-all shadow-2xs">2. Color Palette</a>
+          <a href="#tokens" class="rounded-lg border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#4d4d4d] hover:text-[#171717] hover:border-[#171717] transition-all shadow-2xs">3. Subword Token Matrix</a>
+          <a href="#typography" class="rounded-lg border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#4d4d4d] hover:text-[#171717] hover:border-[#171717] transition-all shadow-2xs">4. Typography & Fonts</a>
+          <a href="#elevation" class="rounded-lg border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#4d4d4d] hover:text-[#171717] hover:border-[#171717] transition-all shadow-2xs">5. Elevation & Radii</a>
+          <a href="#components" class="rounded-lg border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#4d4d4d] hover:text-[#171717] hover:border-[#171717] transition-all shadow-2xs">6. UI Atoms & Controls</a>
+        </nav>
+      </header>
+
+      <!-- SECTION 1: LOGO & BRAND IDENTITY -->
+      <section id="logos" class="space-y-8">
+        <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[#171717]">1. Logo & Brand Mark Specifications</h2>
+            <p class="text-xs text-[#666666]">Official neural matrix icon geometry, corner brackets, and responsive brand lockups.</p>
+          </div>
+          <span class="font-mono text-xs text-[#888888]">SVG Vector Assets</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Logo Card 1: Primary Dark (App Standard) -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold text-[#888888]">Primary App Icon</span>
+              <span class="rounded bg-[#f5f5f5] px-2 py-0.5 text-[10px] font-mono text-[#666666]">Black Card</span>
+            </div>
+            <div class="flex h-32 items-center justify-center rounded-xl bg-[#fafafa] border border-[#ebebeb]">
+              <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-black text-white shadow-md border border-[#262626]">
+                <svg class="h-9 w-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V4a1 1 0 0 1 1-1h3"></path>
+                  <path d="M21 7V4a1 1 0 0 0-1-1h-3"></path>
+                  <path d="M3 17v3a1 1 0 0 0 1 1h3"></path>
+                  <path d="M21 17v3a1 1 0 0 1-1 1h-3"></path>
+                  <line x1="8.25" y1="8.25" x2="15.75" y2="8.25" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="8.25" y1="12" x2="15.75" y2="12" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="8.25" y1="15.75" x2="15.75" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="8.25" y1="8.25" x2="8.25" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="12" y1="8.25" x2="12" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="15.75" y1="8.25" x2="15.75" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <rect x="7" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="7" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="7" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                </svg>
+              </div>
+            </div>
+            <div class="text-[11px] font-mono text-[#666666]">Used in Header Navigation & Favicon</div>
+          </div>
+
+          <!-- Logo Card 2: Light Canvas (Inverted) -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold text-[#888888]">Inverted Light Mark</span>
+              <span class="rounded bg-[#f5f5f5] px-2 py-0.5 text-[10px] font-mono text-[#666666]">White Card</span>
+            </div>
+            <div class="flex h-32 items-center justify-center rounded-xl bg-black border border-[#262626]">
+              <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-black shadow-md border border-[#ebebeb]">
+                <svg class="h-9 w-9 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V4a1 1 0 0 1 1-1h3"></path>
+                  <path d="M21 7V4a1 1 0 0 0-1-1h-3"></path>
+                  <path d="M3 17v3a1 1 0 0 0 1 1h3"></path>
+                  <path d="M21 17v3a1 1 0 0 1-1 1h-3"></path>
+                  <line x1="8.25" y1="8.25" x2="15.75" y2="8.25" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="8.25" y1="12" x2="15.75" y2="12" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="8.25" y1="15.75" x2="15.75" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="8.25" y1="8.25" x2="8.25" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="12" y1="8.25" x2="12" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <line x1="15.75" y1="8.25" x2="15.75" y2="15.75" stroke="currentColor" stroke-width="1" opacity="0.4"></line>
+                  <rect x="7" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="7" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="7" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                </svg>
+              </div>
+            </div>
+            <div class="text-[11px] font-mono text-[#666666]">Used for dark theme overlays & banners</div>
+          </div>
+
+          <!-- Logo Card 3: Gradient Glow Edition -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold text-[#888888]">Gradient Matrix Edition</span>
+              <span class="rounded bg-purple-50 px-2 py-0.5 text-[10px] font-mono text-purple-700">Hero Feature</span>
+            </div>
+            <div class="flex h-32 items-center justify-center rounded-xl bg-gradient-to-br from-purple-900 via-black to-[#171717] border border-purple-900/40 relative overflow-hidden">
+              <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-purple-500/30 blur-xl"></div>
+              <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-black/80 backdrop-blur-md text-white shadow-xl border border-purple-500/50">
+                <svg class="h-9 w-9 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V4a1 1 0 0 1 1-1h3"></path>
+                  <path d="M21 7V4a1 1 0 0 0-1-1h-3"></path>
+                  <path d="M3 17v3a1 1 0 0 0 1 1h3"></path>
+                  <path d="M21 17v3a1 1 0 0 1-1 1h-3"></path>
+                  <rect x="7" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="7" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="7" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="10.75" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                  <rect x="14.5" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+                </svg>
+              </div>
+            </div>
+            <div class="text-[11px] font-mono text-[#666666]">Used for AI Showcase Highlights</div>
+          </div>
+
+          <!-- Logo Card 4: Full Brand Lockup -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold text-[#888888]">Brand Lockup</span>
+              <span class="rounded bg-[#f5f5f5] px-2 py-0.5 text-[10px] font-mono text-[#666666]">Horizontal</span>
+            </div>
+            <div class="flex h-32 items-center justify-center rounded-xl bg-[#fafafa] border border-[#ebebeb] px-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-black text-white shadow-sm border border-[#262626]">
+                  <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M3 7V4a1 1 0 0 1 1-1h3"></path>
+                    <path d="M21 7V4a1 1 0 0 0-1-1h-3"></path>
+                    <path d="M3 17v3a1 1 0 0 0 1 1h3"></path>
+                    <path d="M21 17v3a1 1 0 0 1-1 1h-3"></path>
+                    <rect x="7" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="10.75" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="14.5" y="7" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="7" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="10.75" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="14.5" y="10.75" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="7" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="10.75" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                    <rect x="14.5" y="14.5" width="2.5" height="2.5" rx="0.6" fill="currentColor"></rect>
+                  </svg>
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-sm font-bold text-[#171717] tracking-tight">LLM Matrix Lab</span>
+                  <span class="text-[10px] font-mono text-[#888888]">AI Tokenizer Console</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11px] font-mono text-[#666666]">Standard desktop header lockup</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: COLOR PALETTE & TOKENS -->
+      <section id="colors" class="space-y-8">
+        <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[#171717]">2. Core Color System & Tailwind v4 Tokens</h2>
+            <p class="text-xs text-[#666666]">Monochromatic canvas foundations, functional state accents, and linear color spaces.</p>
+          </div>
+          <span class="font-mono text-xs text-[#888888]">DESIGN.md Palette</span>
+        </div>
+
+        <!-- Monochromatic Canvas Core -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-mono uppercase font-semibold text-[#171717]">Monochrome Canvas & Typography</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {coreColors.map((color) => (
+              <div class="rounded-xl border border-[#ebebeb] bg-white p-4 shadow-2xs space-y-3 flex items-start gap-4">
+                <div
+                  class="h-12 w-12 rounded-xl border border-black/10 shrink-0 shadow-inner"
+                  style={`background-color: ${color.hex}`}
+                ></div>
+                <div class="space-y-1 min-w-0 flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-[#171717]">{color.name}</span>
+                    <code class="text-[11px] font-mono text-[#666666]">{color.hex}</code>
+                  </div>
+                  <div class="text-[10px] font-mono text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded w-fit">{color.varName}</div>
+                  <p class="text-[11px] text-[#666666] truncate">{color.usage}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Functional State Accents -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-mono uppercase font-semibold text-[#171717]">Functional Status & Accents</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {accentColors.map((color) => (
+              <div class="rounded-xl border border-[#ebebeb] bg-white p-4 shadow-2xs space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#171717]">{color.name}</span>
+                  <code class="text-[11px] font-mono text-[#666666]">{color.hex}</code>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="h-8 flex-1 rounded-lg shadow-inner" style={`background-color: ${color.hex}`}></div>
+                  <div class="h-8 flex-1 rounded-lg border border-[#ebebeb]" style={`background-color: ${color.soft}`}></div>
+                  <div class="h-8 flex-1 rounded-lg" style={`background-color: ${color.deep}`}></div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-mono text-[#888888]">
+                  <span>Solid</span>
+                  <span>Soft Tint</span>
+                  <span>Deep</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SUBWORD TOKEN COLOR MATRIX -->
+      <section id="tokens" class="space-y-8">
+        <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[#171717]">3. Subword Token Color Matrix (16 Hues)</h2>
+            <p class="text-xs text-[#666666]">Cyclic color segments used for real-time BPE/WordPiece/SentencePiece chip highlighting.</p>
+          </div>
+          <span class="font-mono text-xs text-[#888888]">.token-c-0 → .token-c-15</span>
+        </div>
+
+        <!-- Interactive Token Segment Live Simulation -->
+        <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-semibold text-[#888888]">Live Segment Highlighting Preview</span>
+            <span class="text-xs font-mono text-purple-600 font-medium">Hover over segments below</span>
+          </div>
+          
+          <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 leading-loose text-base font-mono">
+            <span class="token-segment token-c-0">Large</span>
+            <span class="token-segment token-c-1">Language</span>
+            <span class="token-segment token-c-2">Models</span>
+            <span class="token-segment token-c-3">process</span>
+            <span class="token-segment token-c-4">sub</span>
+            <span class="token-segment token-c-5">word</span>
+            <span class="token-segment token-c-6">tokens</span>
+            <span class="token-segment token-c-7">using</span>
+            <span class="token-segment token-c-8">Byte</span>
+            <span class="token-segment token-c-9">-</span>
+            <span class="token-segment token-c-10">Pair</span>
+            <span class="token-segment token-c-11">Encoding</span>
+            <span class="token-segment token-c-12">(BPE</span>
+            <span class="token-segment token-c-13">)</span>
+            <span class="token-segment token-c-14">in</span>
+            <span class="token-segment token-c-15">realtime.</span>
+          </div>
+
+          <!-- Token ID Chips -->
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            {tokenPalette.map((t) => (
+              <span class="token-id-chip" title={`Token Class .token-c-${t.id}`}>
+                <span class="mr-1.5 h-2 w-2 rounded-full" style={`background-color: ${t.bg}; border: 1px solid ${t.border}`}></span>
+                <span>ID:{t.id}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- 16 Token Palette Swatches Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          {tokenPalette.map((t) => (
+            <div class={`rounded-xl border p-3 text-center space-y-1.5 shadow-2xs token-c-${t.id}`}>
+              <div class="text-xs font-bold font-mono">.token-c-{t.id}</div>
+              <div class="text-[10px] font-mono opacity-80">{t.name}</div>
+              <div class="text-[9px] font-mono opacity-70">{t.bg}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION 4: TYPOGRAPHY & FONTS -->
+      <section id="typography" class="space-y-8">
+        <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[#171717]">4. Typography & Font Families</h2>
+            <p class="text-xs text-[#666666]">Official typefaces, CSS font stacks, character sets, and hierarchical scale.</p>
+          </div>
+          <span class="font-mono text-xs text-[#888888]">Typeface Specifications</span>
+        </div>
+
+        <!-- Font Family Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Font Card 1: Geist (Sans-Serif) -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-5">
+            <div class="flex items-start justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl font-bold text-[#171717]">Geist Sans</span>
+                  <span class="rounded bg-black px-2 py-0.5 text-[10px] font-mono text-white">Primary UI Font</span>
+                </div>
+                <p class="text-xs text-[#666666]">Geometric sans-serif optimized for developer interfaces and high-density screens.</p>
+              </div>
+              <span class="rounded-full bg-purple-50 border border-purple-200 px-2.5 py-1 text-xs font-mono font-semibold text-purple-700">Google Fonts</span>
+            </div>
+
+            <!-- Large Sample Preview -->
+            <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-5 space-y-3 font-sans">
+              <div class="text-4xl font-extrabold text-[#171717] tracking-tight">
+                Aa Bb Gg 123
+              </div>
+              <div class="text-xs text-[#4d4d4d] leading-relaxed break-all">
+                ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+                abcdefghijklmnopqrstuvwxyz 0123456789<br />
+                !@#$%^&*()_+-=[]&#123;&#125;|;':",./&lt;&gt;?
+              </div>
+            </div>
+
+            <!-- Technical Font Specs -->
+            <div class="space-y-2 text-xs font-mono">
+              <div class="flex justify-between border-b border-[#ebebeb] pb-1.5 text-[#666666]">
+                <span>Font Family Name:</span>
+                <span class="font-bold text-[#171717]">Geist</span>
+              </div>
+              <div class="flex justify-between border-b border-[#ebebeb] pb-1.5 text-[#666666]">
+                <span>CSS Variable:</span>
+                <code class="text-purple-700 bg-purple-50 px-1 rounded">--font-sans</code>
+              </div>
+              <div class="flex justify-between border-b border-[#ebebeb] pb-1.5 text-[#666666]">
+                <span>Loaded Weights:</span>
+                <span class="text-[#171717]">400 (Regular), 500 (Medium), 600 (Semibold), 700 (Bold)</span>
+              </div>
+              <div class="space-y-1 pt-1 text-[#666666]">
+                <span>Full Fallback Stack:</span>
+                <div class="rounded bg-[#f5f5f5] p-2 text-[11px] text-[#4d4d4d] break-all border border-[#ebebeb]">
+                  "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+                </div>
+              </div>
+              <div class="text-[11px] text-[#666666] pt-1">
+                <strong>Usage:</strong> Page headings, hero text, buttons, navigation, card bodies, and modals.
+              </div>
+            </div>
+          </div>
+
+          <!-- Font Card 2: Geist Mono (Monospace) -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-5">
+            <div class="flex items-start justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl font-bold text-[#171717]">Geist Mono</span>
+                  <span class="rounded bg-black px-2 py-0.5 text-[10px] font-mono text-white">Primary Mono Font</span>
+                </div>
+                <p class="text-xs text-[#666666]">Technical monospace designed for code alignment, token matrices, and tabular data.</p>
+              </div>
+              <span class="rounded-full bg-purple-50 border border-purple-200 px-2.5 py-1 text-xs font-mono font-semibold text-purple-700">Google Fonts</span>
+            </div>
+
+            <!-- Large Sample Preview -->
+            <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-5 space-y-3 font-mono">
+              <div class="text-4xl font-bold text-[#171717] tracking-tight">
+                Aa Bb Gg 123
+              </div>
+              <div class="text-xs text-[#4d4d4d] leading-relaxed break-all">
+                ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+                abcdefghijklmnopqrstuvwxyz 0123456789<br />
+                &#123;&#125; [] () &lt;&gt; =&gt; -&gt; != === + - * / $ &amp; |
+              </div>
+            </div>
+
+            <!-- Technical Font Specs -->
+            <div class="space-y-2 text-xs font-mono">
+              <div class="flex justify-between border-b border-[#ebebeb] pb-1.5 text-[#666666]">
+                <span>Font Family Name:</span>
+                <span class="font-bold text-[#171717]">Geist Mono</span>
+              </div>
+              <div class="flex justify-between border-b border-[#ebebeb] pb-1.5 text-[#666666]">
+                <span>CSS Variable:</span>
+                <code class="text-purple-700 bg-purple-50 px-1 rounded">--font-mono</code>
+              </div>
+              <div class="flex justify-between border-b border-[#ebebeb] pb-1.5 text-[#666666]">
+                <span>Loaded Weights:</span>
+                <span class="text-[#171717]">400 (Regular), 500 (Medium), 600 (Semibold)</span>
+              </div>
+              <div class="space-y-1 pt-1 text-[#666666]">
+                <span>Full Fallback Stack:</span>
+                <div class="rounded bg-[#f5f5f5] p-2 text-[11px] text-[#4d4d4d] break-all border border-[#ebebeb]">
+                  "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace
+                </div>
+              </div>
+              <div class="text-[11px] text-[#666666] pt-1">
+                <strong>Usage:</strong> Subword token chips, byte representations, BPE IDs, code snippets, and tensor dimensions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Secondary Fonts & WebGL Texture Atlas -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-[#ebebeb] bg-white p-4 shadow-2xs space-y-1.5">
+            <div class="text-xs font-mono font-bold text-[#171717]">Inter & System UI</div>
+            <div class="text-[10px] font-mono text-[#888888]">Secondary Sans Fallback</div>
+            <p class="text-[11px] text-[#666666]">Provides high legibility on legacy operating systems and offline fallbacks.</p>
+          </div>
+
+          <div class="rounded-xl border border-[#ebebeb] bg-white p-4 shadow-2xs space-y-1.5">
+            <div class="text-xs font-mono font-bold text-[#171717]">JetBrains Mono & SF Mono</div>
+            <div class="text-[10px] font-mono text-[#888888]">Secondary Monospace Fallback</div>
+            <p class="text-[11px] text-[#666666]">Fallback for Apple/macOS and Linux developer terminal environments.</p>
+          </div>
+
+          <div class="rounded-xl border border-[#ebebeb] bg-white p-4 shadow-2xs space-y-1.5">
+            <div class="text-xs font-mono font-bold text-purple-700">WebGL GPU Font Atlas</div>
+            <div class="text-[10px] font-mono text-[#888888]">/public/fonts/font-atlas.png</div>
+            <p class="text-[11px] text-[#666666]">Pre-computed SDF texture atlas for 60fps 3D Transformer WebGL tensor rendering.</p>
+          </div>
+        </div>
+
+        <!-- Typography Scale Table -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-mono uppercase font-semibold text-[#171717]">Type Scale & Line Heights</h3>
+          <div class="rounded-2xl border border-[#ebebeb] bg-white divide-y divide-[#ebebeb] shadow-sm overflow-hidden">
+            {typographyScale.map((t) => (
+              <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-[#fafafa] transition-colors">
+                <div class="w-48 shrink-0 space-y-1">
+                  <div class="text-xs font-mono font-bold text-purple-700">{t.level}</div>
+                  <div class="text-[11px] font-mono text-[#666666]">{t.size}</div>
+                  <div class="text-[10px] text-[#888888]">{t.weight}</div>
+                </div>
+                <div class="flex-1">
+                  <div class={t.level.includes("Mono") ? "font-mono text-[#171717]" : "text-[#171717]"} style={`font-size: ${t.size.split(" / ")[0]}; font-weight: ${t.weight.split(" / ")[0]};`}>
+                    {t.sample}
+                  </div>
+                </div>
+                <div class="text-right w-44 shrink-0 text-xs text-[#888888] font-mono">
+                  {t.usage}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: ELEVATION & SHADOW TIERS -->
+      <section id="elevation" class="space-y-8">
+        <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[#171717]">5. Elevation, Shadows & Corner Radii</h2>
+            <p class="text-xs text-[#666666]">Subtle Vercel-style layered box-shadows and geometric rounded corner tokens.</p>
+          </div>
+          <span class="font-mono text-xs text-[#888888]">CSS Box Shadows</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          {shadows.map((s, i) => (
+            <div
+              class="rounded-2xl border border-[#ebebeb] bg-white p-6 space-y-3 text-center flex flex-col justify-between"
+              style={`box-shadow: ${s.css}`}
+            >
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-[#171717]">Tier {i + 1}</span>
+                <p class="text-xs text-[#666666]">{s.name}</p>
+              </div>
+              <div class="text-[10px] font-mono text-[#888888] break-all bg-[#fafafa] p-2 rounded-lg border border-[#ebebeb]">
+                {s.css}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION 6: UI ATOMS & INTERACTIVE CONTROLS -->
+      <section id="components" class="space-y-8">
+        <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[#171717]">6. UI Atoms & Form Controls</h2>
+            <p class="text-xs text-[#666666]">Standard buttons, input fields, badges, tabs, and interactive card states.</p>
+          </div>
+          <span class="font-mono text-xs text-[#888888]">Components</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Buttons Suite -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-4">
+            <h3 class="text-sm font-mono uppercase font-semibold text-[#171717]">Button Variants</h3>
+            <div class="flex flex-wrap gap-3 items-center">
+              <button class="rounded-xl border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-black transition-all">
+                Primary Button
+              </button>
+              <button class="rounded-xl border border-[#ebebeb] bg-white px-4 py-2 text-xs font-semibold text-[#171717] shadow-2xs hover:bg-[#f5f5f5] transition-all">
+                Secondary Button
+              </button>
+              <button class="rounded-xl border border-purple-600 bg-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-purple-700 transition-all">
+                Accent Purple
+              </button>
+              <button class="rounded-xl border border-dashed border-[#a1a1a1] bg-[#fafafa] px-4 py-2 text-xs font-medium text-[#666666] hover:text-[#171717] hover:border-[#171717] transition-all">
+                Dashed Ghost
+              </button>
+            </div>
+          </div>
+
+          <!-- Badges & Status Tags -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-4">
+            <h3 class="text-sm font-mono uppercase font-semibold text-[#171717]">Badges & Status Tags</h3>
+            <div class="flex flex-wrap gap-2 items-center">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-mono font-medium text-emerald-800">
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                <span>Active Model</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-mono font-medium text-purple-800">
+                <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+                <span>WASM Engine</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono font-medium text-[#666666]">
+                <span>o200k_base</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-black px-2.5 py-0.5 text-[10px] font-mono font-semibold text-white">
+                PROMPT OPTIMIZED
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

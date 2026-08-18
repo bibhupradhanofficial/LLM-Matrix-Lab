@@ -69,4 +69,4 @@ Open [http://localhost:4321](http://localhost:4321) in your browser to launch LL
 
 ## 📄 License
 
-Distributed under the MIT License. See [`LICENSE`](./LICENSE) for details.
+All rights reserved. Proprietary software.

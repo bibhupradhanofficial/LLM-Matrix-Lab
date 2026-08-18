@@ -7,7 +7,7 @@ import Footer from "../components/Footer.astro";
 
 <Layout
   title="About - LLM Matrix Lab"
-  description="Learn about LLM Matrix Lab, an open-source multi-model AI tokenizer and vision tile visualizer built by developer Bibhu."
+  description="Learn about LLM Matrix Lab, a multi-model AI tokenizer and vision tile visualizer built by developer Bibhu."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -26,17 +26,19 @@ import Footer from "../components/Footer.astro";
           class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
         >
           <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>Open Source Developer Console</span>
+          <span>Developer Console</span>
         </div>
         <h1
           class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
         >
           About LLM Matrix Lab
         </h1>
-        <p class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg">
-          LLM Matrix Lab is a high-performance, interactive multi-model tokenizer
-          and vision tile visualizer designed to give developers deep insight
-          into how AI models process text and images.
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          LLM Matrix Lab is a high-performance, interactive multi-model
+          tokenizer and vision tile visualizer designed to give developers deep
+          insight into how AI models process text and images.
         </p>
       </section>
 
@@ -123,67 +125,13 @@ import Footer from "../components/Footer.astro";
             Acoustic Audio Codecs
           </h3>
           <p class="text-xs text-[#666666] leading-relaxed">
-            Audio tokenization breakdown converting acoustic waveforms and spectrograms into multi-codebook residual vector quantization (RVQ) neural tokens.
+            Audio tokenization breakdown converting acoustic waveforms and
+            spectrograms into multi-codebook residual vector quantization (RVQ)
+            neural tokens.
           </p>
         </div>
 
-        <!-- Feature 4: 3D Transformer -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            3D Transformer Engine
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Interactive 3D WebGL visualizer rendering layer-by-layer token embeddings, self-attention QKV projections, feed-forward MLPs, and softmax probability distributions.
-          </p>
-        </div>
-
-        <!-- Feature 5: Neural Trainer -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V11a3 3 0 0 1 3 3v.5a2.5 2.5 0 0 0 5 0V14"></path>
-              <circle cx="12" cy="6" r="2"></circle>
-              <circle cx="6" cy="18" r="2"></circle>
-              <circle cx="18" cy="18" r="2"></circle>
-              <path d="M12 8v10M6 16l6-4 6 4"></path>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            Neural Network Visualizer
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Deep learning workbench to construct topologies, step through backpropagation, draw custom digits on an MNIST canvas, and analyze step-by-step math formulas.
-          </p>
-        </div>
-
-        <!-- Feature 6: Prompt Efficiency -->
+        <!-- Feature 4: Token Efficiency -->
         <div
           class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
         >
@@ -203,83 +151,291 @@ import Footer from "../components/Footer.astro";
             </svg>
           </div>
           <h3 class="text-base font-semibold text-[#171717]">
-            Prompt Efficiency Assistant
+            Token Efficiency Assistant
           </h3>
           <p class="text-xs text-[#666666] leading-relaxed">
-            Prompt optimization tool analyzing token waste, comparing structural data formats (JSON, YAML, Markdown, XML), and displaying side-by-side visual diffs.
+            Prompt optimization tool analyzing token waste, comparing structural
+            data formats (JSON, YAML, Markdown, XML), and displaying
+            side-by-side visual diffs.
+          </p>
+        </div>
+
+        <!-- Feature 5: Neural Network Visualizer -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="5" cy="6" r="2.5"></circle>
+              <circle cx="5" cy="18" r="2.5"></circle>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <circle cx="19" cy="6" r="2.5"></circle>
+              <circle cx="19" cy="18" r="2.5"></circle>
+              <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
+              <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
+              <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
+              <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            Neural Network Visualizer
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            Deep learning workbench to construct topologies, step through
+            backpropagation, draw custom digits on an MNIST canvas, and analyze
+            step-by-step math formulas.
+          </p>
+        </div>
+
+        <!-- Feature 6: 3D Transformer Engine -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              ></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            3D Transformer Engine
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            Interactive 3D WebGL visualizer rendering layer-by-layer token
+            embeddings, self-attention QKV projections, feed-forward MLPs, and
+            softmax probability distributions.
           </p>
         </div>
       </section>
 
       <!-- Developer Profile Card -->
       <section
-        class="rounded-2xl border border-[#ebebeb] bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] p-8 shadow-sm space-y-6"
+        class="rounded-3xl border border-[#ebebeb] bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] p-6 sm:p-8 md:p-10 shadow-sm"
       >
         <div
-          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+          class="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10"
         >
-          <div class="flex items-center gap-4">
+          <!-- Left Column: Developer Avatar (Photo temporarily commented out; BP initial badge shown) -->
+          <div class="relative shrink-0">
+            <!--
+            <img
+              src="/bibhu.png"
+              alt="Bibhu Pradhan - Creator & Developer"
+              width="192"
+              height="192"
+              class="h-40 w-40 sm:h-48 sm:w-48 rounded-3xl object-cover object-top grayscale contrast-110 shadow-md border border-[#ebebeb] bg-[#171717]"
+              style="filter: grayscale(100%) contrast(1.08);"
+              loading="eager"
+            />
+            -->
             <div
-              class="flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-white font-mono text-xl font-bold shadow-md border border-[#262626]"
+              class="flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center rounded-3xl bg-black text-white font-mono text-6xl sm:text-7xl font-extrabold shadow-md border border-[#262626] tracking-tight select-none"
             >
               BP
             </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-xl font-bold text-[#171717]">Bibhu Pradhan</h2>
-                <span
-                  class="rounded-full bg-[#171717] px-2.5 py-0.5 text-[10px] font-mono text-white"
-                  >Creator & Developer</span
-                >
-              </div>
-              <p class="text-xs text-[#666666] mt-0.5">
-                Building Scalable Tech & AI Applications
-              </p>
-            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <a
-              href="https://linkedin.com/in/bibhupradhanofficial"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl border border-[#0a66c2] bg-[#0a66c2] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#084e96] hover:scale-[1.02]"
+          <!-- Right Column: All Developer Information, Bio & Links -->
+          <div class="flex-1 space-y-5 text-center md:text-left">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
-                ></path>
-              </svg>
-              <span>LinkedIn Profile</span>
-            </a>
+              <div class="space-y-1">
+                <div
+                  class="flex flex-wrap items-center justify-center md:justify-start gap-2.5"
+                >
+                  <h2
+                    class="text-2xl sm:text-3xl font-extrabold text-[#171717] tracking-tight"
+                  >
+                    Bibhu Pradhan
+                  </h2>
+                  <span
+                    class="rounded-full bg-[#171717] px-3 py-1 text-[11px] font-mono font-medium text-white shadow-xs"
+                    >Creator & Developer</span
+                  >
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-[#666666]">
+                  Building Scalable Tech & AI Applications
+                </p>
+              </div>
 
-            <a
-              href="https://github.com/bibhupradhanofficial"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black hover:scale-[1.02]"
+              <!-- Social Links -->
+              <div
+                class="flex flex-wrap items-center justify-center md:justify-start gap-3 shrink-0"
+              >
+                <a
+                  href="https://linkedin.com/in/bibhupradhanofficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-[#0a66c2] bg-[#0a66c2] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#084e96] hover:scale-[1.02]"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                    ></path>
+                  </svg>
+                  <span>LinkedIn Profile</span>
+                </a>
+
+                <a
+                  href="https://github.com/bibhupradhanofficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black hover:scale-[1.02]"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    ></path>
+                  </svg>
+                  <span>GitHub Profile</span>
+                </a>
+              </div>
+            </div>
+
+            <p
+              class="text-sm text-[#4d4d4d] leading-relaxed border-t border-[#ebebeb] pt-4"
             >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                ></path>
-              </svg>
-              <span>GitHub Profile</span>
-            </a>
+              LLM Matrix Lab was created by Bibhu to simplify prompt
+              optimization, token cost estimation, and vision model patch
+              analysis. Designed with zero server telemetry and modern
+              Vercel-inspired UI tokens, it aims to be the standard developer
+              console for multi-model AI tokenization.
+            </p>
           </div>
         </div>
+      </section>
 
-        <p
-          class="text-xs text-[#4d4d4d] leading-relaxed border-t border-[#ebebeb] pt-4"
+      <!-- Feedback, Feature Requests & Bug Reporting Section -->
+      <section
+        id="contact"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 relative overflow-hidden"
+      >
+        <!-- Background subtle ambient glow -->
+        <div
+          class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-purple-500/10 via-emerald-500/5 to-transparent blur-3xl"
         >
-          LLM Matrix Lab was created by Bibhu to simplify prompt optimization,
-          token cost estimation, and vision model patch analysis. Designed with
-          zero server telemetry and modern Vercel-inspired UI tokens, it aims to
-          be the standard open-source developer console for multi-model AI
-          tokenization.
-        </p>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10 border-b border-[#ebebeb] pb-6"
+        >
+          <div class="space-y-2 max-w-2xl">
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1 text-xs font-mono font-medium text-[#666666]"
+            >
+              <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+              <span>Community & Feedback</span>
+            </div>
+            <h2
+              class="text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl"
+            >
+              Feedback, Features & Bug Reports
+            </h2>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              Help us improve <a
+                href="https://www.llmmatrixlab.com/"
+                class="font-medium text-[#171717] underline decoration-[#cccccc] underline-offset-2 hover:decoration-[#171717] transition-colors"
+                >LLM Matrix Lab</a
+              >. Whether you have suggestions for new tokenizers, ideas for
+              visualizer features, or found a bug, your input directly shapes
+              the future of this platform.
+            </p>
+          </div>
+
+          <a
+            href="https://forms.gle/58CYUyrMmkFTL99V6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#171717] bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-black hover:scale-[1.02] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0"
+          >
+            <span>Share Feedback & Report Bugs</span>
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              ></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Feature Intent Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+          <div
+            class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition-all hover:border-[#d4d4d4] hover:bg-white"
+          >
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-100 font-mono text-lg"
+            >
+              💡
+            </div>
+            <h3 class="text-sm font-bold text-[#171717]">Suggest Features</h3>
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Request support for new model vocabularies, audio codecs, custom
+              vision tile geometries, or new learning animations.
+            </p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition-all hover:border-[#d4d4d4] hover:bg-white"
+          >
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 font-mono text-lg"
+            >
+              💬
+            </div>
+            <h3 class="text-sm font-bold text-[#171717]">General Feedback</h3>
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Tell us how you use LLM Matrix Lab in your workflow, how the UI
+              feels, and what could be made faster or cleaner.
+            </p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition-all hover:border-[#d4d4d4] hover:bg-white"
+          >
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-100 font-mono text-lg"
+            >
+              🪲
+            </div>
+            <h3 class="text-sm font-bold text-[#171717]">Report an Issue</h3>
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Found a token count mismatch, canvas rendering glitch, or
+              calculation issue? Let us know so we can fix it promptly.
+            </p>
+          </div>
+        </div>
       </section>
     </main>
 
