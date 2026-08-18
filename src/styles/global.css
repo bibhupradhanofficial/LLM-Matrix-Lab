@@ -199,6 +199,21 @@ textarea:focus-visible {
   animation: slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Mobile & Responsive Utilities */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.touch-pan-x-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -208,3 +223,4 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+

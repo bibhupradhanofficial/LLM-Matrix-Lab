@@ -6,19 +6,19 @@ import PromptDiffViewer from "./PromptDiffViewer.astro";
 <section id="token-efficiency-workbench-view" class="w-full space-y-6 animate-fade-in">
   <!-- Top Bar: Tool Controls & Option Toggles -->
   <div
-    class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm"
+    class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm"
   >
     <!-- Left: Model Selector & View Switcher -->
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
       <!-- Model Dropdown -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 max-w-full">
         <label
           for="eff-model-select"
-          class="text-xs font-mono font-medium text-[#888888]">Model:</label
+          class="text-xs font-mono font-medium text-[#888888] shrink-0">Model:</label
         >
         <select
           id="eff-model-select"
-          class="rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-semibold text-[#171717] focus:border-[#171717] focus:outline-none transition-colors"
+          class="rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-semibold text-[#171717] focus:border-[#171717] focus:outline-none transition-colors max-w-[200px] sm:max-w-none"
         >
           <option value="gpt-4o" selected>OpenAI GPT-4o (o200k_base)</option>
           <option value="cl100k_base">OpenAI GPT-4 / GPT-3.5 (cl100k_base)</option>
@@ -31,12 +31,12 @@ import PromptDiffViewer from "./PromptDiffViewer.astro";
 
       <!-- Workbench View Mode Switcher -->
       <div
-        class="flex items-center gap-1 bg-[#f5f5f5] p-1 rounded-xl border border-[#ebebeb]"
+        class="flex items-center gap-1 bg-[#f5f5f5] p-1 rounded-xl border border-[#ebebeb] overflow-x-auto no-scrollbar max-w-full"
       >
         <button
           type="button"
           id="eff-tab-diff-btn"
-          class="eff-tab-btn rounded-lg bg-white px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all"
+          class="eff-tab-btn rounded-lg bg-white px-2.5 sm:px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all whitespace-nowrap"
           data-tab="diff"
         >
           Visual Prompt Diff
@@ -44,7 +44,7 @@ import PromptDiffViewer from "./PromptDiffViewer.astro";
         <button
           type="button"
           id="eff-tab-bench-btn"
-          class="eff-tab-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all"
+          class="eff-tab-btn rounded-lg px-2.5 sm:px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all whitespace-nowrap"
           data-tab="benchmarks"
         >
           Format Benchmarking

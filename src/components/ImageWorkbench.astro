@@ -5,19 +5,19 @@
 <section id="image-view" class="w-full space-y-6 animate-fade-in">
   <!-- Top Bar: Image Tokenizer Controls -->
   <div
-    class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm"
+    class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 rounded-2xl border border-[#ebebeb] bg-white p-4 shadow-sm"
   >
     <!-- Model & Detail Selectors -->
     <div class="flex flex-wrap items-center gap-2 sm:gap-3">
       <!-- Model Dropdown Selector -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 max-w-full">
         <label
           for="vision-model-select"
-          class="text-xs font-mono font-medium text-[#888888]">Model:</label
+          class="text-xs font-mono font-medium text-[#888888] shrink-0">Model:</label
         >
         <select
           id="vision-model-select"
-          class="rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-semibold text-[#171717] focus:border-[#171717] focus:outline-none transition-colors"
+          class="rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-semibold text-[#171717] focus:border-[#171717] focus:outline-none transition-colors max-w-[200px] sm:max-w-none"
         >
           <option value="gpt-4o" selected>GPT-4o Vision (Tile Grid)</option>
           <option value="gpt-4-turbo">GPT-4 Turbo Vision (Tile Grid)</option>
@@ -34,12 +34,12 @@
 
       <!-- Detail Mode Selector -->
       <div
-        class="flex items-center gap-1 bg-[#f5f5f5] p-1 rounded-xl border border-[#ebebeb]"
+        class="flex items-center gap-1 bg-[#f5f5f5] p-1 rounded-xl border border-[#ebebeb] overflow-x-auto no-scrollbar max-w-full"
       >
         <button
           type="button"
           id="detail-high-btn"
-          class="vision-detail-btn rounded-lg bg-white px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all"
+          class="vision-detail-btn rounded-lg bg-white px-2.5 sm:px-3 py-1 text-xs font-semibold text-[#171717] shadow-sm transition-all whitespace-nowrap"
           data-detail="high"
         >
           High Detail (Grid)
@@ -47,7 +47,7 @@
         <button
           type="button"
           id="detail-low-btn"
-          class="vision-detail-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all"
+          class="vision-detail-btn rounded-lg px-2.5 sm:px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all whitespace-nowrap"
           data-detail="low"
         >
           Low Detail (85)
@@ -55,7 +55,7 @@
         <button
           type="button"
           id="detail-vit-btn"
-          class="vision-detail-btn rounded-lg px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all"
+          class="vision-detail-btn rounded-lg px-2.5 sm:px-3 py-1 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all whitespace-nowrap"
           data-detail="vit"
         >
           ViT Patches
@@ -64,30 +64,32 @@
     </div>
 
     <!-- Right Controls: Presets & Display Toggles -->
-    <div class="flex items-center gap-2">
-      <label
-        class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-[#4d4d4d]"
-      >
-        <input
-          type="checkbox"
-          id="show-image-grid-checkbox"
-          checked
-          class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
-        />
-        <span>Show Grid</span>
-      </label>
+    <div class="flex flex-wrap items-center gap-2.5 justify-between sm:justify-end">
+      <div class="flex items-center gap-2">
+        <label
+          class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-[#4d4d4d]"
+        >
+          <input
+            type="checkbox"
+            id="show-image-grid-checkbox"
+            checked
+            class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+          />
+          <span>Show Grid</span>
+        </label>
 
-      <label
-        class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-[#4d4d4d]"
-      >
-        <input
-          type="checkbox"
-          id="show-grid-numbers-checkbox"
-          checked
-          class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
-        />
-        <span>Show Tile #</span>
-      </label>
+        <label
+          class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-[#4d4d4d]"
+        >
+          <input
+            type="checkbox"
+            id="show-grid-numbers-checkbox"
+            checked
+            class="rounded border-[#ebebeb] text-black focus:ring-black h-3.5 w-3.5"
+          />
+          <span>Show Tile #</span>
+        </label>
+      </div>
 
       <!-- Sample Images Dropdown -->
       <div class="relative">
