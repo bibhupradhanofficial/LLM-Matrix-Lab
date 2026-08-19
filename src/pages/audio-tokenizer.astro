@@ -47,10 +47,42 @@ import Footer from "../components/Footer.astro";
 
     <!-- Main Content Area -->
     <main
-      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6"
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
     >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-amber-500"></span>
+          <span>Acoustic Neural Codec Engine</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Audio Tokenizer
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Explore audio tokenization, acoustic frame rates, and multi-codebook Residual Vector Quantization (RVQ) across OpenAI Whisper, EnCodec, and Gemini.
+        </p>
+
+        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
+        <div class="sr-only">
+          <h2>Direct Answer: What is the Audio Tokenizer Visualizer?</h2>
+          <p>
+            The <strong>Audio Tokenizer Visualizer</strong> is an interactive audio processing sandbox to understand how speech and sounds are discretized into tokens. Inspect Mel-spectrogram generation, acoustic frame rates, multi-layer codebook quantization, and token bitrates across speech-to-text and native speech LLMs.
+          </p>
+        </div>
+      </section>
+
       <!-- Audio Tokenizer Workbench -->
-      <AudioWorkbench />
+      <section class="w-full flex-1">
+        <AudioWorkbench />
+      </section>
     </main>
 
     <!-- Minimalist Footer -->
