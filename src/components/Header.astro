@@ -1,6 +1,7 @@
 ---
 // Header.astro
-const pathname = Astro.url.pathname;
+const rawPathname = Astro.url.pathname;
+const pathname = rawPathname.replace(/\/+$/, "") || "/";
 const isHome = pathname === "/";
 const isAiTokenizer =
   pathname.startsWith("/ai-tokenizer") ||
@@ -11,7 +12,7 @@ const isAiTokenizer =
   pathname.startsWith("/compare");
 const isAbout = pathname === "/about";
 const isLlmViz = pathname === "/llm-visualization" || pathname === "/llm";
-const isNnViz = pathname === "/neural-network";
+const isNnViz = pathname === "/neural-network" || pathname === "/nn-visualization";
 
 const activeClass =
   "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
@@ -563,6 +564,55 @@ const inactiveClass =
 </header>
 
 <script>
+  function syncActiveNavLinks() {
+    const currentPath = (
+      window.location.pathname.replace(/\/+$/, "") || "/"
+    ).toLowerCase();
+
+    // Desktop Navigation Active State Sync
+    const desktopNav = document.querySelector(
+      ".hidden.md\\:flex.items-center.gap-1"
+    );
+    if (desktopNav) {
+      const links = desktopNav.querySelectorAll<HTMLAnchorElement>("a.nav-tab-btn");
+      links.forEach((link) => {
+        const href = (
+          link.getAttribute("href")?.replace(/\/+$/, "") || "/"
+        ).toLowerCase();
+        let isActive = false;
+
+        if (href === "/") {
+          isActive = currentPath === "/";
+        } else if (href === "/ai-tokenizer") {
+          isActive =
+            currentPath.startsWith("/ai-tokenizer") ||
+            currentPath.startsWith("/text-tokenizer") ||
+            currentPath.startsWith("/image-tokenizer") ||
+            currentPath.startsWith("/audio-tokenizer") ||
+            currentPath.startsWith("/token-efficiency") ||
+            currentPath.startsWith("/compare");
+        } else if (href === "/neural-network") {
+          isActive =
+            currentPath === "/neural-network" ||
+            currentPath === "/nn-visualization";
+        } else if (href === "/llm-visualization") {
+          isActive =
+            currentPath === "/llm-visualization" || currentPath === "/llm";
+        } else if (href === "/about") {
+          isActive = currentPath === "/about";
+        }
+
+        if (isActive) {
+          link.className =
+            "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+        } else {
+          link.className =
+            "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+        }
+      });
+    }
+  }
+
   function setupMobileMenu() {
     const menuBtn = document.getElementById("mobile-menu-btn");
     const drawer = document.getElementById("mobile-nav-drawer");
@@ -615,6 +665,12 @@ const inactiveClass =
   }
 
   // Setup on initial load and on Astro view transition page changes
+  syncActiveNavLinks();
   setupMobileMenu();
-  document.addEventListener("astro:page-load", setupMobileMenu);
+
+  document.addEventListener("astro:page-load", () => {
+    syncActiveNavLinks();
+    setupMobileMenu();
+  });
+  window.addEventListener("popstate", syncActiveNavLinks);
 </script>

@@ -8,7 +8,7 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title="Text Tokenizer - LLM Matrix Lab"
+  title="Text Tokenizer | LLM Matrix Lab"
   description="Explore single model Byte-Pair Encoding (BPE), token segmentation, and character-to-token ratio across OpenAI, Meta Llama, Qwen, and DeepSeek models."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
@@ -35,7 +35,7 @@ import Footer from "../components/Footer.astro";
           <a
             href="/text-tokenizer-comparison"
             class="text-[#666666] hover:text-[#171717] transition-colors"
-            >Compare Models →</a
+            >Text Tokenizer Comparison →</a
           >
         </div>
       </div>
@@ -43,10 +43,42 @@ import Footer from "../components/Footer.astro";
 
     <!-- Main Content Area -->
     <main
-      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6"
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
     >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-[#0070f3]"></span>
+          <span>Single Model Tokenizer</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Text Tokenizer
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Explore single-model Byte-Pair Encoding (BPE), token segmentation, character-to-token ratios, and raw byte mappings across OpenAI, Llama, Qwen, and DeepSeek.
+        </p>
+
+        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
+        <div class="sr-only">
+          <h2>Direct Answer: What is the Text Tokenizer Workbench?</h2>
+          <p>
+            The <strong>Text Tokenizer</strong> is an interactive developer tool to analyze prompt tokenization in real time. Inspect token IDs, token boundaries with alternating colors, character-to-token compression efficiency, and raw UTF-8 byte sequences for leading frontier and open-weight language models.
+          </p>
+        </div>
+      </section>
+
       <!-- Main Single Model Text Tokenizer Workbench -->
-      <Workbench />
+      <section class="w-full flex-1">
+        <Workbench />
+      </section>
     </main>
 
     <!-- Model Selection Search Modal Dialog -->

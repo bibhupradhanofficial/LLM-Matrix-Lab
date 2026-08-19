@@ -7,7 +7,7 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title="Token Efficiency Assistant - LLM Matrix Lab"
+  title="Token Efficiency Assistant | LLM Matrix Lab"
   description="Analyze prompt text for token waste, inspect whitespace and unicode overhead, compare data format efficiency across JSON, YAML, Markdown, and XML, and view side-by-side visual diffs."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
@@ -25,7 +25,9 @@ import Footer from "../components/Footer.astro";
         <div class="flex items-center gap-2 text-xs text-[#666666]">
           <a href="/" class="hover:text-[#171717] transition-colors">Home</a>
           <span>/</span>
-          <a href="/ai-tokenizer" class="hover:text-[#171717] transition-colors">AI Tokenizer</a>
+          <a href="/ai-tokenizer" class="hover:text-[#171717] transition-colors"
+            >AI Tokenizer</a
+          >
           <span>/</span>
           <span class="font-semibold text-[#171717]"
             >Token Efficiency Assistant</span
@@ -38,26 +40,54 @@ import Footer from "../components/Footer.astro";
             class="text-[#666666] hover:text-[#171717] transition-colors"
             >Text Tokenizer →</a
           >
-          <a
-            href="/image-tokenizer"
-            class="text-[#666666] hover:text-[#171717] transition-colors"
-            >Image Tokenizer →</a
-          >
-          <a
-            href="/audio-tokenizer"
-            class="text-[#666666] hover:text-[#171717] transition-colors"
-            >Audio Tokenizer →</a
-          >
         </div>
       </div>
     </div>
 
     <!-- Main Content Area -->
     <main
-      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6"
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
     >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-cyan-500"></span>
+          <span>Prompt Cost Optimizer</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Token Efficiency Assistant
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Analyze prompt text for token waste, inspect whitespace and unicode
+          overhead, compare data format efficiency across JSON, YAML, Markdown,
+          and XML, and view side-by-side visual diffs.
+        </p>
+
+        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
+        <div class="sr-only">
+          <h2>Direct Answer: What is the Token Efficiency Assistant?</h2>
+          <p>
+            The <strong>Token Efficiency Assistant</strong> is an optimization tool
+            designed to reduce LLM API spending and context window bloat. It audits
+            prompt whitespace, unicode characters, indentation, and data serialization
+            formats (JSON vs YAML vs Markdown vs XML) to suggest token-saving improvements
+            without losing semantic meaning.
+          </p>
+        </div>
+      </section>
+
       <!-- Token Efficiency Assistant Workbench -->
-      <TokenEfficiencyWorkbench />
+      <section class="w-full flex-1">
+        <TokenEfficiencyWorkbench />
+      </section>
     </main>
 
     <!-- Minimalist Footer -->

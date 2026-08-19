@@ -7,7 +7,7 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Layout
-  title="Image Tokenizer - LLM Matrix Lab"
+  title="Image Tokenizer | LLM Matrix Lab"
   description="Visualize image tokenization, OpenAI 512x512 tile breakdowns, and ViT spatial patch grids with interactive canvas overlays and cost calculators."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
@@ -25,16 +25,18 @@ import Footer from "../components/Footer.astro";
         <div class="flex items-center gap-2 text-xs text-[#666666]">
           <a href="/" class="hover:text-[#171717] transition-colors">Home</a>
           <span>/</span>
-          <a href="/ai-tokenizer" class="hover:text-[#171717] transition-colors">AI Tokenizer</a>
+          <a href="/ai-tokenizer" class="hover:text-[#171717] transition-colors"
+            >AI Tokenizer</a
+          >
           <span>/</span>
           <span class="font-semibold text-[#171717]">Image Tokenizer</span>
         </div>
 
         <div class="flex items-center gap-3 text-xs font-medium">
           <a
-            href="/text-tokenizer"
+            href="/audio-tokenizer"
             class="text-[#666666] hover:text-[#171717] transition-colors"
-            >Text Tokenizer →</a
+            >Audio Tokenizer →</a
           >
         </div>
       </div>
@@ -42,10 +44,48 @@ import Footer from "../components/Footer.astro";
 
     <!-- Main Content Area -->
     <main
-      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-6"
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
     >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>Multimodal Vision Engine</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Image Tokenizer
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Visualize image tokenization, OpenAI 512x512 tile breakdowns, and
+          Vision Transformer (ViT) spatial patch grids with interactive canvas
+          overlays and cost calculators.
+        </p>
+
+        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
+        <div class="sr-only">
+          <h2>Direct Answer: What is the Image Tokenizer?</h2>
+          <p>
+            The <strong>Image Tokenizer</strong> is an interactive vision tool that
+            breaks down how multimodal Large Language Models (LLMs) and Vision Transformers
+            (ViTs) process images. Upload or sample images to inspect patch grids,
+            tile counts, resolution scaling, and token costs for GPT-4o, Claude 3.5
+            Sonnet, and Gemini models.
+          </p>
+        </div>
+      </section>
+
       <!-- Image Tokenizer Workbench -->
-      <ImageWorkbench />
+      <section class="w-full flex-1">
+        <ImageWorkbench />
+      </section>
     </main>
 
     <!-- Minimalist Footer -->
