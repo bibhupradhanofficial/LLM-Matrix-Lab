@@ -8,8 +8,7 @@ const isAiTokenizer =
   pathname.startsWith("/text-tokenizer") ||
   pathname.startsWith("/image-tokenizer") ||
   pathname.startsWith("/audio-tokenizer") ||
-  pathname.startsWith("/token-efficiency") ||
-  pathname.startsWith("/compare");
+  pathname.startsWith("/token-efficiency");
 const isAbout = pathname === "/about";
 const isLlmViz = pathname === "/llm-visualization" || pathname === "/llm";
 const isNnViz = pathname === "/neural-network" || pathname === "/nn-visualization";
@@ -427,8 +426,7 @@ const inactiveClass =
         <a
           href="/text-tokenizer-comparison"
           class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            pathname.startsWith("/text-tokenizer-comparison") ||
-            pathname.startsWith("/compare")
+            pathname.startsWith("/text-tokenizer-comparison")
               ? "bg-[#f5f5f5] text-[#171717] font-semibold"
               : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
           }`}
@@ -589,8 +587,7 @@ const inactiveClass =
             currentPath.startsWith("/text-tokenizer") ||
             currentPath.startsWith("/image-tokenizer") ||
             currentPath.startsWith("/audio-tokenizer") ||
-            currentPath.startsWith("/token-efficiency") ||
-            currentPath.startsWith("/compare");
+            currentPath.startsWith("/token-efficiency");
         } else if (href === "/neural-network") {
           isActive =
             currentPath === "/neural-network" ||

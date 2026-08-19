@@ -160,7 +160,7 @@ class TokenMatrixApp {
 
   private initInitialState() {
     const pathname = window.location.pathname;
-    if (pathname.startsWith("/text-tokenizer-comparison") || pathname.startsWith("/compare")) {
+    if (pathname.startsWith("/text-tokenizer-comparison")) {
       this.currentView = "compare";
     } else {
       this.currentView = "home";
