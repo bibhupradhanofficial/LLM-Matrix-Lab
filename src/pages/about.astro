@@ -21,11 +21,11 @@ import Footer from "../components/Footer.astro";
       class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
     >
       <!-- Hero Header Section -->
-      <section class="text-center max-w-4xl mx-auto space-y-5">
+      <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
         <div
-          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
         >
-          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>Inside LLM Matrix Lab</span>
         </div>
         <h1
@@ -46,7 +46,7 @@ import Footer from "../components/Footer.astro";
       <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Feature 1: BPE -->
         <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-1 interactive-card luminous-card"
         >
           <div
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200"
@@ -79,7 +79,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Feature 2: Vision -->
         <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-2 interactive-card luminous-card"
         >
           <div
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-200"
@@ -111,7 +111,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Feature 3: Audio Codecs -->
         <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-3 interactive-card luminous-card"
         >
           <div
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200"
@@ -145,7 +145,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Feature 4: Token Efficiency -->
         <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-4 interactive-card luminous-card"
         >
           <div
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-200"
@@ -180,7 +180,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Feature 5: Neural Network Visualizer -->
         <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-5 interactive-card luminous-card"
         >
           <div
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200"
@@ -217,7 +217,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Feature 6: 3D Transformer Engine -->
         <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-6 interactive-card luminous-card"
         >
           <div
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
@@ -249,7 +249,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Developer Profile Card -->
       <section
-        class="rounded-3xl border border-[#ebebeb] bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] p-6 sm:p-8 md:p-10 shadow-sm"
+        class="rounded-3xl border border-[#ebebeb] bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] p-6 sm:p-8 md:p-10 shadow-sm reveal-init interactive-card luminous-card"
       >
         <div
           class="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10"
@@ -268,7 +268,7 @@ import Footer from "../components/Footer.astro";
             />
             -->
             <div
-              class="flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center rounded-3xl bg-black text-white font-mono text-6xl sm:text-7xl font-extrabold shadow-md border border-[#262626] tracking-tight select-none"
+              class="flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center rounded-3xl bg-black text-white font-mono text-6xl sm:text-7xl font-extrabold shadow-md border border-[#262626] tracking-tight select-none transition-transform hover:scale-105"
             >
               BP
             </div>
@@ -289,7 +289,7 @@ import Footer from "../components/Footer.astro";
                     Bibhu Pradhan
                   </h2>
                   <span
-                    class="rounded-full bg-[#171717] px-3 py-1 text-[11px] font-mono font-medium text-white shadow-xs"
+                    class="rounded-full bg-[#171717] px-3 py-1 text-[11px] font-mono font-medium text-white shadow-xs interactive-badge"
                     >Creator & Developer</span
                   >
                 </div>
@@ -306,7 +306,7 @@ import Footer from "../components/Footer.astro";
                   href="https://linkedin.com/in/bibhupradhanofficial"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-xl border border-[#0a66c2] bg-[#0a66c2] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#084e96] hover:scale-[1.02]"
+                  class="inline-flex items-center gap-2 rounded-xl border border-[#0a66c2] bg-[#0a66c2] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#084e96] interactive-btn"
                 >
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                     <path
@@ -320,7 +320,7 @@ import Footer from "../components/Footer.astro";
                   href="https://github.com/bibhupradhanofficial"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black hover:scale-[1.02]"
+                  class="inline-flex items-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black interactive-btn"
                 >
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                     <path
@@ -350,7 +350,7 @@ import Footer from "../components/Footer.astro";
       <!-- Feedback, Feature Requests & Bug Reporting Section -->
       <section
         id="contact"
-        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 relative overflow-hidden"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 relative overflow-hidden reveal-init interactive-card luminous-card"
       >
         <!-- Background subtle ambient glow -->
         <div
@@ -363,7 +363,7 @@ import Footer from "../components/Footer.astro";
         >
           <div class="space-y-2 max-w-2xl">
             <div
-              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1 text-xs font-mono font-medium text-[#666666]"
+              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1 text-xs font-mono font-medium text-[#666666] interactive-badge"
             >
               <span class="h-2 w-2 rounded-full bg-purple-500"></span>
               <span>Community & Feedback</span>
@@ -388,7 +388,7 @@ import Footer from "../components/Footer.astro";
             href="https://forms.gle/58CYUyrMmkFTL99V6"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#171717] bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-black hover:scale-[1.02] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0"
+            class="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#171717] bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-black hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0 interactive-btn"
           >
             <span>Share Feedback & Report Bugs</span>
             <svg
@@ -410,7 +410,7 @@ import Footer from "../components/Footer.astro";
         <!-- Feature Intent Cards Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
           <div
-            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-1 interactive-card luminous-card"
           >
             <div
               class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200"
@@ -442,7 +442,7 @@ import Footer from "../components/Footer.astro";
           </div>
 
           <div
-            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-2 interactive-card luminous-card"
           >
             <div
               class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
@@ -467,7 +467,7 @@ import Footer from "../components/Footer.astro";
           </div>
 
           <div
-            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md"
+            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-3 interactive-card luminous-card"
           >
             <div
               class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200"

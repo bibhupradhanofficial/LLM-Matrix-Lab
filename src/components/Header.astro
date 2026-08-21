@@ -14,9 +14,9 @@ const isLlmViz = pathname === "/llm-visualization" || pathname === "/llm";
 const isNnViz = pathname === "/neural-network" || pathname === "/nn-visualization";
 
 const activeClass =
-  "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all";
+  "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all duration-200 interactive-btn";
 const inactiveClass =
-  "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-all";
+  "nav-tab-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[#666666] hover:text-[#171717] hover:bg-white/60 transition-all duration-200 interactive-btn";
 ---
 
 <header

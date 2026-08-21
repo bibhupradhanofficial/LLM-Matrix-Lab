@@ -21,11 +21,11 @@ import Footer from "../components/Footer.astro";
       class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
     >
       <!-- Hero Section -->
-      <section class="text-center max-w-4xl mx-auto space-y-5">
+      <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
         <div
-          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
         >
-          <span class="flex h-2 w-2 rounded-full bg-purple-500"></span>
+          <span class="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse"></span>
           <span>Next-Generation AI Developer Platform</span>
         </div>
 
@@ -49,27 +49,27 @@ import Footer from "../components/Footer.astro";
           class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-mono text-[#666666]"
         >
           <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge cursor-default"
           >
             🤖 Multi-Model BPE Tokenization
           </span>
           <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge cursor-default"
           >
             🧊 3D WebGL Transformer Neural Engine
           </span>
           <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge cursor-default"
           >
             🧠 Interactive Neural Network Trainer
           </span>
           <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge cursor-default"
           >
             ⚡ WebAssembly Speed
           </span>
           <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge cursor-default"
           >
             🔒 100% Client-Side Privacy
           </span>
@@ -92,7 +92,7 @@ import Footer from "../components/Footer.astro";
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
         <!-- Showcase Card 1: AI Tokenizer -->
         <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-purple-500 hover:shadow-2xl hover:-translate-y-1"
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-purple-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-1 interactive-card luminous-card"
         >
           <div class="space-y-6">
             <div class="flex items-center justify-between">
@@ -171,11 +171,11 @@ import Footer from "../components/Footer.astro";
           <div class="pt-8">
             <a
               href="/ai-tokenizer"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
             >
               <span>Explore AI Tokenizer Suite</span>
               <svg
-                class="h-4.5 w-4.5 transition-transform group-hover:translate-x-1"
+                class="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -190,7 +190,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Showcase Card 2: Neural Network Visualization -->
         <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:-translate-y-1"
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-2 interactive-card luminous-card"
         >
           <div class="space-y-6">
             <div class="flex items-center justify-between">
@@ -274,11 +274,11 @@ import Footer from "../components/Footer.astro";
           <div class="pt-8">
             <a
               href="/neural-network"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
             >
               <span>Launch Neural Network Visualizer</span>
               <svg
-                class="h-4.5 w-4.5 transition-transform group-hover:translate-x-1"
+                class="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -293,7 +293,7 @@ import Footer from "../components/Footer.astro";
 
         <!-- Showcase Card 3: LLM Visualization -->
         <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1"
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-3 interactive-card luminous-card"
         >
           <div class="space-y-6">
             <div class="flex items-center justify-between">
@@ -372,11 +372,11 @@ import Footer from "../components/Footer.astro";
           <div class="pt-8">
             <a
               href="/llm-visualization"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
             >
               <span>Launch 3D LLM Visualizer</span>
               <svg
-                class="h-4.5 w-4.5 transition-transform group-hover:translate-x-1"
+                class="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -392,7 +392,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Comprehensive Project Overview Details Box -->
       <section
-        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-6"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-6 reveal-init interactive-card luminous-card"
       >
         <div class="space-y-2 border-b border-[#f5f5f5] pb-6">
           <span
