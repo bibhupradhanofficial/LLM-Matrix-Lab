@@ -1,0 +1,292 @@
+---
+// MatrixCursor.astro
+// High-precision Square Matrix Node Cursor with fluid physics, matrix corner reticles,
+// and contextual hover morphing across all interactive elements.
+---
+
+<div
+  id="matrix-cursor-container"
+  class="pointer-events-none fixed inset-0 z-9999 overflow-hidden hidden md:block select-none"
+  aria-hidden="true"
+>
+  <!-- Outer Smooth Matrix Reticle Box -->
+  <div
+    id="matrix-cursor-reticle"
+    class="matrix-reticle-box fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    <!-- 4 Matrix Corner Brackets -->
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-tr"></span>
+    <span class="corner corner-br"></span>
+    <span class="corner corner-bl"></span>
+  </div>
+
+  <!-- Inner Instant Precision Square Matrix Node -->
+  <div
+    id="matrix-cursor-node"
+    class="matrix-node-dot fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 opacity-0 pointer-events-none transition-opacity duration-150"
+  >
+    <div class="node-inner-core"></div>
+  </div>
+</div>
+
+<style>
+  @media (pointer: fine) {
+    #matrix-cursor-container {
+      display: block;
+    }
+  }
+
+  /* Smooth Matrix Reticle Box */
+  .matrix-reticle-box {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(23, 23, 23, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(0.5px);
+    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease,
+                background-color 0.2s ease,
+                transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s ease;
+    will-change: transform, width, height;
+  }
+
+  /* Reticle Corner Brackets */
+  .matrix-reticle-box .corner {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-color: #171717;
+    border-style: solid;
+    pointer-events: none;
+    transition: border-color 0.2s ease, width 0.2s ease, height 0.2s ease;
+  }
+  .matrix-reticle-box .corner-tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+  .matrix-reticle-box .corner-tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
+  .matrix-reticle-box .corner-br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+  .matrix-reticle-box .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+
+  /* Inner Instant Square Matrix Node */
+  .matrix-node-dot {
+    width: 11px;
+    height: 11px;
+    background-color: #171717;
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(23, 23, 23, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+    will-change: transform;
+  }
+
+  .matrix-node-dot .node-inner-core {
+    width: 3px;
+    height: 3px;
+    background-color: #00dfd8;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  /* Interactive Hover State: Expanded Matrix Bracket Mode */
+  .matrix-reticle-box.is-hovering {
+    width: 46px;
+    height: 46px;
+    border-color: #7928ca;
+    background-color: rgba(121, 40, 202, 0.06);
+    box-shadow: 0 0 18px rgba(121, 40, 202, 0.24), inset 0 0 10px rgba(0, 223, 216, 0.12);
+  }
+
+  .matrix-reticle-box.is-hovering .corner {
+    width: 8px;
+    height: 8px;
+    border-color: #7928ca;
+  }
+
+  .matrix-node-dot.is-hovering {
+    background-color: #7928ca;
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(121, 40, 202, 0.55);
+    transform: scale(1.18);
+  }
+
+  .matrix-node-dot.is-hovering .node-inner-core {
+    background-color: #ffffff;
+    transform: scale(1.33);
+  }
+
+  /* Text Mode State (Inputs / Code / Editable) */
+  .matrix-reticle-box.is-text {
+    width: 16px;
+    height: 30px;
+    border-color: #171717;
+    background-color: transparent;
+  }
+
+  .matrix-node-dot.is-text {
+    width: 5px;
+    height: 18px;
+    background-color: #171717;
+  }
+
+  .matrix-node-dot.is-text .node-inner-core {
+    display: none;
+  }
+
+  /* Active Click Pulse */
+  .matrix-reticle-box.is-clicking {
+    transform: scale(0.80);
+    border-color: #0070f3;
+  }
+
+  .matrix-node-dot.is-clicking {
+    transform: scale(0.70);
+    background-color: #0070f3;
+  }
+</style>
+
+<script>
+  let cleanupCursor: (() => void) | null = null;
+
+  function initMatrixCursor() {
+    if (cleanupCursor) {
+      cleanupCursor();
+      cleanupCursor = null;
+    }
+
+    // Only enable for desktop fine-pointer devices
+    if (!window.matchMedia('(pointer: fine)').matches) {
+      return;
+    }
+
+    const reticle = document.getElementById('matrix-cursor-reticle');
+    const node = document.getElementById('matrix-cursor-node');
+    if (!reticle || !node) return;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let reticleX = mouseX;
+    let reticleY = mouseY;
+    let isVisible = false;
+    let isClicking = false;
+    let isHovering = false;
+    let isText = false;
+    let rafId: number | null = null;
+
+    const lerpFactor = 0.22;
+
+    const onPointerMove = (e: PointerEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (!isVisible) {
+        isVisible = true;
+        reticle.style.opacity = '1';
+        node.style.opacity = '1';
+        reticleX = mouseX;
+        reticleY = mouseY;
+      }
+
+      // Check hovered element
+      const target = e.target as HTMLElement | null;
+      if (target) {
+        const interactive = target.closest(
+          'a, button, [role="button"], .interactive-card, .interactive-btn, .interactive-badge, .token-segment, .token-id-chip, [data-interactive], summary, .cursor-pointer'
+        );
+        const textInput = target.closest(
+          'input[type="text"], input[type="search"], textarea, [contenteditable="true"]'
+        );
+
+        if (textInput) {
+          isText = true;
+          isHovering = false;
+        } else if (interactive) {
+          isHovering = true;
+          isText = false;
+        } else {
+          isHovering = false;
+          isText = false;
+        }
+
+        reticle.classList.toggle('is-hovering', isHovering);
+        node.classList.toggle('is-hovering', isHovering);
+        reticle.classList.toggle('is-text', isText);
+        node.classList.toggle('is-text', isText);
+      }
+
+      // Update instant node position immediately
+      node.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    };
+
+    const onPointerDown = () => {
+      isClicking = true;
+      reticle.classList.add('is-clicking');
+      node.classList.add('is-clicking');
+    };
+
+    const onPointerUp = () => {
+      isClicking = false;
+      reticle.classList.remove('is-clicking');
+      node.classList.remove('is-clicking');
+    };
+
+    const onPointerLeave = () => {
+      isVisible = false;
+      reticle.style.opacity = '0';
+      node.style.opacity = '0';
+    };
+
+    const onPointerEnter = () => {
+      isVisible = true;
+      reticle.style.opacity = '1';
+      node.style.opacity = '1';
+    };
+
+    // Smooth physics loop for outer reticle box
+    const tick = () => {
+      reticleX += (mouseX - reticleX) * lerpFactor;
+      reticleY += (mouseY - reticleY) * lerpFactor;
+
+      reticle.style.transform = `translate3d(${reticleX}px, ${reticleY}px, 0) translate(-50%, -50%)`;
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    document.addEventListener('mouseleave', onPointerLeave);
+    document.addEventListener('mouseenter', onPointerEnter);
+
+    rafId = requestAnimationFrame(tick);
+
+    cleanupCursor = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      document.removeEventListener('mouseleave', onPointerLeave);
+      document.removeEventListener('mouseenter', onPointerEnter);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMatrixCursor);
+  } else {
+    initMatrixCursor();
+  }
+
+  document.addEventListener('astro:page-load', initMatrixCursor);
+  document.addEventListener('astro:before-swap', () => {
+    if (cleanupCursor) {
+      cleanupCursor();
+      cleanupCursor = null;
+    }
+  });
+</script>

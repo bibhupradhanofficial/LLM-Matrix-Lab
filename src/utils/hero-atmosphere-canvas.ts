@@ -505,15 +505,17 @@ export class HeroAtmosphereCanvasController {
         this.pointerY,
         160
       );
-      aura.addColorStop(0, `rgba(121, 40, 202, ${0.20 * auraFade})`);
-      aura.addColorStop(0.4, `rgba(0, 223, 216, ${0.10 * auraFade})`);
-      aura.addColorStop(0.8, `rgba(255, 0, 128, ${0.04 * auraFade})`);
-      aura.addColorStop(1, 'transparent');
+      if (aura) {
+        aura.addColorStop(0, `rgba(121, 40, 202, ${0.20 * auraFade})`);
+        aura.addColorStop(0.4, `rgba(0, 223, 216, ${0.10 * auraFade})`);
+        aura.addColorStop(0.8, `rgba(255, 0, 128, ${0.04 * auraFade})`);
+        aura.addColorStop(1, 'transparent');
 
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(this.pointerX, this.pointerY, 160, 0, Math.PI * 2);
-      ctx.fill();
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(this.pointerX, this.pointerY, 160, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     // 2. Dynamic Synaptic Filament Lines Between Neighbors
@@ -649,6 +651,59 @@ export class HeroAtmosphereCanvasController {
         const textX = p.zone === 'left' ? p.x + 9 : p.x - ctx.measureText(p.tokenLabel).width - 9;
         ctx.fillText(p.tokenLabel, textX, p.y + 4);
       }
+
+      ctx.restore();
+    }
+
+    // 6. Interactive Square Matrix Node at Pointer
+    if (this.pointerX !== null && this.pointerY !== null) {
+      ctx.save();
+      const px = this.pointerX;
+      const py = this.pointerY;
+      const reticleHalf = 11;
+      const bracketLen = 4;
+
+      // Outer matrix corner reticle brackets
+      ctx.strokeStyle = '#7928ca';
+      ctx.lineWidth = 1.2;
+      ctx.globalAlpha = 0.8;
+
+      // Top-Left
+      ctx.beginPath();
+      ctx.moveTo(px - reticleHalf, py - reticleHalf + bracketLen);
+      ctx.lineTo(px - reticleHalf, py - reticleHalf);
+      ctx.lineTo(px - reticleHalf + bracketLen, py - reticleHalf);
+      ctx.stroke();
+
+      // Top-Right
+      ctx.beginPath();
+      ctx.moveTo(px + reticleHalf - bracketLen, py - reticleHalf);
+      ctx.lineTo(px + reticleHalf, py - reticleHalf);
+      ctx.lineTo(px + reticleHalf, py - reticleHalf + bracketLen);
+      ctx.stroke();
+
+      // Bottom-Right
+      ctx.beginPath();
+      ctx.moveTo(px + reticleHalf, py + reticleHalf - bracketLen);
+      ctx.lineTo(px + reticleHalf, py + reticleHalf);
+      ctx.lineTo(px + reticleHalf - bracketLen, py + reticleHalf);
+      ctx.stroke();
+
+      // Bottom-Left
+      ctx.beginPath();
+      ctx.moveTo(px - reticleHalf + bracketLen, py + reticleHalf);
+      ctx.lineTo(px - reticleHalf, py + reticleHalf);
+      ctx.lineTo(px - reticleHalf, py + reticleHalf - bracketLen);
+      ctx.stroke();
+
+      // Center square matrix node
+      ctx.fillStyle = '#171717';
+      ctx.globalAlpha = 0.85;
+      ctx.fillRect(px - 3.5, py - 3.5, 7, 7);
+
+      ctx.fillStyle = '#00dfd8';
+      ctx.globalAlpha = 1.0;
+      ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
 
       ctx.restore();
     }

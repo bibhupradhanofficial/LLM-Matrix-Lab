@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import MatrixCursor from "../components/MatrixCursor.astro";
 
 interface Props {
   title?: string;
@@ -230,6 +231,9 @@ const globalSiteSchema = {
     </a>
 
     <slot />
+
+    <!-- Square Matrix Node Custom Cursor -->
+    <MatrixCursor />
 
     <!-- Site-wide interactive motion & scroll reveal script -->
     <script src="../scripts/scroll-reveal.ts"></script>

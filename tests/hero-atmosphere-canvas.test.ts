@@ -215,6 +215,7 @@ describe("Hero Atmosphere Interactive Constellation Canvas (spec 0029)", () => {
       setTransform: vi.fn(),
       scale: vi.fn(),
       roundRect: vi.fn(),
+      fillRect: vi.fn(),
       fillStyle: "",
       strokeStyle: "",
       globalAlpha: 1,

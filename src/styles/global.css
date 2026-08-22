@@ -81,6 +81,27 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Custom Square Matrix Node Cursor for Desktop Fine Pointer */
+@media (pointer: fine) {
+  *,
+  *::before,
+  *::after,
+  html,
+  body {
+    cursor: none !important;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
 /* Focus states conforming to Web Interface Guidelines */
 :focus-visible {
   outline: 2px solid var(--color-ink);
