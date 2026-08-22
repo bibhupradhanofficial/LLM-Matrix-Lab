@@ -347,158 +347,43 @@ import Footer from "../components/Footer.astro";
         </div>
       </section>
 
-      <!-- Feedback, Feature Requests & Bug Reporting Section -->
+      <!-- Community & Contact CTA Section -->
       <section
-        id="contact"
-        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 relative overflow-hidden reveal-init interactive-card luminous-card"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 reveal-init interactive-card luminous-card"
       >
-        <!-- Background subtle ambient glow -->
-        <div
-          class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-purple-500/10 via-emerald-500/5 to-transparent blur-3xl"
+        <div class="space-y-1 text-center sm:text-left">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1 text-xs font-mono font-medium text-[#666666] interactive-badge"
+          >
+            <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+            <span>Community & Support</span>
+          </div>
+          <h3 class="text-xl font-bold text-[#171717] tracking-tight">
+            Have Questions, Ideas, or Found a Bug?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#666666] leading-relaxed">
+            Reach out directly via email or submit a quick feedback form on our
+            dedicated contact page.
+          </p>
+        </div>
+
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md shrink-0 interactive-btn"
         >
-        </div>
-
-        <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10 border-b border-[#ebebeb] pb-6"
-        >
-          <div class="space-y-2 max-w-2xl">
-            <div
-              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1 text-xs font-mono font-medium text-[#666666] interactive-badge"
-            >
-              <span class="h-2 w-2 rounded-full bg-purple-500"></span>
-              <span>Community & Feedback</span>
-            </div>
-            <h2
-              class="text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl"
-            >
-              Feedback, Features & Bug Reports
-            </h2>
-            <p class="text-sm text-[#666666] leading-relaxed">
-              Help us improve <a
-                href="https://www.llmmatrixlab.com/"
-                class="font-medium text-[#171717] underline decoration-[#cccccc] underline-offset-2 hover:decoration-[#171717] transition-colors"
-                >LLM Matrix Lab</a
-              >. Whether you have suggestions for new tokenizers, ideas for
-              visualizer features, or found a bug, your input directly shapes
-              the future of this platform.
-            </p>
-          </div>
-
-          <a
-            href="https://forms.gle/58CYUyrMmkFTL99V6"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#171717] bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-black hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0 interactive-btn"
+          <span>Contact & Feedback</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            <span>Share Feedback & Report Bugs</span>
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              ></path>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Feature Intent Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-          <div
-            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-1 interactive-card luminous-card"
-          >
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200"
-            >
-              <svg
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 2v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-                <path d="M2 11h2"></path>
-                <path d="M20 11h2"></path>
-                <path d="M9 18h6"></path>
-                <path d="M10 21h4"></path>
-                <path d="M12 6a5 5 0 0 0-3 9v1a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1a5 5 0 0 0-3-9z"></path>
-              </svg>
-            </div>
-            <h3 class="text-base font-semibold text-[#171717]">Suggest Features</h3>
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Request support for new model vocabularies, audio codecs, custom
-              vision tile geometries, or new learning animations.
-            </p>
-          </div>
-
-          <div
-            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-2 interactive-card luminous-card"
-          >
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
-            >
-              <svg
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </div>
-            <h3 class="text-base font-semibold text-[#171717]">General Feedback</h3>
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Tell us how you use LLM Matrix Lab in your workflow, how the UI
-              feels, and what could be made faster or cleaner.
-            </p>
-          </div>
-
-          <div
-            class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-3 interactive-card luminous-card"
-          >
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200"
-            >
-              <svg
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect width="8" height="14" x="8" y="6" rx="4"></rect>
-                <path d="m19 7-3 2"></path>
-                <path d="m5 7 3 2"></path>
-                <path d="m19 19-3-2"></path>
-                <path d="m5 19 3-2"></path>
-                <path d="M20 13h-4"></path>
-                <path d="M4 13h4"></path>
-                <path d="M10 4 8 2"></path>
-                <path d="M14 4l2-2"></path>
-              </svg>
-            </div>
-            <h3 class="text-base font-semibold text-[#171717]">Report an Issue</h3>
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Found a token count mismatch, canvas rendering glitch, or
-              calculation issue? Let us know so we can fix it promptly.
-            </p>
-          </div>
-        </div>
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
       </section>
     </main>
 
