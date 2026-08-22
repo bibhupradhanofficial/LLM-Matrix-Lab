@@ -1,40 +1,47 @@
 ---
 // HeroAtmosphere.astro
-// Luminous ambient mesh aura with hardware-accelerated fluid gradients
+// Luminous ambient mesh aura with seamless interactive AI constellation canvas
 ---
 
-<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] overflow-hidden select-none" aria-hidden="true">
-  <!-- Primary High-Vibrancy Mesh Aurora Bloom -->
-  <div
-    class="animate-mesh absolute top-[-180px] left-1/2 h-[480px] w-[960px] -translate-x-1/2 rounded-full opacity-40 blur-[100px] filter"
-    style="background: radial-gradient(circle at 25% 35%, #50e3c2 0%, #007cf0 30%, #7928ca 60%, #ff0080 85%, #f9cb28 100%);"
-  >
-  </div>
-
-  <!-- Secondary Radiant Violet / Magenta Bloom -->
-  <div
-    class="animate-mesh-alt absolute top-[-80px] right-[8%] h-[340px] w-[500px] rounded-full opacity-25 blur-[90px] filter"
-    style="background: radial-gradient(circle, #7928ca 0%, #ff0080 65%, transparent 100%);"
-  >
-  </div>
-
-  <!-- Tertiary Cyan / Electric Blue Bloom -->
-  <div
-    class="animate-pulse-subtle absolute top-[30px] left-[6%] h-[320px] w-[460px] rounded-full opacity-25 blur-[90px] filter"
-    style="background: radial-gradient(circle, #00dfd8 0%, #007cf0 55%, transparent 100%);"
-  >
-  </div>
-
-  <!-- Ambient Golden / Amber Flare -->
-  <div
-    class="animate-float-gentle absolute top-[-40px] left-[38%] h-[220px] w-[340px] rounded-full opacity-20 blur-[80px] filter"
-    style="background: radial-gradient(circle, #f9cb28 0%, #ff4d4d 70%, transparent 100%);"
-  >
-  </div>
-
+<div class="pointer-events-none absolute inset-0 z-0 w-full h-full min-h-full overflow-hidden select-none" aria-hidden="true">
   <!-- Subtle Precision Grid Pattern Overlay with Radial Falloff -->
   <div
     class="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,#000_65%,transparent_100%)]"
   >
   </div>
+
+  <!-- Seamless Full-Page Interactive AI Constellation Canvas -->
+  <canvas
+    data-hero-atmosphere-canvas
+    class="absolute inset-0 w-full h-full"
+  >
+  </canvas>
 </div>
+
+<script>
+  import { initHeroAtmosphereCanvas } from '../utils/hero-atmosphere-canvas';
+
+  let cleanup: (() => void) | null = null;
+
+  function setupAtmosphereCanvas() {
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+    cleanup = initHeroAtmosphereCanvas();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupAtmosphereCanvas);
+  } else {
+    setupAtmosphereCanvas();
+  }
+
+  document.addEventListener('astro:page-load', setupAtmosphereCanvas);
+  document.addEventListener('astro:before-swap', () => {
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+  });
+</script>
