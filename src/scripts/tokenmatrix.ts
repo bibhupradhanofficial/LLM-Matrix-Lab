@@ -3,6 +3,15 @@ import {
   isValidOption,
   type AllOptions,
 } from "~/models";
+import { decodePermalinkState, encodePermalinkState, showToast } from "~/utils/permalink";
+import {
+  generateTiktokenPythonSnippet,
+  generateTransformersPythonSnippet,
+  generateJavaScriptSnippet,
+  generateLangChainSnippet,
+  generateLlamaIndexSnippet,
+} from "~/utils/code-generator";
+import { exportTokenizationJSON, exportTokenizationCSV } from "~/utils/exporter";
 
 interface ChatMessage {
   id: string;
@@ -57,10 +66,12 @@ You are **LLM Matrix Lab AI**, an interactive multi-model AI developer workbench
 3. **Structured Outputs**: Respond using clean GitHub-flavored Markdown tables, math formulations, and code snippets.
 
 > *Note: Always account for UTF-8 multi-byte characters, attention weights, and special control tokens \`<|endoftext|>\`.*`,
-  multilingual: `Hello World! 🌍 Welcome to LLM Matrix Lab - Multi-Model AI & 3D Neural Visualizer Workbench.
-こんにちは世界！LLM Matrix Labへようこそ。日本語のトークン化効率と3D Transformer構造を測定します。(Japanese)
-مرحباً بالعالم! أهلاً بك في المحلل اللغوي للترميز والشبكات العصبية. (Arabic)
-Schöne Grüße aus München! Präzise Token-Analyse und 3D-Modell-Visualisierung für KI-Modelle. (German)
+  multilingual: `Hello World! 🌍 (English)
+こんにちは世界！ 🌍 (Japanese)
+مرحباً بالعالم! 🌍 (Arabic)
+Hallo Welt! 🌍 (German)
+Bonjour le monde! 🌍 (French)
+¡Hola Mundo! 🌍 (Spanish)
 Equation: E = mc² ± ∫₀^∞ e^(-x²) dx = √π/2 ⚡`
 };
 
@@ -71,7 +82,7 @@ class TokenMatrixApp {
   private compareModels: AllOptions[] = ["gpt-4o", "deepseek-ai/DeepSeek-R1", "google/gemma-7b"];
   private compareTargetIndex: number | null = null;
 
-  private rawText: string = "Hello World!";
+  private rawText: string = "Welcome to LLM Matrix Lab: Multi-Model Tokenizer, Neural Network, & 3D LLM Visualization!";
   private chatMessages: ChatMessage[] = [
     { id: "1", role: "system", name: "", content: "You are a helpful assistant" },
     { id: "2", role: "user", name: "", content: "Hello! What is LLM Matrix Lab?" }
@@ -81,6 +92,7 @@ class TokenMatrixApp {
   private currentResult: TokenizerResult | null = null;
   private isTokenizerLoading: boolean = false;
   private debounceTimer: any = null;
+  private activeCodeTab: "tiktoken" | "transformers" | "javascript" | "langchain" | "llamaindex" = "tiktoken";
 
   constructor() {
     this.initDOM();
@@ -172,18 +184,37 @@ class TokenMatrixApp {
       this.currentModel = modelParam;
     }
 
+    // Decode shareable permalink state if present in URL
+    const decodedPermalink = decodePermalinkState();
+    if (decodedPermalink) {
+      if (decodedPermalink.model && isValidOption(decodedPermalink.model)) {
+        this.currentModel = decodedPermalink.model as AllOptions;
+      }
+      if (decodedPermalink.mode) {
+        this.currentMode = decodedPermalink.mode;
+      }
+      if (decodedPermalink.prompt !== undefined) {
+        this.rawText = decodedPermalink.prompt;
+      }
+      if (decodedPermalink.showWhitespace !== undefined) {
+        this.showWhitespace = decodedPermalink.showWhitespace;
+        const wsCheck = document.getElementById("show-whitespace-checkbox") as HTMLInputElement | null;
+        if (wsCheck) wsCheck.checked = this.showWhitespace;
+      }
+    }
+
     if (this.currentView === "compare") {
       if (this.compareTextInput) {
         if (!this.compareTextInput.value) {
-          this.compareTextInput.value = SAMPLES.multilingual;
+          this.compareTextInput.value = this.rawText || SAMPLES.multilingual;
         }
         this.rawText = this.compareTextInput.value;
       }
       if (this.rawTextInput) this.rawTextInput.value = this.rawText;
     } else {
       if (this.rawTextInput) {
-        if (!this.rawTextInput.value) {
-          this.rawTextInput.value = SAMPLES.multilingual;
+        if (!this.rawTextInput.value || decodedPermalink?.prompt) {
+          this.rawTextInput.value = this.rawText || SAMPLES.multilingual;
         }
         this.rawText = this.rawTextInput.value;
       }
@@ -269,6 +300,110 @@ class TokenMatrixApp {
         setTimeout(() => { label.textContent = prev; }, 1500);
       }
     });
+
+    // ─── PERMALINK & CODE GENERATOR ACTIONS ───
+    document.getElementById("share-permalink-btn")?.addEventListener("click", () => {
+      const permalinkUrl = encodePermalinkState({
+        model: this.currentModel,
+        mode: this.currentMode,
+        prompt: this.rawText,
+        showWhitespace: this.showWhitespace,
+      });
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(permalinkUrl).then(() => {
+          window.history.replaceState(null, "", permalinkUrl);
+          showToast("Shareable permalink copied to clipboard! 🔗");
+        }).catch(() => {
+          window.history.replaceState(null, "", permalinkUrl);
+          showToast("Permalink updated in URL bar! 🔗");
+        });
+      } else {
+        window.history.replaceState(null, "", permalinkUrl);
+        showToast("Permalink updated in URL bar! 🔗");
+      }
+    });
+
+    document.getElementById("code-snippets-btn")?.addEventListener("click", () => {
+      this.openCodeSnippetModal();
+    });
+
+    document.getElementById("export-json-btn")?.addEventListener("click", () => {
+      const charCount = (this.rawText || "").length;
+      const wordCount = (this.rawText || "").trim() ? (this.rawText || "").trim().split(/\s+/).length : 0;
+      const byteCount = new TextEncoder().encode(this.rawText || "").length;
+
+      exportTokenizationJSON({
+        model: this.currentModel,
+        mode: this.currentMode,
+        text: this.rawText,
+        stats: {
+          tokens: this.currentResult?.count || 0,
+          chars: charCount,
+          words: wordCount,
+          bytes: byteCount,
+        },
+        tokenIds: this.currentResult?.tokens || [],
+        segments: this.currentResult?.segments,
+      });
+      showToast("Exported tokenization report as JSON 📄");
+    });
+
+    document.getElementById("export-csv-btn")?.addEventListener("click", () => {
+      const charCount = (this.rawText || "").length;
+      const wordCount = (this.rawText || "").trim() ? (this.rawText || "").trim().split(/\s+/).length : 0;
+      const byteCount = new TextEncoder().encode(this.rawText || "").length;
+
+      exportTokenizationCSV({
+        model: this.currentModel,
+        mode: this.currentMode,
+        text: this.rawText,
+        stats: {
+          tokens: this.currentResult?.count || 0,
+          chars: charCount,
+          words: wordCount,
+          bytes: byteCount,
+        },
+        tokenIds: this.currentResult?.tokens || [],
+        segments: this.currentResult?.segments,
+      });
+      showToast("Exported tokenization report as CSV 📊");
+    });
+
+    // Code Generator Modal Tabs & Actions
+    document.querySelectorAll(".code-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const tab = (e.currentTarget as HTMLElement).dataset.tab as any;
+        if (tab) {
+          this.activeCodeTab = tab;
+          document.querySelectorAll(".code-tab-btn").forEach((t) => {
+            const isSelected = (t as HTMLElement).dataset.tab === tab;
+            t.setAttribute("aria-selected", isSelected ? "true" : "false");
+            t.className = isSelected
+              ? "code-tab-btn border-b-2 border-[#171717] px-4 py-2.5 text-xs font-semibold text-[#171717] transition-colors"
+              : "code-tab-btn border-b-2 border-transparent px-4 py-2.5 text-xs font-medium text-[#666666] hover:text-[#171717] transition-colors";
+          });
+          this.updateCodeSnippetDisplay();
+        }
+      });
+    });
+
+    document.getElementById("copy-snippet-code-btn")?.addEventListener("click", () => {
+      const codePre = document.getElementById("code-snippet-display");
+      if (codePre && codePre.textContent) {
+        navigator.clipboard.writeText(codePre.textContent);
+        showToast("Code snippet copied to clipboard! 📋");
+      }
+    });
+
+    const closeCodeModal = () => {
+      const modal = document.getElementById("code-generator-modal");
+      if (modal) modal.classList.add("hidden");
+    };
+
+    document.getElementById("close-code-modal-btn")?.addEventListener("click", closeCodeModal);
+    document.getElementById("code-modal-backdrop")?.addEventListener("click", closeCodeModal);
+    document.getElementById("modal-done-btn")?.addEventListener("click", closeCodeModal);
 
     const sampleBtn = document.getElementById("sample-prompt-btn");
     const sampleMenu = document.getElementById("sample-prompts-menu");
@@ -789,21 +924,63 @@ class TokenMatrixApp {
     if (noModelsFound) noModelsFound.classList.toggle("hidden", hasMatch);
   }
 
-  private showToast(msg: string) {
-    let toast = document.getElementById("tokenmatrix-toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.id = "tokenmatrix-toast";
-      toast.className = "fixed bottom-6 right-6 z-50 rounded-xl bg-[#171717] px-4 py-2.5 text-xs font-semibold text-white shadow-2xl transition-all duration-300 transform translate-y-12 opacity-0";
-      document.body.appendChild(toast);
+  private openCodeSnippetModal() {
+    const modal = document.getElementById("code-generator-modal");
+    if (modal) {
+      modal.classList.remove("hidden");
+      this.updateCodeSnippetDisplay();
     }
-    toast.textContent = msg;
-    toast.classList.remove("translate-y-12", "opacity-0");
-    toast.classList.add("translate-y-0", "opacity-100");
-    setTimeout(() => {
-      toast?.classList.remove("translate-y-0", "opacity-100");
-      toast?.classList.add("translate-y-12", "opacity-0");
-    }, 2500);
+  }
+
+  private updateCodeSnippetDisplay() {
+    const display = document.getElementById("code-snippet-display");
+    const badge = document.getElementById("code-modal-model-badge");
+    const desc = document.getElementById("code-tab-description");
+
+    if (badge) badge.textContent = this.currentModel;
+
+    let snippet = "";
+    let descriptionText = "";
+
+    const opts = {
+      model: this.currentModel,
+      text: this.rawText,
+      mode: this.currentMode,
+    };
+
+    switch (this.activeCodeTab) {
+      case "tiktoken":
+        snippet = generateTiktokenPythonSnippet(opts);
+        descriptionText = `Python (tiktoken) • Model: ${this.currentModel}`;
+        break;
+      case "transformers":
+        snippet = generateTransformersPythonSnippet(opts);
+        descriptionText = `Python (Hugging Face transformers) • Model: ${this.currentModel}`;
+        break;
+      case "javascript":
+        snippet = generateJavaScriptSnippet(opts);
+        descriptionText = `JavaScript / TypeScript • Model: ${this.currentModel}`;
+        break;
+      case "langchain":
+        snippet = generateLangChainSnippet(opts);
+        descriptionText = `LangChain Python & TypeScript • Model: ${this.currentModel}`;
+        break;
+      case "llamaindex":
+        snippet = generateLlamaIndexSnippet(opts);
+        descriptionText = `LlamaIndex Python NodeParser • Model: ${this.currentModel}`;
+        break;
+    }
+
+    if (display) {
+      display.textContent = snippet;
+    }
+    if (desc) {
+      desc.textContent = descriptionText;
+    }
+  }
+
+  private showToast(msg: string) {
+    showToast(msg);
   }
 }
 
