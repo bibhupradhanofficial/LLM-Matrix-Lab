@@ -5,15 +5,89 @@ import {
 } from '~/utils/vision-tokenizer';
 import { drawVisionCanvas } from '~/utils/vision-canvas';
 
+interface RatioPreset {
+  id: string;
+  title: string;
+  ratio: string;
+  width: number;
+  height: number;
+  filename: string;
+}
+
+const RATIO_PRESETS: Record<string, RatioPreset> = {
+  '16-9': {
+    id: '16-9',
+    title: 'Landscape 16:9',
+    ratio: '16:9',
+    width: 1920,
+    height: 1080,
+    filename: 'sample-landscape-16-9.png',
+  },
+  '4-3': {
+    id: '4-3',
+    title: 'Standard 4:3',
+    ratio: '4:3',
+    width: 2048,
+    height: 1536,
+    filename: 'sample-standard-4-3.png',
+  },
+  '1-1': {
+    id: '1-1',
+    title: 'Square High-Res 1:1',
+    ratio: '1:1',
+    width: 1024,
+    height: 1024,
+    filename: 'sample-square-1-1.png',
+  },
+  '9-16': {
+    id: '9-16',
+    title: 'Portrait / Mobile 9:16',
+    ratio: '9:16',
+    width: 1080,
+    height: 1920,
+    filename: 'sample-portrait-9-16.png',
+  },
+  '3-4': {
+    id: '3-4',
+    title: 'Vertical Document 3:4',
+    ratio: '3:4',
+    width: 1200,
+    height: 1600,
+    filename: 'sample-vertical-3-4.png',
+  },
+  '21-9': {
+    id: '21-9',
+    title: 'Ultrawide 21:9',
+    ratio: '21:9',
+    width: 2560,
+    height: 1080,
+    filename: 'sample-ultrawide-21-9.png',
+  },
+  '512-512': {
+    id: '512-512',
+    title: 'Single Tile 1:1',
+    ratio: '1:1',
+    width: 512,
+    height: 512,
+    filename: 'sample-tile-512-512.png',
+  },
+};
+
+// Aliases for compatibility
+RATIO_PRESETS['diagram'] = RATIO_PRESETS['16-9'];
+RATIO_PRESETS['photo'] = RATIO_PRESETS['4-3'];
+RATIO_PRESETS['square'] = RATIO_PRESETS['512-512'];
+
 class ImageTokenMatrixApp {
   private currentModel: string = 'gpt-4o';
   private currentDetail: 'high' | 'low' | 'vit' = 'high';
   private showGrid: boolean = true;
   private showGridNumbers: boolean = true;
   private loadedImage: HTMLImageElement | null = null;
-  private imageFileName: string = 'sample-diagram.png';
+  private imageFileName: string = 'sample-landscape-16-9.png';
   private hoverTileIndex: number | null = null;
   private currentResult: VisionTokenResult | null = null;
+  private currentPresetKey: string = '16-9';
 
   private dropZone: HTMLElement | null = null;
   private fileInput: HTMLInputElement | null = null;
@@ -22,7 +96,7 @@ class ImageTokenMatrixApp {
   private canvas: HTMLCanvasElement | null = null;
   private filenameLabel: HTMLElement | null = null;
   private dimBadge: HTMLElement | null = null;
-  private removeImgBtn: HTMLElement | null = null;
+  private clearBtn: HTMLElement | null = null;
   private sampleBtn: HTMLElement | null = null;
   private sampleMenu: HTMLElement | null = null;
 
@@ -40,10 +114,20 @@ class ImageTokenMatrixApp {
   private infoTotalTiles: HTMLElement | null = null;
   private tileList: HTMLElement | null = null;
 
+  private abortController: AbortController = new AbortController();
+
   constructor() {
     this.initDOM();
     this.attachEventListeners();
-    this.loadSamplePreset('diagram');
+    this.loadSamplePreset('16-9');
+  }
+
+  public reinit() {
+    this.abortController.abort();
+    this.abortController = new AbortController();
+    this.initDOM();
+    this.attachEventListeners();
+    this.loadSamplePreset(this.currentPresetKey || '16-9');
   }
 
   private initDOM() {
@@ -54,7 +138,7 @@ class ImageTokenMatrixApp {
     this.canvas = document.getElementById('vision-visualizer-canvas') as HTMLCanvasElement | null;
     this.filenameLabel = document.getElementById('image-filename-label');
     this.dimBadge = document.getElementById('image-dim-badge');
-    this.removeImgBtn = document.getElementById('remove-image-btn');
+    this.clearBtn = document.getElementById('clear-image-btn');
     this.sampleBtn = document.getElementById('sample-image-btn');
     this.sampleMenu = document.getElementById('sample-image-menu');
 
@@ -78,19 +162,21 @@ class ImageTokenMatrixApp {
   }
 
   private attachEventListeners() {
+    const signal = this.abortController.signal;
+
     this.browseBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       this.fileInput?.click();
-    });
+    }, { signal });
 
     this.dropZone?.addEventListener('click', () => {
       this.fileInput?.click();
-    });
+    }, { signal });
 
     this.fileInput?.addEventListener('change', (e) => {
       const file = (e.target as HTMLInputElement).files?.[0];
       if (file) this.handleFile(file);
-    });
+    }, { signal });
 
     this.modelSelect?.addEventListener('change', (e) => {
       this.currentModel = (e.target as HTMLSelectElement).value;
@@ -102,7 +188,7 @@ class ImageTokenMatrixApp {
         this.updateDetailButtonsUI('high');
       }
       this.processImage();
-    });
+    }, { signal });
 
     document.querySelectorAll('.vision-detail-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -120,25 +206,25 @@ class ImageTokenMatrixApp {
           }
           this.processImage();
         }
-      });
+      }, { signal });
     });
 
     this.gridCheckbox?.addEventListener('change', (e) => {
       this.showGrid = (e.target as HTMLInputElement).checked;
       this.redrawCanvas();
-    });
+    }, { signal });
 
     this.numbersCheckbox?.addEventListener('change', (e) => {
       this.showGridNumbers = (e.target as HTMLInputElement).checked;
       this.redrawCanvas();
-    });
+    }, { signal });
 
     ['dragenter', 'dragover'].forEach((eventName) => {
       this.dropZone?.addEventListener(eventName, (e) => {
         e.preventDefault();
         e.stopPropagation();
         this.dropZone?.classList.add('border-[#171717]', 'bg-[#fafafa]');
-      });
+      }, { signal });
     });
 
     ['dragleave', 'drop'].forEach((eventName) => {
@@ -146,13 +232,13 @@ class ImageTokenMatrixApp {
         e.preventDefault();
         e.stopPropagation();
         this.dropZone?.classList.remove('border-[#171717]', 'bg-[#fafafa]');
-      });
+      }, { signal });
     });
 
     this.dropZone?.addEventListener('drop', (e: DragEvent) => {
       const file = e.dataTransfer?.files?.[0];
       if (file) this.handleFile(file);
-    });
+    }, { signal });
 
     window.addEventListener('paste', (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
@@ -165,34 +251,64 @@ class ImageTokenMatrixApp {
           }
         }
       }
-    });
+    }, { signal });
 
-    this.removeImgBtn?.addEventListener('click', () => {
+    this.clearBtn?.addEventListener('click', () => {
       this.loadedImage = null;
+      if (this.fileInput) this.fileInput.value = '';
       if (this.canvasContainer) this.canvasContainer.classList.add('hidden');
       if (this.dropZone) this.dropZone.classList.remove('hidden');
       this.resetStats();
-    });
+    }, { signal });
 
+    // Sample image dropdown menu toggle
     this.sampleBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
-      this.sampleMenu?.classList.toggle('hidden');
-    });
+      if (!this.sampleMenu) return;
+      const isHidden = this.sampleMenu.classList.contains('hidden');
+      if (isHidden) {
+        this.sampleMenu.classList.remove('hidden');
+        this.sampleBtn?.setAttribute('aria-expanded', 'true');
+      } else {
+        this.sampleMenu.classList.add('hidden');
+        this.sampleBtn?.setAttribute('aria-expanded', 'false');
+      }
+    }, { signal });
 
-    document.addEventListener('click', () => {
-      this.sampleMenu?.classList.add('hidden');
-    });
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (
+        this.sampleMenu &&
+        !this.sampleMenu.classList.contains('hidden') &&
+        !this.sampleMenu.contains(e.target as Node) &&
+        e.target !== this.sampleBtn &&
+        !this.sampleBtn?.contains(e.target as Node)
+      ) {
+        this.sampleMenu.classList.add('hidden');
+        this.sampleBtn?.setAttribute('aria-expanded', 'false');
+      }
+    }, { signal });
 
+    // Sample image preset items
     document.querySelectorAll('.sample-img-item').forEach((btn) => {
       btn.addEventListener('click', (e) => {
-        const preset = (e.currentTarget as HTMLElement).dataset.preset;
-        if (preset) this.loadSamplePreset(preset);
-      });
+        e.preventDefault();
+        e.stopPropagation();
+        const presetKey = (e.currentTarget as HTMLElement).dataset.preset;
+        if (this.sampleMenu) {
+          this.sampleMenu.classList.add('hidden');
+          this.sampleBtn?.setAttribute('aria-expanded', 'false');
+        }
+        if (presetKey) {
+          this.loadSamplePreset(presetKey);
+        }
+      }, { signal });
     });
 
     window.addEventListener('resize', () => {
       this.redrawCanvas();
-    });
+    }, { signal });
   }
 
   private updateDetailButtonsUI(activeDetail: 'high' | 'low' | 'vit') {
@@ -228,79 +344,153 @@ class ImageTokenMatrixApp {
     reader.readAsDataURL(file);
   }
 
-  private loadSamplePreset(preset: string) {
-    let w = 1920;
-    let h = 1080;
-    let title = 'Architecture Diagram';
+  private loadSamplePreset(presetKey: string) {
+    this.currentPresetKey = presetKey;
+    const preset = RATIO_PRESETS[presetKey] || RATIO_PRESETS['16-9'];
+    const w = preset.width;
+    const h = preset.height;
+    const title = preset.title;
 
-    if (preset === 'photo') {
-      w = 2048;
-      h = 1536;
-      title = 'High-Res Photograph';
-    } else if (preset === 'square') {
-      w = 512;
-      h = 512;
-      title = 'Square Avatar';
-    }
-
+    // Generate high-quality procedural image referencing the current sample image styling
     const dummyCanvas = document.createElement('canvas');
     dummyCanvas.width = w;
     dummyCanvas.height = h;
     const ctx = dummyCanvas.getContext('2d');
-    if (ctx) {
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      if (preset === 'diagram') {
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(1, '#fafafa');
-      } else if (preset === 'photo') {
-        grad.addColorStop(0, '#0070f3');
-        grad.addColorStop(0.5, '#7928ca');
-        grad.addColorStop(1, '#ff0080');
-      } else {
-        grad.addColorStop(0, '#50e3c2');
-        grad.addColorStop(1, '#00dfd8');
-      }
 
+    if (ctx) {
+      // 1. Subtle smooth gradient background
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(1, '#fafafa');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = 'rgba(23, 23, 23, 0.1)';
-      ctx.lineWidth = 2;
-      for (let x = 0; x < w; x += 120) {
+      // 2. Subtle Precision Grid Lines
+      const step = Math.max(60, Math.floor(Math.min(w, h) / 9));
+      ctx.strokeStyle = 'rgba(23, 23, 23, 0.08)';
+      ctx.lineWidth = 1.5;
+
+      for (let x = 0; x < w; x += step) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, h);
         ctx.stroke();
       }
-      for (let y = 0; y < h; y += 120) {
+      for (let y = 0; y < h; y += step) {
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
       }
 
-      ctx.fillStyle = preset === 'photo' ? '#ffffff' : '#171717';
-      ctx.font = `bold ${Math.floor(w * 0.032)}px Geist, sans-serif`;
+      // 3. Technical Corner Crosshair Brackets
+      const bracketLen = Math.floor(Math.min(w, h) * 0.06);
+      const margin = Math.floor(Math.min(w, h) * 0.04);
+      ctx.strokeStyle = '#171717';
+      ctx.lineWidth = 3;
+
+      // Top-Left
+      ctx.beginPath();
+      ctx.moveTo(margin, margin + bracketLen);
+      ctx.lineTo(margin, margin);
+      ctx.lineTo(margin + bracketLen, margin);
+      ctx.stroke();
+
+      // Top-Right
+      ctx.beginPath();
+      ctx.moveTo(w - margin - bracketLen, margin);
+      ctx.lineTo(w - margin, margin);
+      ctx.lineTo(w - margin, margin + bracketLen);
+      ctx.stroke();
+
+      // Bottom-Left
+      ctx.beginPath();
+      ctx.moveTo(margin, h - margin - bracketLen);
+      ctx.lineTo(margin, h - margin);
+      ctx.lineTo(margin + bracketLen, h - margin);
+      ctx.stroke();
+
+      // Bottom-Right
+      ctx.beginPath();
+      ctx.moveTo(w - margin - bracketLen, h - margin);
+      ctx.lineTo(w - margin, h - margin);
+      ctx.lineTo(w - margin, h - margin - bracketLen);
+      ctx.stroke();
+
+      // 4. Center Aspect Ratio Framing Box
+      const boxMargin = margin + bracketLen + 20;
+      const boxW = w - boxMargin * 2;
+      const boxH = h - boxMargin * 2;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(boxMargin, boxMargin, boxW, boxH, 16);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(23, 23, 23, 0.15)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 5. Header Typography (Exactly matching current sample image layout)
+      const fontSizeTitle = Math.max(16, Math.floor(Math.min(w, h) * 0.038));
+      const fontSizeSubtitle = Math.max(12, Math.floor(Math.min(w, h) * 0.024));
+      const fontSizeDetail = Math.max(10, Math.floor(Math.min(w, h) * 0.018));
+
+      ctx.fillStyle = '#171717';
+      ctx.font = `bold ${fontSizeTitle}px Geist, sans-serif`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText('LLM Matrix Lab Vision Sample: ' + preset.toUpperCase(), 80, 80);
+      ctx.fillText(`LLM Matrix Lab Vision Sample: ${preset.title.toUpperCase()}`, boxMargin + 30, boxMargin + 30);
 
-      ctx.fillStyle = preset === 'photo' ? 'rgba(255, 255, 255, 0.8)' : '#666666';
-      ctx.font = `${Math.floor(w * 0.02)}px Geist Mono, monospace`;
-      ctx.fillText('Resolution: ' + w + ' × ' + h + ' px', 80, 80 + Math.floor(w * 0.04));
+      ctx.fillStyle = '#666666';
+      ctx.font = `${fontSizeSubtitle}px 'Geist Mono', monospace`;
+      ctx.fillText(`Resolution: ${w} × ${h} px  |  Aspect Ratio: ${preset.ratio}`, boxMargin + 30, boxMargin + 30 + fontSizeTitle * 1.4);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = `${fontSizeDetail}px 'Geist Mono', monospace`;
+      ctx.fillText(`Tile Grid Breakdown: OpenAI 512×512 Tiles  •  ViT 16×16 Spatial Patches`, boxMargin + 30, boxMargin + 30 + fontSizeTitle * 1.4 + fontSizeSubtitle * 1.5);
+
+      // 6. Central Visual Node Glyph
+      const centerX = w / 2;
+      const centerY = h / 2 + Math.floor(fontSizeTitle * 0.8);
+      const glyphRadius = Math.min(boxW, boxH) * 0.16;
+
+      if (glyphRadius > 24) {
+        ctx.fillStyle = '#171717';
+        ctx.beginPath();
+        ctx.roundRect(centerX - glyphRadius, centerY - glyphRadius, glyphRadius * 2, glyphRadius * 2, 12);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${Math.floor(glyphRadius * 0.45)}px 'Geist Mono', monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(preset.ratio, centerX, centerY - glyphRadius * 0.15);
+
+        ctx.fillStyle = '#a0a0a0';
+        ctx.font = `bold ${Math.floor(glyphRadius * 0.22)}px 'Geist Mono', monospace`;
+        ctx.fillText(`${w}×${h}`, centerX, centerY + glyphRadius * 0.4);
+      }
+
+      // 7. Bottom Spec Badge
+      ctx.fillStyle = '#171717';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.font = `bold ${fontSizeDetail}px 'Geist Mono', monospace`;
+      ctx.fillText(`LLM MATRIX LAB MULTIMODAL BENCHMARK • ${preset.ratio} • ${w}×${h} PX`, centerX, boxMargin + boxH - 20);
     }
 
     const img = new Image();
     img.onload = () => {
       this.loadedImage = img;
-      this.imageFileName = 'sample-' + preset + '.png';
+      this.imageFileName = preset.filename;
       if (this.dropZone) this.dropZone.classList.add('hidden');
       if (this.canvasContainer) this.canvasContainer.classList.remove('hidden');
       if (this.filenameLabel) this.filenameLabel.textContent = title;
-      if (this.dimBadge) this.dimBadge.textContent = w + 'x' + h;
+      if (this.dimBadge) this.dimBadge.textContent = `${w}x${h}`;
       this.processImage();
     };
-    img.src = dummyCanvas.toDataURL();
+    img.src = dummyCanvas.toDataURL('image/png');
   }
 
   private processImage() {
@@ -397,9 +587,15 @@ class ImageTokenMatrixApp {
   }
 }
 
+let imageAppInstance: ImageTokenMatrixApp | null = null;
+
 function initImageTokenMatrix() {
   if (document.getElementById('vision-visualizer-canvas')) {
-    new ImageTokenMatrixApp();
+    if (!imageAppInstance) {
+      imageAppInstance = new ImageTokenMatrixApp();
+    } else {
+      imageAppInstance.reinit();
+    }
   }
 }
 

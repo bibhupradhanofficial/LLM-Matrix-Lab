@@ -667,6 +667,7 @@ const inactiveClass =
     if (!header) return;
 
     function updateHeader() {
+      if (!header) return;
       const isScrolled = window.scrollY > 12;
       if (isScrolled) {
         header.classList.remove("border-transparent", "bg-transparent");

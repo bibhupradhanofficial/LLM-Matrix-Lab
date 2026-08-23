@@ -133,6 +133,27 @@ const globalSiteSchema = {
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google tag (gtag.js) -->
+    {gaId && (
+      <>
+        <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', gaId);
+
+          // Support for Astro View Transitions (ClientRouter)
+          document.addEventListener('astro:page-load', () => {
+            gtag('config', gaId, {
+              page_path: window.location.pathname,
+            });
+          });
+        </script>
+      </>
+    )}
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -202,26 +223,6 @@ const globalSiteSchema = {
         is:inline
         set:html={JSON.stringify(schemaJson)}
       />
-    )}
-
-    <!-- Google Analytics (gtag.js) -->
-    {gaId && (
-      <>
-        <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-        <script is:inline define:vars={{ gaId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', gaId);
-
-          document.addEventListener('astro:page-load', () => {
-            gtag('config', gaId, {
-              page_path: window.location.pathname,
-            });
-          });
-        </script>
-      </>
     )}
   </head>
   <body
