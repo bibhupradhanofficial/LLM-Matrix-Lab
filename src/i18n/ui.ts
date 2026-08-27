@@ -1,9 +1,11 @@
 import { en } from "./en";
 import { es } from "./es";
+import { pt } from "./pt";
 
 export const languages = {
   en: "English",
   es: "Español",
+  pt: "Português",
 } as const;
 
 export type SupportedLanguage = keyof typeof languages;
@@ -13,6 +15,7 @@ export const defaultLang: SupportedLanguage = "en";
 export const ui = {
   en,
   es,
+  pt,
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -36,7 +39,7 @@ export function getLocalizedPath(pathname: string, targetLang: SupportedLanguage
   const segments = cleanPath.split("/").filter(Boolean);
 
   // Remove existing language prefix if present
-  if (segments[0] === "es") {
+  if (segments[0] in languages && segments[0] !== defaultLang) {
     segments.shift();
   }
 
@@ -53,10 +56,12 @@ export function getHreflangList(currentUrl: URL) {
   const siteUrl = "https://llmmatrixlab.com";
   const enPath = getLocalizedPath(currentUrl.pathname, "en");
   const esPath = getLocalizedPath(currentUrl.pathname, "es");
+  const ptPath = getLocalizedPath(currentUrl.pathname, "pt");
 
   return [
     { lang: "en", href: `${siteUrl}${enPath}` },
     { lang: "es", href: `${siteUrl}${esPath}` },
+    { lang: "pt", href: `${siteUrl}${ptPath}` },
     { lang: "x-default", href: `${siteUrl}${enPath}` },
   ];
 }

@@ -1,0 +1,92 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import ImageWorkbench from "../../components/ImageWorkbench.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="pt"
+  title="Tokenizador de Imagens | LLM Matrix Lab"
+  description="Visualize a tokenização de imagens, divisão de blocos de 512x512 da OpenAI e grades de patches espaciais ViT com tela interativa e calculadoras de custos."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/pt" class="hover:text-[#171717] transition-colors">Início</a>
+          <span>/</span>
+          <a href="/pt/ai-tokenizer" class="hover:text-[#171717] transition-colors"
+            >Tokenizador de IA</a
+          >
+          <span>/</span>
+          <span class="font-semibold text-[#171717]">Tokenizador de Imagens</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a
+            href="/pt/audio-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >Tokenizador de Áudio →</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>Motor de Visão Multimodal</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Tokenizador de Imagens
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Visualize a tokenização de imagens, divisão de blocos de 512x512 da OpenAI e grades de patches espaciais de Vision Transformer (ViT) com tela interativa e calculadoras de custos.
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>Resposta direta: O que é o Tokenizador de Imagens?</h2>
+          <p>
+            O <strong>Tokenizador de Imagens</strong> é uma ferramenta visual interativa que detalha como modelos multimodais (LLMs) e Vision Transformers (ViTs) processam imagens. Inspecione grades de patches, contagens de blocos, dimensionamento de resolução e custos de tokens para GPT-4o, Claude 3.5 Sonnet e Gemini.
+          </p>
+        </div>
+      </section>
+
+      <!-- Image Tokenizer Workbench -->
+      <section class="w-full flex-1">
+        <ImageWorkbench />
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../../scripts/imagetokenmatrix.ts"></script>
+</Layout>

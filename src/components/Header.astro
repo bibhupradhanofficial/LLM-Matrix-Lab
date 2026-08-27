@@ -8,8 +8,8 @@ const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
 
 // Normalize path without language prefix for active checking
-const normalizedPath = pathname.startsWith("/es")
-  ? pathname.replace(/^\/es/, "") || "/"
+const normalizedPath = (pathname.startsWith("/es") || pathname.startsWith("/pt"))
+  ? pathname.replace(/^\/(es|pt)/, "") || "/"
   : pathname;
 
 const isHome = normalizedPath === "/";
@@ -25,6 +25,7 @@ const isNnViz = normalizedPath === "/neural-network" || normalizedPath === "/nn-
 
 const enTargetUrl = getLocalizedPath(pathname, "en");
 const esTargetUrl = getLocalizedPath(pathname, "es");
+const ptTargetUrl = getLocalizedPath(pathname, "pt");
 
 const activeClass =
   "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all duration-200 interactive-btn";
@@ -328,7 +329,7 @@ const inactiveClass =
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
-          <span class="font-semibold uppercase tracking-wider">{currentLang === "es" ? "ES" : "EN"}</span>
+          <span class="font-semibold uppercase tracking-wider">{currentLang === "es" ? "ES" : currentLang === "pt" ? "PT" : "EN"}</span>
           <svg id="lang-dropdown-chevron" class="h-3 w-3 text-[#888888] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
@@ -377,6 +378,25 @@ const inactiveClass =
               <span class="text-[10px] font-mono text-[#888888]">(ES)</span>
             </div>
             {currentLang === "es" && (
+              <svg class="h-3.5 w-3.5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            )}
+          </a>
+          <a
+            href={ptTargetUrl}
+            class={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition-colors ${
+              currentLang === "pt"
+                ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+                : "text-[#666666] hover:bg-[#fafafa] hover:text-[#171717]"
+            }`}
+            role="menuitem"
+          >
+            <div class="flex items-center gap-2">
+              <span>Português</span>
+              <span class="text-[10px] font-mono text-[#888888]">(PT)</span>
+            </div>
+            {currentLang === "pt" && (
               <svg class="h-3.5 w-3.5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
@@ -665,6 +685,7 @@ const inactiveClass =
           >
             <option value={enTargetUrl} selected={currentLang === "en"}>English (EN)</option>
             <option value={esTargetUrl} selected={currentLang === "es"}>Español (ES)</option>
+            <option value={ptTargetUrl} selected={currentLang === "pt"}>Português (PT)</option>
           </select>
           <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#666666]">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -683,9 +704,9 @@ const inactiveClass =
       window.location.pathname.replace(/\/+$/, "") || "/"
     ).toLowerCase();
     
-    // Normalize path by stripping /es language prefix for tab matching
-    const currentPath = rawPath.startsWith("/es")
-      ? rawPath.replace(/^\/es/, "") || "/"
+    // Normalize path by stripping /es or /pt language prefix for tab matching
+    const currentPath = (rawPath.startsWith("/es") || rawPath.startsWith("/pt"))
+      ? rawPath.replace(/^\/(es|pt)/, "") || "/"
       : rawPath;
 
     // Desktop Navigation Active State Sync
@@ -698,8 +719,8 @@ const inactiveClass =
         const rawHref = (
           link.getAttribute("href")?.replace(/\/+$/, "") || "/"
         ).toLowerCase();
-        const href = rawHref.startsWith("/es")
-          ? rawHref.replace(/^\/es/, "") || "/"
+        const href = (rawHref.startsWith("/es") || rawHref.startsWith("/pt"))
+          ? rawHref.replace(/^\/(es|pt)/, "") || "/"
           : rawHref;
 
         let isActive = false;

@@ -1,0 +1,106 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="pt"
+  title="Política de Privacidade | LLM Matrix Lab"
+  description="Saiba como o LLM Matrix Lab protege sua privacidade com cálculos de tokens 100% no cliente, preferências de armazenamento local e zero rastreamento externo."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Sticky Table of Contents Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-24 space-y-3 rounded-2xl border border-[#ebebeb] bg-white/80 p-5 backdrop-blur-md shadow-sm">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">Nesta Página</h3>
+            <nav class="flex flex-col space-y-2 text-xs font-medium text-[#666666]">
+              <a href="#overview" class="hover:text-[#171717] transition-colors">Visão Geral e Compromisso</a>
+              <a href="#data-collection" class="hover:text-[#171717] transition-colors">Processamento de Dados</a>
+              <a href="#storage-cookies" class="hover:text-[#171717] transition-colors">Armazenamento Local</a>
+              <a href="#third-party" class="hover:text-[#171717] transition-colors">Bibliotecas de Terceiros</a>
+              <a href="#user-rights" class="hover:text-[#171717] transition-colors">Seus Direitos e Controle</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8">
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]">
+              <span>Documento Legal</span>
+              <span>•</span>
+              <span>Última atualização: 14 de agosto de 2026</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-[#171717]">Política de Privacidade</h1>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              O LLM Matrix Lab está comprometido com a proteção da sua privacidade. Este documento descreve como nosso aplicativo de tokenização no cliente lida com dados e entradas do usuário.
+            </p>
+          </div>
+
+          <!-- Section 1: Overview -->
+          <section id="overview" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">1. Visão Geral e Compromisso</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              O LLM Matrix Lab foi construído com a privacidade como princípio fundamental. Toda a codificação de texto, segmentação de tokens, cálculos de representação de bytes, análise de patches de imagens, tokenização de áudio, renderização 3D WebGL e treinamento de redes neurais acontecem <strong>completamente dentro da sessão do seu navegador web</strong>. Não transmitimos, registramos nem armazenamos seus prompts, imagens ou amostras de áudio em servidores remotos.
+            </p>
+          </section>
+
+          <!-- Section 2: Data Collection -->
+          <section id="data-collection" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">2. Processamento de Dados</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Não coletamos informações de identificação pessoal. Veja como seus dados são tratados em nossas ferramentas:
+            </p>
+            <ul class="list-disc pl-5 text-sm text-[#4d4d4d] space-y-1.5">
+              <li><strong>Entradas de Texto:</strong> Processadas em tempo real via WebAssembly (Tiktoken WASM) ou algoritmos locais em JavaScript.</li>
+              <li><strong>Envios de Imagens:</strong> Processados estritamente usando elementos Canvas HTML5 do cliente para cálculo de patches espaciais.</li>
+              <li><strong>Amostras de Áudio:</strong> Analisadas 100% no navegador utilizando a Web Audio API do HTML5.</li>
+              <li><strong>Redes Neurais e Tela MNIST:</strong> Pesos e gradientes são executados estritamente na memória RAM do navegador.</li>
+              <li><strong>Eficiência de Prompts:</strong> Avaliada localmente sem chamadas a APIs externas.</li>
+              <li><strong>Motor 3D WebGL:</strong> Renderizado na GPU do seu dispositivo local.</li>
+            </ul>
+          </section>
+
+          <!-- Section 3: Local Storage -->
+          <section id="storage-cookies" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">3. Armazenamento Local e Cookies</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              O LLM Matrix Lab utiliza o armazenamento local do navegador (`localStorage`) unicamente para salvar preferências do usuário, como modelo selecionado, preferências de exibição de espaços e configurações do editor. Não utilizamos cookies de rastreamento de terceiros.
+            </p>
+          </section>
+
+          <!-- Section 4: Third-Party Libraries -->
+          <section id="third-party" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">4. APIs e Bibliotecas de Terceiros</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              O LLM Matrix Lab utiliza bibliotecas de código aberto e recursos de CDN para arquivos de vocabulário de tokenizadores. Nenhum dado de entrada do usuário é transmitido para provedores de APIs externas.
+            </p>
+          </section>
+
+          <!-- Section 5: User Rights -->
+          <section id="user-rights" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">5. Seus Direitos e Controle</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Como todos os dados permanecem na sua máquina local, você tem controle total sobre suas informações. É possível limpar o armazenamento local ou o cache do seu navegador a qualquer momento.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

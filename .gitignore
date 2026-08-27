@@ -55,5 +55,8 @@ docs/
 DESIGN.md
 skills-lock.json
 new-features.md
-games.md 
+games.md
 
+# Separate projects
+run/
+slice/
