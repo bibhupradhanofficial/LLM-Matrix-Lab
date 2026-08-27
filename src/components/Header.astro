@@ -1,17 +1,30 @@
 ---
 // Header.astro
+import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
+
 const rawPathname = Astro.url.pathname;
 const pathname = rawPathname.replace(/\/+$/, "") || "/";
-const isHome = pathname === "/";
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+
+// Normalize path without language prefix for active checking
+const normalizedPath = pathname.startsWith("/es")
+  ? pathname.replace(/^\/es/, "") || "/"
+  : pathname;
+
+const isHome = normalizedPath === "/";
 const isAiTokenizer =
-  pathname.startsWith("/ai-tokenizer") ||
-  pathname.startsWith("/text-tokenizer") ||
-  pathname.startsWith("/image-tokenizer") ||
-  pathname.startsWith("/audio-tokenizer") ||
-  pathname.startsWith("/token-efficiency");
-const isAbout = pathname === "/about";
-const isLlmViz = pathname === "/llm-visualization" || pathname === "/llm";
-const isNnViz = pathname === "/neural-network" || pathname === "/nn-visualization";
+  normalizedPath.startsWith("/ai-tokenizer") ||
+  normalizedPath.startsWith("/text-tokenizer") ||
+  normalizedPath.startsWith("/image-tokenizer") ||
+  normalizedPath.startsWith("/audio-tokenizer") ||
+  normalizedPath.startsWith("/token-efficiency");
+const isAbout = normalizedPath === "/about";
+const isLlmViz = normalizedPath === "/llm-visualization" || normalizedPath === "/llm";
+const isNnViz = normalizedPath === "/neural-network" || normalizedPath === "/nn-visualization";
+
+const enTargetUrl = getLocalizedPath(pathname, "en");
+const esTargetUrl = getLocalizedPath(pathname, "es");
 
 const activeClass =
   "nav-tab-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] shadow-sm transition-all duration-200 interactive-btn";
@@ -29,7 +42,7 @@ const inactiveClass =
     <!-- Brand Logo -->
     <div class="flex items-center gap-3">
       <a
-        href="/"
+        href={getLocalizedPath("/", currentLang)}
         class="group flex items-center gap-2.5 transition-transform hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-black focus-visible:rounded-lg p-1"
         aria-label="LLM Matrix Lab Home"
       >
@@ -186,7 +199,7 @@ const inactiveClass =
             >
             <span
               class="inline-flex items-center rounded-full bg-[#f5f5f5] px-1.5 py-0.5 text-[10px] font-mono font-medium text-[#666666] border border-[#ebebeb]"
-              >AI Workbench</span
+              >{t("brand.tagline")}</span
             >
           </div>
         </div>
@@ -197,7 +210,7 @@ const inactiveClass =
     <div
       class="hidden md:flex items-center gap-1 rounded-xl border border-[#ebebeb] bg-[#f5f5f5] p-1 shadow-inner"
     >
-      <a href="/" class={isHome ? activeClass : inactiveClass}>
+      <a href={getLocalizedPath("/", currentLang)} class={isHome ? activeClass : inactiveClass}>
         <svg
           class="h-3.5 w-3.5"
           viewBox="0 0 24 24"
@@ -210,11 +223,11 @@ const inactiveClass =
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
-        <span>Home</span>
+        <span>{t("nav.home")}</span>
       </a>
 
       <a
-        href="/ai-tokenizer"
+        href={getLocalizedPath("/ai-tokenizer", currentLang)}
         class={isAiTokenizer ? activeClass : inactiveClass}
       >
         <svg
@@ -232,10 +245,10 @@ const inactiveClass =
           <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
           <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
         </svg>
-        <span>AI Tokenizer</span>
+        <span>{t("nav.aiTokenizer")}</span>
       </a>
 
-      <a href="/neural-network" class={isNnViz ? activeClass : inactiveClass}>
+      <a href={getLocalizedPath("/neural-network", currentLang)} class={isNnViz ? activeClass : inactiveClass}>
         <svg
           class="h-3.5 w-3.5"
           viewBox="0 0 24 24"
@@ -255,11 +268,11 @@ const inactiveClass =
           <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
           <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
         </svg>
-        <span>Neural Network</span>
+        <span>{t("nav.neuralNetwork")}</span>
       </a>
 
       <a
-        href="/llm-visualization"
+        href={getLocalizedPath("/llm-visualization", currentLang)}
         class={isLlmViz ? activeClass : inactiveClass}
       >
         <svg
@@ -277,10 +290,10 @@ const inactiveClass =
           <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
           <line x1="12" y1="22.08" x2="12" y2="12"></line>
         </svg>
-        <span>LLM Visualization</span>
+        <span>{t("nav.llmVisualization")}</span>
       </a>
 
-      <a href="/about" class={isAbout ? activeClass : inactiveClass}>
+      <a href={getLocalizedPath("/about", currentLang)} class={isAbout ? activeClass : inactiveClass}>
         <svg
           class="h-3.5 w-3.5"
           viewBox="0 0 24 24"
@@ -294,52 +307,127 @@ const inactiveClass =
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
-        <span>About</span>
+        <span>{t("nav.about")}</span>
       </a>
     </div>
 
-    <!-- Mobile Hamburger Menu Button -->
-    <div class="flex items-center md:hidden">
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#ebebeb] bg-white text-[#171717] shadow-xs transition-all hover:bg-[#f5f5f5] hover:border-[#171717] focus-visible:ring-2 focus-visible:ring-black"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-      >
-        <!-- Icon Open (Hamburger) -->
-        <svg
-          id="hamburger-icon"
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+    <!-- Right Actions: Language Dropdown (Desktop) & Mobile Menu Toggle -->
+    <div class="flex items-center gap-3">
+      <!-- Desktop Language Dropdown Menu -->
+      <div class="relative hidden md:block" id="lang-dropdown-container">
+        <button
+          id="lang-dropdown-btn"
+          type="button"
+          class="flex items-center gap-1.5 rounded-xl border border-[#ebebeb] bg-white/90 px-3 py-1.5 text-xs font-medium text-[#171717] shadow-xs backdrop-blur-md transition-all hover:bg-[#f5f5f5] hover:border-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-label={t("nav.language")}
         >
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <!-- Icon Close (X) -->
-        <svg
-          id="close-icon"
-          class="hidden h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+          <svg class="h-3.5 w-3.5 text-[#666666]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="font-semibold uppercase tracking-wider">{currentLang === "es" ? "ES" : "EN"}</span>
+          <svg id="lang-dropdown-chevron" class="h-3 w-3 text-[#888888] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu Popover -->
+        <div
+          id="lang-dropdown-menu"
+          class="hidden absolute right-0 mt-1.5 w-40 origin-top-right rounded-2xl border border-[#ebebeb] bg-white/95 p-1.5 shadow-xl backdrop-blur-xl transition-all duration-150 z-50 animate-dropdown"
+          role="menu"
+          aria-orientation="vertical"
         >
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+          <div class="px-2 py-1 text-[10px] font-mono font-medium text-[#888888] uppercase tracking-wider border-b border-[#f0f0f0] mb-1">
+            {t("nav.language")}
+          </div>
+          <a
+            href={enTargetUrl}
+            class={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition-colors ${
+              currentLang === "en"
+                ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+                : "text-[#666666] hover:bg-[#fafafa] hover:text-[#171717]"
+            }`}
+            role="menuitem"
+          >
+            <div class="flex items-center gap-2">
+              <span>English</span>
+              <span class="text-[10px] font-mono text-[#888888]">(EN)</span>
+            </div>
+            {currentLang === "en" && (
+              <svg class="h-3.5 w-3.5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            )}
+          </a>
+          <a
+            href={esTargetUrl}
+            class={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition-colors ${
+              currentLang === "es"
+                ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+                : "text-[#666666] hover:bg-[#fafafa] hover:text-[#171717]"
+            }`}
+            role="menuitem"
+          >
+            <div class="flex items-center gap-2">
+              <span>Español</span>
+              <span class="text-[10px] font-mono text-[#888888]">(ES)</span>
+            </div>
+            {currentLang === "es" && (
+              <svg class="h-3.5 w-3.5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            )}
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <div class="flex items-center md:hidden">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#ebebeb] bg-white text-[#171717] shadow-xs transition-all hover:bg-[#f5f5f5] hover:border-[#171717] focus-visible:ring-2 focus-visible:ring-black"
+          aria-label={t("nav.toggleMenu")}
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <!-- Icon Open (Hamburger) -->
+          <svg
+            id="hamburger-icon"
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <!-- Icon Close (X) -->
+          <svg
+            id="close-icon"
+            class="hidden h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -351,7 +439,7 @@ const inactiveClass =
     <nav class="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
       <!-- Main Route Links -->
       <a
-        href="/"
+        href={getLocalizedPath("/", currentLang)}
         class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
           isHome
             ? "bg-[#171717] text-white shadow-xs font-semibold"
@@ -371,13 +459,13 @@ const inactiveClass =
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
-          <span>Home</span>
+          <span>{t("nav.home")}</span>
         </div>
-        {isHome && <span class="text-xs font-mono opacity-80">Current</span>}
+        {isHome && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
       </a>
 
       <a
-        href="/ai-tokenizer"
+        href={getLocalizedPath("/ai-tokenizer", currentLang)}
         class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
           isAiTokenizer
             ? "bg-[#171717] text-white shadow-xs font-semibold"
@@ -400,11 +488,11 @@ const inactiveClass =
             <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
             <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
           </svg>
-          <span>AI Tokenizer</span>
+          <span>{t("nav.aiTokenizer")}</span>
         </div>
         {
           isAiTokenizer && (
-            <span class="text-xs font-mono opacity-80">Current</span>
+            <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
           )
         }
       </a>
@@ -414,64 +502,64 @@ const inactiveClass =
         class="pl-4 py-1 flex flex-col space-y-1 border-l-2 border-[#ebebeb] ml-4 my-1"
       >
         <a
-          href="/text-tokenizer"
+          href={getLocalizedPath("/text-tokenizer", currentLang)}
           class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            pathname.startsWith("/text-tokenizer")
+            normalizedPath.startsWith("/text-tokenizer")
               ? "bg-[#f5f5f5] text-[#171717] font-semibold"
               : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
           }`}
         >
           <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
-          <span>Text Tokenizer</span>
+          <span>{t("nav.textTokenizer")}</span>
         </a>
         <a
-          href="/text-tokenizer-comparison"
+          href={getLocalizedPath("/text-tokenizer-comparison", currentLang)}
           class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            pathname.startsWith("/text-tokenizer-comparison")
+            normalizedPath.startsWith("/text-tokenizer-comparison")
               ? "bg-[#f5f5f5] text-[#171717] font-semibold"
               : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
           }`}
         >
           <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-          <span>Text Tokenizer Comparison</span>
+          <span>{t("nav.textTokenizerComparison")}</span>
         </a>
         <a
-          href="/image-tokenizer"
+          href={getLocalizedPath("/image-tokenizer", currentLang)}
           class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            pathname.startsWith("/image-tokenizer")
+            normalizedPath.startsWith("/image-tokenizer")
               ? "bg-[#f5f5f5] text-[#171717] font-semibold"
               : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
           }`}
         >
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-          <span>Image Tokenizer</span>
+          <span>{t("nav.imageTokenizer")}</span>
         </a>
         <a
-          href="/audio-tokenizer"
+          href={getLocalizedPath("/audio-tokenizer", currentLang)}
           class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            pathname.startsWith("/audio-tokenizer")
+            normalizedPath.startsWith("/audio-tokenizer")
               ? "bg-[#f5f5f5] text-[#171717] font-semibold"
               : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
           }`}
         >
           <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-          <span>Audio Tokenizer</span>
+          <span>{t("nav.audioTokenizer")}</span>
         </a>
         <a
-          href="/token-efficiency"
+          href={getLocalizedPath("/token-efficiency", currentLang)}
           class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            pathname.startsWith("/token-efficiency")
+            normalizedPath.startsWith("/token-efficiency")
               ? "bg-[#f5f5f5] text-[#171717] font-semibold"
               : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
           }`}
         >
           <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-          <span>Token Efficiency Assistant</span>
+          <span>{t("nav.tokenEfficiency")}</span>
         </a>
       </div>
 
       <a
-        href="/neural-network"
+        href={getLocalizedPath("/neural-network", currentLang)}
         class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
           isNnViz
             ? "bg-[#171717] text-white shadow-xs font-semibold"
@@ -498,13 +586,13 @@ const inactiveClass =
             <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
             <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
           </svg>
-          <span>Neural Network</span>
+          <span>{t("nav.neuralNetwork")}</span>
         </div>
-        {isNnViz && <span class="text-xs font-mono opacity-80">Current</span>}
+        {isNnViz && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
       </a>
 
       <a
-        href="/llm-visualization"
+        href={getLocalizedPath("/llm-visualization", currentLang)}
         class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
           isLlmViz
             ? "bg-[#171717] text-white shadow-xs font-semibold"
@@ -527,13 +615,13 @@ const inactiveClass =
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
             <line x1="12" y1="22.08" x2="12" y2="12"></line>
           </svg>
-          <span>LLM Visualizer</span>
+          <span>{t("nav.llmVisualization")}</span>
         </div>
-        {isLlmViz && <span class="text-xs font-mono opacity-80">Current</span>}
+        {isLlmViz && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
       </a>
 
       <a
-        href="/about"
+        href={getLocalizedPath("/about", currentLang)}
         class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
           isAbout
             ? "bg-[#171717] text-white shadow-xs font-semibold"
@@ -554,19 +642,51 @@ const inactiveClass =
             <line x1="12" y1="16" x2="12" y2="12"></line>
             <line x1="12" y1="8" x2="12.01" y2="8"></line>
           </svg>
-          <span>About</span>
+          <span>{t("nav.about")}</span>
         </div>
-        {isAbout && <span class="text-xs font-mono opacity-80">Current</span>}
+        {isAbout && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
       </a>
+
+      <!-- Mobile Language Selector Dropdown -->
+      <div class="mt-4 pt-4 border-t border-[#ebebeb] px-2 space-y-2">
+        <label for="mobile-language-select" class="text-xs font-medium text-[#666666] flex items-center gap-1.5">
+          <svg class="h-3.5 w-3.5 text-[#888888]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>{t("nav.language")}</span>
+        </label>
+        <div class="relative">
+          <select
+            id="mobile-language-select"
+            class="w-full appearance-none rounded-xl border border-[#ebebeb] bg-[#f5f5f5] px-3.5 py-2.5 text-xs font-medium text-[#171717] shadow-inner transition-all hover:border-[#171717] focus:border-black focus:bg-white focus:outline-none cursor-pointer"
+            aria-label={t("nav.language")}
+          >
+            <option value={enTargetUrl} selected={currentLang === "en"}>English (EN)</option>
+            <option value={esTargetUrl} selected={currentLang === "es"}>Español (ES)</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#666666]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
 
 <script>
   function syncActiveNavLinks() {
-    const currentPath = (
+    const rawPath = (
       window.location.pathname.replace(/\/+$/, "") || "/"
     ).toLowerCase();
+    
+    // Normalize path by stripping /es language prefix for tab matching
+    const currentPath = rawPath.startsWith("/es")
+      ? rawPath.replace(/^\/es/, "") || "/"
+      : rawPath;
 
     // Desktop Navigation Active State Sync
     const desktopNav = document.querySelector(
@@ -575,9 +695,13 @@ const inactiveClass =
     if (desktopNav) {
       const links = desktopNav.querySelectorAll<HTMLAnchorElement>("a.nav-tab-btn");
       links.forEach((link) => {
-        const href = (
+        const rawHref = (
           link.getAttribute("href")?.replace(/\/+$/, "") || "/"
         ).toLowerCase();
+        const href = rawHref.startsWith("/es")
+          ? rawHref.replace(/^\/es/, "") || "/"
+          : rawHref;
+
         let isActive = false;
 
         if (href === "/") {
@@ -662,6 +786,61 @@ const inactiveClass =
     });
   }
 
+  function setupLanguageDropdown() {
+    const container = document.getElementById("lang-dropdown-container");
+    const btn = document.getElementById("lang-dropdown-btn");
+    const menu = document.getElementById("lang-dropdown-menu");
+    const chevron = document.getElementById("lang-dropdown-chevron");
+    const mobileSelect = document.getElementById("mobile-language-select") as HTMLSelectElement | null;
+
+    if (btn && menu && !btn.dataset.bound) {
+      btn.dataset.bound = "true";
+      let isOpen = false;
+
+      function toggleDropdown(show?: boolean) {
+        isOpen = show !== undefined ? show : !isOpen;
+        btn?.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if (isOpen) {
+          menu?.classList.remove("hidden");
+          chevron?.classList.add("rotate-180");
+        } else {
+          menu?.classList.add("hidden");
+          chevron?.classList.remove("rotate-180");
+        }
+      }
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleDropdown();
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => toggleDropdown(false));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (isOpen && container && !container.contains(e.target as Node)) {
+          toggleDropdown(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen) {
+          toggleDropdown(false);
+        }
+      });
+    }
+
+    if (mobileSelect && !mobileSelect.dataset.bound) {
+      mobileSelect.dataset.bound = "true";
+      mobileSelect.addEventListener("change", () => {
+        if (mobileSelect.value) {
+          window.location.href = mobileSelect.value;
+        }
+      });
+    }
+  }
+
   function setupHeaderScrollState() {
     const header = document.getElementById("main-site-header");
     if (!header) return;
@@ -685,11 +864,13 @@ const inactiveClass =
   // Setup on initial load and on Astro view transition page changes
   syncActiveNavLinks();
   setupMobileMenu();
+  setupLanguageDropdown();
   setupHeaderScrollState();
 
   document.addEventListener("astro:page-load", () => {
     syncActiveNavLinks();
     setupMobileMenu();
+    setupLanguageDropdown();
     setupHeaderScrollState();
   });
   window.addEventListener("popstate", syncActiveNavLinks);

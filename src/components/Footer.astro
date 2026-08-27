@@ -1,6 +1,10 @@
 ---
 // Footer.astro
 import BuyMeACoffee from "./BuyMeACoffee.astro";
+import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
 ---
 
 <footer
@@ -12,17 +16,17 @@ import BuyMeACoffee from "./BuyMeACoffee.astro";
       class="flex flex-col items-center justify-between gap-4 sm:flex-row pb-8"
     >
       <div class="flex items-center gap-2 text-xs text-[#888888]">
-        <span>Neural & LLM Architecture Sandbox</span>
+        <span>{t("footer.subtitle")}</span>
         <span>•</span>
-        <span>Built with Precision</span>
+        <span>{t("footer.builtWith")}</span>
       </div>
 
       <div class="flex items-center gap-4 text-xs text-[#888888]">
         <a
-          href="/about#buy-me-a-coffee"
+          href={getLocalizedPath("/about#buy-me-a-coffee", currentLang)}
           class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
         >
-          Buy me a coffee ☕
+          {t("footer.buyCoffee")}
         </a>
       </div>
     </div>
@@ -280,31 +284,31 @@ import BuyMeACoffee from "./BuyMeACoffee.astro";
 
       <div class="flex items-center gap-4 text-xs text-[#888888]">
         <a
-          href="/faqs"
+          href={getLocalizedPath("/faqs", currentLang)}
           class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
         >
-          FAQs
+          {t("footer.faqs")}
         </a>
         <span>•</span>
         <a
-          href="/privacy"
+          href={getLocalizedPath("/privacy", currentLang)}
           class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
         >
-          Privacy
+          {t("footer.privacy")}
         </a>
         <span>•</span>
         <a
-          href="/terms"
+          href={getLocalizedPath("/terms", currentLang)}
           class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
         >
-          Terms
+          {t("footer.terms")}
         </a>
         <span>•</span>
         <a
-          href="/contact"
+          href={getLocalizedPath("/contact", currentLang)}
           class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
         >
-          Contact
+          {t("footer.contact")}
         </a>
       </div>
     </div>

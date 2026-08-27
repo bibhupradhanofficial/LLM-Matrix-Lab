@@ -1,0 +1,275 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "es",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Qué es LLM Matrix Lab?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM Matrix Lab es un entorno de trabajo visual y consola para desarrolladores diseñada para la tokenización de IA multi-modelo (Texto, Visión, Audio), visualización 3D WebGL interactiva de arquitecturas Transformer y laboratorios de aprendizaje de redes neuronales.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué es un LLM (Modelo de Lenguaje Grande)?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Un Modelo de Lenguaje Grande (LLM) es un algoritmo de inteligencia artificial entrenado con grandes corpus de texto utilizando arquitecturas de redes neuronales profundas basadas en Transformers. Modela patrones estadísticos para generar texto, programar código y resolver razonamientos complejos.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué son las Redes Neuronales?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Las redes neuronales son modelos computacionales inspirados en el cerebro biológico. Consisten en capas interconectadas de nodos (neuronas) que transforman datos de entrada mediante operaciones ponderadas y funciones de activación no lineales.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué es un Tokenizador?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Un tokenizador es un componente de preprocesamiento que traduce texto no estructurado en tokens numéricos discretos (subpalabras, palabras o caracteres) que una red neuronal puede procesar mediante algoritmos como Byte-Pair Encoding (BPE) o WordPiece.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cómo funciona la privacidad del lado del cliente?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM Matrix Lab se ejecuta 100% dentro de tu navegador a través de WebAssembly (Tiktoken WASM) y algoritmos locales en el cliente. Ningún texto, imagen ni audio se envía a servidores remotos.",
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  lang="es"
+  title="Preguntas Frecuentes (FAQs) | LLM Matrix Lab"
+  description="Preguntas frecuentes sobre LLM Matrix Lab: Tokenizadores de IA, redes neuronales, visualización 3D de Transformers, BPE y privacidad 100% en el cliente."
+  schemaJson={faqStructuredData}
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+    >
+      <!-- Hero Header Section -->
+      <section class="text-center max-w-3xl mx-auto space-y-5 reveal-init">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
+        >
+          <span class="h-2 w-2 rounded-full bg-[#0070f3]"></span>
+          <span>Base de Conocimiento y Guía Técnica</span>
+        </div>
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Preguntas Frecuentes
+        </h1>
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Todo lo que necesitas saber sobre tokenización en IA, arquitecturas Transformer, redes neuronales y privacidad.
+        </p>
+      </section>
+
+      <!-- Content Layout: Sidebar Navigation & Article -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Sticky Sidebar Navigation -->
+        <aside
+          class="lg:col-span-3 lg:sticky lg:top-20 space-y-4 rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm text-xs"
+        >
+          <div class="space-y-2">
+            <h3 class="font-mono font-semibold text-[#171717] uppercase tracking-wider">
+              Índice de Temas
+            </h3>
+            <nav class="flex flex-col space-y-2 font-mono text-[#666666]">
+              <a href="#what-is-llm-matrix-lab" class="hover:text-[#171717] transition-colors">1. ¿Qué es LLM Matrix Lab?</a>
+              <a href="#what-is-an-llm" class="hover:text-[#171717] transition-colors">2. ¿Qué es un LLM?</a>
+              <a href="#what-are-neural-networks" class="hover:text-[#171717] transition-colors">3. Redes Neuronales</a>
+              <a href="#what-is-a-tokenizer" class="hover:text-[#171717] transition-colors">4. ¿Qué es un Tokenizador?</a>
+              <a href="#what-is-a-token" class="hover:text-[#171717] transition-colors">5. Tokens y Costos</a>
+              <a href="#client-side-privacy" class="hover:text-[#171717] transition-colors">6. Privacidad en el Cliente</a>
+              <a href="#bpe-vs-wordpiece" class="hover:text-[#171717] transition-colors">7. BPE vs WordPiece</a>
+              <a href="#supported-models" class="hover:text-[#171717] transition-colors">8. Modelos Compatibles</a>
+              <a href="#3d-transformer-visualizer" class="hover:text-[#171717] transition-colors">9. Visualizador 3D</a>
+              <a href="#vision-tokenizer" class="hover:text-[#171717] transition-colors">10. Parches de Visión</a>
+              <a href="#neural-network-visualizer" class="hover:text-[#171717] transition-colors">11. Redes Neuronales</a>
+              <a href="#token-efficiency" class="hover:text-[#171717] transition-colors">12. Eficiencia de Tokens</a>
+              <a href="#audio-tokenizer" class="hover:text-[#171717] transition-colors">13. Códices de Audio</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article
+          class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8"
+        >
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]"
+            >
+              <span>Base de Conocimiento</span>
+              <span>•</span>
+              <span>Guía Técnica</span>
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-[#171717]">
+              Respuestas Técnicas y Conceptos Clave
+            </h2>
+          </div>
+
+          <!-- Section 1 -->
+          <section id="what-is-llm-matrix-lab" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              1. ¿Qué es LLM Matrix Lab?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab es una consola visual para desarrolladores diseñada para brindar claridad sobre cómo los sistemas de IA procesan entradas en múltiples modalidades (Texto, Visión, Audio). Combina segmentación BPE con un visualizador 3D WebGL de Transformers y un laboratorio interactivo de redes neuronales.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="what-is-an-llm" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              2. ¿Qué es un LLM (Modelo de Lenguaje Grande)?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Un Modelo de Lenguaje Grande (LLM) es un algoritmo de inteligencia artificial entrenado con grandes corpus de texto mediante redes neuronales Transformer para modelar probabilidades de secuencias de palabras y generar texto natural.
+            </p>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="what-are-neural-networks" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              3. ¿Qué son las Redes Neuronales?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Las redes neuronales son estructuras computacionales con capas de neuronas interconectadas que transforman datos mediante pesos matemáticos y funciones de activación no lineales para aprender representaciones y hacer predicciones.
+            </p>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="what-is-a-tokenizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              4. ¿Qué es un Tokenizador?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Un tokenizador convierte texto sin formato en enteros discretos (tokens) utilizando algoritmos como Byte-Pair Encoding (BPE). Asigna fragmentos de palabras a IDs numéricos de vocabulario.
+            </p>
+          </section>
+
+          <!-- Section 5 -->
+          <section id="what-is-a-token" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              5. ¿Qué es un Token y por qué es importante contarlos?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Los tokens son las unidades atómicas de procesamiento en los LLMs. Un token equivale aproximadamente a 4 caracteres o 0.75 palabras. Contar tokens es fundamental porque los proveedores de API cobran por token y las ventanas de contexto tienen límites estrictos.
+            </p>
+          </section>
+
+          <!-- Section 6 -->
+          <section id="client-side-privacy" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              6. ¿Cómo funciona la privacidad del lado del cliente?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab funciona <strong>completamente en tu navegador</strong>. Las operaciones de tokenización se ejecutan mediante WebAssembly localmente. Ningún prompt, imagen ni grabación de audio se transmite a servidores remotos.
+            </p>
+          </section>
+
+          <!-- Section 7 -->
+          <section id="bpe-vs-wordpiece" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              7. ¿Cuál es la diferencia entre BPE, WordPiece y SentencePiece?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Byte-Pair Encoding (BPE), usado por OpenAI y Llama, une iterativamente los pares de bytes más frecuentes. WordPiece (usado por BERT) selecciona uniones para maximizar la verosimilitud del modelo. SentencePiece trata el texto como un flujo de bytes continuo.
+            </p>
+          </section>
+
+          <!-- Section 8 -->
+          <section id="supported-models" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              8. ¿Qué modelos son compatibles?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Admitimos modelos de OpenAI (o200k_base, cl100k_base, p50k, r50k), Meta Llama 3, DeepSeek R1, Qwen 2.5, Gemma, Mistral y OpenAI Whisper.
+            </p>
+          </section>
+
+          <!-- Section 9 -->
+          <section id="3d-transformer-visualizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              9. ¿Cómo funciona el Visualizador 3D de Transformers?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              El motor 3D WebGL renderiza el paso directo capa por capa de un Transformer: incrustaciones de tokens, matrices de auto-atención QKV, capas feedforward MLP y probabilidades softmax.
+            </p>
+          </section>
+
+          <!-- Section 10 -->
+          <section id="vision-tokenizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              10. ¿Cómo calculan los modelos de visión los parches de imágenes?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Los modelos de visión dividen las imágenes en parches espaciales. OpenAI Vision divide imágenes en mosaicos de 512x512 más 85 tokens base, mientras que ViT utiliza parches de 16x16.
+            </p>
+          </section>
+
+          <!-- Section 11 -->
+          <section id="neural-network-visualizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              11. ¿Qué es el Laboratorio de Redes Neuronales?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Es un entorno educativo interactivo donde puedes configurar capas ocultas, funciones de activación (ReLU, GELU, Sigmoid) y observar el entrenamiento y la retropropagación en tiempo real.
+            </p>
+          </section>
+
+          <!-- Section 12 -->
+          <section id="token-efficiency" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              12. ¿Cómo optimiza la Eficiencia de Tokens los prompts?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Analiza espacios redundantes, sobrecarga de caracteres unicode y sintaxis de formatos (JSON vs YAML vs Markdown), ahorrando entre un 15% y un 30% de tokens en llamadas a API.
+            </p>
+          </section>
+
+          <!-- Section 13 -->
+          <section id="audio-tokenizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              13. ¿Cómo convierten los tokenizadores de audio el habla en tokens?
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Generan espectrogramas log-mel a partir de ondas de sonido continuas y aplican cuantización vectorial residual (RVQ) para mapear señales acústicas a libros de códigos de tokens discretos.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

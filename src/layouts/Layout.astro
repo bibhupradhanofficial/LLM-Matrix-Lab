@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import MatrixCursor from "../components/MatrixCursor.astro";
+import { getLangFromUrl, getHreflangList, type SupportedLanguage } from "../i18n/ui";
 
 interface Props {
   title?: string;
@@ -9,6 +10,7 @@ interface Props {
   canonicalUrl?: string;
   image?: string;
   type?: string;
+  lang?: SupportedLanguage;
   schemaJson?: Record<string, any> | Record<string, any>[];
 }
 
@@ -18,8 +20,12 @@ const {
   canonicalUrl = Astro.url.href,
   image = "https://llmmatrixlab.com/favicon.svg",
   type = "website",
+  lang: propLang,
   schemaJson,
 } = Astro.props;
+
+const currentLang = propLang || getLangFromUrl(Astro.url);
+const hreflangList = getHreflangList(Astro.url);
 
 const siteUrl = "https://llmmatrixlab.com";
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "G-H4D39SMTTZ";
@@ -131,7 +137,7 @@ const globalSiteSchema = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={currentLang}>
   <head>
     <!-- Google tag (gtag.js) -->
     {gaId && (
@@ -170,6 +176,12 @@ const globalSiteSchema = {
       content="AI Tokenizer, LLM Tokenizer, BPE Tokenizer, OpenAI Tiktoken, Llama 3 Tokenizer, DeepSeek Tokenizer, 3D LLM Visualization, Transformer Neural Network, Vision Tokenizer, Audio Tokenizer, Prompt Optimization, WebAssembly AI, Client-Side Privacy"
     />
     <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Internationalization Hreflang Tags -->
+    {hreflangList.map((item) => (
+      <link rel="alternate" hreflang={item.lang} href={item.href} />
+    ))}
+
     <meta name="theme-color" content="#171717" />
 
     <!-- Search Engine Directives -->
@@ -184,7 +196,7 @@ const globalSiteSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="LLM Matrix Lab" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={currentLang === "es" ? "es_ES" : "en_US"} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

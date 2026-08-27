@@ -1,0 +1,107 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="es"
+  title="Términos de Servicio | LLM Matrix Lab"
+  description="Revisa los Términos de Servicio que rigen el uso de LLM Matrix Lab, una consola y visualizador de tokenizadores de IA multi-modelo."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Sticky Table of Contents Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-24 space-y-3 rounded-2xl border border-[#ebebeb] bg-white/80 p-5 backdrop-blur-md shadow-sm">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">En Esta Página</h3>
+            <nav class="flex flex-col space-y-2 text-xs font-medium text-[#666666]">
+              <a href="#acceptance" class="hover:text-[#171717] transition-colors">1. Aceptación de Términos</a>
+              <a href="#permitted-use" class="hover:text-[#171717] transition-colors">2. Uso Permitido</a>
+              <a href="#accuracy" class="hover:text-[#171717] transition-colors">3. Precisión y Estimaciones</a>
+              <a href="#intellectual-property" class="hover:text-[#171717] transition-colors">4. Propiedad Intelectual</a>
+              <a href="#liability" class="hover:text-[#171717] transition-colors">5. Limitación de Responsabilidad</a>
+              <a href="#modifications" class="hover:text-[#171717] transition-colors">6. Modificaciones</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8">
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]">
+              <span>Términos Legales</span>
+              <span>•</span>
+              <span>Última actualización: 14 de agosto de 2026</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-[#171717]">Términos de Servicio</h1>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              Estos Términos de Servicio rigen el acceso y uso de LLM Matrix Lab.
+            </p>
+          </div>
+
+          <!-- Section 1: Acceptance -->
+          <section id="acceptance" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">1. Aceptación de Términos</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Al acceder o utilizar LLM Matrix Lab, aceptas quedar vinculado por estos Términos de Servicio. Si no estás de acuerdo con estos términos, por favor no utilices la aplicación.
+            </p>
+          </section>
+
+          <!-- Section 2: Permitted Use -->
+          <section id="permitted-use" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">2. Uso Permitido</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab se proporciona con fines educativos, de investigación y de utilidad para desarrolladores. Puedes utilizar el servicio para analizar recuentos de tokens, inspeccionar segmentación de bytes, calcular mosaicos de visión, tokenizar audio, explorar arquitecturas 3D de Transformers y entrenar redes neuronales.
+            </p>
+          </section>
+
+          <!-- Section 3: Accuracy -->
+          <section id="accuracy" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">3. Precisión, Simulaciones y Estimaciones de Costos</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab utiliza vocabularios BPE oficiales para proporcionar recuentos de tokens precisos. Los precios de tokens y tarifas de API son determinados por los proveedores correspondientes y están sujetos a cambios. Las cifras de costos son solo informativas.
+            </p>
+          </section>
+
+          <!-- Section 4: Intellectual Property -->
+          <section id="intellectual-property" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">4. Propiedad Intelectual</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              El código de software y diseño de LLM Matrix Lab son propiedad del autor. Las marcas y nombres de modelos pertenecen a sus respectivos dueños y se citan estrictamente con fines de identificación y compatibilidad.
+            </p>
+          </section>
+
+          <!-- Section 5: Liability -->
+          <section id="liability" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">5. Limitación de Responsabilidad</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab se proporciona "tal cual", sin garantías de ningún tipo, explícitas o implícitas.
+            </p>
+          </section>
+
+          <!-- Section 6: Modifications -->
+          <section id="modifications" class="space-y-3 border-t border-[#ebebeb] pt-6">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">6. Modificaciones a los Términos</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              Nos reservamos el derecho de modificar estos Términos de Servicio en cualquier momento. El uso continuado de la aplicación implica la aceptación de los términos actualizados.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

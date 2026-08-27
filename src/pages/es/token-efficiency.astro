@@ -1,0 +1,94 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import TokenEfficiencyWorkbench from "../../components/TokenEfficiencyWorkbench.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="es"
+  title="Asistente de Eficiencia de Tokens | LLM Matrix Lab"
+  description="Analiza prompts para reducir el desperdicio de tokens, inspecciona sobrecarga de espacios y unicode, compara eficiencia de formatos JSON, YAML, Markdown y XML con diferencias visuales."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/es" class="hover:text-[#171717] transition-colors">Inicio</a>
+          <span>/</span>
+          <a href="/es/ai-tokenizer" class="hover:text-[#171717] transition-colors"
+            >Tokenizador de IA</a
+          >
+          <span>/</span>
+          <span class="font-semibold text-[#171717]"
+            >Asistente de Eficiencia de Tokens</span
+          >
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a
+            href="/es/text-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >Tokenizador de Texto →</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-cyan-500"></span>
+          <span>Optimizador de Costos de Prompts</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Asistente de Eficiencia de Tokens
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Analiza el texto de los prompts para detectar el desperdicio de tokens, inspecciona la sobrecarga de espacios y caracteres unicode, y compara formatos (JSON, YAML, Markdown, XML).
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>Respuesta directa: ¿Qué es el Asistente de Eficiencia de Tokens?</h2>
+          <p>
+            El <strong>Asistente de Eficiencia de Tokens</strong> es una herramienta de optimización diseñada para reducir los costos de API y la saturación de la ventana de contexto de LLMs. Audita espacios, caracteres unicode y formatos de datos para sugerir mejoras sin perder el significado semántico.
+          </p>
+        </div>
+      </section>
+
+      <!-- Token Efficiency Assistant Workbench -->
+      <section class="w-full flex-1">
+        <TokenEfficiencyWorkbench />
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../../scripts/tokenefficiency.ts"></script>
+</Layout>

@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+import { LayerView } from "../../components/llm-viz/LayerView";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Visualización 3D de Red Neuronal Transformer de LLM",
+  description: "Animación interactiva 3D WebGL paso a paso de las capas internas de un modelo de lenguaje grande (arquitectura Transformer estilo GPT).",
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+  proficiencyLevel: "Expert",
+  inLanguage: "es",
+};
+---
+
+<Layout
+  lang="es"
+  title="Visualización 3D de LLM | LLM Matrix Lab"
+  description="Visualización interactiva animada en 3D de un modelo de lenguaje grande (arquitectura Transformer estilo GPT) con recorrido matemático paso a paso."
+  schemaJson={pageSchema}
+>
+  <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>Motor 3D de LLM Interactivo</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Visualización 3D de LLM
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Explora cómo los modelos GPT Transformer procesan tokens, calculan auto-atención, proyectan vectores query/key/value y calculan probabilidades de tokens posteriores paso a paso.
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>Respuesta directa: ¿Cómo funciona el Visualizador 3D de LLM?</h2>
+          <p>
+            El <strong>Visualizador 3D de LLM</strong> es un motor WebGL interactivo que renderiza el paso hacia adelante capa por capa de un Transformer. Inspecciona incrustaciones de tokens, auto-atención multi-cabeza y matrices QKV.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3D WebGL Canvas & Walkthrough Container -->
+      <section
+        class="w-full flex-1 min-h-[480px] sm:min-h-[600px] lg:min-h-[700px] h-[calc(100vh-160px)] relative overflow-hidden mb-8 rounded-2xl border border-[#ebebeb] bg-[#171717] shadow-lg"
+      >
+        <LayerView client:only="react" />
+      </section>
+    </main>
+
+    <style>
+      astro-island {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 480px;
+      }
+      @media (min-width: 1024px) {
+        astro-island {
+          min-height: 700px;
+        }
+      }
+    </style>
+
+    <!-- Portal Container for Tooltips and Modals -->
+    <div id="portal-container"></div>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

@@ -1,0 +1,402 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="es"
+  title="LLM Matrix Lab: Tokenizador de IA Multi-Modelo y Plataforma de Visualización de LLM"
+  description="LLM Matrix Lab es una consola interactiva para desarrolladores con tokenizadores de IA multi-modelo (Texto, Visión, Audio, Eficiencia de Prompts) y visualizador 3D animado de Transformers."
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient & Interactive AI Constellation Canvas -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Area: Project Overview & Two Showcase Launchers -->
+    <main
+      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+    >
+      <!-- Hero Section -->
+      <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse"></span>
+          <span>Plataforma de Desarrollo de IA de Próxima Generación</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Comprende los Procesos Internos de LLM y la Tokenización Multimodal
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          LLM Matrix Lab brinda a ingenieros, investigadores y desarrolladores de IA
+          claridad en tiempo real sobre la tokenización de modelos en Texto, Visión y
+          Audio, junto con visualizaciones interactivas en 3D WebGL de arquitecturas
+          neuronales Transformer.
+        </p>
+
+        <!-- Feature Badges Bar -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-mono text-[#666666]"
+        >
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🤖 Tokenización BPE Multi-Modelo
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🧊 Motor Neuronal Transformer 3D WebGL
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🧠 Entrenador Interactivo de Redes Neuronales
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            ⚡ Velocidad de WebAssembly
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🔒 100% Privacidad del Lado del Cliente
+          </span>
+        </div>
+
+        <!-- AEO & GEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>Respuesta directa: ¿Qué es LLM Matrix Lab?</h2>
+          <p>
+            <strong>LLM Matrix Lab</strong> es una consola visual para desarrolladores de tokenización
+            de subpalabras en IA multi-modelo (OpenAI Tiktoken BPE, Llama 3, DeepSeek R1, Qwen 2.5),
+            visualización 3D WebGL de redes neuronales Transformer, análisis de parches de visión y
+            códices de audio. Operando 100% en el navegador mediante WebAssembly.
+          </p>
+        </div>
+      </section>
+
+      <!-- Three Primary Showcase Launcher Cards Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
+        <!-- Showcase Card 1: AI Tokenizer -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-purple-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-1 interactive-card luminous-card"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
+                  <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
+                  <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
+                  <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
+                  <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-xs font-mono font-medium text-purple-700"
+                >Suite de Tokenización</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#171717]">
+                Suite de Tokenizadores de IA
+              </h2>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                Analiza la división de subpalabras BPE en modelos de OpenAI, Anthropic, Meta y DeepSeek.
+                Inspecciona tokens visuales y códices de audio.
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-[#666666] font-mono">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+                <span>Segmentación BPE de subpalabras en tiempo real</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+                <span>Comparación multi-modelo en paralelo</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+                <span>Inspección de parches de visión y audio</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/es/ai-tokenizer"
+              class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black hover:shadow-md focus-visible:ring-2 focus-visible:ring-black interactive-btn"
+            >
+              <span>Abrir Tokenizador de IA</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Showcase Card 2: Neural Network -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-2 interactive-card luminous-card"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="5" cy="6" r="2.5"></circle>
+                  <circle cx="5" cy="18" r="2.5"></circle>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                  <circle cx="19" cy="6" r="2.5"></circle>
+                  <circle cx="19" cy="18" r="2.5"></circle>
+                  <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
+                  <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
+                  <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
+                  <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-mono font-medium text-emerald-700"
+                >Laboratorio de Entrenamiento</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#171717]">
+                Red Neuronal Interactiva
+              </h2>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                Entrena modelos de redes neuronales directamente en tu navegador.
+                Ajusta hiperparámetros, tasas de aprendizaje y observa la convergencia de pérdidas.
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-[#666666] font-mono">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span>Mapas interactivos de límites de decisión</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span>Visualización de retropropagación en tiempo real</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span>Ajuste interactivo de capas y neuronas</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/es/neural-network"
+              class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black hover:shadow-md focus-visible:ring-2 focus-visible:ring-black interactive-btn"
+            >
+              <span>Explorar Red Neuronal</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Showcase Card 3: LLM Visualization -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-3 interactive-card luminous-card"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  ></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-mono font-medium text-blue-700"
+                >Motor 3D WebGL</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#171717]">
+                Visualizador 3D de LLM
+              </h2>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                Navega a través de capas de incrustación, matrices de auto-atención multi-cabeza y
+                vectores de normalización con renderizado acelerado por GPU.
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-[#666666] font-mono">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                <span>Matrices de auto-atención (Q, K, V)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                <span>Mapas tridimensionales de incrustaciones de tokens</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                <span>Proyecciones MLP Feed-Forward en 3D</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/es/llm-visualization"
+              class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black hover:shadow-md focus-visible:ring-2 focus-visible:ring-black interactive-btn"
+            >
+              <span>Abrir Visualizador 3D</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Sub-Tools Navigation Strip -->
+      <section
+        class="rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-xs space-y-6 reveal-init"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ebebeb] pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#171717]">
+              Herramientas de Especialización
+            </h3>
+            <p class="text-xs text-[#666666] font-mono mt-0.5">
+              Acceso rápido a utilidades de optimización y análisis
+            </p>
+          </div>
+          <span class="text-xs font-mono text-[#888888]">Herramientas 100% en el Navegador</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href="/es/text-tokenizer-comparison"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-purple-600">Matriz</span>
+              <h4 class="text-sm font-semibold text-[#171717]">Comparación de Modelos</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+
+          <a
+            href="/es/token-efficiency"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-rose-600">Ahorro</span>
+              <h4 class="text-sm font-semibold text-[#171717]">Eficiencia de Tokens</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+
+          <a
+            href="/es/image-tokenizer"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-emerald-600">Visión</span>
+              <h4 class="text-sm font-semibold text-[#171717]">Tokenizador de Imágenes</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+
+          <a
+            href="/es/audio-tokenizer"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-amber-600">Audio</span>
+              <h4 class="text-sm font-semibold text-[#171717]">Tokenizador de Audio</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <Footer />
+  </div>
+</Layout>

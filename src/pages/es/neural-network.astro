@@ -1,0 +1,85 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+import { NeuralNetworkVisualizer } from "../../components/neural-network/NeuralNetworkVisualizer";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Laboratorio Interactivo de Entrenamiento de Redes Neuronales y Retropropagación",
+  description: "Entorno de aprendizaje profundo en el navegador para construir topologías de red, inspeccionar propagación hacia adelante, retropropagación de gradientes y análisis de curvas de pérdida.",
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+  proficiencyLevel: "Beginner-To-Advanced",
+  inLanguage: "es",
+};
+---
+
+<Layout
+  lang="es"
+  title="Visualizador de Redes Neuronales | LLM Matrix Lab"
+  description="Herramienta interactiva para entender cómo aprenden las redes neuronales. Configura capas ocultas, entrena con conjuntos de datos y observa propagación y retropropagación en tiempo real."
+  schemaJson={pageSchema}
+>
+  <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-[#0070f3]"></span>
+          <span>Motor de Red Neuronal Interactivo</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Visualización de Redes Neuronales
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          Configura capas ocultas, entrena con conjuntos de datos reales y observa
+          la propagación hacia adelante y la retropropagación paso a paso en tiempo real.
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>Respuesta directa: ¿Qué es el Visualizador de Redes Neuronales?</h2>
+          <p>
+            El <strong>Visualizador de Redes Neuronales</strong> es un entorno interactivo educativo donde puedes construir arquitecturas de perceptrón multicapa (MLP), ajustar neuronas ocultas, seleccionar funciones de activación (ReLU, GELU, Sigmoid, Tanh) y observar actualizaciones de gradientes en vivo.
+          </p>
+        </div>
+      </section>
+
+      <!-- Main Visualizer Component -->
+      <section class="w-full flex-1 mb-12">
+        <NeuralNetworkVisualizer client:only="react" />
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>
