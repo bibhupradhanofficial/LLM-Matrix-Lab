@@ -1,0 +1,393 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ja"
+  title="LLM Matrix Lab: マルチモデル AI トークナイザー ＆ 3D LLM 可視化プラットフォーム"
+  description="LLM Matrix Lab は、マルチモデル AI トークナイザー（テキスト、画像、音声、プロンプト効率化）および 3D アニメーション LLM Transformer 可視化ツールを備えた開発者向けインタラクティブコンソールです。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient & Interactive AI Constellation Canvas -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Area: Project Overview & Two Showcase Launchers -->
+    <main
+      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+    >
+      <!-- Hero Section -->
+      <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse"></span>
+          <span>次世代 AI 開発・研究プラットフォーム</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          LLM の内部構造とマルチモーダル トークン化を直感的に理解する
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          LLM Matrix Lab は、エンジニアや研究者向けに、テキスト、画像、音声のモデルトークン化をリアルタイムで可視化し、WebGL によるインタラクティブな 3D Transformer ニューラルネットワーク探索を提供します。
+        </p>
+
+        <!-- Feature Badges Bar -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-mono text-[#666666]"
+        >
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🤖 マルチモデル BPE トークン化
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🧊 3D WebGL Transformer エンジン
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🧠 インタラクティブ ニューラルネットワーク学習
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            ⚡ WebAssembly 高速処理
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🔒 100% クライアント側プライバシー保護
+          </span>
+        </div>
+
+        <!-- AEO & GEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>ダイレクト回答: LLM Matrix Lab とは何ですか？</h2>
+          <p>
+            <strong>LLM Matrix Lab</strong> は、マルチモデル AI サブワードトークン化（OpenAI Tiktoken BPE、Llama 3、DeepSeek R1、Qwen 2.5）、3D WebGL Transformer ニューラルネットワーク可視化、ビジョンパッチ分析、音声コードブックインスペクターを備えた開発者向けビジュアルコンソールです。WebAssembly を通じてブラウザ内で 100% 動作します。
+          </p>
+        </div>
+      </section>
+
+      <!-- Three Primary Showcase Launcher Cards Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
+        <!-- Showcase Card 1: AI Tokenizer -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-purple-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-1 interactive-card luminous-card"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
+                  <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
+                  <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
+                  <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
+                  <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-xs font-mono font-medium text-purple-700"
+                >トークン化スイート</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#171717]">
+                AI トークナイザー スイート
+              </h2>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                OpenAI、Anthropic、Meta、DeepSeek モデルの BPE サブワード分割を分析。画像パッチや音声コードブックのトークン構造を検査。
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-[#666666] font-mono">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+                <span>リアルタイム BPE サブワード セグメンテーション</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+                <span>マルチモデル並列比較マトリックス</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+                <span>画像・音声トークンの多次元インスペクション</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/ja/ai-tokenizer"
+              class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black hover:shadow-md focus-visible:ring-2 focus-visible:ring-black interactive-btn"
+            >
+              <span>AI トークナイザーを開く</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Showcase Card 2: Neural Network -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-2 interactive-card luminous-card"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="5" cy="6" r="2.5"></circle>
+                  <circle cx="5" cy="18" r="2.5"></circle>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                  <circle cx="19" cy="6" r="2.5"></circle>
+                  <circle cx="19" cy="18" r="2.5"></circle>
+                  <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
+                  <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
+                  <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
+                  <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-mono font-medium text-emerald-700"
+                >学習ラボ</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#171717]">
+                インタラクティブ ニューラルネットワーク
+              </h2>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                ブラウザ内でニューラルネットワークモデルを直接トレーニング。ハイパーパラメータや学習率を調整し、損失の収束をリアルタイム観察。
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-[#666666] font-mono">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span>インタラクティブな決定境界マップ</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span>リアルタイム逆伝播（バックプロパゲーション）可視化</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span>レイヤーとニューロン数の動的構成</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/ja/neural-network"
+              class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black hover:shadow-md focus-visible:ring-2 focus-visible:ring-black interactive-btn"
+            >
+              <span>ニューラルネットワークを探索</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Showcase Card 3: LLM Visualization -->
+        <div
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-3 interactive-card luminous-card"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 transition-transform group-hover:scale-110"
+              >
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  ></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span
+                class="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-mono font-medium text-blue-700"
+                >3D WebGL エンジン</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#171717]">
+                3D LLM 可視化ツール
+              </h2>
+              <p class="text-sm text-[#666666] leading-relaxed">
+                GPU 加速レンダリングにより、埋め込み層、マルチヘッド自己注意（Self-Attention）行列、正規化ベクトルを 3D 空間で視覚的にナビゲート。
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-[#666666] font-mono">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                <span>自己注意（Q, K, V）行列の視覚化</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                <span>3次元トークン埋め込み空間マップ</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                <span>フィードフォワード MLP 3D 投影</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8">
+            <a
+              href="/ja/llm-visualization"
+              class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black hover:shadow-md focus-visible:ring-2 focus-visible:ring-black interactive-btn"
+            >
+              <span>3D 可視化を開く</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Sub-Tools Navigation Strip -->
+      <section
+        class="rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-xs space-y-6 reveal-init"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ebebeb] pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#171717]">
+              専門特化ツール
+            </h3>
+            <p class="text-xs text-[#666666] font-mono mt-0.5">
+              最適化および分析ユーティリティへのクイックアクセス
+            </p>
+          </div>
+          <span class="text-xs font-mono text-[#888888]">100% ブラウザ完結ツール</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href="/ja/text-tokenizer-comparison"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-purple-600">マトリックス</span>
+              <h4 class="text-sm font-semibold text-[#171717]">モデル比較</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+
+          <a
+            href="/ja/token-efficiency"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-rose-600">コスト削減</span>
+              <h4 class="text-sm font-semibold text-[#171717]">トークン効率化</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+
+          <a
+            href="/ja/image-tokenizer"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-emerald-600">ビジョン</span>
+              <h4 class="text-sm font-semibold text-[#171717]">画像トークナイザー</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+
+          <a
+            href="/ja/audio-tokenizer"
+            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
+          >
+            <div class="space-y-1">
+              <span class="text-xs font-mono font-medium text-amber-600">オーディオ</span>
+              <h4 class="text-sm font-semibold text-[#171717]">音声トークナイザー</h4>
+            </div>
+            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <Footer />
+  </div>
+</Layout>

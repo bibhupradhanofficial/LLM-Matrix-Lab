@@ -1,0 +1,370 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+import BuyMeACoffee from "../../components/BuyMeACoffee.astro";
+---
+
+<Layout
+  lang="ja"
+  title="LLM Matrix Lab について | ミッション ＆ ニューラル サンドボックス"
+  description="開発者 Bibhu によって作成されたマルチモデル AI トークナイザーおよびビジョンパッチ可視化ツール LLM Matrix Lab について。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+    >
+      <!-- Hero Header Section -->
+      <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>LLM Matrix Lab の内部構造</span>
+        </div>
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          LLM Matrix Lab について
+        </h1>
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          LLM Matrix Lab は、AI モデルがテキストや画像をどのように処理するかを開発者が深く理解できるように設計された、高速かつインタラクティブなマルチモデル トークナイザーおよびビジョン可視化プラットフォームです。
+        </p>
+      </section>
+
+      <!-- Key Capabilities Grid (6 Features) -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1: BPE -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-1 interactive-card luminous-card"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
+              <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
+              <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
+              <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
+              <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            マルチモデル BPE エンジン
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            WebAssembly（Tiktoken WASM）と HuggingFace トークナイザーを活用し、OpenAI、Llama 3、DeepSeek、Qwen、Gemma モデルにおけるリアルタイム Byte-Pair Encoding (BPE) 分割を実行。
+          </p>
+        </div>
+
+        <!-- Feature 2: Vision -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-2 interactive-card luminous-card"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="7" height="7" x="3" y="3" rx="1.5"></rect>
+              <rect width="7" height="7" x="14" y="3" rx="1.5"></rect>
+              <rect width="7" height="7" x="14" y="14" rx="1.5"></rect>
+              <rect width="7" height="7" x="3" y="14" rx="1.5"></rect>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            ビジョン タイル ＆ パッチ
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            OpenAI Vision の 512x512 タイルスケーリングおよび Vision Transformer (ViT / CLIP) の 16x16 空間パッチ計算を視覚化するオーバーレイ付きインタラクティブキャンバス。
+          </p>
+        </div>
+
+        <!-- Feature 3: Audio Codecs -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-3 interactive-card luminous-card"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 10v4"></path>
+              <path d="M6 6v12"></path>
+              <path d="M10 3v18"></path>
+              <path d="M14 8v8"></path>
+              <path d="M18 5v14"></path>
+              <path d="M22 10v4"></path>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            音声ニューラル コードブック
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            音声波形とスペクトログラムをマルチコード残差ベクトル量子化（RVQ）によってニューラルトークンに変換する音声トークン化インスペクター。
+          </p>
+        </div>
+
+        <!-- Feature 4: Token Efficiency -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-4 interactive-card luminous-card"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+              ></path>
+              <path d="M5 3v4"></path>
+              <path d="M19 17v4"></path>
+              <path d="M3 5h4"></path>
+              <path d="M17 19h4"></path>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            トークン効率化
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            プロンプトのトークン浪費を分析し、データ形式（JSON、YAML、Markdown、XML）を比較し、視覚的な差分を表示する最適化ツール。
+          </p>
+        </div>
+
+        <!-- Feature 5: Neural Network Visualizer -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-5 interactive-card luminous-card"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="5" cy="6" r="2.5"></circle>
+              <circle cx="5" cy="18" r="2.5"></circle>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <circle cx="19" cy="6" r="2.5"></circle>
+              <circle cx="19" cy="18" r="2.5"></circle>
+              <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
+              <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
+              <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
+              <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            ニューラルネットワーク可視化
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            トポロジーの構築、逆伝播のステップ実行、MNIST キャンバスでの手書き数字描画、数式分析が可能なディープラーニング学習環境。
+          </p>
+        </div>
+
+        <!-- Feature 6: 3D Transformer Engine -->
+        <div
+          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-6 interactive-card luminous-card"
+        >
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              ></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#171717]">
+            3D Transformer エンジン
+          </h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
+            トークン埋め込み、自己注意 QKV 投影、MLP、および Softmax 確率分布をレイヤーごとにレンダリングするインタラクティブな 3D WebGL 可視化ツール。
+          </p>
+        </div>
+      </section>
+
+      <!-- Developer Profile Card -->
+      <section
+        class="rounded-3xl border border-[#ebebeb] bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] p-6 sm:p-8 md:p-10 shadow-sm reveal-init interactive-card luminous-card"
+      >
+        <div
+          class="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10"
+        >
+          <!-- Left Column: Developer Badge -->
+          <div class="relative shrink-0">
+            <div
+              class="flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center rounded-3xl bg-black text-white font-mono text-6xl sm:text-7xl font-extrabold shadow-md border border-[#262626] tracking-tight select-none transition-transform hover:scale-105"
+            >
+              BP
+            </div>
+          </div>
+
+          <!-- Right Column: Developer Information -->
+          <div class="flex-1 space-y-5 text-center md:text-left">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div class="space-y-1">
+                <div
+                  class="flex flex-wrap items-center justify-center md:justify-start gap-2.5"
+                >
+                  <h2
+                    class="text-2xl sm:text-3xl font-extrabold text-[#171717] tracking-tight"
+                  >
+                    Bibhu Pradhan
+                  </h2>
+                  <span
+                    class="rounded-full bg-[#171717] px-3 py-1 text-[11px] font-mono font-medium text-white shadow-xs interactive-badge"
+                    >作者 ＆ 開発者</span
+                  >
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-[#666666]">
+                  スケーラブルな技術と AI アプリケーションの構築
+                </p>
+              </div>
+
+              <!-- Social Links -->
+              <div
+                class="flex flex-wrap items-center justify-center md:justify-start gap-3 shrink-0"
+              >
+                <a
+                  href="https://linkedin.com/in/bibhupradhanofficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-[#0a66c2] bg-[#0a66c2] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#084e96] interactive-btn"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                    ></path>
+                  </svg>
+                  <span>LinkedIn プロフィール</span>
+                </a>
+
+                <a
+                  href="https://github.com/bibhupradhanofficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black interactive-btn"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    ></path>
+                  </svg>
+                  <span>GitHub プロフィール</span>
+                </a>
+              </div>
+            </div>
+
+            <p
+              class="text-sm text-[#4d4d4d] leading-relaxed border-t border-[#ebebeb] pt-4"
+            >
+              LLM Matrix Lab は、プロンプトの最適化、トークンコストの見積もり、ビジョンモデルのパッチ分析を直感的に行えるように Bibhu によって開発されました。サーバーテレメトリなし、Vercel スタイルのモダンなデザイントークンを採用しています。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support the Project / Buy Me a Coffee Banner -->
+      <section id="buy-me-a-coffee" class="reveal-init scroll-mt-24">
+        <BuyMeACoffee variant="banner" />
+      </section>
+
+      <!-- Community & Contact CTA Section -->
+      <section
+        class="rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 reveal-init interactive-card luminous-card"
+      >
+        <div class="space-y-1 text-center sm:text-left">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1 text-xs font-mono font-medium text-[#666666] interactive-badge"
+          >
+            <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+            <span>コミュニティ ＆ サポート</span>
+          </div>
+          <h3 class="text-xl font-bold text-[#171717] tracking-tight">
+            ご質問、ご提案、または不具合の報告はありますか？
+          </h3>
+          <p class="text-xs sm:text-sm text-[#666666] leading-relaxed">
+            メールで直接お問い合わせいただくか、お問い合わせページからメッセージをお送りください。
+          </p>
+        </div>
+
+        <a
+          href="/ja/contact"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md shrink-0 interactive-btn"
+        >
+          <span>お問い合わせ ＆ フィードバック</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

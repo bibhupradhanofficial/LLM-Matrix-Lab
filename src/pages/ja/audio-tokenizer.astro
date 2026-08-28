@@ -1,0 +1,92 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import AudioWorkbench from "../../components/AudioWorkbench.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ja"
+  title="音声トークナイザー 可視化ツール | LLM Matrix Lab"
+  description="OpenAI Whisper、GPT-4o Audio、Meta EnCodec、Wav2Vec 2.0、Google Gemini における音声トークン化、音響フレームレート、マルチコード RVQ 表現を探索。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/ja" class="hover:text-[#171717] transition-colors">ホーム</a>
+          <span>/</span>
+          <a href="/ja/ai-tokenizer" class="hover:text-[#171717] transition-colors"
+            >AI トークナイザー</a
+          >
+          <span>/</span>
+          <span class="font-semibold text-[#171717]">音声トークナイザー</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a
+            href="/ja/token-efficiency"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >トークン効率化アシスタント →</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-amber-500"></span>
+          <span>音響ニューラル コーデック エンジン</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          音声トークナイザー
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          OpenAI Whisper、EnCodec、Gemini における音声トークン化、音響フレーム周波数、マルチコード残差ベクトル量子化（RVQ）を探索。
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>ダイレクト回答: 音声トークナイザー可視化ツールとは何ですか？</h2>
+          <p>
+            <strong>音声トークナイザー可視化ツール</strong> は、音声やサウンドがどのように離散的なトークンに変換されるかを理解するためのインタラクティブな環境です。メルスペクトログラム、フレームレート、コードブック量子化、トークンビットレートを検査します。
+          </p>
+        </div>
+      </section>
+
+      <!-- Audio Tokenizer Workbench -->
+      <section class="w-full flex-1">
+        <AudioWorkbench />
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../../scripts/audiotokenmatrix.ts"></script>
+</Layout>

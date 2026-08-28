@@ -1,0 +1,94 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Workbench from "../../components/Workbench.astro";
+import ModelModal from "../../components/ModelModal.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ja"
+  title="テキストトークナイザー | LLM Matrix Lab"
+  description="OpenAI、Meta Llama、Qwen、DeepSeek モデルにおける Byte-Pair Encoding (BPE)、トークン分割、1トークンあたりの文字効率を探索。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/ja" class="hover:text-[#171717] transition-colors">ホーム</a>
+          <span>/</span>
+          <a href="/ja/ai-tokenizer" class="hover:text-[#171717] transition-colors">AI トークナイザー</a>
+          <span>/</span>
+          <span class="font-semibold text-[#171717]">テキストトークナイザー</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a
+            href="/ja/text-tokenizer-comparison"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >トークナイザー比較 →</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-[#0070f3]"></span>
+          <span>単一モデル トークナイザー</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          テキストトークナイザー
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          OpenAI、Llama、Qwen、DeepSeek における Byte-Pair Encoding (BPE) エンコーディング、トークンセグメンテーション、文字効率、UTF-8 生バイトマッピングを探索。
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>ダイレクト回答: テキストトークナイザーとは何ですか？</h2>
+          <p>
+            <strong>テキストトークナイザー</strong> は、リアルタイムでプロンプトのトークン化を分析する開発者向けインタラクティブツールです。主要な大規模言語モデル（LLM）において、トークン ID、色分けされたトークン境界、文字圧縮、UTF-8 バイト列を検査します。
+          </p>
+        </div>
+      </section>
+
+      <!-- Main Single Model Text Tokenizer Workbench -->
+      <section class="w-full flex-1">
+        <Workbench />
+      </section>
+    </main>
+
+    <!-- Model Selection Search Modal Dialog -->
+    <ModelModal />
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../../scripts/tokenmatrix.ts"></script>
+</Layout>

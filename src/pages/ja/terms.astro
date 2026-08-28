@@ -1,0 +1,107 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ja"
+  title="利用規約 | LLM Matrix Lab"
+  description="マルチモデル AI トークナイザーおよび可視化ツール LLM Matrix Lab のご利用規約をご確認ください。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Sticky Table of Contents Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-24 space-y-3 rounded-2xl border border-[#ebebeb] bg-white/80 p-5 backdrop-blur-md shadow-sm">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">このページの内容</h3>
+            <nav class="flex flex-col space-y-2 text-xs font-medium text-[#666666]">
+              <a href="#acceptance" class="hover:text-[#171717] transition-colors">1. 規約への同意</a>
+              <a href="#permitted-use" class="hover:text-[#171717] transition-colors">2. 許可された利用目的</a>
+              <a href="#accuracy" class="hover:text-[#171717] transition-colors">3. 正確性と見積もり</a>
+              <a href="#intellectual-property" class="hover:text-[#171717] transition-colors">4. 知的財産権</a>
+              <a href="#liability" class="hover:text-[#171717] transition-colors">5. 免責事項</a>
+              <a href="#modifications" class="hover:text-[#171717] transition-colors">6. 規約の変更</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8">
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]">
+              <span>法的利用規約</span>
+              <span>•</span>
+              <span>最終更新日: 2026年8月14日</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-[#171717]">利用規約</h1>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              本利用規約は、LLM Matrix Lab へのアクセスおよび利用に適用されます。
+            </p>
+          </div>
+
+          <!-- Section 1: Acceptance -->
+          <section id="acceptance" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">1. 規約への同意</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab にアクセスまたはこれを利用することにより、本規約に同意したものとみなされます。同意いただけない場合は、本アプリケーションのご利用をお控えください。
+            </p>
+          </section>
+
+          <!-- Section 2: Permitted Use -->
+          <section id="permitted-use" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">2. 許可された利用目的</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は、教育、研究、および開発者の実用ツールとして提供されています。トークン数の分析、バイトセグメンテーションの検査、ビジョンタイルの計算、音声のトークン化、3D Transformer アーキテクチャの探索、ニューラルネットワークの学習にご利用いただけます。
+            </p>
+          </section>
+
+          <!-- Section 3: Accuracy -->
+          <section id="accuracy" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">3. 正確性、シミュレーション、およびコスト見積もり</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は、正確なトークン数を提供するために公式の BPE 語彙ファイルを使用しています。トークン価格や API 料金は各プロバイダーによって定められており、変更される場合があります。コストの見積もりは参考情報として提供されています。
+            </p>
+          </section>
+
+          <!-- Section 4: Intellectual Property -->
+          <section id="intellectual-property" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">4. 知的財産権</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab のソースコードおよびデザインは作者に帰属します。商標およびモデル名は各所有者に帰属し、識別および互換性の目的でのみ参照されています。
+            </p>
+          </section>
+
+          <!-- Section 5: Liability -->
+          <section id="liability" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">5. 免責事項</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は明示または黙示を問わず、いかなる保証もなく「現状有姿」で提供されます。
+            </p>
+          </section>
+
+          <!-- Section 6: Modifications -->
+          <section id="modifications" class="space-y-3 border-t border-[#ebebeb] pt-6">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">6. 規約の変更</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              当方は本利用規約をいつでも変更する権利を留保します。本アプリケーションの継続的な利用は、更新された規約への同意を意味します。
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

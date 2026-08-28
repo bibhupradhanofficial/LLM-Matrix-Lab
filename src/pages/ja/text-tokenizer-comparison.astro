@@ -1,0 +1,100 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Workbench from "../../components/Workbench.astro";
+import ModelModal from "../../components/ModelModal.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ja"
+  title="テキストトークナイザー比較 | LLM Matrix Lab"
+  description="OpenAI、Llama 3、DeepSeek、Qwen、オープンソースモデル間でトークン数、バイトセグメンテーション、推定 API コストを並列比較。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Tool Header Breadcrumb Navigation Bar -->
+    <div
+      class="border-b border-[#ebebeb] bg-white/60 backdrop-blur-sm py-3 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-[#666666]">
+          <a href="/ja" class="hover:text-[#171717] transition-colors">ホーム</a>
+          <span>/</span>
+          <a href="/ja/ai-tokenizer" class="hover:text-[#171717] transition-colors"
+            >AI トークナイザー</a
+          >
+          <span>/</span>
+          <span class="font-semibold text-[#171717]"
+            >トークナイザー比較</span
+          >
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a
+            href="/ja/image-tokenizer"
+            class="text-[#666666] hover:text-[#171717] transition-colors"
+            >画像トークナイザー →</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-[#8b5cf6]"></span>
+          <span>並列分析マトリックス</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          テキストトークナイザー比較
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          OpenAI、Meta Llama 3、DeepSeek、Qwen、各種オープンソースモデルにおけるトークン総数、バイト分割、推定 API コストをリアルタイムで並列比較。
+        </p>
+
+        <!-- AEO Direct Answer Unit -->
+        <div class="sr-only">
+          <h2>
+            ダイレクト回答: トークナイザー比較ツールはどのように機能しますか？
+          </h2>
+          <p>
+            <strong>テキストトークナイザー比較コンソール</strong> により、開発者は複数の AI モデルトークナイザーを並列比較できます。プロンプトやコードスニペットを入力して、語彙サイズの違い、トークン消費量、文字効率を即座に評価します。
+          </p>
+        </div>
+      </section>
+
+      <!-- Main Text Tokenizer Comparison Workbench -->
+      <section class="w-full flex-1">
+        <Workbench />
+      </section>
+    </main>
+
+    <!-- Model Selection Search Modal Dialog -->
+    <ModelModal />
+
+    <!-- Minimalist Footer -->
+    <Footer />
+  </div>
+
+  <!-- Client-side Interactive Logic -->
+  <script src="../../scripts/tokenmatrix.ts"></script>
+</Layout>

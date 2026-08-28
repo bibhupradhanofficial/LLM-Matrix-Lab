@@ -1,90 +1,646 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Home Overview Console -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- 1. Home Console -->
   <url>
     <loc>https://llmmatrixlab.com/</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/" />
   </url>
-  <!-- Primary Tokenizer & Visualizer Tools -->
+  <url>
+    <loc>https://llmmatrixlab.com/es</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/" />
+  </url>
+
+  <!-- 2. AI Tokenizer Suite -->
   <url>
     <loc>https://llmmatrixlab.com/ai-tokenizer</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/ai-tokenizer" />
   </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/ai-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/ai-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/ai-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/ai-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/ai-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/ai-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/ai-tokenizer" />
+  </url>
+
+  <!-- 3. Text Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/text-tokenizer</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer" />
   </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/text-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/text-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/text-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer" />
+  </url>
+
+  <!-- 4. Text Tokenizer Comparison -->
   <url>
     <loc>https://llmmatrixlab.com/text-tokenizer-comparison</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
   </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/text-tokenizer-comparison</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/text-tokenizer-comparison</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/text-tokenizer-comparison</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/text-tokenizer-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/text-tokenizer-comparison" />
+  </url>
+
+  <!-- 5. Vision / Image Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/image-tokenizer</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/image-tokenizer" />
   </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/image-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/image-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/image-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/image-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/image-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/image-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/image-tokenizer" />
+  </url>
+
+  <!-- 6. Audio Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/audio-tokenizer</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/audio-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/audio-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/audio-tokenizer" />
   </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/audio-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/audio-tokenizer" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/audio-tokenizer</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/audio-tokenizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/audio-tokenizer" />
+  </url>
+
+  <!-- 7. Token Efficiency Assistant -->
   <url>
     <loc>https://llmmatrixlab.com/token-efficiency</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/token-efficiency" />
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/llm-visualization</loc>
-    <lastmod>2026-08-18</lastmod>
+    <loc>https://llmmatrixlab.com/es/token-efficiency</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/token-efficiency" />
   </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/token-efficiency</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/token-efficiency" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/token-efficiency</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/token-efficiency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/token-efficiency" />
+  </url>
+
+  <!-- 8. Neural Network Visualizer -->
   <url>
     <loc>https://llmmatrixlab.com/neural-network</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/neural-network" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/neural-network" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/neural-network" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/neural-network" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/neural-network" />
   </url>
-  <!-- Informational & Legal Pages -->
+  <url>
+    <loc>https://llmmatrixlab.com/es/neural-network</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/neural-network" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/neural-network" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/neural-network" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/neural-network" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/neural-network" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/neural-network</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/neural-network" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/neural-network" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/neural-network" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/neural-network" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/neural-network" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/neural-network</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/neural-network" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/neural-network" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/neural-network" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/neural-network" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/neural-network" />
+  </url>
+
+  <!-- 9. 3D LLM Visualizer -->
+  <url>
+    <loc>https://llmmatrixlab.com/llm-visualization</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/llm-visualization" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/llm-visualization</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/llm-visualization" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/llm-visualization</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/llm-visualization" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/llm-visualization</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/llm-visualization" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/llm-visualization" />
+  </url>
+
+  <!-- 10. About Page -->
   <url>
     <loc>https://llmmatrixlab.com/about</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/about" />
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/faqs</loc>
-    <lastmod>2026-08-18</lastmod>
+    <loc>https://llmmatrixlab.com/es/about</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/about" />
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/privacy</loc>
-    <lastmod>2026-08-18</lastmod>
+    <loc>https://llmmatrixlab.com/pt/about</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/about" />
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/terms</loc>
-    <lastmod>2026-08-18</lastmod>
+    <loc>https://llmmatrixlab.com/ja/about</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/about" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/about" />
   </url>
+
+  <!-- 11. Contact & Feedback -->
   <url>
     <loc>https://llmmatrixlab.com/contact</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/contact" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/contact</loc>
+    <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/contact" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/contact</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/contact" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/contact</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/contact" />
+  </url>
+
+  <!-- 12. FAQs & Knowledge Base -->
+  <url>
+    <loc>https://llmmatrixlab.com/faqs</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/faqs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/faqs" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/faqs" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/faqs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/faqs" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/faqs</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/faqs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/faqs" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/faqs" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/faqs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/faqs" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/faqs</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/faqs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/faqs" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/faqs" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/faqs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/faqs" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/faqs</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/faqs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/faqs" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/faqs" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/faqs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/faqs" />
+  </url>
+
+  <!-- 13. Privacy Policy -->
+  <url>
+    <loc>https://llmmatrixlab.com/privacy</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/privacy" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/privacy</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/privacy" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/privacy</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/privacy" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/privacy</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/privacy" />
+  </url>
+
+  <!-- 14. Terms of Service -->
+  <url>
+    <loc>https://llmmatrixlab.com/terms</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/terms" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/terms</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/terms" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/terms</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/terms" />
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/terms</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://llmmatrixlab.com/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://llmmatrixlab.com/es/terms" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://llmmatrixlab.com/pt/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://llmmatrixlab.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://llmmatrixlab.com/terms" />
   </url>
 </urlset>

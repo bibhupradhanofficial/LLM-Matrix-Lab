@@ -1,0 +1,106 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ja"
+  title="プライバシーポリシー | LLM Matrix Lab"
+  description="LLM Matrix Lab が 100% クライアント側のトークン計算、ローカルストレージ設定、外部トラッキングゼロによってプライバシーをどのように保護しているか。"
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Sticky Table of Contents Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-24 space-y-3 rounded-2xl border border-[#ebebeb] bg-white/80 p-5 backdrop-blur-md shadow-sm">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">このページの内容</h3>
+            <nav class="flex flex-col space-y-2 text-xs font-medium text-[#666666]">
+              <a href="#overview" class="hover:text-[#171717] transition-colors">概要と方針</a>
+              <a href="#data-collection" class="hover:text-[#171717] transition-colors">データ処理</a>
+              <a href="#storage-cookies" class="hover:text-[#171717] transition-colors">ローカルストレージ</a>
+              <a href="#third-party" class="hover:text-[#171717] transition-colors">サードパーティライブラリ</a>
+              <a href="#user-rights" class="hover:text-[#171717] transition-colors">ユーザーの権利と管理</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8">
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]">
+              <span>法的文書</span>
+              <span>•</span>
+              <span>最終更新日: 2026年8月14日</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-[#171717]">プライバシーポリシー</h1>
+            <p class="text-sm text-[#666666] leading-relaxed">
+              LLM Matrix Lab はユーザーのプライバシー保護を最優先事項としています。この文書では、当クライアントサイドアプリケーションがデータやユーザー入力をどのように取り扱うかを説明します。
+            </p>
+          </div>
+
+          <!-- Section 1: Overview -->
+          <section id="overview" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">1. 概要と方針</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab はプライバシーバイデザイン（設計段階からのプライバシー保護）の原則に基づいて構築されています。すべてのテキストエンコーディング、トークン分割、バイト計算、画像パッチ分析、音声トークン化、3D WebGL レンダリング、ニューラルネットワークの学習は <strong>完全にブラウザセッション内</strong> で実行されます。プロンプト、画像、音声サンプルをリモートサーバーに送信、記録、保存することはありません。
+            </p>
+          </section>
+
+          <!-- Section 2: Data Collection -->
+          <section id="data-collection" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">2. データ処理</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              個人を特定できる情報は収集されません。ツールごとのデータ処理方法は以下のとおりです:
+            </p>
+            <ul class="list-disc pl-5 text-sm text-[#4d4d4d] space-y-1.5">
+              <li><strong>テキスト入力:</strong> WebAssembly（Tiktoken WASM）またはローカル JavaScript アルゴリズムによってリアルタイムにローカル処理されます。</li>
+              <li><strong>画像アップロード:</strong> 空間パッチ計算のためにクライアント側の HTML5 Canvas 要素内でのみ処理されます。</li>
+              <li><strong>音声サンプル:</strong> HTML5 Web Audio API を使用して 100% ブラウザ内で分析されます。</li>
+              <li><strong>ニューラルネットワーク ＆ MNIST キャンバス:</strong> 重みと勾配の計算はブラウザの RAM 内でのみ実行されます。</li>
+              <li><strong>プロンプト効率化:</strong> 外部 API 呼び出しを行わず、すべてローカルで評価されます。</li>
+              <li><strong>3D WebGL エンジン:</strong> お使いのデバイスのローカル GPU 上でレンダリングされます。</li>
+            </ul>
+          </section>
+
+          <!-- Section 3: Local Storage -->
+          <section id="storage-cookies" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">3. ローカルストレージとクッキー</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は、選択されたモデル、空白文字の表示設定、エディタ設定などのユーザー設定を保存するためにのみ、ブラウザのローカルストレージ（`localStorage`）を使用します。サードパーティの追跡クッキーは一切使用していません。
+            </p>
+          </section>
+
+          <!-- Section 4: Third-Party Libraries -->
+          <section id="third-party" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">4. サードパーティ API およびライブラリ</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は、オープンソースライブラリおよびトークナイザー語彙ファイル用の CDN リソースを利用しています。ユーザー入力データが外部 API プロバイダーに送信されることはありません。
+            </p>
+          </section>
+
+          <!-- Section 5: User Rights -->
+          <section id="user-rights" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">5. ユーザーの権利と管理</h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              すべてのデータはお使いのローカルマシン内にとどまるため、ユーザー自身のデータを完全に管理できます。ブラウザのローカルストレージやキャッシュをいつでも削除できます。
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

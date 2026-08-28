@@ -1,0 +1,275 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
+import Footer from "../../components/Footer.astro";
+
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "ja",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "LLM Matrix Lab とは何ですか？",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM Matrix Lab は、マルチモデル AI トークン化（テキスト、ビジョン、音声）、3D WebGL Transformer アーキテクチャ可視化、インタラクティブなニューラルネットワーク学習ラボを提供する開発者向けコンソールです。",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "LLM（大規模言語モデル）とは何ですか？",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "大規模言語モデル（LLM）は、膨大なテキストデータでトレーニングされた深層学習ニューラルネットワークです。単語の出現確率をモデル化し、テキスト生成、プログラミング、複雑な推論を行います。",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "ニューラルネットワークとは何ですか？",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "ニューラルネットワークは、生物の脳の構造に着想を得た計算モデルです。相互接続されたノード（ニューロン）の層で構成され、重み付け演算と非線形活性化関数を通じてデータを変換します。",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "トークナイザーとは何ですか？",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "トークナイザーは、非構造化テキストを Byte-Pair Encoding (BPE) などのアルゴリズムを用いてニューラルネットワークが処理可能な離散的な数値トークン（サブワード、単語、文字）に変換する前処理コンポーネントです。",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "クライアント側のプライバシー保護はどのように機能しますか？",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM Matrix Lab は WebAssembly（Tiktoken WASM）とローカルアルゴリズムにより 100% ブラウザ内で実行されます。入力テキスト、画像、音声データがリモートサーバーに送信されることはありません。",
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  lang="ja"
+  title="よくある質問 (FAQ) | LLM Matrix Lab"
+  description="LLM Matrix Lab に関するよくある質問: AI トークナイザー、ニューラルネットワーク、3D Transformer 可視化、BPE アルゴリズム、100% クライアント側プライバシー。"
+  schemaJson={faqStructuredData}
+>
+  <div class="relative min-h-screen flex flex-col justify-between">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+    >
+      <!-- Hero Header Section -->
+      <section class="text-center max-w-3xl mx-auto space-y-5 reveal-init">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
+        >
+          <span class="h-2 w-2 rounded-full bg-[#0070f3]"></span>
+          <span>ナレッジベース ＆ 技術ガイド</span>
+        </div>
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          よくある質問 (FAQ)
+        </h1>
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          AI トークン化、Transformer アーキテクチャ、ニューラルネットワーク、およびプライバシー保護に関する完全な技術解説。
+        </p>
+      </section>
+
+      <!-- Content Layout: Sidebar Navigation & Article -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Sticky Sidebar Navigation -->
+        <aside
+          class="lg:col-span-3 lg:sticky lg:top-20 space-y-4 rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-sm text-xs"
+        >
+          <div class="space-y-2">
+            <h3 class="font-mono font-semibold text-[#171717] uppercase tracking-wider">
+              トピック目次
+            </h3>
+            <nav class="flex flex-col space-y-2 font-mono text-[#666666]">
+              <a href="#what-is-llm-matrix-lab" class="hover:text-[#171717] transition-colors">1. LLM Matrix Lab とは？</a>
+              <a href="#what-is-an-llm" class="hover:text-[#171717] transition-colors">2. LLM とは？</a>
+              <a href="#what-are-neural-networks" class="hover:text-[#171717] transition-colors">3. ニューラルネットワーク</a>
+              <a href="#what-is-a-tokenizer" class="hover:text-[#171717] transition-colors">4. トークナイザーとは？</a>
+              <a href="#what-is-a-token" class="hover:text-[#171717] transition-colors">5. トークンとコスト</a>
+              <a href="#client-side-privacy" class="hover:text-[#171717] transition-colors">6. クライアント側プライバシー</a>
+              <a href="#bpe-vs-wordpiece" class="hover:text-[#171717] transition-colors">7. BPE vs WordPiece</a>
+              <a href="#supported-models" class="hover:text-[#171717] transition-colors">8. サポートされているモデル</a>
+              <a href="#3d-transformer-visualizer" class="hover:text-[#171717] transition-colors">9. 3D 可視化ツール</a>
+              <a href="#vision-tokenizer" class="hover:text-[#171717] transition-colors">10. ビジョンパッチ</a>
+              <a href="#neural-network-visualizer" class="hover:text-[#171717] transition-colors">11. ニューラルネットワーク</a>
+              <a href="#token-efficiency" class="hover:text-[#171717] transition-colors">12. トークン効率化</a>
+              <a href="#audio-tokenizer" class="hover:text-[#171717] transition-colors">13. 音声コードブック</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Document Content Body -->
+        <article
+          class="lg:col-span-9 rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-sm space-y-8"
+        >
+          <!-- Document Header -->
+          <div class="border-b border-[#ebebeb] pb-6 space-y-2">
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1 text-xs font-mono text-[#666666]"
+            >
+              <span>ナレッジベース</span>
+              <span>•</span>
+              <span>技術ガイド</span>
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-[#171717]">
+              技術的な回答と主要コンセプト
+            </h2>
+          </div>
+
+          <!-- Section 1 -->
+          <section id="what-is-llm-matrix-lab" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              1. LLM Matrix Lab とは何ですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は、AI システムがマルチモーダル入力（テキスト、画像、音声）をどのように処理するかを直感的に解明するために設計された開発者向けビジュアルコンソールです。BPE セグメンテーション、3D WebGL Transformer 可視化、インタラクティブなニューラルネットワーク学習ラボを統合しています。
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="what-is-an-llm" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              2. LLM（大規模言語モデル）とは何ですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              大規模言語モデル（LLM）は、膨大なテキストコーパスを用いて Transformer ニューラルネットワークでトレーニングされ、単語シーケンスの統計的確率をモデル化して自然言語テキストを生成する AI アルゴリズムです。
+            </p>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="what-are-neural-networks" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              3. ニューラルネットワークとは何ですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              ニューラルネットワークは、相互接続されたニューロンの層で構成される計算構造であり、数学的な重み付けと非線形活性化関数を通じてデータを変換し、特徴表現の学習や予測を行います。
+            </p>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="what-is-a-tokenizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              4. トークナイザーとは何ですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              トークナイザーは、未加工のテキストを Byte-Pair Encoding (BPE) などのアルゴリズムを用いて離散的な整数（トークン）に変換する前処理コンポーネントです。単語の断片を語彙の数値 ID にマッピングします。
+            </p>
+          </section>
+
+          <!-- Section 5 -->
+          <section id="what-is-a-token" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              5. トークンとは何ですか？なぜカウントが重要なのですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              トークンは LLM における情報処理の基本単位です。1 トークンは約 4 文字または 0.75 単語に相当します。API プロバイダーはトークン単位で課金を行い、コンテキストウィンドウにも厳格な制限があるため、正確なカウントが極めて重要です。
+            </p>
+          </section>
+
+          <!-- Section 6 -->
+          <section id="client-side-privacy" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              6. クライアント側のプライバシー保護はどのように機能しますか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              LLM Matrix Lab は <strong>100% ブラウザ内で実行</strong> されます。すべてのトークン化処理は WebAssembly を介してローカルで計算されます。プロンプト、画像、音声録音データが外部サーバーに送信されることは一切ありません。
+            </p>
+          </section>
+
+          <!-- Section 7 -->
+          <section id="bpe-vs-wordpiece" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              7. BPE、WordPiece、SentencePiece の違いは何ですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              OpenAI や Llama で採用されている Byte-Pair Encoding (BPE) は、最も頻出するバイトペアを反復的に結合します。BERT で使用される WordPiece はモデルの尤度を最大化するように結合を選択し、SentencePiece はテキストを生のバイトストリームとして処理します。
+            </p>
+          </section>
+
+          <!-- Section 8 -->
+          <section id="supported-models" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              8. どのようなモデルがサポートされていますか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              OpenAI（o200k_base、cl100k_base、p50k、r50k）、Meta Llama 3、DeepSeek R1、Qwen 2.5、Gemma、Mistral、OpenAI Whisper をサポートしています。
+            </p>
+          </section>
+
+          <!-- Section 9 -->
+          <section id="3d-transformer-visualizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              9. 3D Transformer 可視化ツールはどのように機能しますか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              3D WebGL エンジンが Transformer の順伝播パスをレイヤーごとにレンダリングします。トークン埋め込み、QKV 自己注意行列、MLP フィードフォワード層、Softmax 確率分布を視覚化します。
+            </p>
+          </section>
+
+          <!-- Section 10 -->
+          <section id="vision-tokenizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              10. ビジョンモデルはどのように画像パッチを計算しますか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              ビジョンモデルは画像を空間パッチに分割します。OpenAI Vision は画像を 512x512 タイルと 85 個の基本トークンに分割し、ViT は 16x16 空間パッチを使用します。
+            </p>
+          </section>
+
+          <!-- Section 11 -->
+          <section id="neural-network-visualizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              11. ニューラルネットワーク ラボとは何ですか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              隠れ層、活性化関数（ReLU、GELU、Sigmoid）を設定し、リアルタイムでトレーニングと逆伝播のステップを観察できる教育用インタラクティブ環境です。
+            </p>
+          </section>
+
+          <!-- Section 12 -->
+          <section id="token-efficiency" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              12. トークン効率化アシスタントはどのようにプロンプトを最適化しますか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              冗長な空白、ユニコード文字のオーバーヘッド、フォーマット構文（JSON vs YAML vs Markdown）を分析し、API 呼び出しのトークンを 15% から 30% 削減します。
+            </p>
+          </section>
+
+          <!-- Section 13 -->
+          <section id="audio-tokenizer" class="space-y-3">
+            <h3 class="text-lg font-semibold text-[#171717] tracking-tight">
+              13. 音声トークナイザーはどのように音声をトークンに変換しますか？
+            </h3>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              連続的な音声波形からログメルスペクトログラムを生成し、残差ベクトル量子化（RVQ）を適用して音響信号を離散トークンのコードブックにマッピングします。
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

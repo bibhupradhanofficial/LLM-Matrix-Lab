@@ -157,7 +157,8 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 ---
 
 # SECTION 7: CANONICAL ROUTES & NAVIGATION
-
+ 
+## 7.1 English Routes (Default)
 - `/` - Home Overview & Primary Showcase Launchers
 - `/ai-tokenizer` - AI Tokenizer Suite Console
 - `/text-tokenizer` - Single-Model BPE Text Tokenizer & ChatML Builder
@@ -169,7 +170,56 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/neural-network` - In-Browser Neural Network Training & Backprop Sandbox
 - `/faqs` - Technical Knowledge Base & Answer Engine Reference
 - `/about` - Platform Architecture & Developer Credits
+- `/contact` - Contact & Feedback Portal
 - `/privacy` - 100% Client-Side Privacy Policy
 - `/terms` - Terms of Service
+
+## 7.2 Spanish Routes (/es)
+- `/es` - Consola Principal (Spanish Home)
+- `/es/ai-tokenizer` - Suite de Tokenización de IA
+- `/es/text-tokenizer` - Tokenizador de Texto BPE
+- `/es/text-tokenizer-comparison` - Comparación Multimodelo
+- `/es/image-tokenizer` - Tokenizador de Visión
+- `/es/audio-tokenizer` - Tokenizador de Audio
+- `/es/token-efficiency` - Eficiencia de Tokens
+- `/es/llm-visualization` - Visualizador 3D de LLM
+- `/es/neural-network` - Red Neuronal Interactiva
+- `/es/faqs` - Preguntas Frecuentes (FAQs)
+- `/es/about` - Acerca de la Plataforma
+- `/es/contact` - Contacto y Soporte
+- `/es/privacy` - Política de Privacidad
+- `/es/terms` - Términos de Servicio
+
+## 7.3 Portuguese Routes (/pt)
+- `/pt` - Console Inicial (Portuguese Home)
+- `/pt/ai-tokenizer` - Suíte de Tokenizadores de IA
+- `/pt/text-tokenizer` - Tokenizador de Texto BPE
+- `/pt/text-tokenizer-comparison` - Comparação Multimodelo
+- `/pt/image-tokenizer` - Tokenizador de Imagens
+- `/pt/audio-tokenizer` - Tokenizador de Áudio
+- `/pt/token-efficiency` - Eficiência de Tokens
+- `/pt/llm-visualization` - Visualizador 3D de LLM
+- `/pt/neural-network` - Rede Neural Interativa
+- `/pt/faqs` - Perguntas Frequentes (FAQs)
+- `/pt/about` - Sobre a Plataforma
+- `/pt/contact` - Contato e Suporte
+- `/pt/privacy` - Política de Privacidade
+- `/pt/terms` - Termos de Serviço
+
+## 7.4 Japanese Routes (/ja)
+- `/ja` - ホーム コンソール (Japanese Home)
+- `/ja/ai-tokenizer` - AI トークナイザー スイート
+- `/ja/text-tokenizer` - テキスト トークナイザー BPE
+- `/ja/text-tokenizer-comparison` - トークナイザー比較コンソール
+- `/ja/image-tokenizer` - 画像トークナイザー
+- `/ja/audio-tokenizer` - 音声トークナイザー
+- `/ja/token-efficiency` - トークン効率化アシスタント
+- `/ja/llm-visualization` - 3D LLM 可視化
+- `/ja/neural-network` - ニューラルネットワーク 可視化
+- `/ja/faqs` - よくある質問 (FAQs)
+- `/ja/about` - プラットフォームについて
+- `/ja/contact` - お問い合わせ ＆ サポート
+- `/ja/privacy` - プライバシーポリシー
+- `/ja/terms` - 利用規約
 
 Copyright (c) 2026 Bibhu Pradhan. All rights reserved.

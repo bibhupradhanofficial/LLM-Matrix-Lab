@@ -10,7 +10,7 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
 - GitHub Repository: https://github.com/bibhupradhanofficial/token-matrix
 - Privacy: 100% Client-Side WebAssembly processing (zero prompt or data egress)
 
-## Developer Tools & Routes
+## Developer Tools & Routes (English - Default)
 
 - [AI Tokenizer Suite](https://llmmatrixlab.com/ai-tokenizer): Comprehensive console featuring Text BPE tokenization, multi-model efficiency comparisons, vision patch grids, and acoustic audio codebooks.
 - [Text Tokenizer](https://llmmatrixlab.com/text-tokenizer): Single-model Byte-Pair Encoding (BPE) segmentation with live token coloring, byte representation, and ChatML template builder.
@@ -19,8 +19,46 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
 - [Audio Tokenizer](https://llmmatrixlab.com/audio-tokenizer): Acoustic speech tokenization visualizer analyzing 50Hz Mel-spectrogram strides and Residual Vector Quantization (RVQ) codebooks for OpenAI Whisper, EnCodec, and Descript DAC.
 - [Token Efficiency Assistant](https://llmmatrixlab.com/token-efficiency): Prompt optimization suite featuring whitespace/unicode sanitization, payload syntax comparisons (JSON vs YAML vs Markdown vs XML), and token savings visual diffs.
 - [3D LLM Visualizer](https://llmmatrixlab.com/llm-visualization): Step-by-step interactive 3D WebGL animation of GPT-style Transformer neural networks (Token Embedding, QKV Self-Attention, Feedforward MLP, Softmax Probabilities).
-- [Neural Network Visualizer](https://llmmatrixlab.com/neural-network-visualization): In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.
+- [Neural Network Visualizer](https://llmmatrixlab.com/neural-network): In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.
 - [Technical FAQs & Knowledge Base](https://llmmatrixlab.com/faqs): Comprehensive reference guide covering LLM mechanics, subword algorithms, GELU activation functions, backpropagation math, and chat template token overhead.
+
+## Multilingual Portals (Spanish, Portuguese & Japanese)
+
+- **Español (ES)**:
+  - [Consola de Inicio](https://llmmatrixlab.com/es)
+  - [Suite de Tokenización de IA](https://llmmatrixlab.com/es/ai-tokenizer)
+  - [Tokenizador de Texto BPE](https://llmmatrixlab.com/es/text-tokenizer)
+  - [Comparación Multimodelo](https://llmmatrixlab.com/es/text-tokenizer-comparison)
+  - [Tokenizador de Visión](https://llmmatrixlab.com/es/image-tokenizer)
+  - [Tokenizador de Audio](https://llmmatrixlab.com/es/audio-tokenizer)
+  - [Asistente de Eficiencia](https://llmmatrixlab.com/es/token-efficiency)
+  - [Visualizador 3D de LLM](https://llmmatrixlab.com/es/llm-visualization)
+  - [Red Neuronal Interactiva](https://llmmatrixlab.com/es/neural-network)
+  - [Preguntas Frecuentes (FAQs)](https://llmmatrixlab.com/es/faqs)
+
+- **Português (PT)**:
+  - [Console Inicial](https://llmmatrixlab.com/pt)
+  - [Suíte de Tokenizadores de IA](https://llmmatrixlab.com/pt/ai-tokenizer)
+  - [Tokenizador de Texto BPE](https://llmmatrixlab.com/pt/text-tokenizer)
+  - [Comparação Multimodelo](https://llmmatrixlab.com/pt/text-tokenizer-comparison)
+  - [Tokenizador de Imagens](https://llmmatrixlab.com/pt/image-tokenizer)
+  - [Tokenizador de Áudio](https://llmmatrixlab.com/pt/audio-tokenizer)
+  - [Eficiência de Tokens](https://llmmatrixlab.com/pt/token-efficiency)
+  - [Visualizador 3D de LLM](https://llmmatrixlab.com/pt/llm-visualization)
+  - [Rede Neural Interativa](https://llmmatrixlab.com/pt/neural-network)
+  - [Perguntas Frequentes (FAQs)](https://llmmatrixlab.com/pt/faqs)
+
+- **日本語 (JA)**:
+  - [ホーム コンソール](https://llmmatrixlab.com/ja)
+  - [AI トークナイザー スイート](https://llmmatrixlab.com/ja/ai-tokenizer)
+  - [テキスト トークナイザー BPE](https://llmmatrixlab.com/ja/text-tokenizer)
+  - [マルチモデル 比較コンソール](https://llmmatrixlab.com/ja/text-tokenizer-comparison)
+  - [画像トークナイザー](https://llmmatrixlab.com/ja/image-tokenizer)
+  - [音声トークナイザー](https://llmmatrixlab.com/ja/audio-tokenizer)
+  - [トークン効率化アシスタント](https://llmmatrixlab.com/ja/token-efficiency)
+  - [3D LLM 可視化](https://llmmatrixlab.com/ja/llm-visualization)
+  - [ニューラルネットワーク 可視化](https://llmmatrixlab.com/ja/neural-network)
+  - [よくある質問 (FAQs)](https://llmmatrixlab.com/ja/faqs)
 
 ## Supported Model Vocabularies & Encodings
 
