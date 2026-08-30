@@ -8,9 +8,12 @@ const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
 
 // Normalize path without language prefix for active checking
-const normalizedPath = (pathname.startsWith("/es") || pathname.startsWith("/pt") || pathname.startsWith("/ja"))
-  ? pathname.replace(/^\/(es|pt|ja)/, "") || "/"
-  : pathname;
+const normalizedPath =
+  pathname.startsWith("/es") ||
+  pathname.startsWith("/pt") ||
+  pathname.startsWith("/ja")
+    ? pathname.replace(/^\/(es|pt|ja)/, "") || "/"
+    : pathname;
 
 const isHome = normalizedPath === "/";
 const isAiTokenizer =
@@ -20,8 +23,11 @@ const isAiTokenizer =
   normalizedPath.startsWith("/audio-tokenizer") ||
   normalizedPath.startsWith("/token-efficiency");
 const isAbout = normalizedPath === "/about";
-const isLlmViz = normalizedPath === "/llm-visualization" || normalizedPath === "/llm";
-const isNnViz = normalizedPath === "/neural-network" || normalizedPath === "/nn-visualization";
+const isLlmViz =
+  normalizedPath === "/llm-visualization" || normalizedPath === "/llm";
+const isNnViz =
+  normalizedPath === "/neural-network" ||
+  normalizedPath === "/nn-visualization";
 
 const enTargetUrl = getLocalizedPath(pathname, "en");
 const esTargetUrl = getLocalizedPath(pathname, "es");
@@ -212,7 +218,10 @@ const inactiveClass =
     <div
       class="hidden md:flex items-center gap-1 rounded-xl border border-[#ebebeb] bg-[#f5f5f5] p-1 shadow-inner"
     >
-      <a href={getLocalizedPath("/", currentLang)} class={isHome ? activeClass : inactiveClass}>
+      <a
+        href={getLocalizedPath("/", currentLang)}
+        class={isHome ? activeClass : inactiveClass}
+      >
         <svg
           class="h-3.5 w-3.5"
           viewBox="0 0 24 24"
@@ -250,7 +259,10 @@ const inactiveClass =
         <span>{t("nav.aiTokenizer")}</span>
       </a>
 
-      <a href={getLocalizedPath("/neural-network", currentLang)} class={isNnViz ? activeClass : inactiveClass}>
+      <a
+        href={getLocalizedPath("/neural-network", currentLang)}
+        class={isNnViz ? activeClass : inactiveClass}
+      >
         <svg
           class="h-3.5 w-3.5"
           viewBox="0 0 24 24"
@@ -295,7 +307,10 @@ const inactiveClass =
         <span>{t("nav.llmVisualization")}</span>
       </a>
 
-      <a href={getLocalizedPath("/about", currentLang)} class={isAbout ? activeClass : inactiveClass}>
+      <a
+        href={getLocalizedPath("/about", currentLang)}
+        class={isAbout ? activeClass : inactiveClass}
+      >
         <svg
           class="h-3.5 w-3.5"
           viewBox="0 0 24 24"
@@ -314,8 +329,9 @@ const inactiveClass =
     </div>
 
     <!-- Right Actions: Language Dropdown (Desktop) & Mobile Menu Toggle -->
-    <div class="flex items-center gap-3">
-      <!-- Desktop Language Dropdown Menu -->
+    <!-- <div class="flex items-center gap-3"> -->
+    <!-- Desktop Language Dropdown Menu (Commented Out for English-Only SEO) -->
+    <!--
       <div class="relative hidden md:block" id="lang-dropdown-container">
         <button
           id="lang-dropdown-btn"
@@ -336,7 +352,6 @@ const inactiveClass =
           </svg>
         </button>
 
-        <!-- Dropdown Menu Popover -->
         <div
           id="lang-dropdown-menu"
           class="hidden absolute right-0 mt-1.5 w-40 origin-top-right rounded-2xl border border-[#ebebeb] bg-white/95 p-1.5 shadow-xl backdrop-blur-xl transition-all duration-150 z-50 animate-dropdown"
@@ -424,270 +439,288 @@ const inactiveClass =
           </a>
         </div>
       </div>
+      -->
 
-      <!-- Mobile Hamburger Menu Button -->
-      <div class="flex items-center md:hidden">
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#ebebeb] bg-white text-[#171717] shadow-xs transition-all hover:bg-[#f5f5f5] hover:border-[#171717] focus-visible:ring-2 focus-visible:ring-black"
-          aria-label={t("nav.toggleMenu")}
-          aria-expanded="false"
-          aria-controls="mobile-nav-drawer"
+    <!-- Mobile Hamburger Menu Button -->
+    <div class="flex items-center md:hidden">
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#ebebeb] bg-white text-[#171717] shadow-xs transition-all hover:bg-[#f5f5f5] hover:border-[#171717] focus-visible:ring-2 focus-visible:ring-black"
+        aria-label={t("nav.toggleMenu")}
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <!-- Icon Open (Hamburger) -->
+        <svg
+          id="hamburger-icon"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <!-- Icon Open (Hamburger) -->
-          <svg
-            id="hamburger-icon"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <!-- Icon Close (X) -->
-          <svg
-            id="close-icon"
-            class="hidden h-5 w-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <!-- Icon Close (X) -->
+        <svg
+          id="close-icon"
+          class="hidden h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
   </div>
+</header>
 
-  <!-- Mobile Navigation Slide-Down Drawer -->
-  <div
-    id="mobile-nav-drawer"
-    class="hidden md:hidden border-b border-[#ebebeb] bg-white/95 backdrop-blur-xl px-4 py-4 shadow-lg animate-slide-down"
-  >
-    <nav class="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
-      <!-- Main Route Links -->
-      <a
-        href={getLocalizedPath("/", currentLang)}
-        class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-          isHome
-            ? "bg-[#171717] text-white shadow-xs font-semibold"
-            : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
-        }`}
-      >
-        <div class="flex items-center gap-2.5">
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span>{t("nav.home")}</span>
-        </div>
-        {isHome && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
-      </a>
-
-      <a
-        href={getLocalizedPath("/ai-tokenizer", currentLang)}
-        class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-          isAiTokenizer
-            ? "bg-[#171717] text-white shadow-xs font-semibold"
-            : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
-        }`}
-      >
-        <div class="flex items-center gap-2.5">
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
-            <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
-            <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
-            <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
-            <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
-          </svg>
-          <span>{t("nav.aiTokenizer")}</span>
-        </div>
-        {
-          isAiTokenizer && (
-            <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
-          )
-        }
-      </a>
-
-      <!-- Sub-tools Quick Menu inside AI Tokenizer on Mobile -->
-      <div
-        class="pl-4 py-1 flex flex-col space-y-1 border-l-2 border-[#ebebeb] ml-4 my-1"
-      >
-        <a
-          href={getLocalizedPath("/text-tokenizer", currentLang)}
-          class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            normalizedPath.startsWith("/text-tokenizer")
-              ? "bg-[#f5f5f5] text-[#171717] font-semibold"
-              : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
-          }`}
+<!-- Mobile Navigation Slide-Down Drawer -->
+<div
+  id="mobile-nav-drawer"
+  class="hidden md:hidden border-b border-[#ebebeb] bg-white/95 backdrop-blur-xl px-4 py-4 shadow-lg animate-slide-down"
+>
+  <nav class="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
+    <!-- Main Route Links -->
+    <a
+      href={getLocalizedPath("/", currentLang)}
+      class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+        isHome
+          ? "bg-[#171717] text-white shadow-xs font-semibold"
+          : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+      }`}
+    >
+      <div class="flex items-center gap-2.5">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
-          <span>{t("nav.textTokenizer")}</span>
-        </a>
-        <a
-          href={getLocalizedPath("/text-tokenizer-comparison", currentLang)}
-          class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            normalizedPath.startsWith("/text-tokenizer-comparison")
-              ? "bg-[#f5f5f5] text-[#171717] font-semibold"
-              : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
-          }`}
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-          <span>{t("nav.textTokenizerComparison")}</span>
-        </a>
-        <a
-          href={getLocalizedPath("/image-tokenizer", currentLang)}
-          class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            normalizedPath.startsWith("/image-tokenizer")
-              ? "bg-[#f5f5f5] text-[#171717] font-semibold"
-              : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
-          }`}
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-          <span>{t("nav.imageTokenizer")}</span>
-        </a>
-        <a
-          href={getLocalizedPath("/audio-tokenizer", currentLang)}
-          class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            normalizedPath.startsWith("/audio-tokenizer")
-              ? "bg-[#f5f5f5] text-[#171717] font-semibold"
-              : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
-          }`}
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-          <span>{t("nav.audioTokenizer")}</span>
-        </a>
-        <a
-          href={getLocalizedPath("/token-efficiency", currentLang)}
-          class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
-            normalizedPath.startsWith("/token-efficiency")
-              ? "bg-[#f5f5f5] text-[#171717] font-semibold"
-              : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
-          }`}
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-          <span>{t("nav.tokenEfficiency")}</span>
-        </a>
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>{t("nav.home")}</span>
       </div>
+      {
+        isHome && (
+          <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
+        )
+      }
+    </a>
 
+    <a
+      href={getLocalizedPath("/ai-tokenizer", currentLang)}
+      class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+        isAiTokenizer
+          ? "bg-[#171717] text-white shadow-xs font-semibold"
+          : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+      }`}
+    >
+      <div class="flex items-center gap-2.5">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
+          <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
+          <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
+          <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
+          <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
+        </svg>
+        <span>{t("nav.aiTokenizer")}</span>
+      </div>
+      {
+        isAiTokenizer && (
+          <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
+        )
+      }
+    </a>
+
+    <!-- Sub-tools Quick Menu inside AI Tokenizer on Mobile -->
+    <div
+      class="pl-4 py-1 flex flex-col space-y-1 border-l-2 border-[#ebebeb] ml-4 my-1"
+    >
       <a
-        href={getLocalizedPath("/neural-network", currentLang)}
-        class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-          isNnViz
-            ? "bg-[#171717] text-white shadow-xs font-semibold"
-            : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+        href={getLocalizedPath("/text-tokenizer", currentLang)}
+        class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
+          normalizedPath.startsWith("/text-tokenizer")
+            ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+            : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
         }`}
       >
-        <div class="flex items-center gap-2.5">
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="5" cy="6" r="2.5"></circle>
-            <circle cx="5" cy="18" r="2.5"></circle>
-            <circle cx="12" cy="12" r="2.5"></circle>
-            <circle cx="19" cy="6" r="2.5"></circle>
-            <circle cx="19" cy="18" r="2.5"></circle>
-            <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
-            <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
-            <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
-            <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
-          </svg>
-          <span>{t("nav.neuralNetwork")}</span>
-        </div>
-        {isNnViz && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
+        <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+        <span>{t("nav.textTokenizer")}</span>
       </a>
-
       <a
-        href={getLocalizedPath("/llm-visualization", currentLang)}
-        class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-          isLlmViz
-            ? "bg-[#171717] text-white shadow-xs font-semibold"
-            : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+        href={getLocalizedPath("/text-tokenizer-comparison", currentLang)}
+        class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
+          normalizedPath.startsWith("/text-tokenizer-comparison")
+            ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+            : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
         }`}
       >
-        <div class="flex items-center gap-2.5">
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
-            ></path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
-          <span>{t("nav.llmVisualization")}</span>
-        </div>
-        {isLlmViz && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+        <span>{t("nav.textTokenizerComparison")}</span>
       </a>
-
       <a
-        href={getLocalizedPath("/about", currentLang)}
-        class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-          isAbout
-            ? "bg-[#171717] text-white shadow-xs font-semibold"
-            : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+        href={getLocalizedPath("/image-tokenizer", currentLang)}
+        class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
+          normalizedPath.startsWith("/image-tokenizer")
+            ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+            : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
         }`}
       >
-        <div class="flex items-center gap-2.5">
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <span>{t("nav.about")}</span>
-        </div>
-        {isAbout && <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>}
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        <span>{t("nav.imageTokenizer")}</span>
       </a>
+      <a
+        href={getLocalizedPath("/audio-tokenizer", currentLang)}
+        class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
+          normalizedPath.startsWith("/audio-tokenizer")
+            ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+            : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
+        }`}
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+        <span>{t("nav.audioTokenizer")}</span>
+      </a>
+      <a
+        href={getLocalizedPath("/token-efficiency", currentLang)}
+        class={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
+          normalizedPath.startsWith("/token-efficiency")
+            ? "bg-[#f5f5f5] text-[#171717] font-semibold"
+            : "text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
+        }`}
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+        <span>{t("nav.tokenEfficiency")}</span>
+      </a>
+    </div>
 
-      <!-- Mobile Language Selector Dropdown -->
+    <a
+      href={getLocalizedPath("/neural-network", currentLang)}
+      class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+        isNnViz
+          ? "bg-[#171717] text-white shadow-xs font-semibold"
+          : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+      }`}
+    >
+      <div class="flex items-center gap-2.5">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="5" cy="6" r="2.5"></circle>
+          <circle cx="5" cy="18" r="2.5"></circle>
+          <circle cx="12" cy="12" r="2.5"></circle>
+          <circle cx="19" cy="6" r="2.5"></circle>
+          <circle cx="19" cy="18" r="2.5"></circle>
+          <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
+          <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
+          <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
+          <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
+        </svg>
+        <span>{t("nav.neuralNetwork")}</span>
+      </div>
+      {
+        isNnViz && (
+          <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
+        )
+      }
+    </a>
+
+    <a
+      href={getLocalizedPath("/llm-visualization", currentLang)}
+      class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+        isLlmViz
+          ? "bg-[#171717] text-white shadow-xs font-semibold"
+          : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+      }`}
+    >
+      <div class="flex items-center gap-2.5">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+          ></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>{t("nav.llmVisualization")}</span>
+      </div>
+      {
+        isLlmViz && (
+          <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
+        )
+      }
+    </a>
+
+    <a
+      href={getLocalizedPath("/about", currentLang)}
+      class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+        isAbout
+          ? "bg-[#171717] text-white shadow-xs font-semibold"
+          : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+      }`}
+    >
+      <div class="flex items-center gap-2.5">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>{t("nav.about")}</span>
+      </div>
+      {
+        isAbout && (
+          <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
+        )
+      }
+    </a>
+
+    <!-- Mobile Language Selector Dropdown (Commented Out for English-Only SEO) -->
+    <!--
       <div class="mt-4 pt-4 border-t border-[#ebebeb] px-2 space-y-2">
         <label for="mobile-language-select" class="text-xs font-medium text-[#666666] flex items-center gap-1.5">
           <svg class="h-3.5 w-3.5 text-[#888888]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -715,34 +748,41 @@ const inactiveClass =
           </div>
         </div>
       </div>
-    </nav>
-  </div>
-</header>
+      -->
+  </nav>
+</div>
 
 <script>
   function syncActiveNavLinks() {
     const rawPath = (
       window.location.pathname.replace(/\/+$/, "") || "/"
     ).toLowerCase();
-    
+
     // Normalize path by stripping /es, /pt, or /ja language prefix for tab matching
-    const currentPath = (rawPath.startsWith("/es") || rawPath.startsWith("/pt") || rawPath.startsWith("/ja"))
-      ? rawPath.replace(/^\/(es|pt|ja)/, "") || "/"
-      : rawPath;
+    const currentPath =
+      rawPath.startsWith("/es") ||
+      rawPath.startsWith("/pt") ||
+      rawPath.startsWith("/ja")
+        ? rawPath.replace(/^\/(es|pt|ja)/, "") || "/"
+        : rawPath;
 
     // Desktop Navigation Active State Sync
     const desktopNav = document.querySelector(
-      ".hidden.md\\:flex.items-center.gap-1"
+      ".hidden.md\\:flex.items-center.gap-1",
     );
     if (desktopNav) {
-      const links = desktopNav.querySelectorAll<HTMLAnchorElement>("a.nav-tab-btn");
+      const links =
+        desktopNav.querySelectorAll<HTMLAnchorElement>("a.nav-tab-btn");
       links.forEach((link) => {
         const rawHref = (
           link.getAttribute("href")?.replace(/\/+$/, "") || "/"
         ).toLowerCase();
-        const href = (rawHref.startsWith("/es") || rawHref.startsWith("/pt") || rawHref.startsWith("/ja"))
-          ? rawHref.replace(/^\/(es|pt|ja)/, "") || "/"
-          : rawHref;
+        const href =
+          rawHref.startsWith("/es") ||
+          rawHref.startsWith("/pt") ||
+          rawHref.startsWith("/ja")
+            ? rawHref.replace(/^\/(es|pt|ja)/, "") || "/"
+            : rawHref;
 
         let isActive = false;
 
@@ -833,7 +873,9 @@ const inactiveClass =
     const btn = document.getElementById("lang-dropdown-btn");
     const menu = document.getElementById("lang-dropdown-menu");
     const chevron = document.getElementById("lang-dropdown-chevron");
-    const mobileSelect = document.getElementById("mobile-language-select") as HTMLSelectElement | null;
+    const mobileSelect = document.getElementById(
+      "mobile-language-select",
+    ) as HTMLSelectElement | null;
 
     if (btn && menu && !btn.dataset.bound) {
       btn.dataset.bound = "true";
@@ -892,9 +934,19 @@ const inactiveClass =
       const isScrolled = window.scrollY > 12;
       if (isScrolled) {
         header.classList.remove("border-transparent", "bg-transparent");
-        header.classList.add("border-[#ebebeb]", "bg-white/95", "backdrop-blur-md", "shadow-sm");
+        header.classList.add(
+          "border-[#ebebeb]",
+          "bg-white/95",
+          "backdrop-blur-md",
+          "shadow-sm",
+        );
       } else {
-        header.classList.remove("border-[#ebebeb]", "bg-white/95", "backdrop-blur-md", "shadow-sm");
+        header.classList.remove(
+          "border-[#ebebeb]",
+          "bg-white/95",
+          "backdrop-blur-md",
+          "shadow-sm",
+        );
         header.classList.add("border-transparent", "bg-transparent");
       }
     }
