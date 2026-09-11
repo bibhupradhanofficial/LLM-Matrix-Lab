@@ -4,11 +4,47 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import AudioWorkbench from "../components/AudioWorkbench.astro";
 import Footer from "../components/Footer.astro";
+
+const audioTokenizerKeywords =
+  "audio tokenizer, gpt tokenizer, meta audiocraft, audiocraft, encodec, descript audio codec, wav2vec, mel-spectrogram, rvq codebook, acoustic codec, whisper tokenizer, audio frame rate";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Audio Tokenizer - Neural Audio Codec & Acoustic Token Visualizer",
+  description:
+    "Interactive audio tokenizer and acoustic codec explorer. Analyze Mel-spectrograms and multi-codebook RVQ representations across Meta AudioCraft (EnCodec), Descript Audio Codec (DAC), Wav2Vec, OpenAI Whisper, and GPT tokenizer audio models.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  keywords: [
+    "audio tokenizer",
+    "gpt tokenizer",
+    "meta audiocraft",
+    "audiocraft",
+    "encodec",
+    "descript audio codec",
+    "wav2vec",
+    "acoustic neural codec",
+    "mel-spectrogram"
+  ],
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+};
 ---
 
 <Layout
-  title="Audio Tokenizer Visualizer | LLM Matrix Lab"
-  description="Explore audio tokenization, acoustic frame rates, and multi-codebook RVQ representations across OpenAI Whisper, GPT-4o Audio, Meta EnCodec, and Gemini."
+  title="Audio Tokenizer & Neural Acoustic Codec Visualizer | LLM Matrix Lab"
+  description="Explore audio tokenizer acoustics, frame rates, and multi-codebook RVQ representations across Meta AudioCraft (EnCodec), Descript Audio Codec, Wav2Vec, GPT tokenizer, and OpenAI Whisper."
+  keywords={audioTokenizerKeywords}
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -64,9 +100,8 @@ import Footer from "../components/Footer.astro";
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          Explore audio tokenization, acoustic frame rates, and multi-codebook
-          Residual Vector Quantization (RVQ) across OpenAI Whisper, EnCodec, and
-          Gemini.
+          Explore audio tokenizer acoustics, frame rates, and multi-codebook
+          Residual Vector Quantization (RVQ) across Meta AudioCraft, EnCodec, Descript Audio Codec, Wav2Vec, GPT tokenizer, and Whisper.
         </p>
 
         <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
@@ -75,9 +110,8 @@ import Footer from "../components/Footer.astro";
           <p>
             The <strong>Audio Tokenizer Visualizer</strong> is an interactive audio
             processing sandbox to understand how speech and sounds are discretized
-            into tokens. Inspect Mel-spectrogram generation, acoustic frame rates,
-            multi-layer codebook quantization, and token bitrates across speech-to-text
-            and native speech LLMs.
+            into tokens. Inspect Mel-filterbanks and acoustic frame rates across
+            <strong>Meta AudioCraft</strong> (<strong>audiocraft</strong> / <strong>encodec</strong>), <strong>Descript Audio Codec</strong> (DAC), <strong>Wav2Vec</strong>, <strong>OpenAI Whisper</strong>, and the <strong>GPT tokenizer</strong> audio pipeline.
           </p>
         </div>
       </section>

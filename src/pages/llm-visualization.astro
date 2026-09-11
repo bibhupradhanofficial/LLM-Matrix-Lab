@@ -5,11 +5,28 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { LayerView } from "../components/llm-viz/LayerView";
 
+const llmVizKeywords =
+  "llm visualization, llm diagram, llm graphic, visual llm, transformer visualization, 3d llm visualizer, transformer architecture, self-attention visualization, neural network visualizer, gpt architecture diagram";
+
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  headline: "3D LLM Transformer Neural Network Visualization",
-  description: "Step-by-step interactive 3D WebGL animation of Large Language Model (GPT-style Transformer architecture) internal layers.",
+  headline: "3D LLM Visualization & Transformer Architecture Diagram",
+  description:
+    "Interactive 3D WebGL visual LLM graphic and transformer visualization. Step-by-step LLM diagram animation of Large Language Model (GPT-style Transformer architecture) internal layers.",
+  keywords: [
+    "llm visualization",
+    "llm diagram",
+    "llm graphic",
+    "visual llm",
+    "transformer visualization",
+    "3d llm visualizer",
+    "gpt transformer architecture",
+    "self-attention visualization",
+    "transformer ai",
+    "transformer architecture diagram",
+    "transformer model",
+  ],
   author: {
     "@type": "Person",
     name: "Bibhu Pradhan",
@@ -21,13 +38,15 @@ const pageSchema = {
     url: "https://llmmatrixlab.com",
   },
   proficiencyLevel: "Expert",
-  articleBody: "Visual interactive breakdown of token embeddings, positional encodings, multi-head self-attention query-key-value math, layer normalization, feed-forward MLP layers, and softmax output probabilities.",
+  articleBody:
+    "Visual LLM diagram and transformer visualization breakdown: token embeddings, positional encodings, multi-head self-attention query-key-value math, layer normalization, feed-forward MLP layers, and softmax output probabilities.",
 };
 ---
 
 <Layout
-  title="3D LLM Visualization | LLM Matrix Lab"
-  description="Interactive 3D animated visualization of a Large Language Model (GPT-style Transformer architecture) with a step-by-step mathematical walkthrough."
+  title="3D LLM Visualization, Graphic & Transformer Architecture Diagram | LLM Matrix Lab"
+  description="Interactive 3D visual LLM and transformer visualization. Explore step-by-step animated LLM diagrams, self-attention matrices, and next-token prediction."
+  keywords={llmVizKeywords}
   schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
@@ -59,16 +78,25 @@ const pageSchema = {
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          Explore how GPT Transformer models process tokens, calculate
-          self-attention, project query/key/value vectors, and compute
-          next-token probability distributions step-by-step.
+          Interactive visual LLM and 3D transformer visualization. Explore how
+          GPT Transformer models process tokens, calculate self-attention,
+          project query/key/value vectors, and compute next-token probability
+          distributions step-by-step.
         </p>
 
         <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
         <div class="sr-only">
-          <h2>Direct Answer: How does the 3D LLM Visualizer work?</h2>
+          <h2>Direct Answer: What is this 3D LLM Visualization & Diagram?</h2>
           <p>
-            The <strong>3D LLM Visualizer</strong> is an interactive WebGL engine that renders the internal layer-by-layer forward pass of a GPT Transformer. Step inside the neural network to inspect token embedding lookups, multi-head self-attention QKV vector matrix math (Softmax(QK^T / sqrt(d_k))V), GELU feedforward expansions, layer norm, and output logit probabilities.
+            The <strong>3D LLM Visualization</strong> engine provides an interactive
+            <strong>visual LLM</strong> graphic and 3D <strong
+              >transformer visualization</strong
+            >. Operating as a step-by-step 3D <strong>LLM diagram</strong> and architectural
+            <strong>LLM graphic</strong>, it renders the internal layer-by-layer
+            forward pass of a GPT Transformer. Step inside the neural network to
+            inspect token embedding lookups, multi-head self-attention QKV
+            vector matrix math (Softmax(QK^T / sqrt(d_k))V), GELU feedforward
+            expansions, layer norm, and output logit probabilities.
           </p>
         </div>
       </section>

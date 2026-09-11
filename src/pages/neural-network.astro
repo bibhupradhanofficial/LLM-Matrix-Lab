@@ -5,11 +5,23 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { NeuralNetworkVisualizer } from "../components/neural-network/NeuralNetworkVisualizer";
 
+const nnKeywords = "neural network, neural network visualization, what are neural networks, neural network explained, neural network architectures, interactive neural network, backpropagation visualizer, deep learning sandbox, forward propagation, gradient descent";
+
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  headline: "Interactive Neural Network Training & Backpropagation Sandbox",
-  description: "In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.",
+  headline: "Interactive Neural Network Visualization & Architectures Explained",
+  description: "What are neural networks? Explore neural network architectures explained with an in-browser deep learning sandbox to construct topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.",
+  keywords: [
+    "neural network",
+    "neural network visualization",
+    "what are neural networks",
+    "neural network explained",
+    "neural network architectures",
+    "deep learning sandbox",
+    "backpropagation animation",
+    "activation functions"
+  ],
   author: {
     "@type": "Person",
     name: "Bibhu Pradhan",
@@ -21,13 +33,14 @@ const pageSchema = {
     url: "https://llmmatrixlab.com",
   },
   proficiencyLevel: "Beginner-To-Advanced",
-  articleBody: "Configure hidden layers, activation functions (ReLU, GELU, Sigmoid, Tanh), learning rates, loss functions (MSE, Cross-Entropy), and observe gradient updates live.",
+  articleBody: "Neural network architectures explained: configure hidden layers, activation functions (ReLU, GELU, Sigmoid, Tanh), learning rates, loss functions (MSE, Cross-Entropy), and observe gradient updates live.",
 };
 ---
 
 <Layout
-  title="Neural Network Visualizer | LLM Matrix Lab"
-  description="Interactive neural network learning tool. Configure hidden layers, train on datasets, and watch forward pass and backpropagation in real time."
+  title="Neural Network Visualization & Architectures Explained | LLM Matrix Lab"
+  description="What are neural networks? Interactive neural network visualization tool. Configure architectures, train on datasets, and watch forward pass and backpropagation in real time."
+  keywords={nnKeywords}
   schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
@@ -59,15 +72,15 @@ const pageSchema = {
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          Configure hidden layers, train on real datasets, and observe forward
+          Neural network architectures explained with interactive visualization. Configure hidden layers, train on real datasets, and observe forward
           propagation and backpropagation step by step in real time.
         </p>
 
         <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
         <div class="sr-only">
-          <h2>Direct Answer: What is the Neural Network Visualizer?</h2>
+          <h2>Direct Answer: What are Neural Networks & How Does This Visualization Work?</h2>
           <p>
-            The <strong>Neural Network Visualizer</strong> is an interactive educational sandbox where you can build multi-layer perceptron (MLP) architectures, adjust hidden neurons, select activation functions (ReLU, GELU, Sigmoid, Tanh), and step through gradient backpropagation (gradient updates dL/dW) live on synthetic classification data or user-drawn MNIST digits.
+            <strong>What are neural networks?</strong> An artificial <strong>neural network</strong> is a computational model composed of interconnected layers of artificial neurons inspired by biological brains. In this <strong>neural network visualization</strong>, neural network architectures are explained step by step: construct multi-layer perceptron (MLP) topologies, adjust hidden units, choose activation functions (ReLU, GELU, Sigmoid, Tanh), and watch real-time gradient descent backpropagation (dL/dW updates) on 2D classification datasets and user-drawn MNIST digits.
           </p>
         </div>
       </section>

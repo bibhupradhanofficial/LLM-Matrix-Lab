@@ -7,6 +7,7 @@ import { getLangFromUrl, type SupportedLanguage } from "../i18n/ui";
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
   canonicalUrl?: string;
   image?: string;
   type?: string;
@@ -17,6 +18,7 @@ interface Props {
 const {
   title = "LLM Matrix Lab: Multi-Model AI Tokenizer & 3D LLM Visualizer",
   description = "An interactive developer console featuring multi-model AI tokenizers (Text, Vision, Audio, Prompt Efficiency) and a 3D animated LLM Transformer visualizer.",
+  keywords,
   canonicalUrl = Astro.url.href,
   image = "https://llmmatrixlab.com/favicon.svg",
   type = "website",
@@ -224,7 +226,7 @@ const globalSiteSchema = {
     <meta name="author" content="Bibhu Pradhan" />
     <meta
       name="keywords"
-      content="LLM, Tokenizer, AI Tokenizer, LLM Visualization, Neural Network Visualization, LLM Tokenizer, BPE Tokenizer, OpenAI Tiktoken, Llama 3 Tokenizer, DeepSeek Tokenizer, 3D LLM Visualization, Transformer Architecture, Neural Network, Vision Tokenizer, Audio Tokenizer, Prompt Optimization"
+      content={keywords || "LLM, Tokenizer, AI Tokenizer, LLM Visualization, Neural Network Visualization, LLM Tokenizer, BPE Tokenizer, OpenAI Tiktoken, Llama 3 Tokenizer, DeepSeek Tokenizer, 3D LLM Visualization, Transformer Architecture, Neural Network, Vision Tokenizer, Audio Tokenizer, Prompt Optimization"}
     />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#171717" />

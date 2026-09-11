@@ -4,11 +4,47 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import TokenEfficiencyWorkbench from "../components/TokenEfficiencyWorkbench.astro";
 import Footer from "../components/Footer.astro";
+
+const tokenEfficiencyKeywords =
+  "gpt tokenizer, gpt token efficiency, token efficiency, token efficiency assistant, token optimization, meta llama token optimization, deepseek token efficiency, prompt optimization, context window optimization, prompt cleaner, whitespace token reduction";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Token Efficiency Assistant - Prompt & Token Optimization Suite",
+  description:
+    "Interactive prompt token optimization and token efficiency assistant. Reduce token waste, analyze GPT token efficiency, Meta Llama token optimization, and DeepSeek token efficiency across JSON, YAML, Markdown, and XML formats.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  keywords: [
+    "gpt tokenizer",
+    "gpt token efficiency",
+    "token efficiency",
+    "token efficiency assistant",
+    "token optimization",
+    "meta llama token optimization",
+    "deepseek token efficiency",
+    "prompt optimization",
+    "context window optimization"
+  ],
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+};
 ---
 
 <Layout
-  title="Token Efficiency Assistant | LLM Matrix Lab"
-  description="Analyze prompt text for token waste, inspect whitespace overhead, compare format efficiency across JSON, YAML, Markdown, and XML, and view visual diffs."
+  title="Token Efficiency Assistant & Prompt Token Optimization | LLM Matrix Lab"
+  description="Audit prompt text for token waste and optimize GPT token efficiency, Meta Llama token optimization, and DeepSeek token efficiency with live format comparisons and diffs."
+  keywords={tokenEfficiencyKeywords}
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -66,20 +102,15 @@ import Footer from "../components/Footer.astro";
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          Analyze prompt text for token waste, inspect whitespace and unicode
-          overhead, compare data format efficiency across JSON, YAML, Markdown,
-          and XML, and view side-by-side visual diffs.
+          Analyze prompt text for token waste, audit GPT token efficiency, Meta Llama token optimization, and DeepSeek token efficiency, compare format overhead across JSON, YAML, Markdown, and XML, and view side-by-side visual diffs.
         </p>
 
         <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
         <div class="sr-only">
           <h2>Direct Answer: What is the Token Efficiency Assistant?</h2>
           <p>
-            The <strong>Token Efficiency Assistant</strong> is an optimization tool
-            designed to reduce LLM API spending and context window bloat. It audits
-            prompt whitespace, unicode characters, indentation, and data serialization
-            formats (JSON vs YAML vs Markdown vs XML) to suggest token-saving improvements
-            without losing semantic meaning.
+            The <strong>Token Efficiency Assistant</strong> is a specialized <strong>token optimization</strong> tool
+            designed to maximize <strong>token efficiency</strong> across modern LLMs. It audits <strong>GPT token efficiency</strong> (using the <strong>GPT tokenizer</strong>), <strong>Meta Llama token optimization</strong>, and <strong>DeepSeek token efficiency</strong>. Clean redundant whitespace, inspect unicode token penalties, and compare data serialization formats (JSON vs YAML vs Markdown vs XML) to save context window capacity and reduce API spending.
           </p>
         </div>
       </section>

@@ -3,11 +3,51 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
+
+const aiTokenizerKeywords = "token counter, openai tokenizer, token calculator, gpt tokenizer, gemma tokenizer, meta llama tokenizer, ai tokenizer, multi-model tokenizer, bpe tokenizer, tiktoken, subword segmentation, prompt token calculator";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "AI Tokenizer Suite - Multi-Model Token Counter & Calculator",
+  description: "Interactive AI token counter and token calculator supporting OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer with live BPE segmentation and multimodal codecs.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  keywords: [
+    "token counter",
+    "openai tokenizer",
+    "token calculator",
+    "gpt tokenizer",
+    "gemma tokenizer",
+    "meta llama tokenizer",
+    "ai tokenizer",
+    "bpe tokenizer",
+    "tiktoken",
+    "token efficiency",
+    "tokenizer comparsion",
+    "audio tokenizer",
+    "image tokenizer", 
+    "token efficiency assistant",
+    "multimodal tokenizer"
+  ],
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+};
 ---
 
 <Layout
-  title="AI Tokenizer Suite - Multi-Model Tokenizer Console | LLM Matrix Lab"
-  description="Explore Byte-Pair Encoding (BPE) text segmentation, multi-model token efficiency comparison, vision patch grids, and acoustic audio tokenization."
+  title="AI Tokenizer Suite - Multi-Model Token Counter & Calculator | LLM Matrix Lab"
+  description="Explore OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer with live token counter, token calculator, vision patch grids, and audio codecs."
+  keywords={aiTokenizerKeywords}
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -38,9 +78,9 @@ import Footer from "../components/Footer.astro";
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          LLM Matrix Lab AI Tokenizer Suite is a fast, interactive developer console. Explore
-          Byte-Pair Encoding (BPE) segmentation, compare model efficiency
-          side-by-side, analyze vision patch canvas overlays, and acoustic audio token codebooks.
+          LLM Matrix Lab AI Tokenizer Suite is a fast, interactive token counter and token calculator. Explore
+          OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer BPE segmentation, compare model efficiency
+          side-by-side, and inspect vision patches and audio codecs.
         </p>
 
         <!-- Feature Badges Bar -->
@@ -50,7 +90,17 @@ import Footer from "../components/Footer.astro";
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            ⚡ WebAssembly Speed
+            ⚡ Token Counter & Calculator
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🤖 OpenAI & GPT Tokenizer
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
+          >
+            🦙 Meta Llama & Gemma Tokenizer
           </span>
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
@@ -60,25 +110,15 @@ import Footer from "../components/Footer.astro";
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            🤖 Multi-Model BPE Support
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            🖼️ Vision Tile & Patch Canvas
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            🎙️ Audio Waveform & RVQ Tokenizer
+            🖼️ Vision Tile & Audio RVQ
           </span>
         </div>
 
         <!-- AEO & GEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
         <div class="sr-only">
-          <h2>Direct Answer: What does the AI Tokenizer Suite do?</h2>
+          <h2>Direct Answer: What is the AI Tokenizer Suite?</h2>
           <p>
-            The <strong>AI Tokenizer Suite</strong> provides real-time client-side analysis of AI prompt tokens across text (OpenAI GPT-4o o200k_base, Meta Llama 3, DeepSeek R1, Qwen 2.5), vision patch tile grids (512x512 tiles & ViT patches), and acoustic audio frames (Whisper 50Hz & RVQ codebooks). It optimizes prompt token efficiency, calculates API costs, and preserves 100% data privacy.
+            The <strong>AI Tokenizer Suite</strong> serves as a high-precision <strong>token counter</strong> and <strong>token calculator</strong> for modern LLMs. It features the <strong>OpenAI tokenizer</strong> (Tiktoken o200k_base and cl100k_base for GPT-4o and o1), the <strong>GPT tokenizer</strong>, the Google <strong>Gemma tokenizer</strong>, and the <strong>Meta Llama tokenizer</strong> (Llama 3.1 & 3.2), alongside DeepSeek R1 and Qwen 2.5 codecs. Test prompt token costs, subword BPE segmentation, vision patch grids, and audio spectrogram tokens with zero server latency.
           </p>
         </div>
       </section>

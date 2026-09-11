@@ -5,11 +5,48 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Workbench from "../components/Workbench.astro";
 import ModelModal from "../components/ModelModal.astro";
 import Footer from "../components/Footer.astro";
+
+const textTokenizerKeywords =
+  "token counter, openai tokenizer, token calculator, gpt tokenizer, gemma tokenizer, meta llama tokenizer, text tokenizer, bpe tokenizer, tiktoken, subword segmentation, character to token ratio, token id inspector";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Text Tokenizer - Single Model Token Counter & Calculator",
+  description:
+    "Interactive text token counter and token calculator supporting OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer with subword BPE segmentation and character-to-token ratios.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  keywords: [
+    "token counter",
+    "openai tokenizer",
+    "token calculator",
+    "gpt tokenizer",
+    "gemma tokenizer",
+    "meta llama tokenizer",
+    "text tokenizer",
+    "bpe tokenizer",
+    "tiktoken",
+    "character to token ratio"
+  ],
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+};
 ---
 
 <Layout
-  title="Text Tokenizer | LLM Matrix Lab"
-  description="Explore single model Byte-Pair Encoding (BPE), token segmentation, and character-to-token ratio across OpenAI, Meta Llama, Qwen, and DeepSeek models."
+  title="Text Tokenizer - Single Model Token Counter & Calculator | LLM Matrix Lab"
+  description="Interactive single model token counter and token calculator. Inspect Byte-Pair Encoding (BPE), token segmentation, and character-to-token ratio across OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer."
+  keywords={textTokenizerKeywords}
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -63,14 +100,14 @@ import Footer from "../components/Footer.astro";
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          Explore single-model Byte-Pair Encoding (BPE), token segmentation, character-to-token ratios, and raw byte mappings across OpenAI, Llama, Qwen, and DeepSeek.
+          Explore single-model token counter and token calculator metrics with Byte-Pair Encoding (BPE), token segmentation, character-to-token ratios, and raw byte mappings across OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer.
         </p>
 
         <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
         <div class="sr-only">
           <h2>Direct Answer: What is the Text Tokenizer Workbench?</h2>
           <p>
-            The <strong>Text Tokenizer</strong> is an interactive developer tool to analyze prompt tokenization in real time. Inspect token IDs, token boundaries with alternating colors, character-to-token compression efficiency, and raw UTF-8 byte sequences for leading frontier and open-weight language models.
+            The <strong>Text Tokenizer</strong> is an interactive developer tool operating as a live <strong>token counter</strong> and <strong>token calculator</strong>. Test the <strong>OpenAI tokenizer</strong> (Tiktoken o200k_base / cl100k_base), <strong>GPT tokenizer</strong>, Google <strong>Gemma tokenizer</strong>, and <strong>Meta Llama tokenizer</strong> (Llama 3.1 & 3.2), alongside DeepSeek and Qwen models. Inspect token IDs, token boundaries with alternating colors, character-to-token compression ratios, and raw UTF-8 byte sequences.
           </p>
         </div>
       </section>
