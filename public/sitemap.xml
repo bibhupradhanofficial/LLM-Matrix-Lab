@@ -3,112 +3,84 @@
   <!-- 1. Home Console -->
   <url>
     <loc>https://llmmatrixlab.com/</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 2. AI Tokenizer Suite -->
   <url>
     <loc>https://llmmatrixlab.com/ai-tokenizer</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 3. Text Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/text-tokenizer</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 4. Text Tokenizer Comparison -->
   <url>
     <loc>https://llmmatrixlab.com/text-tokenizer-comparison</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 5. Vision / Image Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/image-tokenizer</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 6. Audio Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/audio-tokenizer</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 7. Token Efficiency Assistant -->
   <url>
     <loc>https://llmmatrixlab.com/token-efficiency</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 8. Neural Network Visualizer -->
   <url>
     <loc>https://llmmatrixlab.com/neural-network</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 9. 3D LLM Visualizer -->
   <url>
     <loc>https://llmmatrixlab.com/llm-visualization</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <!-- 10. About Page -->
   <url>
     <loc>https://llmmatrixlab.com/about</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-09-10</lastmod>
   </url>
 
   <!-- 11. Contact & Feedback -->
   <url>
     <loc>https://llmmatrixlab.com/contact</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-09-10</lastmod>
   </url>
 
   <!-- 12. FAQs & Knowledge Base -->
   <url>
     <loc>https://llmmatrixlab.com/faqs</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-09-10</lastmod>
   </url>
 
   <!-- 13. Privacy Policy -->
   <url>
     <loc>https://llmmatrixlab.com/privacy</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-09-01</lastmod>
   </url>
 
   <!-- 14. Terms of Service -->
   <url>
     <loc>https://llmmatrixlab.com/terms</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-09-01</lastmod>
   </url>
 </urlset>

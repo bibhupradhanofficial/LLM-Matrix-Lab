@@ -11,7 +11,9 @@
     "deploy": "astro build && wrangler pages deploy dist --project-name=llm-matrix-lab",
     "check": "astro check",
     "test": "vitest run",
-    "download-models": "tsx src/scripts/download.ts"
+    "download-models": "tsx src/scripts/download.ts",
+    "indexnow": "tsx src/scripts/indexnow.ts",
+    "postbuild": "npm run indexnow"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.2",
