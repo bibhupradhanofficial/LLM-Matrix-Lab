@@ -1,0 +1,447 @@
+---
+/**
+ * 3D Transformer Self-Attention Mathematical & Architectural Breakdown
+ * Built in accordance with TokenMatrix DESIGN.md and Geist Typography tokens.
+ */
+---
+
+<section
+  id="self-attention-math-breakdown"
+  class="w-full max-w-7xl mx-auto my-12 space-y-10"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3]"></span>
+      <span>Mathematical Deep Dive</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      3D Transformer Self-Attention Breakdown
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      A step-by-step linear algebra derivation of how Large Language Models transform discrete token IDs into contextualized vector representations via scaled dot-product attention and multi-head projections.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Table -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Tensor Dimension Cheat Sheet
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Standard GPT Architecture</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Sequence Length</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">n</div>
+        <div class="text-[11px] text-[#888888]">Number of Tokens</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Model Dimension</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">d<sub>model</sub></div>
+        <div class="text-[11px] text-[#888888]">e.g., 768 or 4096</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Attention Heads</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">h</div>
+        <div class="text-[11px] text-[#888888]">e.g., 12 or 32 heads</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Head Dimension</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">d<sub>k</sub> = d<sub>v</sub></div>
+        <div class="text-[11px] text-[#888888]">d<sub>model</sub> / h</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Attention Matrix</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">n &times; n</div>
+        <div class="text-[11px] text-[#888888]">Token affinities</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">FFN Hidden Dim</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">d<sub>ff</sub> &approx; 4d<sub>model</sub></div>
+        <div class="text-[11px] text-[#888888]">MLP Expansion</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Module Mathematical Walkthrough Cards -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Token Embeddings & Positional Encodings -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Token Embedding & Positional Encoding
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Input Tensor: X &isin; &Ropf;<sup>n &times; d<sub>model</sub></sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            When text enters a Transformer, each token string is mapped to an integer token ID from a vocabulary matrix
+            <span class="font-mono font-medium text-[#171717]">V</span> of size
+            <span class="font-mono font-medium text-[#171717]">|V|</span> (e.g., 50,257 for GPT-2 or 100,277 for GPT-4o).
+            An embedding lookup matrix
+            <span class="font-mono font-medium text-[#171717]">W<sub>E</sub> &isin; &Ropf;<sup>|V| &times; d<sub>model</sub></sup></span>
+            translates each discrete token ID into a continuous dense embedding vector
+            <span class="font-mono font-medium text-[#171717]">E &isin; &Ropf;<sup>n &times; d<sub>model</sub></sup></span>.
+          </p>
+          <p>
+            Because self-attention operations are inherently permutation-invariant (order-agnostic), Transformers inject sequential position information
+            via a positional encoding tensor <span class="font-mono font-medium text-[#171717]">P &isin; &Ropf;<sup>n &times; d<sub>model</sub></sup></span>.
+            In traditional architectures, this is computed via sinusoidal harmonic frequencies or learned absolute tables:
+          </p>
+          <ul class="list-disc list-inside space-y-1 text-xs text-[#666666]">
+            <li><strong>Sinusoidal Evens:</strong> PE<sub>(pos, 2i)</sub> = sin(pos / 10000<sup>2i / d<sub>model</sub></sup>)</li>
+            <li><strong>Sinusoidal Odds:</strong> PE<sub>(pos, 2i+1)</sub> = cos(pos / 10000<sup>2i / d<sub>model</sub></sup>)</li>
+            <li><strong>Modern LLMs:</strong> RoPE (Rotary Position Embeddings) apply a 2D rotation matrix directly to Q and K vectors.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Formula</span>
+            <span class="text-[#50e3c2]">Step 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            X = E + P
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">E (Embeddings):</span>
+              <span>[n &times; d<sub>model</sub>]</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">P (Positional):</span>
+              <span>[n &times; d<sub>model</sub>]</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>X (Input Tensor):</span>
+              <span>[n &times; d<sub>model</sub>]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Query, Key, and Value Linear Projections -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Query, Key, and Value Projections (QKV)
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Projections: Q, K &isin; &Ropf;<sup>n &times; d<sub>k</sub></sup>, V &isin; &Ropf;<sup>n &times; d<sub>v</sub></sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            At each attention layer, the input tensor <span class="font-mono font-medium text-[#171717]">X</span> is linearly projected into three distinct semantic vector spaces using learned weight matrices:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">Queries (Q)</span>
+              <p class="text-[#666666]">Represents what the current token is seeking or asking about surrounding context.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#50e3c2]">Keys (K)</span>
+              <p class="text-[#666666]">Represents what characteristics or semantic content this token offers to others.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">Values (V)</span>
+              <p class="text-[#666666]">The actual feature information extracted and passed forward if matched.</p>
+            </div>
+          </div>
+          <p>
+            The projections are computed via matrix multiplication:
+            <span class="font-mono text-[#171717]">Q = X &middot; W<sub>Q</sub></span>,
+            <span class="font-mono text-[#171717]">K = X &middot; W<sub>K</sub></span>, and
+            <span class="font-mono text-[#171717]">V = X &middot; W<sub>V</sub></span>, where
+            <span class="font-mono text-[#171717]">W<sub>Q</sub>, W<sub>K</sub> &isin; &Ropf;<sup>d<sub>model</sub> &times; d<sub>k</sub></sup></span> and
+            <span class="font-mono text-[#171717]">W<sub>V</sub> &isin; &Ropf;<sup>d<sub>model</sub> &times; d<sub>v</sub></sup></span>.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Projection Equations</span>
+            <span class="text-[#0070f3]">Step 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              Q = X &middot; W<sub>Q</sub> &nbsp;&rarr; [n &times; d<sub>k</sub>]
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              K = X &middot; W<sub>K</sub> &nbsp;&rarr; [n &times; d<sub>k</sub>]
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              V = X &middot; W<sub>V</sub> &nbsp;&rarr; [n &times; d<sub>v</sub>]
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            In standard multi-head setups: d<sub>k</sub> = d<sub>v</sub> = d<sub>model</sub> / h
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Scaled Dot-Product Attention Core Equation -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Scaled Dot-Product Attention Mechanism
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold"
+        >
+          Core Equation: Attention(Q, K, V)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            The mathematical heart of the Transformer is the <strong>Scaled Dot-Product Attention</strong> operator. It determines how much attention token <span class="font-mono text-[#171717]">i</span> pays to token <span class="font-mono text-[#171717]">j</span> across the context window:
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Raw Affinity Scores (Q &middot; K<sup>T</sup>):</strong>
+              <p class="text-[#666666] mt-0.5">Multiplying the Query matrix by the transposed Key matrix yields an <span class="font-mono text-[#171717]">n &times; n</span> matrix where each cell <span class="font-mono text-[#171717]">S<sub>ij</sub> = q<sub>i</sub> &middot; k<sub>j</sub></span> measures directional alignment in embedding space.</p>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Variance Normalization (&radic;d<sub>k</sub>):</strong>
+              <p class="text-[#666666] mt-0.5">Under the assumption that components of Q and K are independent random variables with mean 0 and variance 1, their dot product has variance <span class="font-mono text-[#171717]">d<sub>k</sub></span>. For large <span class="font-mono text-[#171717]">d<sub>k</sub></span> (e.g. 64 or 128), dot products grow extremely large in magnitude, pushing the Softmax function into regions with near-zero gradients. Dividing by <span class="font-mono text-[#171717]">&radic;d<sub>k</sub></span> stabilizes variance back to 1.0.</p>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Softmax Probability & Value Weighting:</strong>
+              <p class="text-[#666666] mt-0.5">Applying row-wise Softmax transforms raw logits into a strictly normalized probability distribution summing to 1.0 per row. Finally, multiplying by Value matrix <span class="font-mono text-[#171717]">V</span> produces the attention-weighted context vector representation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Canonical Equation</span>
+            <span class="text-[#50e3c2]">Attention Engine</span>
+          </div>
+          
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm sm:text-base font-bold tracking-wide">
+              Attention(Q, K, V) = softmax<span class="text-white">(</span><span class="text-[#f5a623]">Q &middot; K<sup>T</sup></span> / <span class="text-[#0070f3]">&radic;d<sub>k</sub></span><span class="text-white">)</span> &middot; V
+            </div>
+          </div>
+
+          <div class="space-y-2 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Q &middot; K<sup>T</sup> Shape:</span>
+              <span class="text-[#f5a623]">[n &times; d<sub>k</sub>] &times; [d<sub>k</sub> &times; n] = [n &times; n]</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Softmax(A) Shape:</span>
+              <span class="text-[#50e3c2]">[n &times; n] (Normalized weights)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Final Output Tensor:</span>
+              <span class="text-[#50e3c2]">[n &times; n] &times; [n &times; d<sub>v</sub>] = [n &times; d<sub>v</sub>]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Multi-Head Attention Mechanism -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Multi-Head Attention & Output Projection
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          h Heads &rarr; W<sub>O</sub> &isin; &Ropf;<sup>(h &middot; d<sub>v</sub>) &times; d<sub>model</sub></sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Rather than calculating a single attention distribution, Multi-Head Attention linearly projects the queries, keys, and values <span class="font-mono text-[#171717]">h</span> times with different learned parameter matrices.
+          </p>
+          <p>
+            This enables the neural network to jointly attend to information from different representation subspaces at different positions. For instance, one head might specialize in tracking syntactic verb-object agreements, while another head attends to long-range coreference resolution (pronoun antecedent matching).
+          </p>
+          <p>
+            Each head produces an output tensor of shape <span class="font-mono text-[#171717]">n &times; d<sub>v</sub></span>. The <span class="font-mono text-[#171717]">h</span> heads are concatenated along the channel dimension into a unified tensor of size <span class="font-mono text-[#171717]">n &times; (h &middot; d<sub>v</sub>) = n &times; d<sub>model</sub></span>, then multiplied by output weight matrix <span class="font-mono text-[#171717]">W<sub>O</sub></span>:
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Multi-Head Formula</span>
+            <span class="text-[#7928ca]">Step 4</span>
+          </div>
+
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2.5 rounded border border-[#333333] text-[#50e3c2]">
+              head<sub>i</sub> = Attention(Q &middot; W<sub>Q,i</sub>, K &middot; W<sub>K,i</sub>, V &middot; W<sub>V,i</sub>)
+            </div>
+            <div class="bg-[#222222] p-2.5 rounded border border-[#333333] text-white">
+              MultiHead(Q, K, V) = Concat(head<sub>1</sub>, ..., head<sub>h</sub>) &middot; W<sub>O</sub>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-[#888888] space-y-1 pt-1">
+            <div class="flex justify-between">
+              <span>Each Head Tensor:</span>
+              <span class="text-white">[n &times; (d<sub>model</sub> / h)]</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Concatenated:</span>
+              <span class="text-white">[n &times; d<sub>model</sub>]</span>
+            </div>
+            <div class="flex justify-between font-semibold text-[#50e3c2]">
+              <span>After Output Projection W<sub>O</sub>:</span>
+              <span>[n &times; d<sub>model</sub>]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 5: Feed-Forward MLP & Residual Layer Normalization -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Feed-Forward Network (FFN) & Residual LayerNorm
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Residual: LayerNorm(x + Sublayer(x))
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Following multi-head self-attention, each token vector passes identically and independently through a Position-wise Feed-Forward Network (FFN). The FFN consists of two linear transformations with a non-linear activation function (such as GELU or SwiGLU in contemporary LLMs):
+          </p>
+          <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] font-mono text-xs text-[#171717]">
+            FFN(x) = GELU(x &middot; W<sub>1</sub> + b<sub>1</sub>) &middot; W<sub>2</sub> + b<sub>2</sub>
+          </div>
+          <p>
+            Here, the hidden inner dimension expands to <span class="font-mono font-medium text-[#171717]">d<sub>ff</sub> &approx; 4 &times; d<sub>model</sub></span> before projecting back to <span class="font-mono font-medium text-[#171717]">d<sub>model</sub></span>. This expansion provides the parameter capacity where factual knowledge and associative memories are stored.
+          </p>
+          <p>
+            Every sublayer is wrapped in a residual skip connection followed by Layer Normalization (Pre-LN in modern decoders or Post-LN in original Transformers), which prevents vanishing or exploding gradients across deep stacks:
+          </p>
+          <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] font-mono text-xs text-[#171717]">
+            x<sub>norm</sub> = LayerNorm(x) = &gamma; &middot; ((x - &mu;) / &radic;(&sigma;<sup>2</sup> + &epsilon;)) + &beta;
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Layer Pipeline</span>
+            <span class="text-[#f5a623]">Step 5</span>
+          </div>
+
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2.5 rounded border border-[#333333]">
+              <span class="text-[#888888]">1. Self-Attention Output:</span>
+              <div class="text-white mt-0.5">x<sub>1</sub> = LayerNorm(x + MultiHead(x))</div>
+            </div>
+            <div class="bg-[#222222] p-2.5 rounded border border-[#333333]">
+              <span class="text-[#888888]">2. MLP Expansion & Contraction:</span>
+              <div class="text-[#50e3c2] mt-0.5">x<sub>2</sub> = LayerNorm(x<sub>1</sub> + FFN(x<sub>1</sub>))</div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-[#888888] pt-1">
+            The resulting tensor x<sub>2</sub> &isin; &Ropf;<sup>n &times; d<sub>model</sub></sup> feeds into subsequent transformer layers or output vocabulary unembedding (Softmax over logits).
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Key Architectural Takeaway</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      Self-attention performs pairwise token communication across the sequence length <span class="font-mono text-[#171717]">n</span>, while the Feed-Forward Network operates independently per position. Together, repeated across dozens of stacked transformer layers, these mathematical operations give Large Language Models the ability to grasp syntax, reason over multi-step instructions, and generate coherent text.
+    </p>
+  </div>
+</section>

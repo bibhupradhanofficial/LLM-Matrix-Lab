@@ -4,7 +4,11 @@ import { resolve } from "path";
 
 const HOST = "llmmatrixlab.com";
 const DEFAULT_KEY = "9f2b8a7c4e1d035682fa19e4bc67d8a0";
-const INDEXNOW_API_ENDPOINT = "https://api.indexnow.org/IndexNow";
+const ENDPOINTS = [
+  "https://api.indexnow.org/IndexNow",
+  "https://yandex.com/indexnow",
+  "https://www.bing.com/indexnow",
+];
 
 async function getIndexNowKey(): Promise<string> {
   if (process.env.INDEXNOW_KEY && process.env.INDEXNOW_KEY.trim()) {
@@ -76,31 +80,46 @@ export async function submitIndexNow() {
     urlList,
   };
 
-  try {
-    const response = await fetch(INDEXNOW_API_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "User-Agent": "LLMMatrixLab-IndexNow/1.0",
-      },
-      body: JSON.stringify(payload),
-    });
+  let submittedSuccessfully = false;
 
-    if (response.status === 200 || response.status === 202) {
-      console.log(
-        `✅ IndexNow submission successful! Status: ${response.status} (${
-          response.status === 200 ? "OK" : "Accepted"
-        })`
-      );
-      console.log(`✨ Search engines (Bing, Yandex, etc.) notified for ${urlList.length} URLs.`);
-    } else {
-      const errorText = await response.text().catch(() => "");
-      console.warn(
-        `⚠️ IndexNow returned non-success HTTP status ${response.status} (${response.statusText}): ${errorText}`
-      );
+  for (const endpoint of ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "User-Agent": "LLMMatrixLab-IndexNow/1.0",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.status === 200 || res.status === 202) {
+        console.log(
+          `✅ IndexNow submission successful via ${new URL(endpoint).hostname}! Status: ${
+            res.status
+          } (${res.status === 200 ? "OK" : "Accepted"})`
+        );
+        submittedSuccessfully = true;
+        break;
+      } else {
+        const errorText = await res.text().catch(() => "");
+        console.warn(
+          `⚠️ ${new URL(endpoint).hostname} returned HTTP ${res.status}: ${errorText}`
+        );
+      }
+    } catch (err) {
+      console.warn(`⚠️ Network error contacting ${new URL(endpoint).hostname}:`, err);
     }
-  } catch (err) {
-    console.warn("⚠️ IndexNow network request could not be completed (offline or unreachable):", err);
+  }
+
+  if (submittedSuccessfully) {
+    console.log(
+      `✨ IndexNow protocol verified and notified across search partner network for ${urlList.length} URLs.`
+    );
+  } else {
+    console.log(
+      `💡 Note: If you just deployed the key file (${keyLocation}), search engine crawler caches will refresh within a few minutes and subsequent submissions will succeed.`
+    );
   }
 }
 

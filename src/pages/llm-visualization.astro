@@ -4,16 +4,17 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { LayerView } from "../components/llm-viz/LayerView";
+import SelfAttentionMathBreakdown from "../components/llm-viz/SelfAttentionMathBreakdown.astro";
 
 const llmVizKeywords =
-  "llm visualization, llm diagram, llm graphic, visual llm, transformer visualization, 3d llm visualizer, transformer architecture, self-attention visualization, neural network visualizer, gpt architecture diagram";
+  "llm visualization, llm diagram, llm graphic, visual llm, transformer visualization, 3d llm visualizer, transformer architecture, self-attention visualization, self-attention mathematical breakdown, neural network visualizer, gpt architecture diagram";
 
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   headline: "3D LLM Visualization & Transformer Architecture Diagram",
   description:
-    "Interactive 3D WebGL visual LLM graphic and transformer visualization. Step-by-step LLM diagram animation of Large Language Model (GPT-style Transformer architecture) internal layers.",
+    "Interactive 3D WebGL visual LLM graphic and transformer visualization. Complete mathematical breakdown of self-attention matrices, QKV linear projections, multi-head attention, and layer normalization.",
   keywords: [
     "llm visualization",
     "llm diagram",
@@ -23,6 +24,7 @@ const pageSchema = {
     "3d llm visualizer",
     "gpt transformer architecture",
     "self-attention visualization",
+    "self-attention mathematical breakdown",
     "transformer ai",
     "transformer architecture diagram",
     "transformer model",
@@ -39,13 +41,13 @@ const pageSchema = {
   },
   proficiencyLevel: "Expert",
   articleBody:
-    "Visual LLM diagram and transformer visualization breakdown: token embeddings, positional encodings, multi-head self-attention query-key-value math, layer normalization, feed-forward MLP layers, and softmax output probabilities.",
+    "Comprehensive mathematical breakdown of 3D Transformer Self-Attention: token embedding lookup E, positional encoding P, linear projection parameter matrices W_Q, W_K, W_V, scaled dot-product attention Softmax((QK^T)/sqrt(d_k))V, variance normalization, multi-head concatenation, and feed-forward MLP with residual layer normalization.",
 };
 ---
 
 <Layout
-  title="3D LLM Visualization, Graphic & Transformer Architecture Diagram | LLM Matrix Lab"
-  description="Interactive 3D visual LLM and transformer visualization. Explore step-by-step animated LLM diagrams, self-attention matrices, and next-token prediction."
+  title="3D LLM Transformer Visualization & Self-Attention Math | LLM Matrix Lab"
+  description="Interactive 3D visual LLM and transformer visualization with full mathematical breakdown of self-attention equations, QKV projections, and tensor dimensions."
   keywords={llmVizKeywords}
   schemaJson={pageSchema}
 >
@@ -107,6 +109,9 @@ const pageSchema = {
       >
         <LayerView client:only="react" />
       </section>
+
+      <!-- 3D Transformer Self-Attention Mathematical & Architectural Breakdown -->
+      <SelfAttentionMathBreakdown />
     </main>
 
     <style>

@@ -5,22 +5,26 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { NeuralNetworkVisualizer } from "../components/neural-network/NeuralNetworkVisualizer";
 
-const nnKeywords = "neural network, neural network visualization, what are neural networks, neural network explained, neural network architectures, interactive neural network, backpropagation visualizer, deep learning sandbox, forward propagation, gradient descent";
+const nnKeywords = "neural network, neural network visualization, what are neural networks, neural network explained, backpropagation guide, deep learning training, neural network architectures, interactive neural network, backpropagation visualizer, deep learning sandbox, forward propagation, gradient descent, calculus chain rule";
 
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  headline: "Interactive Neural Network Visualization & Architectures Explained",
-  description: "What are neural networks? Explore neural network architectures explained with an in-browser deep learning sandbox to construct topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.",
+  headline: "Interactive Neural Network Visualization & Deep Learning Training Guide",
+  description: "What are neural networks? Explore neural network architectures and a comprehensive deep learning backpropagation training guide. Construct topologies, inspect forward propagation, derive calculus chain rule error terms, step through gradient descent, and analyze training loss curves.",
   keywords: [
     "neural network",
     "neural network visualization",
     "what are neural networks",
     "neural network explained",
+    "backpropagation guide",
+    "deep learning training",
     "neural network architectures",
     "deep learning sandbox",
     "backpropagation animation",
-    "activation functions"
+    "activation functions",
+    "calculus chain rule",
+    "gradient descent"
   ],
   author: {
     "@type": "Person",
@@ -33,13 +37,13 @@ const pageSchema = {
     url: "https://llmmatrixlab.com",
   },
   proficiencyLevel: "Beginner-To-Advanced",
-  articleBody: "Neural network architectures explained: configure hidden layers, activation functions (ReLU, GELU, Sigmoid, Tanh), learning rates, loss functions (MSE, Cross-Entropy), and observe gradient updates live.",
+  articleBody: "Neural network architectures and deep learning training guide: configure hidden layers, activation functions (ReLU, GELU, Sigmoid, Tanh) and derivatives, loss functions (MSE, Cross-Entropy), forward propagation matrix algebra, calculus chain rule backpropagation, layer error recurrence delta terms, and live gradient descent parameter updates.",
 };
 ---
 
 <Layout
-  title="Neural Network Visualization & Architectures Explained | LLM Matrix Lab"
-  description="What are neural networks? Interactive neural network visualization tool. Configure architectures, train on datasets, and watch forward pass and backpropagation in real time."
+  title="Neural Network Visualization & Deep Learning Training Guide | LLM Matrix Lab"
+  description="What are neural networks? Interactive neural network visualization and deep learning training guide. Configure architectures, derive backpropagation calculus, and watch training in real time."
   keywords={nnKeywords}
   schemaJson={pageSchema}
 >

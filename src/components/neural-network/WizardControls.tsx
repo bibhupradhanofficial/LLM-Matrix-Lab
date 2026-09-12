@@ -86,7 +86,7 @@ export const WizardControls: React.FC<WizardControlsProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-6">
+    <div className="w-full max-w-[1336px] mx-auto space-y-6">
       {/* Step Indicator Header */}
       <div className="flex items-center justify-between overflow-x-auto pb-2 border-b border-[#ebebeb]">
         <div className="flex items-center gap-2 sm:gap-4 min-w-max">
