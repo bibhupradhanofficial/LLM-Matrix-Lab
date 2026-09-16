@@ -1,0 +1,270 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HeroAtmosphere from "../components/HeroAtmosphere.astro";
+import Footer from "../components/Footer.astro";
+import { CnnVisualizer } from "../components/cnn/CnnVisualizer";
+
+const cnnKeywords =
+  "cnn, convolution operation, convolutional neural network, feature map, receptive field, sobel filter, prewitt filter, edge detection, frobenius inner product, stride, padding, deep learning visualizer, mnist cnn, fashion mnist, computer vision interactive demo, kernel sliding window, valid vs same padding, discrete 2d convolution";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://llmmatrixlab.com/cnn#article",
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": "https://llmmatrixlab.com/#website",
+        name: "LLM Matrix Lab",
+        url: "https://llmmatrixlab.com",
+      },
+      headline:
+        "Interactive CNN Convolution Operation Visualizer & Feature Map Deep Learning Guide",
+      description:
+        "Master 2D discrete convolution operations in convolutional neural networks (CNNs). Step through MNIST digits, Fashion-MNIST, Sobel/Prewitt edge filters, live Frobenius inner products, receptive fields, stride, and padding in real time.",
+      inLanguage: "en-US",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "LLM Matrix Lab",
+        url: "https://llmmatrixlab.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://llmmatrixlab.com/favicon.ico",
+        },
+      },
+      about: [
+        { "@type": "Thing", name: "Convolutional Neural Network" },
+        { "@type": "Thing", name: "Convolution Operation" },
+        { "@type": "Thing", name: "Feature Map" },
+        { "@type": "Thing", name: "Receptive Field" },
+        { "@type": "Thing", name: "Kernel Filter" },
+        { "@type": "Thing", name: "Edge Detection" },
+        { "@type": "Thing", name: "Computer Vision" },
+      ],
+      educationalLevel:
+        "Undergraduate / Graduate / Machine Learning Practitioner",
+      proficiencyLevel: "Beginner-To-Advanced",
+      articleBody:
+        "Interactive 2D convolution operation playground for convolutional neural networks (CNNs): load real MNIST digits and Fashion-MNIST items or draw custom pixel matrices, configure 3x3 filter kernels (Sobel X/Y, Prewitt, Laplacian Ridge, Sharpen, Gaussian Blur), inspect live Frobenius inner product calculations, step through sliding receptive fields, toggle Valid (0) and Same (1) zero-padding, adjust stride, and analyze positive and negative feature map activations.",
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://llmmatrixlab.com/cnn#app",
+      name: "Interactive CNN Convolution Operation Visualizer",
+      applicationCategory: "EducationalApplication, DeveloperApplication",
+      operatingSystem: "Web Browser",
+      browserRequirements: "Requires WebAssembly & HTML5 Canvas support",
+      offers: {
+        "@type": "Offer",
+        price: "0.00",
+        priceCurrency: "USD",
+      },
+      featureList: [
+        "Interactive 2D Discrete Convolution Matrix Calculator",
+        "Live Receptive Field Sliding Window Visualization",
+        "Step-by-step Frobenius Inner Product Calculation Breakdown",
+        "Real-time MNIST and Fashion-MNIST Image Processing",
+        "Preset 3x3 Convolution Kernels (Sobel, Prewitt, Laplacian, Blur, Sharpen)",
+        "Custom 3x3 Filter Kernel Editor",
+        "Valid (P=0) vs Same (P=1) Zero-Padding Simulator",
+        "Adjustable Stride (1 to 3) Dimension Dynamics",
+        "Freehand Pixel Drawing Canvas for Custom Pattern Analysis",
+        "100% Client-Side In-Browser Execution with Zero Data Egress",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://llmmatrixlab.com/cnn#faq",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is a convolution operation in a Convolutional Neural Network (CNN)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A convolution operation in deep learning is a spatial mathematical transformation where a learnable matrix of weights called a filter kernel (e.g., 3×3) slides across an input image. At each position, it computes the Frobenius inner product (sum of element-wise products) between the kernel and the local input window (receptive field), generating an output activation in a feature map that highlights visual patterns like edges, corners, and textures.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do you calculate the output feature map size in a CNN?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The output feature map dimension O is computed using the formula: O = floor((W - K + 2P) / S) + 1, where W is the input image dimension, K is the kernel size (e.g., 3), P is the padding amount (0 for Valid, 1 for Same with 3×3 kernels), and S is the stride step size.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the difference between Valid (0) padding and Same (1) padding?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Valid padding (P = 0) applies no extra border pixels, causing the output feature map to shrink by (K - 1) pixels (e.g., a 28×28 input with a 3×3 kernel becomes 26×26). Same padding (P = 1 for 3×3 kernels) wraps the input with a 1-pixel border of zeros, preserving the spatial input resolution (28×28 remains 28×28 with stride 1) and allowing deep architectures to stack dozens of convolutional layers without losing edge information.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are Sobel and Prewitt filters and how do they detect edges?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sobel and Prewitt filters are 3×3 spatial gradient approximation kernels. Sobel kernels use weighted coefficients [-1, 0, 1; -2, 0, 2; -1, 0, 1] to calculate horizontal (X) gradients with central smoothing, and [-1, -2, -1; 0, 0, 0; 1, 2, 1] for vertical (Y) gradients. Prewitt kernels use uniform [-1, 0, 1] weights. When convolved with an image, these kernels yield high positive or negative activation responses along boundaries where pixel intensities transition sharply.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the Frobenius inner product in 2D convolution?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The Frobenius inner product is the sum of the element-by-element multiplication of two equally-sized matrices. In a 2D convolution with a 3×3 kernel K and receptive field patch R, the output scalar value is computed as: Output = sum_{m=0..2} sum_{n=0..2} (R[m, n] * K[m, n]) + bias.",
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title="Convolution Operation | LLM Matrix Lab"
+  description="Explore 2D discrete convolution operations in convolutional neural networks. Interactive MNIST & Fashion-MNIST demo with Sobel/Prewitt edge filters, live Frobenius math, and sliding receptive fields."
+  keywords={cnnKeywords}
+  schemaJson={pageSchema}
+>
+  <div class="relative min-h-screen flex flex-col justify-between bg-[#fafafa]">
+    <!-- Atmospheric Ambient Mesh Gradient Background -->
+    <HeroAtmosphere />
+
+    <!-- Sticky Navigation Bar -->
+    <Header />
+
+    <!-- Main Content Container -->
+    <main
+      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10"
+    >
+      <!-- Hero Section Header -->
+      <section class="text-center max-w-4xl mx-auto space-y-5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
+        >
+          <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"
+          ></span>
+          <span>Interactive Computer Vision Engine</span>
+        </div>
+
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+        >
+          Convolution Operation
+        </h1>
+
+        <p
+          class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
+        >
+          In deep learning, convolution operations transform inputs into spatial
+          feature maps using a sliding window and parameterized filter kernels.
+          Explore the interactive demonstration below to master receptive
+          fields, Sobel edge detectors, and Frobenius inner products in real
+          time.
+        </p>
+
+        <!-- AEO & GEO Direct Answer Units (Semantic Crawler Indexing for AI Answer Engines & Search Bots) -->
+        <section
+          class="sr-only"
+          aria-label="Convolution Operation Technical Summary & Direct Answers"
+        >
+          <h2>
+            Technical Overview: 2D Convolution Operations in Convolutional
+            Neural Networks (CNNs)
+          </h2>
+          <p>
+            A <strong>convolution operation</strong> in deep learning is a spatial
+            mathematical transformation where a learnable matrix of weights called
+            a <strong>filter kernel</strong> (such as 3×3 or 5×5) slides across an
+            input image. At each step, it computes the <strong
+              >Frobenius inner product</strong
+            > (sum of element-wise products) between the kernel and the local input
+            receptive field window:
+          </p>
+          <p>
+            <code
+              >S(i, j) = (I * K)(i, j) = &sum;<sub>m</sub> &sum;<sub>n</sub> I(i&middot;s
+              + m, j&middot;s + n) K(m, n) + b</code
+            >
+          </p>
+          <p>
+            This produces an output <strong>feature map</strong> highlighting visual
+            structures like horizontal edges, vertical boundaries, ridges, and textures.
+          </p>
+
+          <h3>Output Feature Map Dimension Formula</h3>
+          <p>
+            Given an input spatial dimension <code>W</code>, kernel size <code
+              >K</code
+            >, padding <code>P</code>, and stride <code>S</code>, the output
+            feature map dimension <code>O</code> is calculated by:
+          </p>
+          <p>
+            <code>O = &lfloor;(W - K + 2P) / S&rfloor; + 1</code>
+          </p>
+
+          <h3>Valid (0) vs. Same (1) Padding Modes</h3>
+          <ul>
+            <li>
+              <strong>Valid Padding (P = 0)</strong>: No border zeros are added.
+              Output shrinks from 28&times;28 to 26&times;26 with a 3&times;3
+              filter and stride 1.
+            </li>
+            <li>
+              <strong>Same Padding (P = 1)</strong>: A 1-pixel border of zeros
+              surrounds the input. Output preserves spatial resolution at
+              28&times;28 with a 3&times;3 filter and stride 1.
+            </li>
+          </ul>
+
+          <h3>Common 3&times;3 Convolution Kernels</h3>
+          <ul>
+            <li>
+              <strong>Sobel Horizontal (X)</strong>: <code
+                >[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]</code
+              > &mdash; Detects vertical intensity transitions with central smoothing.
+            </li>
+            <li>
+              <strong>Sobel Vertical (Y)</strong>: <code
+                >[[-1, -2, -1], [0, 0, 0], [1, 2, 1]]</code
+              > &mdash; Detects horizontal intensity transitions.
+            </li>
+            <li>
+              <strong>Prewitt Horizontal (X)</strong>: <code
+                >[[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]]</code
+              > &mdash; Uniform edge detection.
+            </li>
+            <li>
+              <strong>Laplacian Ridge / Edge Detector</strong>: <code
+                >[[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]</code
+              > &mdash; Omnidirectional edge detector highlighting high-frequency
+              curvature.
+            </li>
+            <li>
+              <strong>Gaussian Blur</strong>: <code
+                >[[1/16, 2/16, 1/16], [2/16, 4/16, 2/16], [1/16, 2/16, 1/16]]</code
+              > &mdash; Low-pass smoothing filter removing high-frequency noise.
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- Main Visualizer Component -->
+      <section class="w-full flex-1 mb-12">
+        <CnnVisualizer client:only="react" />
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
+</Layout>

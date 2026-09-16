@@ -52,6 +52,7 @@ async function extractUrlsFromSitemap(): Promise<string[]> {
       `https://${HOST}/token-efficiency`,
       `https://${HOST}/neural-network`,
       `https://${HOST}/llm-visualization`,
+      `https://${HOST}/cnn`,
       `https://${HOST}/about`,
       `https://${HOST}/contact`,
       `https://${HOST}/faqs`,

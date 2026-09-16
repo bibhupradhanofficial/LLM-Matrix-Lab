@@ -149,16 +149,58 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 2. **Data Payload Structures**:
    - **JSON**: Verbose syntax (`"key": "value"`, brackets, quotes). High token overhead.
    - **YAML**: Clean key-value pairs without quotes or brackets. Typically 15–25% fewer tokens than JSON.
-   - **Markdown / CSV**: Compact tabular formatting for list items and tabular data. Highest token density.
-
-3. **System Prompt Optimization**:
+   - **Markdown / CSV**: Compact tabular formatting for list items and tabular data. Highest toke3. **System Prompt Optimization**:
    - Reusable instructions should be placed in system messages to leverage prompt caching in modern API providers (Anthropic, OpenAI, DeepSeek).
 
 ---
 
-# SECTION 7: CANONICAL ROUTES & NAVIGATION
+# SECTION 7: CONVOLUTIONAL NEURAL NETWORKS (CNNS) & 2D CONVOLUTION OPERATIONS
+
+The CNN Visualizer provides an interactive playground to dissect discrete 2D spatial convolution operations across real computer vision datasets (MNIST, Fashion-MNIST) and arbitrary user-drawn input matrices:
+
+## 7.1 Mathematical Foundation: Discrete 2D Cross-Correlation & Convolution
+In deep learning, 2D convolution is implemented as discrete cross-correlation with a learnable filter kernel $K$ of spatial dimensions $k_h \times k_w$:
+$$S(i, j) = (I * K)(i, j) = \sum_{m=0}^{k_h-1} \sum_{n=0}^{k_w-1} I(i \cdot s + m, j \cdot s + n) K(m, n) + b$$
+Where:
+- $I$: Input feature matrix (e.g., $28 \times 28$ grayscale pixels normalized to $[0, 1]$ or $[0, 255]$).
+- $K$: 2D filter kernel matrix (e.g., $3 \times 3$).
+- $s$: Convolution stride step size.
+- $b$: Scalar bias term.
+- $S(i, j)$: Output scalar activation at coordinate $(i, j)$ in the resulting feature map.
+
+## 7.2 Output Spatial Dimension Equation
+The spatial resolution of the output feature map $O \times O$ is determined by:
+$$O = \left\lfloor \frac{W - K + 2P}{S} \right\rfloor + 1$$
+Where:
+- $W$: Input width/height.
+- $K$: Kernel filter width/height.
+- $P$: Zero-padding amount added to each spatial border.
+- $S$: Stride (step size).
+
+## 7.3 Zero-Padding Modes (Valid vs. Same)
+1. **Valid Padding ($P = 0$)**:
+   - No zero-padding is applied to the image borders.
+   - The kernel only computes inner products where the entire receptive field fits completely inside the input grid.
+   - Dimension shrinks by $K - 1$ pixels (e.g., $28 \times 28 \rightarrow 26 \times 26$ with a $3 \times 3$ kernel and $S = 1$).
+2. **Same Padding ($P = \lfloor (K - 1) / 2 \rfloor = 1$)**:
+   - A 1-pixel border of zeros wraps the input matrix ($28 \times 28 \rightarrow 30 \times 30$).
+   - Output spatial resolution matches the input ($28 \times 28 \rightarrow 28 \times 28$ when $S = 1$).
+   - Critical for deep architectures (ResNet, VGG) to prevent spatial collapse across many consecutive convolution layers.
+
+## 7.4 Standard 3x3 Computer Vision Filter Kernels
+- **Sobel Horizontal ($G_x$)**: $[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]$ — Computes horizontal spatial gradient with central smoothing.
+- **Sobel Vertical ($G_y$)**: $[[-1, -2, -1], [0, 0, 0], [1, 2, 1]]$ — Computes vertical spatial gradient.
+- **Prewitt Horizontal**: $[[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]]$ — Uniform discrete edge differentiator.
+- **Laplacian Ridge / Edge Detector**: $[[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]$ — Second-order omnidirectional spatial derivative.
+- **Sharpen**: $[[0, -1, 0], [-1, 5, -1], [0, -1, 0]]$ — High-pass filter accentuating high-frequency detail.
+- **Gaussian Blur ($3 \times 3$)**: $\frac{1}{16} [[1, 2, 1], [2, 4, 2], [1, 2, 1]]$ — Low-pass smoothing filter removing noise.
+- **Identity**: $[[0, 0, 0], [0, 1, 0], [0, 0, 0]]$ — Preserves input image unchanged.
+
+---
+
+# SECTION 8: CANONICAL ROUTES & NAVIGATION
  
-## 7.1 English Routes (Default)
+## 8.1 English Routes (Default)
 - `/` - Home Overview & Primary Showcase Launchers
 - `/ai-tokenizer` - AI Tokenizer Suite Console
 - `/text-tokenizer` - Single-Model BPE Text Tokenizer & ChatML Builder
@@ -167,6 +209,7 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/audio-tokenizer` - Acoustic Audio & RVQ Tokenizer Visualizer
 - `/token-efficiency` - Prompt Optimization & Format Token Cleaner
 - `/llm-visualization` - Interactive 3D WebGL LLM Transformer Engine
+- `/cnn` - Interactive CNN Convolution Operation & Feature Map Visualizer
 - `/neural-network` - In-Browser Neural Network Training & Backprop Sandbox
 - `/faqs` - Technical Knowledge Base & Answer Engine Reference
 - `/about` - Platform Architecture & Developer Credits
@@ -174,7 +217,7 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/privacy` - 100% Client-Side Privacy Policy
 - `/terms` - Terms of Service
 
-## 7.2 Spanish Routes (/es)
+## 8.2 Spanish Routes (/es)
 - `/es` - Consola Principal (Spanish Home)
 - `/es/ai-tokenizer` - Suite de Tokenización de IA
 - `/es/text-tokenizer` - Tokenizador de Texto BPE
@@ -183,6 +226,7 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/es/audio-tokenizer` - Tokenizador de Audio
 - `/es/token-efficiency` - Eficiencia de Tokens
 - `/es/llm-visualization` - Visualizador 3D de LLM
+- `/es/cnn` - Visualizador de Convolución CNN
 - `/es/neural-network` - Red Neuronal Interactiva
 - `/es/faqs` - Preguntas Frecuentes (FAQs)
 - `/es/about` - Acerca de la Plataforma
@@ -190,7 +234,7 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/es/privacy` - Política de Privacidad
 - `/es/terms` - Términos de Servicio
 
-## 7.3 Portuguese Routes (/pt)
+## 8.3 Portuguese Routes (/pt)
 - `/pt` - Console Inicial (Portuguese Home)
 - `/pt/ai-tokenizer` - Suíte de Tokenizadores de IA
 - `/pt/text-tokenizer` - Tokenizador de Texto BPE
@@ -199,14 +243,15 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/pt/audio-tokenizer` - Tokenizador de Áudio
 - `/pt/token-efficiency` - Eficiência de Tokens
 - `/pt/llm-visualization` - Visualizador 3D de LLM
+- `/pt/cnn` - Visualizador de Convolução CNN
 - `/pt/neural-network` - Rede Neural Interativa
-- `/pt/faqs` - Perguntas Frequentes (FAQs)
+- `/pt/faqs` - Perguntas Frecuentes (FAQs)
 - `/pt/about` - Sobre a Plataforma
 - `/pt/contact` - Contato e Suporte
 - `/pt/privacy` - Política de Privacidade
 - `/pt/terms` - Termos de Serviço
 
-## 7.4 Japanese Routes (/ja)
+## 8.4 Japanese Routes (/ja)
 - `/ja` - ホーム コンソール (Japanese Home)
 - `/ja/ai-tokenizer` - AI トークナイザー スイート
 - `/ja/text-tokenizer` - テキスト トークナイザー BPE
@@ -215,6 +260,7 @@ The Neural Network Visualizer provides an in-browser sandbox for multi-layer per
 - `/ja/audio-tokenizer` - 音声トークナイザー
 - `/ja/token-efficiency` - トークン効率化アシスタント
 - `/ja/llm-visualization` - 3D LLM 可視化
+- `/ja/cnn` - CNN 畳み込み演算可視化
 - `/ja/neural-network` - ニューラルネットワーク 可視化
 - `/ja/faqs` - よくある質問 (FAQs)
 - `/ja/about` - プラットフォームについて

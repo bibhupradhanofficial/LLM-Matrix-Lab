@@ -7,7 +7,6 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
 - Website: https://llmmatrixlab.com
 - Full Documentation: https://llmmatrixlab.com/llms-full.txt
 - Author: Bibhu Pradhan (https://github.com/bibhupradhanofficial)
-- GitHub Repository: https://github.com/bibhupradhanofficial/token-matrix
 - Privacy: 100% Client-Side WebAssembly processing (zero prompt or data egress)
 
 ## Developer Tools & Routes (English - Default)
@@ -19,6 +18,7 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
 - [Audio Tokenizer](https://llmmatrixlab.com/audio-tokenizer): Acoustic speech tokenization visualizer analyzing 50Hz Mel-spectrogram strides and Residual Vector Quantization (RVQ) codebooks for OpenAI Whisper, EnCodec, and Descript DAC.
 - [Token Efficiency Assistant](https://llmmatrixlab.com/token-efficiency): Prompt optimization suite featuring whitespace/unicode sanitization, payload syntax comparisons (JSON vs YAML vs Markdown vs XML), and token savings visual diffs.
 - [3D LLM Visualizer](https://llmmatrixlab.com/llm-visualization): Step-by-step interactive 3D WebGL animation of GPT-style Transformer neural networks (Token Embedding, QKV Self-Attention, Feedforward MLP, Softmax Probabilities).
+- [CNN Convolution Visualizer](https://llmmatrixlab.com/cnn): Interactive 2D discrete convolution sandbox for CNNs with MNIST & Fashion-MNIST datasets, custom 3x3 kernels (Sobel, Prewitt, Laplacian, Blur), live Frobenius inner products, and sliding receptive fields.
 - [Neural Network Visualizer](https://llmmatrixlab.com/neural-network): In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.
 - [Technical FAQs & Knowledge Base](https://llmmatrixlab.com/faqs): Comprehensive reference guide covering LLM mechanics, subword algorithms, GELU activation functions, backpropagation math, and chat template token overhead.
 
@@ -33,6 +33,7 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
   - [Tokenizador de Audio](https://llmmatrixlab.com/es/audio-tokenizer)
   - [Asistente de Eficiencia](https://llmmatrixlab.com/es/token-efficiency)
   - [Visualizador 3D de LLM](https://llmmatrixlab.com/es/llm-visualization)
+  - [Visualizador de Convolución CNN](https://llmmatrixlab.com/es/cnn)
   - [Red Neuronal Interactiva](https://llmmatrixlab.com/es/neural-network)
   - [Preguntas Frecuentes (FAQs)](https://llmmatrixlab.com/es/faqs)
 
@@ -45,6 +46,7 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
   - [Tokenizador de Áudio](https://llmmatrixlab.com/pt/audio-tokenizer)
   - [Eficiência de Tokens](https://llmmatrixlab.com/pt/token-efficiency)
   - [Visualizador 3D de LLM](https://llmmatrixlab.com/pt/llm-visualization)
+  - [Visualizador de Convolução CNN](https://llmmatrixlab.com/pt/cnn)
   - [Rede Neural Interativa](https://llmmatrixlab.com/pt/neural-network)
   - [Perguntas Frequentes (FAQs)](https://llmmatrixlab.com/pt/faqs)
 
@@ -57,6 +59,7 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
   - [音声トークナイザー](https://llmmatrixlab.com/ja/audio-tokenizer)
   - [トークン効率化アシスタント](https://llmmatrixlab.com/ja/token-efficiency)
   - [3D LLM 可視化](https://llmmatrixlab.com/ja/llm-visualization)
+  - [CNN 畳み込み演算可視化](https://llmmatrixlab.com/ja/cnn)
   - [ニューラルネットワーク 可視化](https://llmmatrixlab.com/ja/neural-network)
   - [よくある質問 (FAQs)](https://llmmatrixlab.com/ja/faqs)
 
@@ -82,6 +85,12 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
 
 4. **3D LLM Transformer Architecture**:
    - Input Sequence -> Token Embedding -> Positional Encoding -> Multi-Head Self-Attention (Q, K, V projection -> Softmax(QK^T / sqrt(d_k)) V) -> LayerNorm -> Feed-Forward MLP (GELU) -> Logits -> Softmax Output Tokens.
+
+5. **2D Convolutional Neural Networks (CNNs)**:
+   - Output dimension formula: $O = \lfloor \frac{W - K + 2P}{S} \rfloor + 1$.
+   - Discrete 2D Frobenius inner product: $S(i, j) = (I * K)(i, j) = \sum_m \sum_n I(i \cdot s + m, j \cdot s + n) K(m, n) + b$.
+   - Spatial filters: Sobel horizontal/vertical, Prewitt, Laplacian ridge detection, and Gaussian smoothing kernels.
+   - Zero-padding modes: Valid ($P = 0$) shrinking spatial dimension vs Same ($P = 1$) preserving spatial dimension.
 
 ## Privacy & Usage
 

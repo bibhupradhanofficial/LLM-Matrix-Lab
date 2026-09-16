@@ -54,7 +54,13 @@
     <lastmod>2026-09-11</lastmod>
   </url>
 
-  <!-- 10. About Page -->
+  <!-- 10. CNN Convolution Operation Visualizer -->
+  <url>
+    <loc>https://llmmatrixlab.com/cnn</loc>
+    <lastmod>2026-09-16</lastmod>
+  </url>
+
+  <!-- 11. About Page -->
   <url>
     <loc>https://llmmatrixlab.com/about</loc>
     <lastmod>2026-09-10</lastmod>

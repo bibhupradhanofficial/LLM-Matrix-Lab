@@ -426,6 +426,94 @@ const faqStructuredData = {
         },
       },
     },
+    {
+      "@type": "Question",
+      name: "What is a Perceptron?",
+      text: "What is a perceptron and how does it function as the fundamental unit of artificial neural networks?",
+      answerCount: 1,
+      datePublished: "2026-09-16T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A Perceptron is the fundamental building block of artificial neural networks, originally invented by Frank Rosenblatt in 1958. It models a single biological neuron by taking multiple inputs, computing a linear weighted sum plus bias, and applying an activation function to produce a binary or continuous output.",
+        datePublished: "2026-09-16T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is an ANN (Artificial Neural Network)?",
+      text: "What is an Artificial Neural Network (ANN) and how does it process data through layers?",
+      answerCount: 1,
+      datePublished: "2026-09-16T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "An Artificial Neural Network (ANN) is an interconnected computational framework composed of input, hidden, and output layers of artificial neurons. ANNs learn patterns directly from data using forward propagation and backpropagation gradient descent to optimize connection weights.",
+        datePublished: "2026-09-16T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a CNN (Convolutional Neural Network)?",
+      text: "What is a Convolutional Neural Network (CNN) and why is it preferred for computer vision and image processing?",
+      answerCount: 1,
+      datePublished: "2026-09-16T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A Convolutional Neural Network (CNN) is a specialized deep learning architecture designed for grid-structured topological data like images. CNNs slide parameter-shared filter kernels across spatial receptive fields to compute Frobenius inner products, capturing local visual patterns (edges, textures, motifs) with translation equivariance.",
+        datePublished: "2026-09-16T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is an RNN (Recurrent Neural Network)?",
+      text: "What is a Recurrent Neural Network (RNN) and how does it process sequential or time-series data?",
+      answerCount: 1,
+      datePublished: "2026-09-16T00:00:00Z",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A Recurrent Neural Network (RNN) is a neural network architecture tailored for sequential and temporal information. Unlike feedforward networks, RNNs contain recurrent cyclical connections that maintain a persistent hidden state memory across time steps.",
+        datePublished: "2026-09-16T00:00:00Z",
+        author: {
+          "@type": "Person",
+          name: "Bibhu Pradhan",
+          url: "https://github.com/bibhupradhanofficial",
+        },
+      },
+    },
   ],
 };
 ---
@@ -554,6 +642,26 @@ const faqStructuredData = {
                 href="#audio-tokenizer"
                 class="hover:text-[#171717] transition-colors"
                 >19. Audio Codecs</a
+              >
+              <a
+                href="#what-is-a-perceptron"
+                class="hover:text-[#171717] transition-colors"
+                >20. What is a Perceptron?</a
+              >
+              <a
+                href="#what-is-an-ann"
+                class="hover:text-[#171717] transition-colors"
+                >21. What is an ANN?</a
+              >
+              <a
+                href="#what-is-a-cnn"
+                class="hover:text-[#171717] transition-colors"
+                >22. What is a CNN?</a
+              >
+              <a
+                href="#what-is-an-rnn"
+                class="hover:text-[#171717] transition-colors"
+                >23. What is an RNN?</a
               >
             </nav>
           </div>
@@ -879,6 +987,58 @@ const faqStructuredData = {
               Quantization (RVQ). Models like Whisper and EnCodec compress
               continuous audio into discrete acoustic token codebooks. LLM
               Matrix Lab visualizes mel filterbanks and audio frame rates live.
+            </p>
+          </section>
+
+          <!-- Section 20 -->
+          <section id="what-is-a-perceptron" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              20. What is a Perceptron?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              A <strong>Perceptron</strong> is the fundamental building block of artificial neural networks, originally invented by Frank Rosenblatt in 1958. It models a single biological neuron by taking multiple numerical inputs, computing a linear weighted sum plus a bias term (<code>&sum; w<sub>i</sub> x<sub>i</sub> + b</code>), and applying an activation function (originally a Heaviside step function) to produce a classification output.
+            </p>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              While a single-layer perceptron can only solve linearly separable problems (failing on logical operations like XOR), modern Multi-Layer Perceptrons (MLPs) stack multiple dense layers with non-linear activation functions (ReLU, GELU, Sigmoid) to approximate arbitrary mathematical functions.
+            </p>
+          </section>
+
+          <!-- Section 21 -->
+          <section id="what-is-an-ann" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              21. What is an ANN (Artificial Neural Network)?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              An <strong>Artificial Neural Network (ANN)</strong> is the broad umbrella architecture inspired by biological neural circuits in animal brains. ANNs consist of interconnected processing units (artificial neurons) structured into an <strong>Input Layer</strong>, one or more <strong>Hidden Layers</strong> that learn intermediate representations, and an <strong>Output Layer</strong> that produces target predictions.
+            </p>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              During training, forward propagation passes signals through the network, loss functions evaluate error against ground-truth targets, and backpropagation uses the calculus chain rule to calculate partial derivatives and optimize weights via gradient descent algorithms like AdamW.
+            </p>
+          </section>
+
+          <!-- Section 22 -->
+          <section id="what-is-a-cnn" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              22. What is a CNN (Convolutional Neural Network)?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              A <strong>Convolutional Neural Network (CNN)</strong> is a specialized deep learning architecture designed for grid-structured topological data, such as 2D pixel images and audio spectrograms. Instead of connecting every pixel to every neuron with millions of unconstrained weights, CNNs utilize <strong>parameter-shared filter kernels</strong> (such as 3&times;3 or 5&times;5 matrices) that slide across the input image to calculate localized Frobenius inner products.
+            </p>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              This sliding window approach confers two essential properties: <strong>Spatial Locality</strong> (receptive fields discover neighborhood relationships) and <strong>Translation Equivariance</strong> (detecting visual features regardless of where they appear in the frame). CNNs hierarchically combine low-level edge detectors into mid-level motifs and high-level semantic object classifiers. Explore our interactive <a href="/cnn" class="text-[#0070f3] font-medium hover:underline">CNN Convolution Explorer</a> to step through live sliding filter operations.
+            </p>
+          </section>
+
+          <!-- Section 23 -->
+          <section id="what-is-an-rnn" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[#171717] tracking-tight">
+              23. What is an RNN (Recurrent Neural Network)?
+            </h2>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              A <strong>Recurrent Neural Network (RNN)</strong> is a neural network architecture designed specifically for sequential, temporal, and time-series data where the order of inputs carries meaning (such as natural language, speech audio, and time series). While standard feedforward networks process each input independently with zero memory of previous items, RNNs contain internal recurrent cyclical loops.
+            </p>
+            <p class="text-sm text-[#4d4d4d] leading-relaxed">
+              At each time step <code>t</code>, the network receives the current input <code>x<sub>t</sub></code> along with the hidden memory state from the preceding step <code>h<sub>t-1</sub></code> to produce an updated hidden state <code>h<sub>t</sub> = f(W<sub>hh</sub> h<sub>t-1</sub> + W<sub>xh</sub> x<sub>t</sub> + b)</code>. To mitigate vanishing and exploding gradients across long sequences, gated variants like <strong>LSTMs (Long Short-Term Memory)</strong> and <strong>GRUs (Gated Recurrent Units)</strong> introduce memory cells and forget gates.
             </p>
           </section>
         </article>
