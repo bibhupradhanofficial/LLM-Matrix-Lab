@@ -21,6 +21,37 @@ export interface ConvolveStepResult {
   arithmeticString: string;
 }
 
+export interface MaxPoolingConfig {
+  filterHeight: number;
+  filterWidth: number;
+  verticalStride: number;
+  horizontalStride: number;
+}
+
+export interface MaxPoolingOutput {
+  featureMap: number[][];
+  maxCoordsMap: { r: number; c: number }[][];
+  outHeight: number;
+  outWidth: number;
+  inHeight: number;
+  inWidth: number;
+  minVal: number;
+  maxVal: number;
+  config: MaxPoolingConfig;
+}
+
+export interface MaxPoolingStepResult {
+  outRow: number;
+  outCol: number;
+  inTopLeft: { row: number; col: number };
+  inBottomRight: { row: number; col: number };
+  window: number[][];
+  maxVal: number;
+  maxIndexInWindow: { r: number; c: number };
+  maxGlobalCoord: { row: number; col: number };
+  arithmeticString: string;
+}
+
 export interface ConvolutionOutput {
   featureMap: number[][];
   preActivationMap: number[][];
@@ -286,4 +317,133 @@ export function getPixelColor(
   }
 
   return 'rgb(128, 128, 128)';
+}
+
+// -------------------------------------------------------------
+// MAX POOLING ENGINE
+// -------------------------------------------------------------
+export function computeMaxPooling(
+  image: number[][],
+  config: MaxPoolingConfig
+): MaxPoolingOutput {
+  const inH = image.length;
+  const inW = image[0]?.length ?? 0;
+  const { filterHeight, filterWidth, verticalStride, horizontalStride } = config;
+
+  const safeFilterH = Math.max(1, Math.min(inH, filterHeight));
+  const safeFilterW = Math.max(1, Math.min(inW, filterWidth));
+  const safeVStride = Math.max(1, verticalStride);
+  const safeHStride = Math.max(1, horizontalStride);
+
+  const outHeight = Math.max(1, Math.floor((inH - safeFilterH) / safeVStride) + 1);
+  const outWidth = Math.max(1, Math.floor((inW - safeFilterW) / safeHStride) + 1);
+
+  const featureMap: number[][] = Array.from({ length: outHeight }, () => Array(outWidth).fill(0));
+  const maxCoordsMap: { r: number; c: number }[][] = Array.from({ length: outHeight }, () =>
+    Array.from({ length: outWidth }, () => ({ r: 0, c: 0 }))
+  );
+
+  let minVal = Infinity;
+  let maxVal = -Infinity;
+
+  for (let or = 0; or < outHeight; or++) {
+    for (let oc = 0; oc < outWidth; oc++) {
+      const rStart = or * safeVStride;
+      const cStart = oc * safeHStride;
+
+      let currentMax = -Infinity;
+      let maxLocalR = 0;
+      let maxLocalC = 0;
+
+      for (let kr = 0; kr < safeFilterH; kr++) {
+        for (let kc = 0; kc < safeFilterW; kc++) {
+          const val = image[rStart + kr]?.[cStart + kc] ?? 0;
+          if (val > currentMax) {
+            currentMax = val;
+            maxLocalR = kr;
+            maxLocalC = kc;
+          }
+        }
+      }
+
+      if (currentMax === -Infinity) currentMax = 0;
+
+      featureMap[or][oc] = currentMax;
+      maxCoordsMap[or][oc] = { r: maxLocalR, c: maxLocalC };
+
+      if (currentMax < minVal) minVal = currentMax;
+      if (currentMax > maxVal) maxVal = currentMax;
+    }
+  }
+
+  if (minVal === Infinity) minVal = 0;
+  if (maxVal === -Infinity) maxVal = 0;
+
+  return {
+    featureMap,
+    maxCoordsMap,
+    outHeight,
+    outWidth,
+    inHeight: inH,
+    inWidth: inW,
+    minVal,
+    maxVal,
+    config: {
+      filterHeight: safeFilterH,
+      filterWidth: safeFilterW,
+      verticalStride: safeVStride,
+      horizontalStride: safeHStride,
+    },
+  };
+}
+
+export function computeMaxPoolingStepDetails(
+  pooling: MaxPoolingOutput,
+  image: number[][],
+  outRow: number,
+  outCol: number
+): MaxPoolingStepResult {
+  const { config, outHeight, outWidth, maxCoordsMap } = pooling;
+  const { filterHeight, filterWidth, verticalStride, horizontalStride } = config;
+
+  const safeOutRow = Math.max(0, Math.min(outHeight - 1, outRow));
+  const safeOutCol = Math.max(0, Math.min(outWidth - 1, outCol));
+
+  const rStart = safeOutRow * verticalStride;
+  const cStart = safeOutCol * horizontalStride;
+
+  const window: number[][] = [];
+  const pixelList: number[] = [];
+
+  for (let kr = 0; kr < filterHeight; kr++) {
+    const rowList: number[] = [];
+    for (let kc = 0; kc < filterWidth; kc++) {
+      const val = image[rStart + kr]?.[cStart + kc] ?? 0;
+      rowList.push(val);
+      pixelList.push(val);
+    }
+    window.push(rowList);
+  }
+
+  const maxIndexInWindow = maxCoordsMap[safeOutRow]?.[safeOutCol] ?? { r: 0, c: 0 };
+  const maxVal = window[maxIndexInWindow.r]?.[maxIndexInWindow.c] ?? Math.max(...pixelList, 0);
+  const maxGlobalCoord = {
+    row: rStart + maxIndexInWindow.r,
+    col: cStart + maxIndexInWindow.c,
+  };
+
+  const formattedPixels = pixelList.map((p) => (Number.isInteger(p) ? p.toString() : p.toFixed(1)));
+  const arithmeticString = `max(${formattedPixels.join(', ')}) = ${Number.isInteger(maxVal) ? maxVal : maxVal.toFixed(1)}`;
+
+  return {
+    outRow: safeOutRow,
+    outCol: safeOutCol,
+    inTopLeft: { row: rStart, col: cStart },
+    inBottomRight: { row: rStart + filterHeight - 1, col: cStart + filterWidth - 1 },
+    window,
+    maxVal,
+    maxIndexInWindow,
+    maxGlobalCoord,
+    arithmeticString,
+  };
 }

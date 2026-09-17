@@ -5,45 +5,220 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import { NeuralNetworkVisualizer } from "../components/neural-network/NeuralNetworkVisualizer";
 
-const nnKeywords = "neural network, neural network visualization, what are neural networks, neural network explained, backpropagation guide, deep learning training, neural network architectures, interactive neural network, backpropagation visualizer, deep learning sandbox, forward propagation, gradient descent, calculus chain rule";
+const nnKeywords =
+  "neural network, neural network visualization, neural network visualizer, what are neural networks, neural network explained, backpropagation guide, deep learning training, neural network architectures, interactive neural network, backpropagation visualizer, deep learning sandbox, forward propagation, gradient descent, calculus chain rule, multi-layer perceptron, mlp architecture, activation functions, relu, gelu, sigmoid, tanh, loss functions, mean squared error, cross entropy, weight updates, bias optimization, vanishing gradient, decision boundary, iris dataset, mnist digit recognition, universal approximation theorem";
 
 const pageSchema = {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  headline: "Interactive Neural Network Visualization & Deep Learning Training Guide",
-  description: "What are neural networks? Explore neural network architectures and a comprehensive deep learning backpropagation training guide. Construct topologies, inspect forward propagation, derive calculus chain rule error terms, step through gradient descent, and analyze training loss curves.",
-  keywords: [
-    "neural network",
-    "neural network visualization",
-    "what are neural networks",
-    "neural network explained",
-    "backpropagation guide",
-    "deep learning training",
-    "neural network architectures",
-    "deep learning sandbox",
-    "backpropagation animation",
-    "activation functions",
-    "calculus chain rule",
-    "gradient descent"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://llmmatrixlab.com/neural-network#article",
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": "https://llmmatrixlab.com/#website",
+        name: "LLM Matrix Lab",
+        url: "https://llmmatrixlab.com",
+      },
+      headline:
+        "Interactive Neural Network Visualization & Deep Learning Backpropagation Training Guide",
+      description:
+        "Master neural network architectures and deep learning with an interactive visualizer. Step through forward propagation, derive backpropagation calculus chain rules, tune activation functions, and watch live gradient descent training.",
+      inLanguage: "en-US",
+      author: {
+        "@type": "Person",
+        name: "Bibhu Pradhan",
+        url: "https://github.com/bibhupradhanofficial",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "LLM Matrix Lab",
+        url: "https://llmmatrixlab.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://llmmatrixlab.com/favicon.ico",
+        },
+      },
+      about: [
+        { "@type": "Thing", name: "Neural Network" },
+        { "@type": "Thing", name: "Artificial Neural Network" },
+        { "@type": "Thing", name: "Multi-Layer Perceptron" },
+        { "@type": "Thing", name: "Backpropagation" },
+        { "@type": "Thing", name: "Forward Propagation" },
+        { "@type": "Thing", name: "Gradient Descent" },
+        { "@type": "Thing", name: "Activation Function" },
+        { "@type": "Thing", name: "Loss Function" },
+        { "@type": "Thing", name: "Calculus Chain Rule" },
+        { "@type": "Thing", name: "Deep Learning" },
+        { "@type": "Thing", name: "Decision Boundary" },
+      ],
+      educationalLevel:
+        "Undergraduate / Graduate / Machine Learning Practitioner",
+      proficiencyLevel: "Beginner-To-Advanced",
+      articleBody:
+        "Interactive Multi-Layer Perceptron (MLP) neural network simulation and backpropagation calculus guide: construct multi-layer topologies, choose non-linear activation functions (ReLU, GELU, Sigmoid, Tanh) with exact mathematical derivatives, compute loss metrics (Mean Squared Error MSE, Cross-Entropy), step through forward affine transformations z = Wx + b and activations a = sigma(z), derive error delta recurrence terms via the multivariable calculus chain rule, track gradient descent parameter updates dL/dW and dL/db, and analyze live decision boundaries on 2D non-linear classification datasets and user-drawn MNIST digits.",
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://llmmatrixlab.com/neural-network#app",
+      name: "Interactive Neural Network Visualizer & Deep Learning Sandbox",
+      applicationCategory: "EducationalApplication, DeveloperApplication",
+      operatingSystem: "Web Browser",
+      browserRequirements: "Requires WebAssembly & HTML5 Canvas support",
+      offers: {
+        "@type": "Offer",
+        price: "0.00",
+        priceCurrency: "USD",
+      },
+      featureList: [
+        "Interactive Multi-Layer Perceptron (MLP) Architecture Builder",
+        "Step-by-Step Forward Propagation Node Activation Matrix Algebra",
+        "Live Backpropagation Calculus Chain Rule Error Derivations",
+        "Real-Time Gradient Descent Weight and Bias Update Animator",
+        "Non-linear Activation Function Switcher (ReLU, GELU, Sigmoid, Tanh, Linear)",
+        "Mathematical Derivative Curves and Gradient Flow Diagnostics",
+        "Loss Function Calculators (Mean Squared Error MSE & Cross-Entropy)",
+        "Real-time Non-linear 2D Classification Decision Boundary Visualizer",
+        "Interactive Iris, XOR, Circles, Moons, and Spiral Datasets",
+        "Freehand MNIST Digit Recognition Drawing Canvas & Inference",
+        "Configurable Hyperparameters (Learning Rate, Momentum, Batch Size, Epochs)",
+        "100% Client-Side In-Browser Execution with Zero Data Egress",
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://llmmatrixlab.com/neural-network#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://llmmatrixlab.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Neural Network Visualizer",
+          item: "https://llmmatrixlab.com/neural-network",
+        },
+      ],
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://llmmatrixlab.com/neural-network#howto",
+      name: "How to Train and Backpropagate an Artificial Neural Network",
+      description:
+        "Step-by-step guide to calculating forward propagation, loss evaluation, calculus chain rule backpropagation, and gradient descent weight updates.",
+      step: [
+        {
+          "@type": "HowToStep",
+          name: "Initialize Network Architecture & Weights",
+          text: "Configure the input features, hidden layer dimensions, output layer size, and initialize connection weights and biases using He or Xavier random normal distributions.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Perform Forward Propagation",
+          text: "Pass input vectors through each layer sequentially by computing the linear combination z^[l] = W^[l] a^[l-1] + b^[l] and applying non-linear activation a^[l] = sigma(z^[l]).",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Evaluate Prediction Loss",
+          text: "Compute the objective error between network prediction a^[L] and target y using Mean Squared Error (MSE) for regression or Cross-Entropy for classification.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Compute Output Layer Error Deltas",
+          text: "Calculate output layer error delta^[L] = grad_a L dot sigma'(z^[L]) combining loss slope with activation derivative.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Backpropagate Error Recurrence Across Hidden Layers",
+          text: "Apply the multivariable calculus chain rule backwards: delta^[l] = (W^[l+1]^T delta^[l+1]) dot sigma'(z^[l]) to determine every hidden neuron's error contribution.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Update Weights and Biases via Gradient Descent",
+          text: "Calculate parameter gradients dL/dW^[l] = delta^[l] (a^[l-1])^T and dL/db^[l] = delta^[l], and update parameters using learning rate: W^[l] := W^[l] - eta * dL/dW^[l].",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://llmmatrixlab.com/neural-network#faq",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is an artificial neural network and how does it work?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "An artificial neural network (ANN) is a computational model inspired by biological neural networks. It consists of interconnected layers of artificial neurons (nodes) structured into an input layer, one or more hidden layers, and an output layer. Neurons compute weighted sums of their inputs, add a bias, and pass the result through a non-linear activation function. Through iterative training with backpropagation and gradient descent, the network automatically learns mathematical weights that approximate complex non-linear functions for classification, regression, and pattern recognition.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is forward propagation in deep learning?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Forward propagation is the calculation process where input feature vectors move forward through the neural network from input to output. At each hidden and output layer, the network computes a linear transformation z^[l] = W^[l] a^[l-1] + b^[l], followed by an element-wise non-linear activation a^[l] = sigma(z^[l]). The final output layer produces the network's prediction or class probability distribution.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is backpropagation and how does the calculus chain rule work?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Backpropagation (backward propagation of errors) is the fundamental algorithm used to train neural networks. It applies the multivariable calculus chain rule backwards from the output layer to the input layer to compute the partial derivative of the loss function with respect to every weight (dL/dW) and bias (dL/db). These gradients indicate how much adjusting each parameter will decrease the overall prediction error.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Why are non-linear activation functions (ReLU, GELU, Sigmoid, Tanh) necessary?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Without non-linear activation functions, stacking multiple neural network layers would simply collapse into a single linear transformation (W2 * (W1 * x) = W_combined * x), making it impossible for the model to learn complex non-linear patterns like XOR, circles, images, or text. Non-linear activations introduce curvature, enabling neural networks to act as universal function approximators capable of fitting any continuous mathematical mapping.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does gradient descent optimize neural network parameters?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Gradient descent is an optimization algorithm that iteratively adjusts network weights and biases in the opposite direction of the loss function's gradient: W := W - eta * (dL/dW), where eta is the learning rate. By stepping downhill on the multi-dimensional loss surface, gradient descent minimizes prediction error and guides the model toward optimal convergence.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the difference between Mean Squared Error (MSE) and Cross-Entropy loss?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Mean Squared Error (MSE) measures the average squared Euclidean distance between continuous predicted outputs and real targets, making it ideal for regression tasks. Cross-Entropy loss measures the divergence between predicted probability distributions and true categorical labels, penalizing confident wrong predictions exponentially and providing steep, reliable gradients for classification tasks.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What causes the vanishing gradient problem and how is it resolved?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The vanishing gradient problem occurs when using saturating activation functions like Sigmoid or Tanh in deep networks. Because their derivatives are small (max 0.25 for Sigmoid), multiplying these values across many layers during backpropagation causes gradients to shrink exponentially toward zero, preventing early layers from learning. Modern deep learning solves this by using non-saturating activations like ReLU or GELU, residual skip connections (ResNets), and proper weight initialization (He/Xavier).",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does learning rate affect neural network convergence?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The learning rate (eta) controls the step size taken during gradient descent parameter updates. If the learning rate is too large, the updates will overshoot the loss minimum, causing training instability or divergence. If the learning rate is too small, training will be extremely slow and risks becoming trapped in suboptimal local minima or saddle points.",
+          },
+        },
+      ],
+    },
   ],
-  author: {
-    "@type": "Person",
-    name: "Bibhu Pradhan",
-    url: "https://github.com/bibhupradhanofficial",
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "LLM Matrix Lab",
-    url: "https://llmmatrixlab.com",
-  },
-  proficiencyLevel: "Beginner-To-Advanced",
-  articleBody: "Neural network architectures and deep learning training guide: configure hidden layers, activation functions (ReLU, GELU, Sigmoid, Tanh) and derivatives, loss functions (MSE, Cross-Entropy), forward propagation matrix algebra, calculus chain rule backpropagation, layer error recurrence delta terms, and live gradient descent parameter updates.",
 };
 ---
 
 <Layout
-  title="Neural Network Visualization & Deep Learning Training Guide | LLM Matrix Lab"
-  description="What are neural networks? Interactive neural network visualization and deep learning training guide. Configure architectures, derive backpropagation calculus, and watch training in real time."
+  title="Neural Network Visualization & Deep Learning Backpropagation Guide | LLM Matrix Lab"
+  description="Master neural network architectures and deep learning with an interactive visualizer. Step through forward propagation, derive backpropagation calculus chain rules, tune activation functions, and watch live gradient descent training."
   keywords={nnKeywords}
   schemaJson={pageSchema}
 >
@@ -63,8 +238,8 @@ const pageSchema = {
         <div
           class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
         >
-          <span class="flex h-2 w-2 rounded-full bg-[#0070f3]"></span>
-          <span>Interactive Neural Network Engine</span>
+          <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+          <span>Interactive Deep Learning Laboratory</span>
         </div>
 
         <h1
@@ -76,17 +251,157 @@ const pageSchema = {
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          Neural network architectures explained with interactive visualization. Configure hidden layers, train on real datasets, and observe forward
-          propagation and backpropagation step by step in real time.
+          Master multi-layer perceptron (MLP) architectures, non-linear activation dynamics, and backpropagation calculus. Build custom layer topologies, train on non-linear datasets, and step through forward and backward passes in real time.
         </p>
 
-        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
-        <div class="sr-only">
-          <h2>Direct Answer: What are Neural Networks & How Does This Visualization Work?</h2>
-          <p>
-            <strong>What are neural networks?</strong> An artificial <strong>neural network</strong> is a computational model composed of interconnected layers of artificial neurons inspired by biological brains. In this <strong>neural network visualization</strong>, neural network architectures are explained step by step: construct multi-layer perceptron (MLP) topologies, adjust hidden units, choose activation functions (ReLU, GELU, Sigmoid, Tanh), and watch real-time gradient descent backpropagation (dL/dW updates) on 2D classification datasets and user-drawn MNIST digits.
-          </p>
+        <!-- Feature Badges Bar
+        <div
+          class="flex flex-wrap items-center justify-center gap-2.5 pt-2 text-xs font-mono text-[#666666]"
+        >
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🧠 Multi-Layer Perceptron (MLP)
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🔄 Live Forward &amp; Backpropagation
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            📐 Calculus Chain Rule Derivations
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            ⚡ Real-Time Decision Boundaries
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🎯 Iris &amp; 2D Datasets
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            ✍️ Interactive MNIST Canvas
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🔒 100% Client-Side Privacy
+          </span>
         </div>
+        -->
+
+        <!-- AEO & GEO Direct Answer Units (Semantic Structure for AI Answer Engines & Search Crawlers) -->
+        <section
+          class="sr-only"
+          aria-label="Neural Network Technical Summary & Direct Answers"
+        >
+          <h2>
+            Technical Overview: Artificial Neural Networks, Forward Propagation, and Backpropagation Calculus
+          </h2>
+          
+          <article>
+            <h3>1. What is an Artificial Neural Network (ANN)?</h3>
+            <p>
+              An <dfn>artificial neural network</dfn> is a mathematical computational architecture consisting of layers of interconnected artificial neurons inspired by biological brains. An input feature vector <code>x &isin; &Ropf;<sup>n</sup></code> is transformed through hidden layers via parameterized linear transformations <code>z<sup>[l]</sup> = W<sup>[l]</sup> a<sup>[l-1]</sup> + b<sup>[l]</sup></code> and non-linear activation functions <code>a<sup>[l]</sup> = &sigma;(z<sup>[l]</sup>)</code> to produce predictive outputs <code>&ycirc;</code>.
+            </p>
+          </article>
+
+          <article>
+            <h3>2. Mathematical Formulations of Deep Learning</h3>
+            <p>
+              The training process of a feedforward neural network is governed by four foundational mathematical equations:
+            </p>
+            <ul>
+              <li><strong>Forward Linear Transformation:</strong> <code>z<sup>[l]</sup> = W<sup>[l]</sup> a<sup>[l-1]</sup> + b<sup>[l]</sup></code></li>
+              <li><strong>Non-linear Activation:</strong> <code>a<sup>[l]</sup> = &sigma;(z<sup>[l]</sup>)</code></li>
+              <li><strong>Output Layer Error Delta:</strong> <code>&delta;<sup>[L]</sup> = &nabla;<sub>a</sub> L &odot; &sigma;'(z<sup>[L]</sup>)</code></li>
+              <li><strong>Hidden Layer Error Recurrence (Chain Rule):</strong> <code>&delta;<sup>[l]</sup> = ((W<sup>[l+1]</sup>)<sup>T</sup> &delta;<sup>[l+1]</sup>) &odot; &sigma;'(z<sup>[l]</sup>)</code></li>
+              <li><strong>Weight &amp; Bias Gradients:</strong> <code>&part;L / &part;W<sup>[l]</sup> = &delta;<sup>[l]</sup> (a<sup>[l-1]</sup>)<sup>T</sup></code> and <code>&part;L / &part;b<sup>[l]</sup> = &delta;<sup>[l]</sup></code></li>
+              <li><strong>Gradient Descent Update:</strong> <code>W<sup>[l]</sup> := W<sup>[l]</sup> - &eta; (&part;L / &part;W<sup>[l]</sup>)</code> and <code>b<sup>[l]</sup> := b<sup>[l]</sup> - &eta; (&part;L / &part;b<sup>[l]</sup>)</code></li>
+            </ul>
+          </article>
+
+          <article>
+            <h3>3. Activation Function Comparison</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Activation Function</th>
+                  <th>Mathematical Formula</th>
+                  <th>Derivative &sigma;'(z)</th>
+                  <th>Output Range</th>
+                  <th>Key Characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ReLU (Rectified Linear Unit)</td>
+                  <td><code>f(z) = max(0, z)</code></td>
+                  <td><code>1 if z &gt; 0 else 0</code></td>
+                  <td><code>[0, &infin;)</code></td>
+                  <td>Prevents vanishing gradients, highly computationally efficient, industry standard</td>
+                </tr>
+                <tr>
+                  <td>GELU (Gaussian Error Linear Unit)</td>
+                  <td><code>f(z) = z &Phi;(z) &approx; 0.5z(1 + tanh(&radic;(2/&pi;)(z + 0.044715z<sup>3</sup>)))</code></td>
+                  <td>Smooth continuous derivative</td>
+                  <td><code>(-0.17, &infin;)</code></td>
+                  <td>Standard in modern Transformer architectures (GPT, BERT, Llama)</td>
+                </tr>
+                <tr>
+                  <td>Sigmoid (Logistic)</td>
+                  <td><code>&sigma;(z) = 1 / (1 + e<sup>-z</sup>)</code></td>
+                  <td><code>&sigma;(z)(1 - &sigma;(z))</code></td>
+                  <td><code>(0, 1)</code></td>
+                  <td>Outputs valid probabilities; prone to vanishing gradient in deep layers</td>
+                </tr>
+                <tr>
+                  <td>Tanh (Hyperbolic Tangent)</td>
+                  <td><code>tanh(z) = (e<sup>z</sup> - e<sup>-z</sup>) / (e<sup>z</sup> + e<sup>-z</sup>)</code></td>
+                  <td><code>1 - tanh<sup>2</sup>(z)</code></td>
+                  <td><code>(-1, 1)</code></td>
+                  <td>Zero-centered output; stronger gradient flow than Sigmoid</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article>
+            <h3>4. Loss Functions in Deep Learning</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Loss Function</th>
+                  <th>Equation</th>
+                  <th>Primary Application</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mean Squared Error (MSE)</td>
+                  <td><code>L = (1/2) &sum; (y<sub>i</sub> - &ycirc;<sub>i</sub>)<sup>2</sup></code></td>
+                  <td>Continuous regression, function approximation</td>
+                </tr>
+                <tr>
+                  <td>Binary Cross-Entropy (BCE)</td>
+                  <td><code>L = - [y log(&ycirc;) + (1 - y) log(1 - &ycirc;)]</code></td>
+                  <td>Binary classification with Sigmoid output</td>
+                </tr>
+                <tr>
+                  <td>Categorical Cross-Entropy (CCE)</td>
+                  <td><code>L = - &sum; y<sub>k</sub> log(&ycirc;<sub>k</sub>)</code></td>
+                  <td>Multi-class classification with Softmax output</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
       </section>
 
       <!-- Main Visualizer Component -->

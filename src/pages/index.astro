@@ -291,7 +291,7 @@ import Footer from "../components/Footer.astro";
           </div>
         </div>
 
-        <!-- Showcase Card 3: CNN Convolution Visualizer -->
+        <!-- Showcase Card 3: CNN Operations Visualizer (Convolution & Max Pooling) -->
         <div
           class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-rose-500 hover:shadow-2xl hover:-translate-y-1 reveal-scale-init reveal-delay-3 interactive-card luminous-card"
         >
@@ -316,22 +316,29 @@ import Footer from "../components/Footer.astro";
                   <path d="M15 3v18"></path>
                 </svg>
               </div>
-              <span
-                class="rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-mono font-semibold text-rose-700"
-              >
-                Computer Vision
-              </span>
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-mono font-semibold text-rose-700"
+                >
+                  Computer Vision
+                </span>
+                <span
+                  class="rounded-full bg-[#f5f5f5] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono font-medium text-[#666666]"
+                >
+                  Dual Mode
+                </span>
+              </div>
             </div>
 
             <div class="space-y-2">
               <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
-                Convolution Operation
+                CNN Operations Visualizer
               </h2>
               <p class="text-xs font-mono text-[#888888]">
-                Route: /cnn
+                Route: /cnn <span class="text-[#bbb]">•</span> #convolution <span class="text-[#bbb]">•</span> #max-pooling
               </p>
               <p class="text-sm text-[#666666] leading-relaxed">
-                Explore 2D discrete convolution operations in CNNs. Interact with MNIST and Fashion-MNIST datasets, Sobel/Prewitt filters, live Frobenius math, and sliding window receptive fields.
+                Master 2D discrete convolution and spatial max pooling in CNNs. Toggle between sliding filter kernels with live Frobenius math and spatial downsamplers on MNIST digits and custom drawings.
               </p>
             </div>
 
@@ -346,7 +353,11 @@ import Footer from "../components/Footer.astro";
               >
                 <div class="flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-                  <span>MNIST & Fashion Samples</span>
+                  <span>2D Discrete Convolution</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                  <span>Max Pooling Downsampler</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
@@ -354,15 +365,15 @@ import Footer from "../components/Footer.astro";
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-                  <span>Live Frobenius Inner Product</span>
+                  <span>Live Frobenius & Max Math</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-                  <span>Interactive Drawing Canvas</span>
+                  <span>MNIST & Fashion Datasets</span>
                 </div>
-                <div class="flex items-center gap-1.5 col-span-2">
+                <div class="flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-                  <span>Dual Input & Feature Map Grids</span>
+                  <span>Freehand Canvas & Deeplinks</span>
                 </div>
               </div>
             </div>
@@ -373,7 +384,7 @@ import Footer from "../components/Footer.astro";
               href="/cnn"
               class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#171717] bg-[#171717] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
             >
-              <span>Launch Convolution Visualizer</span>
+              <span>Launch CNN Operations Workbench</span>
               <svg
                 class="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1"
                 viewBox="0 0 24 24"

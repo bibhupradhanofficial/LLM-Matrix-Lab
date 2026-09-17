@@ -5,7 +5,7 @@
 import React, { useState } from "react";
 
 export const CnnEducationalGuide: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"overview" | "kernels" | "mechanics" | "math" | "applications" | "all">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "kernels" | "mechanics" | "math" | "applications" | "pooling" | "all">("all");
 
   return (
     <div className="w-full space-y-10">
@@ -16,10 +16,10 @@ export const CnnEducationalGuide: React.FC = () => {
           <span>Mathematical Deep Dive</span>
         </div>
         <h2 className="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl">
-          CNN Convolution Operation Breakdown
+          CNN Operations: Convolution &amp; Max Pooling Breakdown
         </h2>
         <p className="text-base text-[#666666] leading-relaxed">
-          A step-by-step linear algebra and spatial derivation of how Convolutional Neural Networks transform 2D pixel grids into rich feature representations via localized sliding windows and Frobenius inner products.
+          A step-by-step linear algebra and spatial derivation of how Convolutional Neural Networks transform 2D pixel grids into rich feature representations via localized sliding windows, Frobenius inner products, and max pooling downsampling.
         </p>
       </div>
 
@@ -31,7 +31,7 @@ export const CnnEducationalGuide: React.FC = () => {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
             <h3 className="text-base font-semibold text-[#171717]">
-              Convolution Tensor Dimension Cheat Sheet
+              CNN Tensor Dimension &amp; Operation Cheat Sheet
             </h3>
           </div>
           <span className="text-xs font-mono text-[#888888]">Standard 2D Vision Setup</span>
@@ -44,14 +44,14 @@ export const CnnEducationalGuide: React.FC = () => {
             <div className="text-[11px] text-[#888888]">MNIST (W &times; H)</div>
           </div>
           <div className="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
-            <div className="text-xs font-medium text-[#666666]">Kernel Size</div>
-            <div className="font-mono text-lg font-bold text-[#171717] mt-1">3 &times; 3</div>
-            <div className="text-[11px] text-[#888888]">K<sub>h</sub> &times; K<sub>w</sub></div>
+            <div className="text-xs font-medium text-[#666666]">Conv Kernel (Valid)</div>
+            <div className="font-mono text-lg font-bold text-[#0070f3] mt-1">26 &times; 26</div>
+            <div className="text-[11px] text-[#888888]">3&times;3 Kernel, S=1</div>
           </div>
           <div className="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
-            <div className="text-xs font-medium text-[#666666]">Stride Step</div>
-            <div className="font-mono text-lg font-bold text-[#171717] mt-1">S = 1</div>
-            <div className="text-[11px] text-[#888888]">Pixel Shift Rate</div>
+            <div className="text-xs font-medium text-[#666666]">Max Pool (2&times;2, S=2)</div>
+            <div className="font-mono text-lg font-bold text-[#f5a623] mt-1">14 &times; 14</div>
+            <div className="text-[11px] text-[#888888]">75% Area Reduction</div>
           </div>
           <div className="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
             <div className="text-xs font-medium text-[#666666]">Zero-Padding</div>
@@ -59,9 +59,9 @@ export const CnnEducationalGuide: React.FC = () => {
             <div className="text-[11px] text-[#888888]">Valid vs Same</div>
           </div>
           <div className="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
-            <div className="text-xs font-medium text-[#666666]">Output Feature Map</div>
-            <div className="font-mono text-lg font-bold text-[#0070f3] mt-1">26 &times; 26</div>
-            <div className="text-[11px] text-[#888888]">676 Activations</div>
+            <div className="text-xs font-medium text-[#666666]">Max Pool Formula</div>
+            <div className="font-mono text-lg font-bold text-[#10b981] mt-1">&lfloor;(W-K)/S&rfloor;+1</div>
+            <div className="text-[11px] text-[#888888]">Spatial Downsampling</div>
           </div>
           <div className="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
             <div className="text-xs font-medium text-[#666666]">Inner Product</div>
@@ -69,44 +69,6 @@ export const CnnEducationalGuide: React.FC = () => {
             <div className="text-[11px] text-[#888888]">&lang;W, K&rang;<sub>F</sub> + Bias</div>
           </div>
         </div>
-      </div>
-
-      {/* Interactive Module Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebebeb] pb-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            { id: "overview", label: "1. Convolution Overview" },
-            { id: "kernels", label: "2. Filter Kernels & Edge Detection" },
-            { id: "mechanics", label: "3. Sliding Window & Strides" },
-            { id: "math", label: "4. Frobenius Inner Product Math" },
-            { id: "applications", label: "5. CNN Layer Architectures" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                activeTab === tab.id
-                  ? "bg-black text-white shadow-sm"
-                  : "text-[#666666] hover:text-black hover:bg-[#f5f5f5]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab(activeTab === "all" ? "overview" : "all")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-mono font-medium border transition-all ${
-            activeTab === "all"
-              ? "bg-[#0070f3] text-white border-[#0070f3] shadow-xs"
-              : "border-[#ebebeb] bg-white text-[#666666] hover:text-[#171717] hover:bg-[#fafafa]"
-          }`}
-        >
-          {activeTab === "all" ? "Show Tabbed" : "View All Modules"}
-        </button>
       </div>
 
       {/* 5-Module Mathematical Walkthrough Cards */}
@@ -377,13 +339,86 @@ export const CnnEducationalGuide: React.FC = () => {
           </article>
         )}
 
-        {/* Module 5: CNN Layer Architectures & Deep Vision Networks */}
-        {(activeTab === "applications" || activeTab === "all") && (
+        {/* Module 5: Max Pooling & Spatial Downsampling */}
+        {(activeTab === "pooling" || activeTab === "all") && (
           <article className="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
               <div className="flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
                   05
+                </span>
+                <h3 className="text-xl font-bold text-[#171717]">
+                  Max Pooling Mechanics &amp; Spatial Downsampling
+                </h3>
+              </div>
+              <span className="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#f5a623] font-bold">
+                y(i, j) = max<sub>(m,n)&isin;W</sub> x(i&middot;s<sub>v</sub> + m, j&middot;s<sub>h</sub> + n)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+                <p>
+                  <strong>Max Pooling</strong> is a non-linear downsampling operation typically placed immediately after convolutional and activation layers. It partitions the input feature map into non-overlapping or strided rectangular windows (typically 2&times;2 with stride 2) and outputs only the <strong>maximum value</strong> from each sub-region.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div className="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+                    <span className="font-mono font-bold text-[#f5a623]">1. Dimensionality Reduction</span>
+                    <p className="text-[#666666]">A 2&times;2 filter with stride 2 cuts height and width in half, shrinking memory and FLOPs by 75%.</p>
+                  </div>
+                  <div className="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+                    <span className="font-mono font-bold text-[#0070f3]">2. Translation Invariance</span>
+                    <p className="text-[#666666]">If a feature shifts by 1 pixel within the window, the output max scalar remains identical.</p>
+                  </div>
+                  <div className="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+                    <span className="font-mono font-bold text-[#10b981]">3. Zero Learnable Params</span>
+                    <p className="text-[#666666]">Max pooling requires no weights or biases—it is a deterministic mathematical operator.</p>
+                  </div>
+                </div>
+                <p className="text-xs text-[#666666]">
+                  <strong>Gradient Routing during Backpropagation:</strong> Unlike linear convolution where error gradients disperse across all 9 weights, max pooling creates a &ldquo;max switch&rdquo; routing 100% of upstream gradient &part;L/&part;y solely to the single winning input neuron, while non-max pixels receive a zero gradient (&part;L/&part;x = 0).
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+                <div className="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+                  <span>Downsampling Formula</span>
+                  <span className="text-[#f5a623]">Step 5</span>
+                </div>
+                <div className="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+                  <div className="text-[#f5a623] text-sm sm:text-base font-bold tracking-wide">
+                    O<sub>h</sub> = &lfloor;(H - F<sub>h</sub>) / S<sub>v</sub>&rfloor; + 1
+                  </div>
+                  <div className="text-[#f5a623] text-sm sm:text-base font-bold tracking-wide">
+                    O<sub>w</sub> = &lfloor;(W - F<sub>w</sub>) / S<sub>h</sub>&rfloor; + 1
+                  </div>
+                </div>
+                <div className="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+                  <div className="flex justify-between border-b border-[#262626] pb-1">
+                    <span className="text-[#888888]">Input Tensor:</span>
+                    <span>28 &times; 28 (784 px)</span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#262626] pb-1">
+                    <span className="text-[#888888]">Filter (H &times; W) &amp; Stride:</span>
+                    <span>2&times;2, S=2</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-white pt-0.5">
+                    <span>Pooled Feature Map:</span>
+                    <span className="text-[#f5a623]">14 &times; 14 (196 px)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* Module 6: Deep Vision Networks */}
+        {(activeTab === "applications" || activeTab === "all") && (
+          <article className="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+                  06
                 </span>
                 <h3 className="text-xl font-bold text-[#171717]">
                   From Single Convolutions to Deep Vision Networks
@@ -428,7 +463,7 @@ export const CnnEducationalGuide: React.FC = () => {
               <div className="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
                 <div className="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
                   <span>Deep Vision Pipeline</span>
-                  <span className="text-[#f5a623]">Step 5</span>
+                  <span className="text-[#f5a623]">Step 6</span>
                 </div>
                 <div className="space-y-2 py-1">
                   <div className="bg-[#222222] p-2.5 rounded border border-[#333333]">

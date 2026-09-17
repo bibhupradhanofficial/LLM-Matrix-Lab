@@ -57,9 +57,9 @@ export const CnnMatrixOperation: React.FC<CnnMatrixOperationProps> = ({
       </div>
 
       {/* Interactive Matrix Formula: Window ⊛ Filter = Sum */}
-      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 py-2 overflow-x-auto">
+      <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-6 py-2 overflow-x-auto max-w-full pb-2 scrollbar-thin">
         {/* 1. Input Window Grid */}
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex flex-col items-center gap-1.5 shrink-0">
           <span className="text-[11px] font-mono font-medium text-[#666666]">
             Input Window (3×3)
           </span>
@@ -75,7 +75,7 @@ export const CnnMatrixOperation: React.FC<CnnMatrixOperationProps> = ({
                     key={`win-${r}-${c}`}
                     onMouseEnter={() => setHoveredCell({ r, c })}
                     onMouseLeave={() => setHoveredCell(null)}
-                    className={`flex h-9 w-10 sm:h-10 sm:w-12 items-center justify-center rounded border font-mono text-xs transition-all cursor-pointer ${
+                    className={`flex h-8 w-8 min-[400px]:h-9 min-[400px]:w-9 sm:h-10 sm:w-12 items-center justify-center rounded border font-mono text-[11px] sm:text-xs transition-all cursor-pointer ${
                       isHovered
                         ? 'border-[#0070f3] bg-[#0070f3]/15 font-bold text-[#0070f3] shadow-xs scale-105'
                         : 'border-[#ebebeb] bg-white text-[#171717] hover:border-[#a1a1a1]'
@@ -90,13 +90,13 @@ export const CnnMatrixOperation: React.FC<CnnMatrixOperationProps> = ({
         </div>
 
         {/* 2. Frobenius Operator */}
-        <div className="flex flex-col items-center justify-center">
-          <span className="text-xl sm:text-2xl font-mono font-bold text-[#888888]">⊛</span>
-          <span className="text-[10px] font-mono text-[#888888]">element-wise</span>
+        <div className="flex flex-col items-center justify-center shrink-0 px-1">
+          <span className="text-lg sm:text-2xl font-mono font-bold text-[#888888]">⊛</span>
+          <span className="text-[9px] sm:text-[10px] font-mono text-[#888888]">element-wise</span>
         </div>
 
         {/* 3. Filter Kernel Matrix */}
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex flex-col items-center gap-1.5 shrink-0">
           <span className="text-[11px] font-mono font-medium text-[#666666]">
             Filter Kernel (3×3)
           </span>
@@ -112,7 +112,7 @@ export const CnnMatrixOperation: React.FC<CnnMatrixOperationProps> = ({
                     key={`ker-${r}-${c}`}
                     onMouseEnter={() => setHoveredCell({ r, c })}
                     onMouseLeave={() => setHoveredCell(null)}
-                    className={`flex h-9 w-10 sm:h-10 sm:w-12 items-center justify-center rounded border font-mono text-xs transition-all cursor-pointer ${
+                    className={`flex h-8 w-8 min-[400px]:h-9 min-[400px]:w-9 sm:h-10 sm:w-12 items-center justify-center rounded border font-mono text-[11px] sm:text-xs transition-all cursor-pointer ${
                       isHovered
                         ? 'border-[#ff0080] bg-[#ff0080]/15 font-bold text-[#ff0080] shadow-xs scale-105'
                         : weight > 0
@@ -131,18 +131,18 @@ export const CnnMatrixOperation: React.FC<CnnMatrixOperationProps> = ({
         </div>
 
         {/* 4. Equals Operator */}
-        <div className="flex flex-col items-center justify-center">
-          <span className="text-xl sm:text-2xl font-mono font-bold text-[#888888]">=</span>
-          <span className="text-[10px] font-mono text-[#888888]">sum of products</span>
+        <div className="flex flex-col items-center justify-center shrink-0 px-1">
+          <span className="text-lg sm:text-2xl font-mono font-bold text-[#888888]">=</span>
+          <span className="text-[9px] sm:text-[10px] font-mono text-[#888888]">sum of products</span>
         </div>
 
         {/* 5. Result Value Box */}
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex flex-col items-center gap-1.5 shrink-0">
           <span className="text-[11px] font-mono font-medium text-[#666666]">
             Activation Result
           </span>
           <div
-            className={`flex h-[130px] w-24 sm:w-28 flex-col items-center justify-center rounded-xl border p-3 font-mono shadow-sm transition-all ${
+            className={`flex h-[110px] sm:h-[130px] w-20 sm:w-28 flex-col items-center justify-center rounded-xl border p-2 sm:p-3 font-mono shadow-sm transition-all ${
               isPositive
                 ? 'border-[#ff3344]/30 bg-gradient-to-b from-[#ff3344]/10 to-white text-[#ff3344]'
                 : isNegative
@@ -150,15 +150,15 @@ export const CnnMatrixOperation: React.FC<CnnMatrixOperationProps> = ({
                 : 'border-[#ebebeb] bg-[#fafafa] text-[#171717]'
             }`}
           >
-            <span className="text-lg sm:text-xl font-extrabold tracking-tight">
+            <span className="text-base sm:text-xl font-extrabold tracking-tight">
               {activatedValue.toFixed(1)}
             </span>
-            <span className="text-[10px] font-mono text-[#888888] mt-1 text-center">
-              {isPositive ? 'Positive (Red)' : isNegative ? 'Negative (Blue)' : 'Zero (Neutral)'}
+            <span className="text-[9px] sm:text-[10px] font-mono text-[#888888] mt-1 text-center">
+              {isPositive ? 'Positive' : isNegative ? 'Negative' : 'Zero'}
             </span>
             {bias !== 0 && (
-              <span className="text-[10px] font-mono text-[#888888]">
-                bias: {bias > 0 ? `+${bias}` : bias}
+              <span className="text-[9px] sm:text-[10px] font-mono text-[#888888]">
+                b: {bias > 0 ? `+${bias}` : bias}
               </span>
             )}
           </div>

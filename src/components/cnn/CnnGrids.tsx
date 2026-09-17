@@ -152,6 +152,23 @@ export const CnnGrids: React.FC<CnnGridsProps> = ({
     }
   };
 
+  // Handle Output Touch Event for Mobile
+  const handleOutputTouch = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    if (!e.touches[0]) return;
+    const canvas = outputCanvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.touches[0].clientX - rect.left;
+    const y = e.touches[0].clientY - rect.top;
+
+    const c = Math.floor((x / rect.width) * outWidth);
+    const r = Math.floor((y / rect.height) * outHeight);
+
+    if (r >= 0 && r < outHeight && c >= 0 && c < outWidth) {
+      onSelectOutputCell(r, c);
+    }
+  };
+
   // Handle Input Mouse Click to snap closest receptive field
   const handleInputClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = inputCanvasRef.current;
@@ -169,11 +186,29 @@ export const CnnGrids: React.FC<CnnGridsProps> = ({
     onSelectOutputCell(targetOutRow, targetOutCol);
   };
 
+  // Handle Input Touch Event for Mobile
+  const handleInputTouch = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    if (!e.touches[0]) return;
+    const canvas = inputCanvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.touches[0].clientX - rect.left;
+    const y = e.touches[0].clientY - rect.top;
+
+    const inC = (x / rect.width) * inW;
+    const inR = (y / rect.height) * inH;
+
+    const targetOutCol = Math.max(0, Math.min(outWidth - 1, Math.round((inC - padLeft - kW / 2) / stride)));
+    const targetOutRow = Math.max(0, Math.min(outHeight - 1, Math.round((inR - padTop - kH / 2) / stride)));
+
+    onSelectOutputCell(targetOutRow, targetOutCol);
+  };
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 w-full">
       {/* 1. INPUT IMAGE PANEL */}
-      <div className="rounded-xl border border-[#ebebeb] bg-white p-4 sm:p-5 shadow-xs flex flex-col items-center">
-        <div className="w-full flex items-center justify-between border-b border-[#ebebeb] pb-3 mb-4">
+      <div className="rounded-xl border border-[#ebebeb] bg-white p-3.5 sm:p-5 shadow-xs flex flex-col items-center">
+        <div className="w-full flex flex-wrap items-center justify-between gap-1 border-b border-[#ebebeb] pb-3 mb-4">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-[#171717]"></span>
             <h3 className="text-sm font-semibold text-[#171717]">Input Image</h3>
@@ -187,13 +222,15 @@ export const CnnGrids: React.FC<CnnGridsProps> = ({
         </div>
 
         {/* Input Canvas Container */}
-        <div className="relative group p-2 rounded-lg bg-[#fafafa] border border-[#ebebeb] shadow-inner">
+        <div className="relative group p-2 rounded-lg bg-[#fafafa] border border-[#ebebeb] shadow-inner max-w-full">
           <canvas
             ref={inputCanvasRef}
             width={336}
             height={336}
             onClick={handleInputClick}
-            className="rounded border border-[#ebebeb] shadow-sm cursor-pointer max-w-full h-auto aspect-square bg-white"
+            onTouchStart={handleInputTouch}
+            onTouchMove={handleInputTouch}
+            className="rounded border border-[#ebebeb] shadow-sm cursor-pointer max-w-full h-auto aspect-square bg-white touch-manipulation select-none"
             title="Click anywhere to move the sliding window here"
           />
           <div className="absolute bottom-3 left-3 right-3 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-black/75 backdrop-blur-xs text-white text-[11px] font-mono py-1 px-2 rounded text-center">
@@ -202,7 +239,7 @@ export const CnnGrids: React.FC<CnnGridsProps> = ({
         </div>
 
         <div className="w-full mt-3 flex items-center justify-between text-[11px] font-mono text-[#666666]">
-          <span>💡 Click input to jump receptive field</span>
+          <span>💡 Tap input to jump receptive field</span>
           <span className="flex items-center gap-1.5">
             <span className="inline-block w-2.5 h-2.5 rounded-xs bg-[#0070f3]"></span> Sliding Kernel
           </span>
@@ -210,8 +247,8 @@ export const CnnGrids: React.FC<CnnGridsProps> = ({
       </div>
 
       {/* 2. OUTPUT FEATURE MAP PANEL */}
-      <div className="rounded-xl border border-[#ebebeb] bg-white p-4 sm:p-5 shadow-xs flex flex-col items-center">
-        <div className="w-full flex items-center justify-between border-b border-[#ebebeb] pb-3 mb-4">
+      <div className="rounded-xl border border-[#ebebeb] bg-white p-3.5 sm:p-5 shadow-xs flex flex-col items-center">
+        <div className="w-full flex flex-wrap items-center justify-between gap-1 border-b border-[#ebebeb] pb-3 mb-4">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-[#ff0080]"></span>
             <h3 className="text-sm font-semibold text-[#171717]">Output Feature Map</h3>
@@ -225,17 +262,19 @@ export const CnnGrids: React.FC<CnnGridsProps> = ({
         </div>
 
         {/* Output Canvas Container */}
-        <div className="relative group p-2 rounded-lg bg-[#fafafa] border border-[#ebebeb] shadow-inner">
+        <div className="relative group p-2 rounded-lg bg-[#fafafa] border border-[#ebebeb] shadow-inner max-w-full">
           <canvas
             ref={outputCanvasRef}
             width={336}
             height={336}
             onMouseMove={handleOutputMouseMove}
-            className="rounded border border-[#ebebeb] shadow-sm cursor-crosshair max-w-full h-auto aspect-square bg-white"
-            title="Hover over any pixel to inspect convolution math"
+            onTouchStart={handleOutputTouch}
+            onTouchMove={handleOutputTouch}
+            className="rounded border border-[#ebebeb] shadow-sm cursor-crosshair max-w-full h-auto aspect-square bg-white touch-manipulation select-none"
+            title="Hover or drag over any pixel to inspect convolution math"
           />
           <div className="absolute bottom-3 left-3 right-3 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-black/75 backdrop-blur-xs text-white text-[11px] font-mono py-1 px-2 rounded text-center">
-            Hover over any pixel to trace back to its input receptive field
+            Hover or drag over any pixel to trace back to its input receptive field
           </div>
         </div>
 

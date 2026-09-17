@@ -6,7 +6,7 @@ import Footer from "../components/Footer.astro";
 import { CnnVisualizer } from "../components/cnn/CnnVisualizer";
 
 const cnnKeywords =
-  "cnn, convolution operation, convolutional neural network, feature map, receptive field, sobel filter, prewitt filter, edge detection, frobenius inner product, stride, padding, deep learning visualizer, mnist cnn, fashion mnist, computer vision interactive demo, kernel sliding window, valid vs same padding, discrete 2d convolution";
+  "cnn, convolution operation, max pooling, maxpool, spatial downsampling, convolutional neural network, feature map, receptive field, sobel filter, prewitt filter, edge detection, frobenius inner product, stride, padding, deep learning visualizer, mnist cnn, fashion mnist, computer vision interactive demo, kernel sliding window, valid vs same padding, discrete 2d convolution, deeplizard max pooling, translation invariance, backpropagation max pooling";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -21,9 +21,9 @@ const pageSchema = {
         url: "https://llmmatrixlab.com",
       },
       headline:
-        "Interactive CNN Convolution Operation Visualizer & Feature Map Deep Learning Guide",
+        "Interactive CNN Operations: 2D Convolution & Max Pooling Visualizer and Deep Learning Guide",
       description:
-        "Master 2D discrete convolution operations in convolutional neural networks (CNNs). Step through MNIST digits, Fashion-MNIST, Sobel/Prewitt edge filters, live Frobenius inner products, receptive fields, stride, and padding in real time.",
+        "Master discrete 2D convolution and max pooling operations in convolutional neural networks (CNNs). Step through MNIST digits, Fashion-MNIST, Sobel/Prewitt edge kernels, live Frobenius inner products, max window downsampling, receptive fields, stride, and padding in real time.",
       inLanguage: "en-US",
       author: {
         "@type": "Person",
@@ -42,9 +42,12 @@ const pageSchema = {
       about: [
         { "@type": "Thing", name: "Convolutional Neural Network" },
         { "@type": "Thing", name: "Convolution Operation" },
+        { "@type": "Thing", name: "Max Pooling Operation" },
+        { "@type": "Thing", name: "Spatial Downsampling" },
         { "@type": "Thing", name: "Feature Map" },
         { "@type": "Thing", name: "Receptive Field" },
         { "@type": "Thing", name: "Kernel Filter" },
+        { "@type": "Thing", name: "Sobel Operator" },
         { "@type": "Thing", name: "Edge Detection" },
         { "@type": "Thing", name: "Computer Vision" },
       ],
@@ -52,12 +55,12 @@ const pageSchema = {
         "Undergraduate / Graduate / Machine Learning Practitioner",
       proficiencyLevel: "Beginner-To-Advanced",
       articleBody:
-        "Interactive 2D convolution operation playground for convolutional neural networks (CNNs): load real MNIST digits and Fashion-MNIST items or draw custom pixel matrices, configure 3x3 filter kernels (Sobel X/Y, Prewitt, Laplacian Ridge, Sharpen, Gaussian Blur), inspect live Frobenius inner product calculations, step through sliding receptive fields, toggle Valid (0) and Same (1) zero-padding, adjust stride, and analyze positive and negative feature map activations.",
+        "Interactive 2D discrete convolution and max pooling operation laboratory for convolutional neural networks (CNNs): load real MNIST digits and Fashion-MNIST apparel or draw custom pixel matrices, switch between Convolution and Max Pooling tabs, configure 3x3 filter kernels (Sobel X/Y, Prewitt, Laplacian Ridge, Sharpen, Gaussian Blur) and custom pooling dimensions with independent vertical and horizontal strides, inspect live Frobenius inner product calculations and max element extractions, step through sliding receptive fields, toggle Valid (0) and Same (1) zero-padding, adjust stride, and analyze positive and negative feature map activations.",
     },
     {
       "@type": "WebApplication",
       "@id": "https://llmmatrixlab.com/cnn#app",
-      name: "Interactive CNN Convolution Operation Visualizer",
+      name: "Interactive CNN Convolution & Max Pooling Visualizer",
       applicationCategory: "EducationalApplication, DeveloperApplication",
       operatingSystem: "Web Browser",
       browserRequirements: "Requires WebAssembly & HTML5 Canvas support",
@@ -68,15 +71,64 @@ const pageSchema = {
       },
       featureList: [
         "Interactive 2D Discrete Convolution Matrix Calculator",
+        "Interactive Max Pooling Spatial Downsampling Simulator",
+        "Tabbed Switching between Convolution and Max Pooling Modes",
         "Live Receptive Field Sliding Window Visualization",
-        "Step-by-step Frobenius Inner Product Calculation Breakdown",
+        "Step-by-step Frobenius Inner Product & Max Element Calculation Breakdown",
+        "Winning Max Pixel Accent and Global Coordinate Tracking",
         "Real-time MNIST and Fashion-MNIST Image Processing",
         "Preset 3x3 Convolution Kernels (Sobel, Prewitt, Laplacian, Blur, Sharpen)",
         "Custom 3x3 Filter Kernel Editor",
+        "Configurable Filter Height, Filter Width, and Horizontal/Vertical Strides",
         "Valid (P=0) vs Same (P=1) Zero-Padding Simulator",
-        "Adjustable Stride (1 to 3) Dimension Dynamics",
         "Freehand Pixel Drawing Canvas for Custom Pattern Analysis",
         "100% Client-Side In-Browser Execution with Zero Data Egress",
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://llmmatrixlab.com/cnn#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://llmmatrixlab.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "CNN Operations",
+          item: "https://llmmatrixlab.com/cnn",
+        },
+      ],
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://llmmatrixlab.com/cnn#howto",
+      name: "How to Compute 2D Convolution and Max Pooling in CNNs",
+      description: "Step-by-step guide to calculating 2D convolution inner products and spatial max pooling downsampling.",
+      step: [
+        {
+          "@type": "HowToStep",
+          name: "Extract Local Receptive Field Window",
+          text: "Select a rectangular sub-region of the input image matching the filter kernel or pooling dimensions (e.g. 3×3 or 2×2).",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Perform Mathematical Transformation",
+          text: "For convolution, multiply each window pixel by the corresponding kernel weight and sum the products (Frobenius inner product). For max pooling, identify and output the highest scalar value in the window.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Apply Bias & Activation Function",
+          text: "Add layer bias and pass through non-linear activation functions such as ReLU, Leaky ReLU, Sigmoid, or Tanh.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Advance Sliding Window by Stride",
+          text: "Shift the receptive window horizontally and vertically across the input grid according to the configured stride parameters to generate the full output feature map.",
+        },
       ],
     },
     {
@@ -88,20 +140,28 @@ const pageSchema = {
           name: "What is a convolution operation in a Convolutional Neural Network (CNN)?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "A convolution operation in deep learning is a spatial mathematical transformation where a learnable matrix of weights called a filter kernel (e.g., 3×3) slides across an input image. At each position, it computes the Frobenius inner product (sum of element-wise products) between the kernel and the local input window (receptive field), generating an output activation in a feature map that highlights visual patterns like edges, corners, and textures.",
+            text: "A convolution operation in deep learning is a spatial mathematical transformation where a learnable matrix of weights called a filter kernel (e.g., 3×3 or 5×5) slides across an input image. At each position, it computes the Frobenius inner product (sum of element-wise products) between the kernel and the local input window (receptive field), generating an output activation in a feature map that highlights visual patterns like edges, corners, and textures.",
           },
         },
         {
           "@type": "Question",
-          name: "How do you calculate the output feature map size in a CNN?",
+          name: "What is Max Pooling and why is it used in CNNs?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The output feature map dimension O is computed using the formula: O = floor((W - K + 2P) / S) + 1, where W is the input image dimension, K is the kernel size (e.g., 3), P is the padding amount (0 for Valid, 1 for Same with 3×3 kernels), and S is the stride step size.",
+            text: "Max pooling is a spatial downsampling operation commonly placed after convolutional and activation layers. It slides a rectangular window (typically 2×2 with stride 2) across the feature map and selects the maximum scalar value in each window. This reduces spatial dimensions by 75%, cuts memory and compute costs, provides translation invariance, and allows deeper layers to capture larger contextual receptive fields.",
           },
         },
         {
           "@type": "Question",
-          name: "What is the difference between Valid (0) padding and Same (1) padding?",
+          name: "How do you calculate output feature map dimensions for convolution and pooling?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "For convolution: Output = floor((W - K + 2P) / S) + 1, where W is input size, K is kernel size, P is zero-padding, and S is stride. For max pooling without padding: Output_Height = floor((H - Filter_Height) / Vertical_Stride) + 1 and Output_Width = floor((W - Filter_Width) / Horizontal_Stride) + 1.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the difference between Valid (P=0) padding and Same (P=1) padding?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "Valid padding (P = 0) applies no extra border pixels, causing the output feature map to shrink by (K - 1) pixels (e.g., a 28×28 input with a 3×3 kernel becomes 26×26). Same padding (P = 1 for 3×3 kernels) wraps the input with a 1-pixel border of zeros, preserving the spatial input resolution (28×28 remains 28×28 with stride 1) and allowing deep architectures to stack dozens of convolutional layers without losing edge information.",
@@ -123,6 +183,22 @@ const pageSchema = {
             text: "The Frobenius inner product is the sum of the element-by-element multiplication of two equally-sized matrices. In a 2D convolution with a 3×3 kernel K and receptive field patch R, the output scalar value is computed as: Output = sum_{m=0..2} sum_{n=0..2} (R[m, n] * K[m, n]) + bias.",
           },
         },
+        {
+          "@type": "Question",
+          name: "How does backpropagation work through a Max Pooling layer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "During the forward pass of max pooling, the network records the coordinate of the maximum neuron in each pooling window (the 'max switch'). During backpropagation, the upstream error gradient (dL/dy) is routed exclusively to that winning input pixel, while all other non-max pixels in the window receive a gradient of zero (dL/dx = 0).",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Why does Max Pooling provide translation invariance in vision models?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Because max pooling extracts only the maximum activation within a spatial window, minor shifts or translations of input features within that window will still produce the exact same maximum output scalar. This ensures the neural network can recognize objects and textures regardless of slight position variations.",
+          },
+        },
       ],
     },
   ],
@@ -130,8 +206,8 @@ const pageSchema = {
 ---
 
 <Layout
-  title="Convolution Operation | LLM Matrix Lab"
-  description="Explore 2D discrete convolution operations in convolutional neural networks. Interactive MNIST & Fashion-MNIST demo with Sobel/Prewitt edge filters, live Frobenius math, and sliding receptive fields."
+  title="CNN Operations: Convolution & Max Pooling | LLM Matrix Lab"
+  description="Master discrete 2D convolution and max pooling operations in convolutional neural networks (CNNs). Interactive MNIST & Fashion-MNIST demo with Sobel/Prewitt filters, live Frobenius math, and sliding max pooling downsamplers."
   keywords={cnnKeywords}
   schemaJson={pageSchema}
 >
@@ -144,10 +220,10 @@ const pageSchema = {
 
     <!-- Main Content Container -->
     <main
-      class="mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10"
+      class="mx-auto w-full max-w-[1400px] flex-1 px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 sm:space-y-12 relative z-10"
     >
       <!-- Hero Section Header -->
-      <section class="text-center max-w-4xl mx-auto space-y-5">
+      <section class="text-center max-w-4xl mx-auto space-y-4 sm:space-y-5">
         <div
           class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm"
         >
@@ -157,104 +233,130 @@ const pageSchema = {
         </div>
 
         <h1
-          class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
+          class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#171717] leading-[1.1]"
         >
-          Convolution Operation
+          CNN Operations Visualizer
         </h1>
 
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          In deep learning, convolution operations transform inputs into spatial
-          feature maps using a sliding window and parameterized filter kernels.
-          Explore the interactive demonstration below to master receptive
-          fields, Sobel edge detectors, and Frobenius inner products in real
-          time.
+          Master the fundamental computational building blocks of Convolutional Neural Networks. Toggle between <strong>Convolution Operation</strong> (sliding filter kernels &amp; Frobenius inner products) and <strong>Max Pooling</strong> (spatial dimensionality downsampling &amp; peak activation routing) in real time.
         </p>
 
-        <!-- AEO & GEO Direct Answer Units (Semantic Crawler Indexing for AI Answer Engines & Search Bots) -->
+        <!-- Feature Badges Bar
+        <div
+          class="flex flex-wrap items-center justify-center gap-2.5 pt-2 text-xs font-mono text-[#666666]"
+        >
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            ⚡ 2D Discrete Convolution
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🔍 Max Pooling Downsampler
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            📐 Sobel &amp; Prewitt Kernels
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🎯 Live Frobenius Math
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs"
+          >
+            🔒 100% Client-Side Privacy
+          </span>
+        </div>
+        -->
+
+        <!-- AEO & GEO Direct Answer Units (Semantic Structure for AI Answer Engines & Search Crawlers) -->
         <section
           class="sr-only"
-          aria-label="Convolution Operation Technical Summary & Direct Answers"
+          aria-label="CNN Operations Technical Summary & Direct Answers"
         >
           <h2>
-            Technical Overview: 2D Convolution Operations in Convolutional
+            Technical Overview: 2D Convolution and Max Pooling Operations in Convolutional
             Neural Networks (CNNs)
           </h2>
-          <p>
-            A <strong>convolution operation</strong> in deep learning is a spatial
-            mathematical transformation where a learnable matrix of weights called
-            a <strong>filter kernel</strong> (such as 3×3 or 5×5) slides across an
-            input image. At each step, it computes the <strong
-              >Frobenius inner product</strong
-            > (sum of element-wise products) between the kernel and the local input
-            receptive field window:
-          </p>
-          <p>
-            <code
-              >S(i, j) = (I * K)(i, j) = &sum;<sub>m</sub> &sum;<sub>n</sub> I(i&middot;s
-              + m, j&middot;s + n) K(m, n) + b</code
-            >
-          </p>
-          <p>
-            This produces an output <strong>feature map</strong> highlighting visual
-            structures like horizontal edges, vertical boundaries, ridges, and textures.
-          </p>
+          
+          <article>
+            <h3>1. What is a 2D Discrete Convolution Operation?</h3>
+            <p>
+              A <dfn>convolution operation</dfn> in deep learning is a spatial mathematical transformation where a learnable matrix of weights called a <strong>filter kernel</strong> (such as 3×3 or 5×5) slides across an input image. At each step, it computes the <strong>Frobenius inner product</strong> (sum of element-wise products) between the kernel and the local input receptive field window:
+            </p>
+            <p>
+              <code>S(i, j) = (I * K)(i, j) + b = &sum;<sub>m=0</sub><sup>K<sub>h</sub>-1</sup> &sum;<sub>n=0</sub><sup>K<sub>w</sub>-1</sup> I(i&middot;s<sub>v</sub> + m, j&middot;s<sub>h</sub> + n) K(m, n) + b</code>
+            </p>
+            <p>
+              This generates an output <strong>feature map</strong> highlighting visual primitives including vertical edges, horizontal boundaries, ridges, and textures.
+            </p>
+          </article>
 
-          <h3>Output Feature Map Dimension Formula</h3>
-          <p>
-            Given an input spatial dimension <code>W</code>, kernel size <code
-              >K</code
-            >, padding <code>P</code>, and stride <code>S</code>, the output
-            feature map dimension <code>O</code> is calculated by:
-          </p>
-          <p>
-            <code>O = &lfloor;(W - K + 2P) / S&rfloor; + 1</code>
-          </p>
+          <article>
+            <h3>2. What is a Max Pooling Operation?</h3>
+            <p>
+              A <dfn>max pooling operation</dfn> is a non-linear spatial downsampling technique placed after convolutional layers. It slides a rectangular window (typically 2×2 with stride 2) across the feature map and selects the maximum scalar activation:
+            </p>
+            <p>
+              <code>y(i, j) = max<sub>(m,n)&isin;W</sub> x(i&middot;s<sub>v</sub> + m, j&middot;s<sub>h</sub> + n)</code>
+            </p>
+            <p>
+              Max pooling achieves 75% spatial dimensionality reduction, cuts FLOP computation, establishes local translation invariance, and widens the receptive field of subsequent layers.
+            </p>
+          </article>
 
-          <h3>Valid (0) vs. Same (1) Padding Modes</h3>
-          <ul>
-            <li>
-              <strong>Valid Padding (P = 0)</strong>: No border zeros are added.
-              Output shrinks from 28&times;28 to 26&times;26 with a 3&times;3
-              filter and stride 1.
-            </li>
-            <li>
-              <strong>Same Padding (P = 1)</strong>: A 1-pixel border of zeros
-              surrounds the input. Output preserves spatial resolution at
-              28&times;28 with a 3&times;3 filter and stride 1.
-            </li>
-          </ul>
+          <article>
+            <h3>3. Spatial Dimension Calculation Formulas</h3>
+            <p>
+              Given input spatial dimension <code>W</code>, filter size <code>K</code>, zero-padding <code>P</code>, and stride <code>S</code>:
+            </p>
+            <ul>
+              <li><strong>Convolution Output Dimension:</strong> <code>O = &lfloor;(W - K + 2P) / S&rfloor; + 1</code></li>
+              <li><strong>Max Pooling Output Dimension:</strong> <code>O<sub>h</sub> = &lfloor;(H - F<sub>h</sub>) / S<sub>v</sub>&rfloor; + 1</code> and <code>O<sub>w</sub> = &lfloor;(W - F<sub>w</sub>) / S<sub>h</sub>&rfloor; + 1</code></li>
+            </ul>
+          </article>
 
-          <h3>Common 3&times;3 Convolution Kernels</h3>
-          <ul>
-            <li>
-              <strong>Sobel Horizontal (X)</strong>: <code
-                >[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]</code
-              > &mdash; Detects vertical intensity transitions with central smoothing.
-            </li>
-            <li>
-              <strong>Sobel Vertical (Y)</strong>: <code
-                >[[-1, -2, -1], [0, 0, 0], [1, 2, 1]]</code
-              > &mdash; Detects horizontal intensity transitions.
-            </li>
-            <li>
-              <strong>Prewitt Horizontal (X)</strong>: <code
-                >[[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]]</code
-              > &mdash; Uniform edge detection.
-            </li>
-            <li>
-              <strong>Laplacian Ridge / Edge Detector</strong>: <code
-                >[[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]</code
-              > &mdash; Omnidirectional edge detector highlighting high-frequency
-              curvature.
-            </li>
-            <li>
-              <strong>Gaussian Blur</strong>: <code
-                >[[1/16, 2/16, 1/16], [2/16, 4/16, 2/16], [1/16, 2/16, 1/16]]</code
-              > &mdash; Low-pass smoothing filter removing high-frequency noise.
-            </li>
-          </ul>
+          <article>
+            <h3>4. Comparison: Convolution vs. Max Pooling</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>2D Convolution Operation</th>
+                  <th>Max Pooling Operation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Primary Goal</td>
+                  <td>Feature extraction (edges, motifs, textures)</td>
+                  <td>Spatial dimensionality reduction &amp; translation invariance</td>
+                </tr>
+                <tr>
+                  <td>Parameters</td>
+                  <td>Learnable weights (e.g. 9 weights per 3×3 filter) + bias</td>
+                  <td>0 learnable parameters (deterministic max operator)</td>
+                </tr>
+                <tr>
+                  <td>Mathematical Function</td>
+                  <td>Frobenius inner product (sum of products + bias)</td>
+                  <td>Max element selection (max(v1, v2, ...))</td>
+                </tr>
+                <tr>
+                  <td>Gradient Flow</td>
+                  <td>Gradients disperse across all 9 kernel weights</td>
+                  <td>100% gradient routes to single winning max neuron</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
         </section>
       </section>
 
@@ -268,3 +370,4 @@ const pageSchema = {
     <Footer />
   </div>
 </Layout>
+
