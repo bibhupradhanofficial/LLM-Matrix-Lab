@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Tech Matrix Corner Brackets (Black Theme, Enlarged) -->
+  <g stroke="#171717" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-Left Bracket -->
+    <path d="M8 38V16a8 8 0 0 1 8-8h22" />
+    <!-- Top-Right Bracket -->
+    <path d="M120 38V16a8 8 0 0 0-8-8H90" />
+    <!-- Bottom-Left Bracket -->
+    <path d="M8 90v22a8 8 0 0 0 8 8h22" />
+    <!-- Bottom-Right Bracket -->
+    <path d="M120 90v22a8 8 0 0 1-8 8H90" />
+  </g>
+
+  <!-- Neural Mesh Grid Connector Lines -->
+  <g stroke="#171717" stroke-width="3.5" opacity="0.32" stroke-linecap="round">
+    <!-- Horizontal Synapse Lines -->
+    <line x1="30" y1="30" x2="98" y2="30" />
+    <line x1="30" y1="64" x2="98" y2="64" />
+    <line x1="30" y1="98" x2="98" y2="98" />
+    <!-- Vertical Synapse Lines -->
+    <line x1="30" y1="30" x2="30" y2="98" />
+    <line x1="64" y1="30" x2="64" y2="98" />
+    <line x1="98" y1="30" x2="98" y2="98" />
+  </g>
+
+  <!-- 3x3 Neural Matrix Quantization Nodes (Black Theme, Enlarged) -->
+  <g fill="#171717">
+    <!-- Row 1 -->
+    <rect x="22" y="22" width="16" height="16" rx="4" />
+    <rect x="56" y="22" width="16" height="16" rx="4" />
+    <rect x="90" y="22" width="16" height="16" rx="4" />
+    <!-- Row 2 -->
+    <rect x="22" y="56" width="16" height="16" rx="4" />
+    <rect x="56" y="56" width="16" height="16" rx="4" />
+    <rect x="90" y="56" width="16" height="16" rx="4" />
+    <!-- Row 3 -->
+    <rect x="22" y="90" width="16" height="16" rx="4" />
+    <rect x="56" y="90" width="16" height="16" rx="4" />
+    <rect x="90" y="90" width="16" height="16" rx="4" />
+  </g>
+</svg>

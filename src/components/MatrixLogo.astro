@@ -1,0 +1,153 @@
+---
+export interface Props {
+  variant?: "icon" | "lockup";
+  size?: "sm" | "md" | "lg" | "xl" | number;
+  className?: string;
+  showBorder?: boolean;
+  subtitle?: string;
+}
+
+const {
+  variant = "icon",
+  size = "md",
+  className = "",
+  showBorder = true,
+  subtitle = "NEURAL WORKBENCH & TOKENIZER",
+} = Astro.props;
+
+// Dimension mapping
+const dimensions = typeof size === "number"
+  ? { width: size, height: variant === "lockup" ? Math.round(size * 0.24) : size }
+  : {
+      sm: variant === "lockup" ? { width: 170, height: 40 } : { width: 32, height: 32 },
+      md: variant === "lockup" ? { width: 255, height: 60 } : { width: 48, height: 48 },
+      lg: variant === "lockup" ? { width: 340, height: 80 } : { width: 64, height: 64 },
+      xl: variant === "lockup" ? { width: 510, height: 120 } : { width: 96, height: 96 },
+    }[size];
+---
+
+{variant === "icon" ? (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 128 128"
+    width={dimensions.width}
+    height={dimensions.height}
+    fill="none"
+    class={`select-none transition-transform duration-300 hover:scale-[1.03] ${className}`}
+    role="img"
+    aria-label="LLM Matrix Lab Icon Mark"
+  >
+    <!-- White Background Card -->
+    <rect width="128" height="128" rx="32" fill="#ffffff" />
+    {showBorder && (
+      <rect x="1" y="1" width="126" height="126" rx="31" fill="none" stroke="#ebebeb" stroke-width="2" />
+    )}
+
+    <!-- Tech Matrix Corner Brackets (Black Theme) -->
+    <g stroke="#171717" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 40V28a4 4 0 0 1 4-4h12" />
+      <path d="M104 40V28a4 4 0 0 0-4-4H88" />
+      <path d="M24 88v12a4 4 0 0 0 4 4h12" />
+      <path d="M104 88v12a4 4 0 0 1-4 4H88" />
+    </g>
+
+    <!-- Neural Mesh Grid Connector Lines -->
+    <g stroke="#171717" stroke-width="2.5" opacity="0.32" stroke-linecap="round">
+      <line x1="40" y1="40" x2="88" y2="40" />
+      <line x1="40" y1="64" x2="88" y2="64" />
+      <line x1="40" y1="88" x2="88" y2="88" />
+      <line x1="40" y1="40" x2="40" y2="88" />
+      <line x1="64" y1="40" x2="64" y2="88" />
+      <line x1="88" y1="40" x2="88" y2="88" />
+    </g>
+
+    <!-- 3x3 Neural Matrix Quantization Nodes (Black Theme) -->
+    <g fill="#171717">
+      <rect x="34" y="34" width="12" height="12" rx="3" />
+      <rect x="58" y="34" width="12" height="12" rx="3" />
+      <rect x="82" y="34" width="12" height="12" rx="3" />
+      <rect x="34" y="58" width="12" height="12" rx="3" />
+      <rect x="58" y="58" width="12" height="12" rx="3" />
+      <rect x="82" y="58" width="12" height="12" rx="3" />
+      <rect x="34" y="82" width="12" height="12" rx="3" />
+      <rect x="58" y="82" width="12" height="12" rx="3" />
+      <rect x="82" y="82" width="12" height="12" rx="3" />
+    </g>
+  </svg>
+) : (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 340 80"
+    width={dimensions.width}
+    height={dimensions.height}
+    fill="none"
+    class={`select-none transition-transform duration-300 hover:scale-[1.02] ${className}`}
+    role="img"
+    aria-label="LLM Matrix Lab Brand Lockup"
+  >
+    <!-- White Background Container -->
+    <rect width="340" height="80" rx="20" fill="#ffffff" />
+    {showBorder && (
+      <rect x="1" y="1" width="338" height="78" rx="19" fill="none" stroke="#ebebeb" stroke-width="2" />
+    )}
+
+    <!-- Left Icon Squircle Badge -->
+    <g transform="translate(12, 12)">
+      <rect width="56" height="56" rx="14" fill="#ffffff" stroke="#ebebeb" stroke-width="1.5" />
+      
+      <!-- Tech Brackets -->
+      <g stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 18v-5a2 2 0 0 1 2-2h5" />
+        <path d="M45 18v-5a2 2 0 0 0-2-2h-5" />
+        <path d="M11 38v5a2 2 0 0 0 2 2h5" />
+        <path d="M45 38v5a2 2 0 0 1-2 2h-5" />
+      </g>
+
+      <!-- Mesh Lines -->
+      <g stroke="#171717" stroke-width="1.25" opacity="0.32" stroke-linecap="round">
+        <line x1="18" y1="18" x2="38" y2="18" />
+        <line x1="18" y1="28" x2="38" y2="28" />
+        <line x1="18" y1="38" x2="38" y2="38" />
+        <line x1="18" y1="18" x2="18" y2="38" />
+        <line x1="28" y1="18" x2="28" y2="38" />
+        <line x1="38" y1="18" x2="38" y2="38" />
+      </g>
+
+      <!-- 3x3 Nodes -->
+      <g fill="#171717">
+        <rect x="15" y="15" width="6" height="6" rx="1.5" />
+        <rect x="25" y="15" width="6" height="6" rx="1.5" />
+        <rect x="35" y="15" width="6" height="6" rx="1.5" />
+        <rect x="15" y="25" width="6" height="6" rx="1.5" />
+        <rect x="25" y="25" width="6" height="6" rx="1.5" />
+        <rect x="35" y="25" width="6" height="6" rx="1.5" />
+        <rect x="15" y="35" width="6" height="6" rx="1.5" />
+        <rect x="25" y="35" width="6" height="6" rx="1.5" />
+        <rect x="35" y="35" width="6" height="6" rx="1.5" />
+      </g>
+    </g>
+
+    <!-- Typography Brand Lockup -->
+    <g transform="translate(80, 43)">
+      <text
+        x="0"
+        y="0"
+        fill="#171717"
+        font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-size="20"
+        font-weight="700"
+        letter-spacing="-0.5"
+      >LLM Matrix Lab</text>
+      
+      <text
+        x="0"
+        y="18"
+        fill="#888888"
+        font-family="'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="9"
+        font-weight="600"
+        letter-spacing="1.8"
+      >{subtitle}</text>
+    </g>
+  </svg>
+)}

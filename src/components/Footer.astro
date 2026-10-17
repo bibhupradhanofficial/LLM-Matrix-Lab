@@ -2,6 +2,7 @@
 // Footer.astro
 import BuyMeACoffee from "./BuyMeACoffee.astro";
 import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
+import HalftoneWordmarkFooter from "./ui/halftone-wordmark-footer";
 
 const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
@@ -314,6 +315,48 @@ const t = useTranslations(currentLang);
     </div>
   </div>
 </footer>
+
+<!-- Halftone Wordmark Interactive Canvas Section Below Footer -->
+<div class="w-full relative overflow-hidden bg-white border-t border-[#ebebeb]">
+  <HalftoneWordmarkFooter
+    client:load
+    wordmark="matrix"
+    label="LLM Matrix Lab"
+    meta="©2026 · Neural Architecture & Tokenizer Systems"
+    preset="matrix"
+    height="clamp(160px, 22vw, 300px)"
+    backToTop={true}
+    columns={[
+      {
+        title: "Laboratories",
+        links: [
+          { label: "BPE AI Tokenizer", href: getLocalizedPath("/text-tokenizer", currentLang) },
+          { label: "Vision Patch Matrix", href: getLocalizedPath("/image-tokenizer", currentLang) },
+          { label: "Audio Codec Lab", href: getLocalizedPath("/audio-tokenizer", currentLang) },
+          { label: "CNN Convolution Lab", href: getLocalizedPath("/cnn", currentLang) },
+        ],
+      },
+      {
+        title: "Visualizers",
+        links: [
+          { label: "3D Transformer", href: getLocalizedPath("/llm-visualization", currentLang) },
+          { label: "Neural Network", href: getLocalizedPath("/neural-network", currentLang) },
+          { label: "Token Efficiency", href: getLocalizedPath("/token-efficiency", currentLang) },
+          { label: "Model Comparison", href: getLocalizedPath("/text-tokenizer-comparison", currentLang) },
+        ],
+      },
+      {
+        title: "Platform",
+        links: [
+          { label: "About & Tech Specs", href: getLocalizedPath("/about", currentLang) },
+          { label: "Knowledge FAQs", href: getLocalizedPath("/faqs", currentLang) },
+          { label: "Privacy Policy", href: getLocalizedPath("/privacy", currentLang) },
+          { label: "Terms of Service", href: getLocalizedPath("/terms", currentLang) },
+        ],
+      },
+    ]}
+  />
+</div>
 
 <style>
   /* =========================================================================
