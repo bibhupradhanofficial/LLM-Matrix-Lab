@@ -6,7 +6,8 @@
     "types": ["@webgpu/types"],
     "paths": {
       "~/*": ["src/*"],
-      "@/*": ["*"]
+      "@/components/*": ["src/components/*"],
+      "@/*": ["*", "src/*"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],

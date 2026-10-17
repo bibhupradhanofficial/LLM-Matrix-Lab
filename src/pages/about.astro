@@ -4,11 +4,12 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import BuyMeACoffee from "../components/BuyMeACoffee.astro";
+import CapabilitiesStack from "../components/CapabilitiesStack.tsx";
 ---
 
 <Layout
   title="About | LLM Matrix Lab"
-  description="Learn about LLM Matrix Lab, a multi-model AI tokenizer and vision tile visualizer built by developer Bibhu."
+  description="Learn about LLM Matrix Lab, a multi-model AI tokenizer, vision tile visualizer, and interactive CNN convolution and max pooling deep learning laboratory built by developer Bibhu."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -26,7 +27,8 @@ import BuyMeACoffee from "../components/BuyMeACoffee.astro";
         <div
           class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
         >
-          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+          ></span>
           <span>Inside LLM Matrix Lab</span>
         </div>
         <h1
@@ -38,214 +40,15 @@ import BuyMeACoffee from "../components/BuyMeACoffee.astro";
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
           LLM Matrix Lab is a high-performance, interactive multi-model
-          tokenizer and vision tile visualizer designed to give developers deep
-          insight into how AI models process text and images.
+          tokenizer, 3D transformer visualizer, and convolutional neural network
+          laboratory designed to give developers deep insight into how AI models
+          process text, vision, and deep learning matrices.
         </p>
       </section>
 
-      <!-- Key Capabilities Grid (6 Features) -->
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Feature 1: BPE -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-1 interactive-card luminous-card"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
-              <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
-              <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
-              <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
-              <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            Multi-Model BPE Engine
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Real-time Byte-Pair Encoding (BPE) segmentation powered by
-            WebAssembly (Tiktoken WASM) and HuggingFace tokenizers across
-            OpenAI, Meta Llama 3, DeepSeek, Qwen, and Gemma models.
-          </p>
-        </div>
-
-        <!-- Feature 2: Vision -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-2 interactive-card luminous-card"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect width="7" height="7" x="3" y="3" rx="1.5"></rect>
-              <rect width="7" height="7" x="14" y="3" rx="1.5"></rect>
-              <rect width="7" height="7" x="14" y="14" rx="1.5"></rect>
-              <rect width="7" height="7" x="3" y="14" rx="1.5"></rect>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            Vision Tile & Patch Grid
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Interactive canvas overlays demonstrating OpenAI Vision 512x512 tile
-            scaling breakdown and Vision Transformer (ViT / CLIP) 16x16 spatial
-            patch grid computations.
-          </p>
-        </div>
-
-        <!-- Feature 3: Audio Codecs -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-3 interactive-card luminous-card"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M2 10v4"></path>
-              <path d="M6 6v12"></path>
-              <path d="M10 3v18"></path>
-              <path d="M14 8v8"></path>
-              <path d="M18 5v14"></path>
-              <path d="M22 10v4"></path>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            Acoustic Audio Codecs
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Audio tokenization breakdown converting acoustic waveforms and
-            spectrograms into multi-codebook residual vector quantization (RVQ)
-            neural tokens.
-          </p>
-        </div>
-
-        <!-- Feature 4: Token Efficiency -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-4 interactive-card luminous-card"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
-              ></path>
-              <path d="M5 3v4"></path>
-              <path d="M19 17v4"></path>
-              <path d="M3 5h4"></path>
-              <path d="M17 19h4"></path>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            Token Efficiency Assistant
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Prompt optimization tool analyzing token waste, comparing structural
-            data formats (JSON, YAML, Markdown, XML), and displaying
-            side-by-side visual diffs.
-          </p>
-        </div>
-
-        <!-- Feature 5: Neural Network Visualizer -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-5 interactive-card luminous-card"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="5" cy="6" r="2.5"></circle>
-              <circle cx="5" cy="18" r="2.5"></circle>
-              <circle cx="12" cy="12" r="2.5"></circle>
-              <circle cx="19" cy="6" r="2.5"></circle>
-              <circle cx="19" cy="18" r="2.5"></circle>
-              <line x1="7.3" y1="7.8" x2="9.7" y2="10.2"></line>
-              <line x1="7.3" y1="16.2" x2="9.7" y2="13.8"></line>
-              <line x1="14.3" y1="10.2" x2="16.7" y2="7.8"></line>
-              <line x1="14.3" y1="13.8" x2="16.7" y2="16.2"></line>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            Neural Network Visualizer
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Deep learning workbench to construct topologies, step through
-            backpropagation, draw custom digits on an MNIST canvas, and analyze
-            step-by-step math formulas.
-          </p>
-        </div>
-
-        <!-- Feature 6: 3D Transformer Engine -->
-        <div
-          class="rounded-2xl border border-[#ebebeb] bg-white p-6 shadow-sm space-y-3 transition-all hover:border-[#171717] hover:shadow-md reveal-scale-init reveal-delay-6 interactive-card luminous-card"
-        >
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
-              ></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#171717]">
-            3D Transformer Engine
-          </h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
-            Interactive 3D WebGL visualizer rendering layer-by-layer token
-            embeddings, self-attention QKV projections, feed-forward MLPs, and
-            softmax probability distributions.
-          </p>
-        </div>
+      <!-- Key Capabilities Interactive Hover Stack (7 Core Modules) -->
+      <section class="w-full overflow-visible reveal-init">
+        <CapabilitiesStack client:load />
       </section>
 
       <!-- Developer Profile Card -->
@@ -339,10 +142,11 @@ import BuyMeACoffee from "../components/BuyMeACoffee.astro";
               class="text-sm text-[#4d4d4d] leading-relaxed border-t border-[#ebebeb] pt-4"
             >
               LLM Matrix Lab was created by Bibhu to simplify prompt
-              optimization, token cost estimation, and vision model patch
-              analysis. Designed with zero server telemetry and modern
-              Vercel-inspired UI tokens, it aims to be the standard developer
-              console for multi-model AI tokenization.
+              optimization, token cost estimation, vision model patch analysis,
+              and deep learning mechanics like CNN convolution and max pooling.
+              Designed with zero server telemetry and modern Vercel-inspired UI
+              tokens, it aims to be the standard developer console for
+              multi-model AI tokenization and neural network visualization.
             </p>
           </div>
         </div>

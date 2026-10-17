@@ -23,6 +23,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss(), wasm(), topLevelAwait()],
     optimizeDeps: {
+      include: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
       exclude: ["tiktoken"],
     },
     build: {
@@ -32,6 +33,7 @@ export default defineConfig({
       alias: {
         "~": path.resolve(__dirname, "./src"),
         "@/src": path.resolve(__dirname, "./src"),
+        "@/components": path.resolve(__dirname, "./src/components"),
         "@": path.resolve(__dirname, "."),
       },
     },

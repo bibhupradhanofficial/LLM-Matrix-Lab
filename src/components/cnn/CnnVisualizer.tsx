@@ -25,7 +25,7 @@ import { CnnEducationalGuide } from './CnnEducationalGuide';
 export type CnnWorkbenchTab = 'conv' | 'maxpool';
 
 export const TAB_HASH_MAP: Record<CnnWorkbenchTab, string> = {
-  conv: '#convolution-operation',
+  conv: '#convolution',
   maxpool: '#max-pooling',
 };
 
@@ -418,8 +418,8 @@ export const CnnVisualizer: React.FC = () => {
             type="button"
             onClick={() => handleTabChange('conv')}
             className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg px-2.5 py-2 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold transition-all ${activeTab === 'conv'
-                ? 'bg-white text-[#171717] shadow-sm'
-                : 'text-[#666666] hover:text-[#171717]'
+              ? 'bg-white text-[#171717] shadow-sm'
+              : 'text-[#666666] hover:text-[#171717]'
               }`}
           >
             <span className="flex h-2 w-2 rounded-full bg-[#0070f3] shrink-0"></span>
@@ -433,8 +433,8 @@ export const CnnVisualizer: React.FC = () => {
             type="button"
             onClick={() => handleTabChange('maxpool')}
             className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg px-2.5 py-2 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold transition-all ${activeTab === 'maxpool'
-                ? 'bg-white text-[#171717] shadow-sm'
-                : 'text-[#666666] hover:text-[#171717]'
+              ? 'bg-white text-[#171717] shadow-sm'
+              : 'text-[#666666] hover:text-[#171717]'
               }`}
           >
             <span className="flex h-2 w-2 rounded-full bg-[#f5a623] shrink-0"></span>
