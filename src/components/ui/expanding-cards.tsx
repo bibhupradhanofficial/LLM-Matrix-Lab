@@ -71,7 +71,7 @@ export const ExpandingCards = React.forwardRef<
             }
 
             const rect = trackRef.current.getBoundingClientRect();
-            const stickyTopOffset = 80;
+            const stickyTopOffset = window.innerWidth >= 768 ? 80 : 64;
             const trackTop = rect.top;
             const trackHeight = rect.height;
             const viewportHeight = window.innerHeight;
@@ -112,7 +112,7 @@ export const ExpandingCards = React.forwardRef<
       setActiveIndex(index);
       if (!enableStickyScroll || !trackRef.current) return;
       const rect = trackRef.current.getBoundingClientRect();
-      const stickyTopOffset = 80;
+      const stickyTopOffset = isDesktop ? 80 : 64;
       const viewportHeight = window.innerHeight;
       const totalScrollDistance = rect.height - viewportHeight;
       if (totalScrollDistance <= 0) return;
@@ -136,7 +136,7 @@ export const ExpandingCards = React.forwardRef<
         return { gridTemplateColumns: columns };
       } else {
         const rows = items
-          .map((_, index) => (index === activeIndex ? "5fr" : "1fr"))
+          .map((_, index) => (index === activeIndex ? "6fr" : "1fr"))
           .join(" ");
         return { gridTemplateRows: rows };
       }
@@ -168,9 +168,9 @@ export const ExpandingCards = React.forwardRef<
     const cardsList = (
       <ul
         className={cn(
-          "w-full gap-3",
+          "w-full gap-2.5 sm:gap-3",
           "grid",
-          "h-[560px] md:h-[520px]",
+          "h-[560px] sm:h-[540px] md:h-[520px]",
           "transition-[grid-template-columns,grid-template-rows] duration-500 ease-out",
           !enableStickyScroll && className,
         )}
@@ -188,7 +188,7 @@ export const ExpandingCards = React.forwardRef<
             <li
               key={item.id}
               className={cn(
-                "group relative overflow-hidden rounded-3xl border border-[#ebebeb] bg-white text-[#171717] shadow-sm transition-all duration-300",
+                "group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#ebebeb] bg-white text-[#171717] shadow-sm transition-all duration-300",
                 "hover:border-[#171717] hover:shadow-xl",
                 "md:min-w-[84px]",
                 "min-h-0 min-w-0",
@@ -235,7 +235,12 @@ export const ExpandingCards = React.forwardRef<
             <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent pointer-events-none md:hidden" />
 
             {/* Inactive Vertical Title Banner on Desktop */}
-            <div className="absolute inset-0 flex flex-col justify-between items-center p-5 pointer-events-none md:flex hidden group-data-[active=true]:opacity-0 transition-opacity duration-200">
+            <div
+              className={cn(
+                "absolute inset-0 flex flex-col justify-between items-center p-5 pointer-events-none md:flex hidden transition-opacity duration-200",
+                isActive ? "opacity-0" : "opacity-100",
+              )}
+            >
               <div
                 className={cn(
                   "flex h-10 w-10 items-center justify-center rounded-xl shadow-2xs border transition-transform group-hover:scale-105",
@@ -253,77 +258,85 @@ export const ExpandingCards = React.forwardRef<
             </div>
 
             {/* Inactive Horizontal Title on Mobile */}
-            <div className="absolute inset-0 flex items-center justify-between px-5 py-3 pointer-events-none md:hidden group-data-[active=true]:opacity-0 transition-opacity duration-200">
-              <div className="flex items-center gap-3">
+            <div
+              className={cn(
+                "absolute inset-0 flex items-center justify-between px-4 sm:px-5 py-2 sm:py-3 pointer-events-none md:hidden transition-opacity duration-200",
+                isActive ? "opacity-0" : "opacity-100",
+              )}
+            >
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <div
                   className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded-lg shadow-2xs border",
+                    "flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg shadow-2xs border [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-4.5 sm:[&>svg]:w-4.5",
                     item.accentColor || "bg-neutral-100 text-[#171717] border-neutral-200",
                   )}
                 >
                   {item.icon}
                 </div>
-                <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">
+                <h3 className="truncate text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[#171717]">
                   {item.title}
                 </h3>
               </div>
-              <span className="text-xs font-mono text-[#888888]">#{index + 1}</span>
+              <span className="shrink-0 text-[11px] sm:text-xs font-mono text-[#888888]">
+                #{index + 1}
+              </span>
             </div>
 
             {/* Expanded Active Article Content */}
             <article
               className={cn(
-                "absolute inset-0 flex flex-col justify-between p-6 sm:p-8 z-10 transition-all duration-300 select-text",
+                "absolute inset-0 flex flex-col justify-between p-4 sm:p-6 md:p-8 z-10 transition-all duration-300 select-text overflow-hidden",
                 isActive ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
               )}
             >
               {/* Header Badge & Icon Bar */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <div
                     className={cn(
-                      "flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm border transition-transform duration-300",
+                      "flex h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl shadow-sm border transition-transform duration-300",
+                      "[&>svg]:h-4.5 [&>svg]:w-4.5 sm:[&>svg]:h-5 sm:[&>svg]:w-5 md:[&>svg]:h-6 md:[&>svg]:w-6",
                       item.accentColor || "bg-neutral-100 text-[#171717] border-neutral-200",
                     )}
                   >
                     {item.icon}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     {item.badge && (
-                      <span className="inline-flex items-center rounded-full bg-[#f5f5f5] px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#171717] border border-[#ebebeb] mb-1">
+                      <span className="inline-flex items-center rounded-full bg-[#f5f5f5] px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-semibold text-[#171717] border border-[#ebebeb] mb-0.5 sm:mb-1">
                         {item.badge}
                       </span>
                     )}
                     {item.routeLabel && (
-                      <p className="text-xs font-mono text-[#888888]">
+                      <p className="truncate text-[10px] sm:text-xs font-mono text-[#888888]">
                         {item.routeLabel}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <span className="hidden sm:inline-flex items-center rounded-full bg-white border border-[#ebebeb] px-3 py-1 text-xs font-mono text-[#666666] shadow-2xs select-none">
+                <span className="inline-flex items-center rounded-full bg-white border border-[#ebebeb] px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-mono text-[#666666] shadow-2xs select-none shrink-0">
                   0{index + 1} / 0{items.length}
                 </span>
               </div>
 
               {/* Title, Description & Capability Tags */}
-              <div className="space-y-4 max-w-2xl my-auto py-2">
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#171717] leading-tight select-text">
+              <div className="space-y-2 sm:space-y-3 md:space-y-4 max-w-2xl my-auto py-1 sm:py-2 min-h-0 overflow-y-auto">
+                <h3 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-[#171717] leading-tight select-text">
                   {item.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#666666] leading-relaxed font-sans select-text">
+                <p className="text-[11px] sm:text-xs md:text-sm text-[#666666] leading-relaxed font-sans select-text line-clamp-3 sm:line-clamp-none">
                   {item.description}
                 </p>
 
                 {item.tags && item.tags.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-2 pt-1 select-text">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5 sm:pt-1 select-text">
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d] shadow-2xs select-text"
+                        className="inline-flex items-center rounded-md sm:rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-mono text-[#4d4d4d] shadow-2xs select-text"
                       >
                         {tag}
                       </span>
@@ -333,11 +346,11 @@ export const ExpandingCards = React.forwardRef<
               </div>
 
               {/* Action Launch Button */}
-              <div className="pt-2 select-none">
+              <div className="pt-1.5 sm:pt-2 select-none shrink-0">
                 <a
                   href={item.linkHref}
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#171717] text-white px-6 py-2.5 text-xs font-semibold shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md hover:translate-x-0.5 active:scale-95 select-none"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#171717] text-white px-5 sm:px-6 py-2 sm:py-2.5 text-xs font-semibold shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md hover:translate-x-0.5 active:scale-95 select-none w-full sm:w-auto"
                 >
                   <span>Launch {item.title}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -358,11 +371,11 @@ export const ExpandingCards = React.forwardRef<
         style={{ minHeight: scrollTrackHeight }}
         {...props}
       >
-        <div className="sticky top-20 z-10 w-full py-2">
+        <div className="sticky top-16 md:top-20 z-10 w-full py-1 sm:py-2">
           {cardsList}
           {/* Progress Indicator Pills */}
           <div
-            className="mt-4 flex items-center justify-center gap-2 select-none"
+            className="mt-2.5 sm:mt-4 flex items-center justify-center gap-2 select-none"
             aria-hidden="true"
           >
             {items.map((item, idx) => (
@@ -371,14 +384,18 @@ export const ExpandingCards = React.forwardRef<
                 type="button"
                 onMouseEnter={() => handleInteraction(idx)}
                 onClick={() => scrollToCard(idx)}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
-                  idx === activeIndex
-                    ? "w-8 bg-[#171717]"
-                    : "w-2 bg-[#e5e5e5] hover:bg-[#a3a3a3]",
-                )}
+                className="group flex items-center justify-center py-2 px-1 cursor-pointer"
                 aria-label={`Jump to ${item.title}`}
-              />
+              >
+                <span
+                  className={cn(
+                    "block h-1.5 rounded-full transition-all duration-300",
+                    idx === activeIndex
+                      ? "w-7 sm:w-8 bg-[#171717]"
+                      : "w-2 bg-[#e5e5e5] group-hover:bg-[#a3a3a3]",
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>
