@@ -654,7 +654,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
   }, [])
 
   return (
-    <section className="w-full space-y-6 pt-4 pb-12 sm:pb-16 lg:pb-20">
+    <section className="w-full space-y-6 pt-4 pb-12 sm:pb-16 lg:pb-20 selection:bg-black selection:text-white">
       {/* Primary Interactive Glass Folders Grid: 1 col on mobile, 2 cols on md+ */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-y-12 sm:gap-y-14 md:gap-y-8 md:gap-x-6 lg:gap-x-8 max-w-5xl mx-auto w-full mb-8 sm:mb-10 lg:mb-12">
         {foldersData.map((item, idx) => (

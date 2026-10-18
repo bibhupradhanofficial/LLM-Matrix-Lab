@@ -1559,18 +1559,53 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   cursor: text;
 }
 
-/* selection styling for text in cards */
+/* selection styling for text in folders */
+.gf-root ::selection,
+.gf-root *::selection,
+.gf-card-content ::selection,
+.gf-card-content *::selection,
 .gf-card-body ::selection,
+.gf-card-body *::selection,
 .gf-card-features ::selection,
-.gf-card-badge::selection {
-  background: rgba(147, 51, 234, 0.22);
-  color: inherit;
+.gf-card-features *::selection,
+.gf-card-badge::selection,
+.gf-card-badge *::selection,
+.gf-card-title::selection,
+.gf-card-route::selection,
+.gf-card-desc::selection,
+.gf-features-title::selection,
+.gf-feature-name::selection,
+.gf-feature-item::selection,
+.gf-card-btn::selection,
+.gf-card-btn *::selection {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
+
+.gf-root[data-tone="dark"] ::selection,
+.gf-root[data-tone="dark"] *::selection,
+.gf-root[data-tone="dark"] .gf-card-content ::selection,
+.gf-root[data-tone="dark"] .gf-card-content *::selection,
 .gf-root[data-tone="dark"] .gf-card-body ::selection,
+.gf-root[data-tone="dark"] .gf-card-body *::selection,
 .gf-root[data-tone="dark"] .gf-card-features ::selection,
-.gf-root[data-tone="dark"] .gf-card-badge::selection {
-  background: rgba(147, 51, 234, 0.45);
-  color: #ffffff;
+.gf-root[data-tone="dark"] .gf-card-features *::selection,
+.gf-root[data-tone="dark"] .gf-card-badge::selection,
+.gf-root[data-tone="dark"] .gf-card-badge *::selection,
+.gf-root[data-tone="dark"] .gf-card-title::selection,
+.gf-root[data-tone="dark"] .gf-card-route::selection,
+.gf-root[data-tone="dark"] .gf-card-desc::selection,
+.gf-root[data-tone="dark"] .gf-features-title::selection,
+.gf-root[data-tone="dark"] .gf-feature-name::selection,
+.gf-root[data-tone="dark"] .gf-feature-item::selection,
+.gf-root[data-tone="dark"] .gf-card-btn::selection,
+.gf-root[data-tone="dark"] .gf-card-btn *::selection {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
 .gf-card-footer {
