@@ -26,3 +26,8 @@ Consult these guides before working on related tasks:
 - Design system: build all UI to `DESIGN.md` (art direction and the Vercel-inspired product bar); token values live in CSS.
 - Build approach: Tracer Bullet
 
+## Context files
+
+- [src/components/llm-viz/AGENTS.md](src/components/llm-viz/AGENTS.md): 3D LLM Transformer WebGL visualizer and neural layout engine
+
+

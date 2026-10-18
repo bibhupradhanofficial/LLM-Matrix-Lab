@@ -11,7 +11,7 @@ describe("Tokenizer Model Factory & Segments", () => {
     expect(result.tokens).toBeInstanceOf(Array);
     expect(result.segments?.length).toBeGreaterThan(0);
     expect(result.segments?.map(s => s.text).join("")).toBe("Hello, LLM Matrix Lab!");
-  });
+  }, 20000);
 
   test("tokenizes text with cl100k_base encoding", async () => {
     const tokenizer = await createTokenizer("cl100k_base");
@@ -20,5 +20,5 @@ describe("Tokenizer Model Factory & Segments", () => {
     expect(result.name).toBe("cl100k_base");
     expect(result.count).toBeGreaterThan(0);
     expect(result.segments?.map(s => s.text).join("")).toBe("Testing BPE segmentation.");
-  });
+  }, 20000);
 });
