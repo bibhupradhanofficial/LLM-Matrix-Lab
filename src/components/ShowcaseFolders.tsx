@@ -1,7 +1,160 @@
 "use client"
 
 import * as React from "react"
-import GlassFolder, { type FolderFile } from "@/components/ui/glass-folder-cards"
+import GlassFolder, { type FolderFile, type ArtRecipe } from "@/components/ui/glass-folder-cards"
+
+// Brand Spectral Liquid Art Recipes mapped to DESIGN.md and Vercel style mesh gradients
+export const BRAND_ART_RECIPES: Record<"tokenizer" | "neuralNetwork" | "cnn" | "llm", ArtRecipe> = {
+  // Preview Spectrum: Electric Violet & Highlight Magenta (Tokenizer)
+  tokenizer: {
+    style: "marble",
+    colors: ["#0d0714", "#2e1065", "#7928ca", "#9333ea", "#c084fc", "#ff0080", "#ffffff"],
+    scale: 0.65,
+    warp: 3.2,
+    angle: -0.55,
+    gloss: 0.55,
+    veins: 0.45,
+  },
+  // Develop Spectrum: Link Blue & Neon Cyan (Neural Network)
+  neuralNetwork: {
+    style: "streak",
+    colors: ["#040d1a", "#0c2340", "#0070f3", "#2563eb", "#38bdf8", "#00dfd8", "#ffffff"],
+    scale: 0.70,
+    warp: 1.8,
+    angle: -0.45,
+    gloss: 0.48,
+    veins: 0.1,
+  },
+  // Ship Spectrum: Laser Red & Radiant Amber (CNN Operations)
+  cnn: {
+    style: "marble",
+    colors: ["#180509", "#3b0811", "#9f1239", "#e11d48", "#ff4d4d", "#f9cb28", "#ffffff"],
+    scale: 0.68,
+    warp: 3.4,
+    angle: 0.75,
+    gloss: 0.52,
+    veins: 0.42,
+  },
+  // Quantum Matrix Spectrum: Emerald Matrix & Mint Cyan (LLM 3D Visualizer)
+  llm: {
+    style: "streak",
+    colors: ["#04120a", "#092e1b", "#059669", "#10b981", "#34d399", "#50e3c2", "#ffffff"],
+    scale: 0.72,
+    warp: 2.2,
+    angle: 0.40,
+    gloss: 0.50,
+    veins: 0.1,
+  },
+}
+
+// Coordinated mini fluid art recipes for interior feature sheets inside each folder
+export const BRAND_FILE_ART = {
+  tokenizer: {
+    text: {
+      style: "marble" as const,
+      colors: ["#170c24", "#7928ca", "#a855f7", "#ffffff"],
+      scale: 0.65,
+      warp: 2.8,
+      gloss: 0.5,
+      veins: 0.3,
+    },
+    comparison: {
+      style: "streak" as const,
+      colors: ["#0f051d", "#9333ea", "#d946ef", "#ffffff"],
+      scale: 0.7,
+      warp: 1.6,
+      gloss: 0.45,
+    },
+    image: {
+      style: "marble" as const,
+      colors: ["#1a0826", "#7928ca", "#ff0080", "#ffffff"],
+      scale: 0.65,
+      warp: 3.0,
+      gloss: 0.55,
+      veins: 0.4,
+    },
+    audio: {
+      style: "streak" as const,
+      colors: ["#12081f", "#6b21a8", "#c084fc", "#ffffff"],
+      scale: 0.7,
+      warp: 1.8,
+      gloss: 0.4,
+    },
+    efficiency: {
+      style: "marble" as const,
+      colors: ["#09030e", "#581c87", "#ec4899", "#ffffff"],
+      scale: 0.65,
+      warp: 2.6,
+      gloss: 0.5,
+      veins: 0.3,
+    },
+  },
+  neuralNetwork: {
+    topology: {
+      style: "streak" as const,
+      colors: ["#051329", "#0070f3", "#38bdf8", "#ffffff"],
+      scale: 0.7,
+      warp: 1.6,
+      gloss: 0.45,
+    },
+    loss: {
+      style: "streak" as const,
+      colors: ["#031024", "#0284c7", "#00dfd8", "#ffffff"],
+      scale: 0.72,
+      warp: 1.8,
+      gloss: 0.48,
+    },
+  },
+  cnn: {
+    convolution: {
+      style: "marble" as const,
+      colors: ["#1f070b", "#e11d48", "#fb7185", "#ffffff"],
+      scale: 0.68,
+      warp: 3.0,
+      gloss: 0.5,
+      veins: 0.35,
+    },
+    pooling: {
+      style: "streak" as const,
+      colors: ["#1c080d", "#be123c", "#f9cb28", "#ffffff"],
+      scale: 0.7,
+      warp: 1.8,
+      gloss: 0.45,
+    },
+    math: {
+      style: "marble" as const,
+      colors: ["#180509", "#ff4d4d", "#fde047", "#ffffff"],
+      scale: 0.65,
+      warp: 3.2,
+      gloss: 0.52,
+      veins: 0.4,
+    },
+  },
+  llm: {
+    architecture: {
+      style: "streak" as const,
+      colors: ["#04140b", "#059669", "#34d399", "#ffffff"],
+      scale: 0.7,
+      warp: 1.8,
+      gloss: 0.45,
+    },
+    attention: {
+      style: "streak" as const,
+      colors: ["#061a10", "#0d9488", "#50e3c2", "#ffffff"],
+      scale: 0.72,
+      warp: 2.0,
+      gloss: 0.48,
+    },
+    mlp: {
+      style: "marble" as const,
+      colors: ["#031209", "#10b981", "#6ee7b7", "#ffffff"],
+      scale: 0.65,
+      warp: 2.8,
+      gloss: 0.5,
+      veins: 0.3,
+    },
+  },
+}
 
 interface ShowcaseFoldersProps {
   currentLang?: "en" | "es" | "pt" | "ja"
@@ -26,7 +179,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Consola completa de tokenización multi-modelo para Byte-Pair Encoding (BPE), comparación de modelos, mosaicos visuales y códices de audio.",
           href: `${langPrefix}/ai-tokenizer`,
           buttonText: "Explorar Suite de Tokenización",
-          art: "ember" as const,
+          art: BRAND_ART_RECIPES.tokenizer,
           seed: 42,
           featuresTitle: "Incluye 5 Herramientas Especializadas:",
           features: [
@@ -46,11 +199,11 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Tokenizador de Texto", meta: "Segmentación BPE Subpalabras", art: "ember", href: `${langPrefix}/ai-tokenizer#text` },
-            { name: "Comparación de Modelos", meta: "GPT-4 · Llama 3 · DeepSeek", art: "aurora", href: `${langPrefix}/ai-tokenizer#comparison` },
-            { name: "Tokenizador de Imágenes", meta: "Mosaicos OpenAI Vision", art: "glacier", href: `${langPrefix}/ai-tokenizer#image` },
-            { name: "Tokenizador de Audio", meta: "Códices Acústicos", art: "verdant", href: `${langPrefix}/ai-tokenizer#audio` },
-            { name: "Asistente de Eficiencia", meta: "Optimización de Prompt", art: "dusk", href: `${langPrefix}/ai-tokenizer#efficiency` },
+            { name: "Tokenizador de Texto", meta: "Segmentación BPE Subpalabras", art: BRAND_FILE_ART.tokenizer.text, href: `${langPrefix}/ai-tokenizer#text` },
+            { name: "Comparación de Modelos", meta: "GPT-4 · Llama 3 · DeepSeek", art: BRAND_FILE_ART.tokenizer.comparison, href: `${langPrefix}/ai-tokenizer#comparison` },
+            { name: "Tokenizador de Imágenes", meta: "Mosaicos OpenAI Vision", art: BRAND_FILE_ART.tokenizer.image, href: `${langPrefix}/ai-tokenizer#image` },
+            { name: "Tokenizador de Audio", meta: "Códices Acústicos", art: BRAND_FILE_ART.tokenizer.audio, href: `${langPrefix}/ai-tokenizer#audio` },
+            { name: "Asistente de Eficiencia", meta: "Optimización de Prompt", art: BRAND_FILE_ART.tokenizer.efficiency, href: `${langPrefix}/ai-tokenizer#efficiency` },
           ] as FolderFile[],
         },
         {
@@ -64,7 +217,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Banco de pruebas de aprendizaje profundo interactivo para configurar, entrenar e inspeccionar arquitecturas con pase hacia adelante y retropropagación.",
           href: `${langPrefix}/neural-network`,
           buttonText: "Abrir Red Neuronal",
-          art: "glacier" as const,
+          art: BRAND_ART_RECIPES.neuralNetwork,
           seed: 108,
           featuresTitle: "Capacidades del Entrenador:",
           features: [
@@ -88,8 +241,8 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Grafo Topológico SVG", meta: "Capas y Nodos Dinámicos", art: "glacier", href: `${langPrefix}/neural-network#topology` },
-            { name: "Curvas de Pérdida y Matemáticas", meta: "MSE · Sigmoide · ReLU", art: "dusk", href: `${langPrefix}/neural-network#loss` },
+            { name: "Grafo Topológico SVG", meta: "Capas y Nodos Dinámicos", art: BRAND_FILE_ART.neuralNetwork.topology, href: `${langPrefix}/neural-network#topology` },
+            { name: "Curvas de Pérdida y Matemáticas", meta: "MSE · Sigmoide · ReLU", art: BRAND_FILE_ART.neuralNetwork.loss, href: `${langPrefix}/neural-network#loss` },
           ] as FolderFile[],
         },
         {
@@ -103,7 +256,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Domina la convolución discreta 2D y el max pooling espacial. Alterna filtros deslizantes con matemáticas de Frobenius y submuestreo en MNIST.",
           href: `${langPrefix}/cnn`,
           buttonText: "Lanzar Taller CNN",
-          art: "dusk" as const,
+          art: BRAND_ART_RECIPES.cnn,
           seed: 219,
           featuresTitle: "Capacidades de Visión:",
           features: [
@@ -124,9 +277,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Convolución 2D", meta: "Mapas de Características", art: "ember", href: `${langPrefix}/cnn#convolution` },
-            { name: "Max Pooling", meta: "Reducción Espacial", art: "aurora", href: `${langPrefix}/cnn#max-pooling` },
-            { name: "Matemática de Frobenius", meta: "Productos Punto de Matrices", art: "verdant", href: `${langPrefix}/cnn#math` },
+            { name: "Convolución 2D", meta: "Mapas de Características", art: BRAND_FILE_ART.cnn.convolution, href: `${langPrefix}/cnn#convolution` },
+            { name: "Max Pooling", meta: "Reducción Espacial", art: BRAND_FILE_ART.cnn.pooling, href: `${langPrefix}/cnn#max-pooling` },
+            { name: "Matemática de Frobenius", meta: "Productos Punto de Matrices", art: BRAND_FILE_ART.cnn.math, href: `${langPrefix}/cnn#math` },
           ] as FolderFile[],
         },
         {
@@ -140,7 +293,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Animación WebGL 3D interactiva paso a paso de una red neuronal Transformer tipo GPT. Visualiza incrustaciones, auto-atención Q-K-V y probabilidades.",
           href: `${langPrefix}/llm-visualization`,
           buttonText: "Abrir Visualizador 3D",
-          art: "verdant" as const,
+          art: BRAND_ART_RECIPES.llm,
           seed: 355,
           featuresTitle: "Capas de Arquitectura Clave:",
           features: [
@@ -158,9 +311,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Arquitectura Transformer", meta: "Motor Neuronal WebGL 3D", art: "verdant", href: `${langPrefix}/llm-visualization` },
-            { name: "Auto-Atención (Q, K, V)", meta: "Atención Multi-Cabeza", art: "aurora", href: `${langPrefix}/llm-visualization#attention` },
-            { name: "MLP Feed-Forward", meta: "Expansión Densa y GELU", art: "ember", href: `${langPrefix}/llm-visualization#mlp` },
+            { name: "Arquitectura Transformer", meta: "Motor Neuronal WebGL 3D", art: BRAND_FILE_ART.llm.architecture, href: `${langPrefix}/llm-visualization` },
+            { name: "Auto-Atención (Q, K, V)", meta: "Atención Multi-Cabeza", art: BRAND_FILE_ART.llm.attention, href: `${langPrefix}/llm-visualization#attention` },
+            { name: "MLP Feed-Forward", meta: "Expansión Densa y GELU", art: BRAND_FILE_ART.llm.mlp, href: `${langPrefix}/llm-visualization#mlp` },
           ] as FolderFile[],
         },
       ]
@@ -179,7 +332,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Console completo de tokenização multi-modelo para Byte-Pair Encoding (BPE), comparação de modelos, grades de visão e codecs de áudio.",
           href: `${langPrefix}/ai-tokenizer`,
           buttonText: "Explorar Suite de Tokenização",
-          art: "ember" as const,
+          art: BRAND_ART_RECIPES.tokenizer,
           seed: 42,
           featuresTitle: "Inclui 5 Ferramentas Especializadas:",
           features: [
@@ -199,11 +352,11 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Tokenizador de Texto", meta: "Matriz BPE Subpalavras", art: "ember", href: `${langPrefix}/ai-tokenizer#text` },
-            { name: "Comparação de Modelos", meta: "GPT-4 · Llama 3 · DeepSeek", art: "aurora", href: `${langPrefix}/ai-tokenizer#comparison` },
-            { name: "Tokenizador de Imagem", meta: "Mosaicos OpenAI Vision", art: "glacier", href: `${langPrefix}/ai-tokenizer#image` },
-            { name: "Tokenizador de Áudio", meta: "Codecs Acústicos", art: "verdant", href: `${langPrefix}/ai-tokenizer#audio` },
-            { name: "Assistente de Eficiência", meta: "Otimização de Prompt", art: "dusk", href: `${langPrefix}/ai-tokenizer#efficiency` },
+            { name: "Tokenizador de Texto", meta: "Matriz BPE Subpalavras", art: BRAND_FILE_ART.tokenizer.text, href: `${langPrefix}/ai-tokenizer#text` },
+            { name: "Comparação de Modelos", meta: "GPT-4 · Llama 3 · DeepSeek", art: BRAND_FILE_ART.tokenizer.comparison, href: `${langPrefix}/ai-tokenizer#comparison` },
+            { name: "Tokenizador de Imagem", meta: "Mosaicos OpenAI Vision", art: BRAND_FILE_ART.tokenizer.image, href: `${langPrefix}/ai-tokenizer#image` },
+            { name: "Tokenizador de Áudio", meta: "Codecs Acústicos", art: BRAND_FILE_ART.tokenizer.audio, href: `${langPrefix}/ai-tokenizer#audio` },
+            { name: "Assistente de Eficiência", meta: "Otimização de Prompt", art: BRAND_FILE_ART.tokenizer.efficiency, href: `${langPrefix}/ai-tokenizer#efficiency` },
           ] as FolderFile[],
         },
         {
@@ -217,7 +370,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Bancada de deep learning interativa para configurar, treinar e inspecionar redes neurais com propagação direta e retropropagação em tempo real.",
           href: `${langPrefix}/neural-network`,
           buttonText: "Abrir Rede Neural",
-          art: "glacier" as const,
+          art: BRAND_ART_RECIPES.neuralNetwork,
           seed: 108,
           featuresTitle: "Capacidades do Treinador:",
           features: [
@@ -241,8 +394,8 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Grafo Topológico SVG", meta: "Camadas e Nós Dinâmicos", art: "glacier", href: `${langPrefix}/neural-network#topology` },
-            { name: "Curvas de Perda e Fórmulas", meta: "MSE · Sigmoide · ReLU", art: "dusk", href: `${langPrefix}/neural-network#loss` },
+            { name: "Grafo Topológico SVG", meta: "Camadas e Nós Dinâmicos", art: BRAND_FILE_ART.neuralNetwork.topology, href: `${langPrefix}/neural-network#topology` },
+            { name: "Curvas de Perda e Fórmulas", meta: "MSE · Sigmoide · ReLU", art: BRAND_FILE_ART.neuralNetwork.loss, href: `${langPrefix}/neural-network#loss` },
           ] as FolderFile[],
         },
         {
@@ -256,7 +409,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Domine convolução discreta 2D e max pooling espacial em CNNs. Alterne filtros deslizantes com matemática de Frobenius e amostragem no MNIST.",
           href: `${langPrefix}/cnn`,
           buttonText: "Lançar Bancada CNN",
-          art: "dusk" as const,
+          art: BRAND_ART_RECIPES.cnn,
           seed: 219,
           featuresTitle: "Capacidades de Visão:",
           features: [
@@ -277,9 +430,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Convolução 2D", meta: "Mapas de Características", art: "ember", href: `${langPrefix}/cnn#convolution` },
-            { name: "Max Pooling", meta: "Redução Espacial", art: "aurora", href: `${langPrefix}/cnn#max-pooling` },
-            { name: "Matemática de Frobenius", meta: "Produtos Escalares Matriciais", art: "verdant", href: `${langPrefix}/cnn#math` },
+            { name: "Convolução 2D", meta: "Mapas de Características", art: BRAND_FILE_ART.cnn.convolution, href: `${langPrefix}/cnn#convolution` },
+            { name: "Max Pooling", meta: "Redução Espacial", art: BRAND_FILE_ART.cnn.pooling, href: `${langPrefix}/cnn#max-pooling` },
+            { name: "Matemática de Frobenius", meta: "Produtos Escalares Matriciais", art: BRAND_FILE_ART.cnn.math, href: `${langPrefix}/cnn#math` },
           ] as FolderFile[],
         },
         {
@@ -293,7 +446,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Animação 3D WebGL interativa de uma rede Transformer estilo GPT. Visualize projeções de embeddings, auto-atenção Q-K-V e probabilidades finais.",
           href: `${langPrefix}/llm-visualization`,
           buttonText: "Abrir Visualizador 3D",
-          art: "verdant" as const,
+          art: BRAND_ART_RECIPES.llm,
           seed: 355,
           featuresTitle: "Camadas de Arquitetura Principais:",
           features: [
@@ -311,9 +464,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Arquitetura Transformer", meta: "Motor Neural WebGL 3D", art: "verdant", href: `${langPrefix}/llm-visualization` },
-            { name: "Auto-Atenção (Q, K, V)", meta: "Atenção Multi-Cabeça", art: "aurora", href: `${langPrefix}/llm-visualization#attention` },
-            { name: "MLP Feed-Forward", meta: "Expansão Densa e GELU", art: "ember", href: `${langPrefix}/llm-visualization#mlp` },
+            { name: "Arquitetura Transformer", meta: "Motor Neural WebGL 3D", art: BRAND_FILE_ART.llm.architecture, href: `${langPrefix}/llm-visualization` },
+            { name: "Auto-Atenção (Q, K, V)", meta: "Atenção Multi-Cabeça", art: BRAND_FILE_ART.llm.attention, href: `${langPrefix}/llm-visualization#attention` },
+            { name: "MLP Feed-Forward", meta: "Expansão Densa e GELU", art: BRAND_FILE_ART.llm.mlp, href: `${langPrefix}/llm-visualization#mlp` },
           ] as FolderFile[],
         },
       ]
@@ -332,7 +485,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "Byte-Pair Encoding (BPE)、モデル効率の比較、OpenAI Vision タイル、音響オーディオ トークン コードブックのためのコンソール。",
           href: `${langPrefix}/ai-tokenizer`,
           buttonText: "トークナイザーを開く",
-          art: "ember" as const,
+          art: BRAND_ART_RECIPES.tokenizer,
           seed: 42,
           featuresTitle: "5つの専門ツールを搭載:",
           features: [
@@ -352,11 +505,11 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "テキスト トークナイザー", meta: "BPE サブワード分割", art: "ember", href: `${langPrefix}/ai-tokenizer#text` },
-            { name: "モデル効率の比較", meta: "GPT-4 · Llama 3 · DeepSeek", art: "aurora", href: `${langPrefix}/ai-tokenizer#comparison` },
-            { name: "画像トークナイザー", meta: "Vision パッチ タイル", art: "glacier", href: `${langPrefix}/ai-tokenizer#image` },
-            { name: "音声トークナイザー", meta: "音響コードブック", art: "verdant", href: `${langPrefix}/ai-tokenizer#audio` },
-            { name: "トークン効率化アシスタント", meta: "プロンプト最適化", art: "dusk", href: `${langPrefix}/ai-tokenizer#efficiency` },
+            { name: "テキスト トークナイザー", meta: "BPE サブワード分割", art: BRAND_FILE_ART.tokenizer.text, href: `${langPrefix}/ai-tokenizer#text` },
+            { name: "モデル効率の比較", meta: "GPT-4 · Llama 3 · DeepSeek", art: BRAND_FILE_ART.tokenizer.comparison, href: `${langPrefix}/ai-tokenizer#comparison` },
+            { name: "画像トークナイザー", meta: "Vision パッチ タイル", art: BRAND_FILE_ART.tokenizer.image, href: `${langPrefix}/ai-tokenizer#image` },
+            { name: "音声トークナイザー", meta: "音響コードブック", art: BRAND_FILE_ART.tokenizer.audio, href: `${langPrefix}/ai-tokenizer#audio` },
+            { name: "トークン効率化アシスタント", meta: "プロンプト最適化", art: BRAND_FILE_ART.tokenizer.efficiency, href: `${langPrefix}/ai-tokenizer#efficiency` },
           ] as FolderFile[],
         },
         {
@@ -370,7 +523,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "カスタム ニューラル ネットワーク アーキテクチャを構成、トレーニング、インスペクトする対話型ディープラーニング ワークベンチ。",
           href: `${langPrefix}/neural-network`,
           buttonText: "シミュレーターを起動",
-          art: "glacier" as const,
+          art: BRAND_ART_RECIPES.neuralNetwork,
           seed: 108,
           featuresTitle: "トレーナー主要機能:",
           features: [
@@ -394,8 +547,8 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "トポロジ SVG グラフ", meta: "動的レイヤー可視化", art: "glacier", href: `${langPrefix}/neural-network#topology` },
-            { name: "損失曲線と活性化関数", meta: "MSE · Sigmoid · ReLU", art: "dusk", href: `${langPrefix}/neural-network#loss` },
+            { name: "トポロジ SVG グラフ", meta: "動的レイヤー可視化", art: BRAND_FILE_ART.neuralNetwork.topology, href: `${langPrefix}/neural-network#topology` },
+            { name: "損失曲線と活性化関数", meta: "MSE · Sigmoid · ReLU", art: BRAND_FILE_ART.neuralNetwork.loss, href: `${langPrefix}/neural-network#loss` },
           ] as FolderFile[],
         },
         {
@@ -409,7 +562,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "2D 離散畳み込みと空間マックス プーリングを直感的に学習。スライドするカーネルとフロベニウス内積演算を体験。",
           href: `${langPrefix}/cnn`,
           buttonText: "CNN ワークベンチを起動",
-          art: "dusk" as const,
+          art: BRAND_ART_RECIPES.cnn,
           seed: 219,
           featuresTitle: "ビジョン演算機能:",
           features: [
@@ -430,9 +583,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "2D 離散畳み込み", meta: "特徴マップ フィルター", art: "ember", href: `${langPrefix}/cnn#convolution` },
-            { name: "マックス プーリング", meta: "空間ダウンサンプラー", art: "aurora", href: `${langPrefix}/cnn#max-pooling` },
-            { name: "フロベニウス行列演算", meta: "リアルタイム内積計算", art: "verdant", href: `${langPrefix}/cnn#math` },
+            { name: "2D 離散畳み込み", meta: "特徴マップ フィルター", art: BRAND_FILE_ART.cnn.convolution, href: `${langPrefix}/cnn#convolution` },
+            { name: "マックス プーリング", meta: "空間ダウンサンプラー", art: BRAND_FILE_ART.cnn.pooling, href: `${langPrefix}/cnn#max-pooling` },
+            { name: "フロベニウス行列演算", meta: "リアルタイム内積計算", art: BRAND_FILE_ART.cnn.math, href: `${langPrefix}/cnn#math` },
           ] as FolderFile[],
         },
         {
@@ -446,7 +599,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             "GPT スタイル Transformer ニューラル ネットワークの対話型 3D WebGL アニメーション。埋め込み、自己注意 Q-K-V、Softmax 確率を可視化。",
           href: `${langPrefix}/llm-visualization`,
           buttonText: "3D ビジュアライザーを開く",
-          art: "verdant" as const,
+          art: BRAND_ART_RECIPES.llm,
           seed: 355,
           featuresTitle: "主要アーキテクチャ層:",
           features: [
@@ -464,9 +617,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
             </svg>
           ),
           files: [
-            { name: "Transformer アーキテクチャ", meta: "3D WebGL ニューラル エンジン", art: "verdant", href: `${langPrefix}/llm-visualization` },
-            { name: "自己注意 (Q, K, V)", meta: "マルチヘッド アテンション", art: "aurora", href: `${langPrefix}/llm-visualization#attention` },
-            { name: "Feed-Forward MLP", meta: "4倍密結合 & GELU", art: "ember", href: `${langPrefix}/llm-visualization#mlp` },
+            { name: "Transformer アーキテクチャ", meta: "3D WebGL ニューラル エンジン", art: BRAND_FILE_ART.llm.architecture, href: `${langPrefix}/llm-visualization` },
+            { name: "自己注意 (Q, K, V)", meta: "マルチヘッド アテンション", art: BRAND_FILE_ART.llm.attention, href: `${langPrefix}/llm-visualization#attention` },
+            { name: "Feed-Forward MLP", meta: "4倍密結合 & GELU", art: BRAND_FILE_ART.llm.mlp, href: `${langPrefix}/llm-visualization#mlp` },
           ] as FolderFile[],
         },
       ]
@@ -485,7 +638,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           "Complete multi-model tokenizer console for Byte-Pair Encoding (BPE), side-by-side model efficiency comparison, OpenAI Vision tile grids, acoustic audio token codebooks, and prompt optimization.",
         href: "/ai-tokenizer",
         buttonText: "Explore AI Tokenizer Suite",
-        art: "ember" as const,
+        art: BRAND_ART_RECIPES.tokenizer,
         seed: 42,
         featuresTitle: "Includes 5 Specialized Tools:",
         features: [
@@ -505,11 +658,11 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           </svg>
         ),
         files: [
-          { name: "Text Tokenizer", meta: "BPE Subword Matrix", art: "ember", href: "/ai-tokenizer#text" },
-          { name: "Model Comparison", meta: "GPT-4 · Llama 3 · DeepSeek", art: "aurora", href: "/ai-tokenizer#comparison" },
-          { name: "Image Tokenizer", meta: "OpenAI Vision Patches", art: "glacier", href: "/ai-tokenizer#image" },
-          { name: "Audio Tokenizer", meta: "Acoustic Codebooks", art: "verdant", href: "/ai-tokenizer#audio" },
-          { name: "Token Efficiency", meta: "Prompt Cost Optimizer", art: "dusk", href: "/ai-tokenizer#efficiency" },
+          { name: "Text Tokenizer", meta: "BPE Subword Matrix", art: BRAND_FILE_ART.tokenizer.text, href: "/ai-tokenizer#text" },
+          { name: "Model Comparison", meta: "GPT-4 · Llama 3 · DeepSeek", art: BRAND_FILE_ART.tokenizer.comparison, href: "/ai-tokenizer#comparison" },
+          { name: "Image Tokenizer", meta: "OpenAI Vision Patches", art: BRAND_FILE_ART.tokenizer.image, href: "/ai-tokenizer#image" },
+          { name: "Audio Tokenizer", meta: "Acoustic Codebooks", art: BRAND_FILE_ART.tokenizer.audio, href: "/ai-tokenizer#audio" },
+          { name: "Token Efficiency", meta: "Prompt Cost Optimizer", art: BRAND_FILE_ART.tokenizer.efficiency, href: "/ai-tokenizer#efficiency" },
         ] as FolderFile[],
       },
       {
@@ -523,7 +676,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           "Interactive deep learning workbench to configure, train, and inspect custom neural network architectures with real-time forward pass, backpropagation, and loss curves.",
         href: "/neural-network",
         buttonText: "Launch Neural Network Visualizer",
-        art: "glacier" as const,
+        art: BRAND_ART_RECIPES.neuralNetwork,
         seed: 108,
         featuresTitle: "Trainer Capabilities:",
         features: [
@@ -547,8 +700,8 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           </svg>
         ),
         files: [
-          { name: "Topology SVG Graph", meta: "Dynamic Layer Nodes", art: "glacier", href: "/neural-network#topology" },
-          { name: "Loss Curves & Math", meta: "MSE · Sigmoid · ReLU", art: "dusk", href: "/neural-network#loss" },
+          { name: "Topology SVG Graph", meta: "Dynamic Layer Nodes", art: BRAND_FILE_ART.neuralNetwork.topology, href: "/neural-network#topology" },
+          { name: "Loss Curves & Math", meta: "MSE · Sigmoid · ReLU", art: BRAND_FILE_ART.neuralNetwork.loss, href: "/neural-network#loss" },
         ] as FolderFile[],
       },
       {
@@ -562,7 +715,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           "Master 2D discrete convolution and spatial max pooling in CNNs. Toggle between sliding filter kernels with live Frobenius math and spatial downsamplers on MNIST digits and drawings.",
         href: "/cnn",
         buttonText: "Launch CNN Operations Workbench",
-        art: "dusk" as const,
+        art: BRAND_ART_RECIPES.cnn,
         seed: 219,
         featuresTitle: "Vision Capabilities:",
         features: [
@@ -583,9 +736,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           </svg>
         ),
         files: [
-          { name: "2D Discrete Convolution", meta: "Sliding Feature Maps", art: "ember", href: "/cnn#convolution" },
-          { name: "Max Pooling Downsampler", meta: "Spatial Dimension Reduction", art: "aurora", href: "/cnn#max-pooling" },
-          { name: "Live Frobenius Math", meta: "Matrix Dot Products", art: "verdant", href: "/cnn#math" },
+          { name: "2D Discrete Convolution", meta: "Sliding Feature Maps", art: BRAND_FILE_ART.cnn.convolution, href: "/cnn#convolution" },
+          { name: "Max Pooling Downsampler", meta: "Spatial Dimension Reduction", art: BRAND_FILE_ART.cnn.pooling, href: "/cnn#max-pooling" },
+          { name: "Live Frobenius Math", meta: "Matrix Dot Products", art: BRAND_FILE_ART.cnn.math, href: "/cnn#math" },
         ] as FolderFile[],
       },
       {
@@ -599,7 +752,7 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           "Step-by-step interactive 3D WebGL animation of a GPT-style Transformer neural network. Visualize token embedding projections, self-attention query-key-value matrix math, and output probabilities.",
         href: "/llm-visualization",
         buttonText: "Launch 3D LLM Visualizer",
-        art: "verdant" as const,
+        art: BRAND_ART_RECIPES.llm,
         seed: 355,
         featuresTitle: "Key Architecture Layers:",
         features: [
@@ -617,9 +770,9 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
           </svg>
         ),
         files: [
-          { name: "Transformer Architecture", meta: "3D WebGL Neural Engine", art: "verdant", href: "/llm-visualization" },
-          { name: "Self-Attention (Q, K, V)", meta: "Multi-Head Attention", art: "aurora", href: "/llm-visualization#attention" },
-          { name: "Feed-Forward MLP", meta: "Dense Expansion & GELU", art: "ember", href: "/llm-visualization#mlp" },
+          { name: "Transformer Architecture", meta: "3D WebGL Neural Engine", art: BRAND_FILE_ART.llm.architecture, href: "/llm-visualization" },
+          { name: "Self-Attention (Q, K, V)", meta: "Multi-Head Attention", art: BRAND_FILE_ART.llm.attention, href: "/llm-visualization#attention" },
+          { name: "Feed-Forward MLP", meta: "Dense Expansion & GELU", art: BRAND_FILE_ART.llm.mlp, href: "/llm-visualization#mlp" },
         ] as FolderFile[],
       },
     ]
@@ -660,8 +813,16 @@ export default function ShowcaseFolders({ currentLang = "en" }: ShowcaseFoldersP
         {foldersData.map((item, idx) => (
           <div
             key={item.id}
-            className="w-full flex justify-center"
+            className="w-full flex justify-center relative group"
           >
+            {/* Ambient Brand Spectral Backdrop Glow */}
+            <div
+              className="absolute inset-0 max-w-[380px] mx-auto rounded-3xl opacity-20 blur-2xl pointer-events-none transition-opacity duration-700 group-hover:opacity-35"
+              style={{
+                background: `radial-gradient(circle at 50% 40%, ${item.accentColor} 0%, transparent 70%)`,
+              }}
+              aria-hidden="true"
+            />
             <GlassFolder
               label={item.label}
               badge={item.badge}
