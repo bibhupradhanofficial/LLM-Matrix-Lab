@@ -6,6 +6,7 @@ export const en = {
   "nav.cnn": "CNN",
   "nav.llmVisualization": "LLM Visualization",
   "nav.about": "About",
+  "nav.guides": "Guides",
   "nav.textTokenizer": "Text Tokenizer",
   "nav.textTokenizerComparison": "Text Tokenizer Comparison",
   "nav.imageTokenizer": "Image Tokenizer",

@@ -29,6 +29,7 @@ const isNnViz =
   normalizedPath === "/neural-network" ||
   normalizedPath === "/nn-visualization";
 const isCnn = normalizedPath === "/cnn";
+const isGuides = normalizedPath.startsWith("/guides");
 
 const enTargetUrl = getLocalizedPath(pathname, "en");
 const esTargetUrl = getLocalizedPath(pathname, "es");
@@ -211,6 +212,25 @@ const inactiveClass =
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         <span>{t("nav.about")}</span>
+      </a>
+
+      <a
+        href={getLocalizedPath("/guides", currentLang)}
+        class={isGuides ? activeClass : inactiveClass}
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>{t("nav.guides")}</span>
       </a>
     </div>
 
@@ -633,6 +653,36 @@ const inactiveClass =
       </div>
       {
         isAbout && (
+          <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
+        )
+      }
+    </a>
+
+    <a
+      href={getLocalizedPath("/guides", currentLang)}
+      class={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+        isGuides
+          ? "bg-[#171717] text-white shadow-xs font-semibold"
+          : "text-[#4d4d4d] hover:bg-[#f5f5f5] hover:text-[#171717]"
+      }`}
+    >
+      <div class="flex items-center gap-2.5">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>{t("nav.guides")}</span>
+      </div>
+      {
+        isGuides && (
           <span class="text-xs font-mono opacity-80">{t("nav.current")}</span>
         )
       }

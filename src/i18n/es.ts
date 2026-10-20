@@ -6,6 +6,7 @@ export const es = {
   "nav.cnn": "Convolución CNN",
   "nav.llmVisualization": "Visualización de LLM",
   "nav.about": "Acerca de",
+  "nav.guides": "Guías",
   "nav.textTokenizer": "Tokenizador de Texto",
   "nav.textTokenizerComparison": "Comparación de Tokenizadores",
   "nav.imageTokenizer": "Tokenizador de Imágenes",

@@ -89,4 +89,34 @@
     <loc>https://llmmatrixlab.com/terms</loc>
     <lastmod>2026-09-01</lastmod>
   </url>
+
+  <!-- 15. Technical Guides Index -->
+  <url>
+    <loc>https://llmmatrixlab.com/guides</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+
+  <!-- 16. Technical Guides: Byte Pair Encoding -->
+  <url>
+    <loc>https://llmmatrixlab.com/guides/understanding-byte-pair-encoding</loc>
+    <lastmod>2026-10-15</lastmod>
+  </url>
+
+  <!-- 17. Technical Guides: Transformer Self Attention & KV Cache -->
+  <url>
+    <loc>https://llmmatrixlab.com/guides/transformer-attention-and-kv-cache-math</loc>
+    <lastmod>2026-10-16</lastmod>
+  </url>
+
+  <!-- 18. Technical Guides: CNN Spatial Convolutions -->
+  <url>
+    <loc>https://llmmatrixlab.com/guides/convolutional-neural-networks-and-matrix-kernels</loc>
+    <lastmod>2026-10-17</lastmod>
+  </url>
+
+  <!-- 19. Technical Guides: Multimodal Tokenization -->
+  <url>
+    <loc>https://llmmatrixlab.com/guides/multimodal-tokenization-vision-and-audio</loc>
+    <lastmod>2026-10-18</lastmod>
+  </url>
 </urlset>

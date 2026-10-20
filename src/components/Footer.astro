@@ -285,6 +285,13 @@ const t = useTranslations(currentLang);
 
       <div class="flex items-center gap-4 text-xs text-[#888888]">
         <a
+          href={getLocalizedPath("/guides", currentLang)}
+          class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
+        >
+          {t("nav.guides")}
+        </a>
+        <span>•</span>
+        <a
           href={getLocalizedPath("/faqs", currentLang)}
           class="hover:text-[#171717] transition-colors focus-visible:ring-2 focus-visible:ring-black rounded p-0.5"
         >
@@ -348,6 +355,7 @@ const t = useTranslations(currentLang);
       {
         title: "Platform",
         links: [
+          { label: "Technical Guides", href: getLocalizedPath("/guides", currentLang) },
           { label: "About & Tech Specs", href: getLocalizedPath("/about", currentLang) },
           { label: "Knowledge FAQs", href: getLocalizedPath("/faqs", currentLang) },
           { label: "Privacy Policy", href: getLocalizedPath("/privacy", currentLang) },
