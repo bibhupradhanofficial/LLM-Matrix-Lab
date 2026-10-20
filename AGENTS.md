@@ -1,3 +1,10 @@
+## Stack
+
+- **Language / Runtime**: TypeScript, Node
+- **Framework**: Astro 5 (with React islands via @astrojs/react)
+- **Key dependencies**: Tailwind CSS v4, Tiktoken WASM, @xenova/transformers, Lucide
+- **Package manager**: npm
+
 ## Development
 
 When starting the dev server, use background mode:

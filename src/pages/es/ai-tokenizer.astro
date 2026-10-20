@@ -3,13 +3,54 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
 import Footer from "../../components/Footer.astro";
+import TokenizerExpandingCards from "../../components/TokenizerExpandingCards";
 import AiTokenizerSuiteGuide from "../../components/guides/es/AiTokenizerSuiteGuide.astro";
+
+const aiTokenizerKeywords = "contador de tokens, tokenizador openai, calculadora de tokens, tokenizador gpt, tokenizador gemma, tokenizador meta llama, tokenizador ia, tokenizador multi-modelo, tokenizador bpe, tiktoken, segmentacion de subpalabras, calculadora de tokens de prompt";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Suite de Tokenizadores de IA - Contador y Calculadora de Tokens Multi-Modelo",
+  description: "Contador y calculadora interactiva de tokens de IA compatible con tokenizadores OpenAI, GPT, Gemma y Meta Llama con segmentación BPE en vivo y códices multimodales.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  keywords: [
+    "contador de tokens",
+    "tokenizador openai",
+    "calculadora de tokens",
+    "tokenizador gpt",
+    "tokenizador gemma",
+    "tokenizador meta llama",
+    "tokenizador ia",
+    "tokenizador bpe",
+    "tiktoken",
+    "eficiencia de tokens",
+    "comparacion de tokenizadores",
+    "tokenizador de audio",
+    "tokenizador de imagenes",
+    "asistente de eficiencia de tokens",
+    "tokenizador multimodal"
+  ],
+  author: {
+    "@type": "Person",
+    name: "Bibhu Pradhan",
+    url: "https://github.com/bibhupradhanofficial",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "LLM Matrix Lab",
+    url: "https://llmmatrixlab.com",
+  },
+};
 ---
 
 <Layout
   lang="es"
   title="Suite de Tokenizadores de IA - Consola Multi-Modelo | LLM Matrix Lab"
   description="Explora segmentación BPE de texto, comparación de eficiencia multi-modelo, cuadrículas de parches de visión y tokenización de audio acústico en IA."
+  keywords={aiTokenizerKeywords}
+  schemaJson={pageSchema}
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient Background -->
@@ -44,368 +85,67 @@ import AiTokenizerSuiteGuide from "../../components/guides/es/AiTokenizerSuiteGu
           la segmentación Byte-Pair Encoding (BPE), compara la eficiencia de modelos
           en paralelo, analiza superposiciones de mosaicos de visión y libros de códigos de audio.
         </p>
-
-        <!-- Feature Badges Bar
-        <div
-          class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-mono text-[#666666]"
-        >
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            ⚡ Velocidad de WebAssembly
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            🔒 100% Privacidad del Lado del Cliente
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            🤖 Soporte BPE Multi-Modelo
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            🖼️ Mosaicos de Visión y Lienzo ViT
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
-          >
-            🎙️ Formas de Onda de Audio y Tokenizador RVQ
-          </span>
-        </div>
-        -->
       </section>
 
-      <!-- Three Core Tokenizer Tool Launch Cards Grid -->
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
-        <!-- Card 1: Text Tokenizer -->
-        <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1 reveal-scale-init reveal-delay-1 interactive-card luminous-card"
-        >
-          <div class="space-y-4">
-            <div
-              class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-200 transition-transform group-hover:scale-105"
-            >
-              <svg
-                class="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M4 7V4a1 1 0 0 1 1-1h3"></path>
-                <path d="M20 7V4a1 1 0 0 0-1-1h-3"></path>
-                <path d="M4 17v3a1 1 0 0 0 1 1h3"></path>
-                <path d="M20 17v3a1 1 0 0 1-1 1h-3"></path>
-                <rect x="8" y="8" width="8" height="8" rx="1.5"></rect>
-              </svg>
-            </div>
-
-            <div class="space-y-1.5">
-              <h2 class="text-xl font-bold tracking-tight text-[#171717]">
-                Tokenizador de Texto
-              </h2>
-              <p class="text-xs font-mono text-[#888888]">
-                Ruta: /es/text-tokenizer
-              </p>
-            </div>
-
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Explora Byte-Pair Encoding (BPE) de un solo modelo, segmentación
-              de tokens en vivo, visualización de espacios en blanco y generador de plantillas de chat
-              en modelos OpenAI, Llama 3, DeepSeek y Qwen.
-            </p>
-          </div>
-
-          <div class="pt-6">
-            <a
-              href="/es/text-tokenizer"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
-            >
-              <span>Abrir Tokenizador de Texto</span>
-              <svg
-                class="h-4 w-4 transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Card 2: Text Tokenizer Comparison -->
-        <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1 reveal-scale-init reveal-delay-2 interactive-card luminous-card"
-        >
-          <div class="space-y-4">
-            <div
-              class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 transition-transform group-hover:scale-105"
-            >
-              <svg
-                class="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <rect x="3" y="3" width="7" height="18" rx="1.5"></rect>
-                <rect x="14" y="3" width="7" height="18" rx="1.5"></rect>
-              </svg>
-            </div>
-
-            <div class="space-y-1.5">
-              <h2 class="text-xl font-bold tracking-tight text-[#171717]">
-                Comparación de Tokenizadores
-              </h2>
-              <p class="text-xs font-mono text-[#888888]">
-                Ruta: /es/text-tokenizer-comparison
-              </p>
-            </div>
-
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Compara la eficiencia de tokens, relaciones de caracteres por token y costos estimados
-              de API en paralelo en hasta 6 modelos de IA simultáneamente con edición de prompts en vivo.
-            </p>
-          </div>
-
-          <div class="pt-6">
-            <a
-              href="/es/text-tokenizer-comparison"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
-            >
-              <span>Abrir Consola de Comparación</span>
-              <svg
-                class="h-4 w-4 transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Card 3: Image Tokenizer -->
-        <div
-          class="group relative flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-1 reveal-scale-init reveal-delay-3 interactive-card luminous-card"
-        >
-          <div class="space-y-4">
-            <div
-              class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 transition-transform group-hover:scale-105"
-            >
-              <svg
-                class="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-
-            <div class="space-y-1.5">
-              <h2 class="text-xl font-bold tracking-tight text-[#171717]">
-                Tokenizador de Imágenes
-              </h2>
-              <p class="text-xs font-mono text-[#888888]">
-                Ruta: /es/image-tokenizer
-              </p>
-            </div>
-
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Carga o pega imágenes para visualizar cómo los modelos de visión tokenizan
-              imágenes en mosaicos de 512x512 de OpenAI y parches espaciales ViT de 16x16 / 14x14.
-            </p>
-          </div>
-
-          <div class="pt-6">
-            <a
-              href="/es/image-tokenizer"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
-            >
-              <span>Abrir Tokenizador de Imágenes</span>
-              <svg
-                class="h-4 w-4 transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
+      <!-- Unified Interactive Tokenizer Expanding Cards Showcase -->
+      <section class="pt-4">
+        <TokenizerExpandingCards client:load lang="es" />
       </section>
 
-      <!-- Dedicated Audio Tokenizer Launch Card -->
-      <section class="pt-2">
-        <div
-          class="group relative flex flex-col md:flex-row items-start md:items-center justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 sm:p-8 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-0.5 gap-6 reveal-scale-init reveal-delay-4 interactive-card luminous-card"
-        >
-          <div class="space-y-4 max-w-3xl">
-            <div class="flex items-center gap-3">
-              <div
-                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 transition-transform group-hover:scale-105"
-              >
-                <svg
-                  class="h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"
-                  ></path>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                  <line x1="12" y1="19" x2="12" y2="22"></line>
-                </svg>
-              </div>
-
-              <div>
-                <div class="flex items-center gap-2">
-                  <h2 class="text-xl font-bold tracking-tight text-[#171717]">
-                    Tokenizador de Audio
-                  </h2>
-                  <span
-                    class="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-mono font-semibold text-amber-700 interactive-badge"
-                  >
-                    Nuevo Multimodal
-                  </span>
-                </div>
-                <p class="text-xs font-mono text-[#888888]">
-                  Ruta: /es/audio-tokenizer
-                </p>
-              </div>
-            </div>
-
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Carga o graba audio para explorar la tokenización de tramas acústicas,
-              pasos de espectrograma Mel a 50Hz y cuantización vectorial residual (RVQ)
-              multi-código en OpenAI Whisper, GPT-4o Audio, Meta EnCodec y Google Gemini.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <span
-                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d] interactive-badge cursor-default"
-              >
-                🎙️ OpenAI Whisper (50Hz)
-              </span>
-              <span
-                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d] interactive-badge cursor-default"
-              >
-                ⚡ GPT-4o Audio (25Hz)
-              </span>
-              <span
-                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d] interactive-badge cursor-default"
-              >
-                📦 Meta EnCodec (8 RVQ)
-              </span>
-              <span
-                class="inline-flex items-center rounded-lg bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-[11px] font-mono text-[#4d4d4d] interactive-badge cursor-default"
-              >
-                🎵 Descript DAC (9 RVQ)
-              </span>
-            </div>
-          </div>
-
-          <div class="w-full md:w-auto shrink-0 pt-2 md:pt-0">
-            <a
-              href="/es/audio-tokenizer"
-              class="inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-6 py-3 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
-            >
-              <span>Abrir Tokenizador de Audio</span>
-              <svg
-                class="h-4 w-4 transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
+      <!-- Project Overview Details Box -->
+      <section
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-6"
+      >
+        <div class="space-y-2 border-b border-[#f5f5f5] pb-6">
+          <span
+            class="text-xs font-mono uppercase font-semibold text-purple-600 tracking-wider"
+            >Descripción General del Tokenizador</span
+          >
+          <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
+            Qué Hacen los Tokenizadores de LLM Matrix Lab
+          </h2>
+          <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
+            LLM Matrix Lab resuelve la transparencia de tokens para ingenieros de IA, arquitectos de prompts y desarrolladores multimodales en Texto, Visión y Audio.
+          </p>
         </div>
-      </section>
 
-      <!-- Dedicated Token Efficiency Assistant Card -->
-      <section class="pt-2">
         <div
-          class="group relative flex flex-col md:flex-row items-start md:items-center justify-between rounded-3xl border border-[#ebebeb] bg-white p-7 sm:p-8 shadow-sm transition-all duration-300 hover:border-[#171717] hover:shadow-xl hover:-translate-y-0.5 gap-6 reveal-scale-init reveal-delay-4 interactive-card luminous-card"
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#4d4d4d] leading-relaxed"
         >
-          <div class="space-y-4 max-w-3xl">
-            <div class="flex items-center gap-3">
-              <div
-                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 transition-transform group-hover:scale-105"
-              >
-                <svg
-                  class="h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M12 2v20"></path>
-                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                </svg>
-              </div>
-
-              <div>
-                <div class="flex items-center gap-2">
-                  <h2 class="text-xl font-bold tracking-tight text-[#171717]">
-                    Asistente de Eficiencia de Tokens
-                  </h2>
-                  <span
-                    class="rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-mono font-semibold text-rose-700 interactive-badge"
-                  >
-                    Optimizador de Prompts
-                  </span>
-                </div>
-                <p class="text-xs font-mono text-[#888888]">
-                  Ruta: /es/token-efficiency
-                </p>
-              </div>
-            </div>
-
-            <p class="text-xs text-[#666666] leading-relaxed">
-              Analiza el desperdicio de tokens en prompts, aplica compresión semántica,
-              elimina espacios redundantes y calcula ahorros económicos mensuales
-              directamente en tu navegador.
+          <div class="space-y-3">
+            <h3
+              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
+            >
+              <span class="h-2 w-2 rounded-full bg-black"></span>
+              <span>Por Qué Importa la Tokenización</span>
+            </h3>
+            <p>
+              Los modelos de lenguaje grande (LLM) no leen cadenas sin procesar directamente. Dividen el texto en vectores de tokens de subpalabras usando Byte-Pair Encoding (BPE). Diferentes modelos (GPT-4o vs Llama 3 vs DeepSeek) utilizan vocabularios de tokens completamente diferentes, lo que significa que el mismo prompt puede variar enormemente en longitud y costo de tokens.
             </p>
           </div>
 
-          <div class="w-full md:w-auto shrink-0 pt-2 md:pt-0">
-            <a
-              href="/es/token-efficiency"
-              class="inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-xl border border-[#171717] bg-[#171717] px-6 py-3 text-xs font-semibold text-white shadow-sm transition-all hover:bg-black group-hover:shadow-md interactive-btn"
+          <div class="space-y-3">
+            <h3
+              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
             >
-              <span>Abrir Eficiencia de Tokens</span>
-              <svg
-                class="h-4 w-4 transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+              <span class="h-2 w-2 rounded-full bg-black"></span>
+              <span>Análisis de Parches de Visión Multimodal</span>
+            </h3>
+            <p>
+              Modelos de visión como GPT-4o Vision y Vision Transformers (ViT) dividen las imágenes en mosaicos o parches espaciales. OpenAI escala imágenes en mosaicos de 512x512 píxeles más 85 tokens base, mientras que los ViTs dividen las imágenes en parches espaciales de 16x16. LLM Matrix Lab visualiza los límites de mosaicos en vivo en un lienzo interactivo.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3
+              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
+            >
+              <span class="h-2 w-2 rounded-full bg-black"></span>
+              <span>Tokenización Acústica y RVQ de Audio</span>
+            </h3>
+            <p>
+              Modelos de voz como OpenAI Whisper convierten el audio en tramas de espectrograma Mel a 50Hz, mientras que los códices de audio neural como Meta EnCodec y Descript DAC cuantizan el audio en libros de códigos discretos de Cuantización Vectorial Residual (RVQ) multicapa a 75–86 tokens/seg.
+            </p>
           </div>
         </div>
       </section>

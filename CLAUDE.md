@@ -1,28 +1,6 @@
-## Development
+# CLAUDE.md
 
-When starting the dev server, use background mode:
+This project's context for all AI tools lives in [AGENTS.md](./AGENTS.md).
+Claude Code loads it via the import below:
 
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- Supporting multiple languages: https://docs.astro.build/en/guides/internationalization/
-
-## Architecture & Design
-
-- Design system: build all UI to `DESIGN.md` (art direction and the Vercel-inspired product bar); token values live in CSS.
-- Build approach: Tracer Bullet
-
+@AGENTS.md

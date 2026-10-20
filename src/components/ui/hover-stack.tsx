@@ -24,6 +24,7 @@ export interface HoverStackCard {
   iconBg?: string;
   iconColor?: string;
   iconBorder?: string;
+  openLabel?: string;
 }
 
 interface PreparedHoverStackCard extends HoverStackCard {
@@ -76,14 +77,14 @@ export function ArrowUpRight({ className = "" }: { className?: string }) {
 }
 
 /** Shared card footer: divider + explore button link + index number. */
-export function CardFooter({ index, href }: { index: number; href?: string }) {
+export function CardFooter({ index, href, openLabel }: { index: number; href?: string; openLabel?: string }) {
   const exploreButton = (
     <div className="group/explore flex items-center gap-2.5">
       <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#171717] text-white shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-transform duration-200 group-hover/explore:scale-110">
         <ArrowUpRight className="size-[14px]" />
       </span>
       <span className="text-[11px] font-semibold uppercase tracking-[0.16em] group-hover/explore:underline">
-        {href ? "Open Tool" : "Explore"}
+        {openLabel || (href ? "Open Tool" : "Explore")}
       </span>
     </div>
   );
@@ -458,7 +459,7 @@ export function HoverStack({
           </div>
 
           {/* Card Bottom: CardFooter with explicit link */}
-          <CardFooter index={index} href={card.href} />
+          <CardFooter index={index} href={card.href} openLabel={card.openLabel} />
         </div>
       );
     }
@@ -471,7 +472,7 @@ export function HoverStack({
             “{card.quote}”
           </p>
         </div>
-        <CardFooter index={index} href={card.href} />
+        <CardFooter index={index} href={card.href} openLabel={card.openLabel} />
       </>
     );
   };

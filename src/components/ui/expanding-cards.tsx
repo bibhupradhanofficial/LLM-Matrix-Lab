@@ -17,6 +17,7 @@ export interface CardItem {
   icon: React.ReactNode;
   linkHref: string;
   badge?: string;
+  launchButtonText?: string;
 }
 
 export interface ExpandingCardsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -352,7 +353,7 @@ export const ExpandingCards = React.forwardRef<
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#171717] text-white px-5 sm:px-6 py-2 sm:py-2.5 text-xs font-semibold shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md hover:translate-x-0.5 active:scale-95 select-none w-full sm:w-auto"
                 >
-                  <span>Launch {item.title}</span>
+                  <span>{item.launchButtonText || `Launch ${item.title}`}</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
