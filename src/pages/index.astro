@@ -4,11 +4,13 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Footer from "../components/Footer.astro";
 import ShowcaseFolders from "../components/ShowcaseFolders";
+import HomeArchitecturalPillars from "../components/home/HomeArchitecturalPillars.astro";
+import HomeMatrixMathBreakdown from "../components/home/HomeMatrixMathBreakdown.astro";
 ---
 
 <Layout
-  title="LLM Matrix Lab: Multi-Modal AI Tokenizer & LLM Visualization"
-  description="An interactive developer console featuring multi-model AI tokenizers (Text, Vision, Audio, Prompt Efficiency) and a 3D animated LLM Transformer visualizer."
+  title="LLM Matrix Lab: Multi Modal AI Tokenizer & LLM Visualization"
+  description="An interactive developer console featuring multi model AI tokenizers (Text, Vision, Audio, Prompt Efficiency) and a 3D animated LLM Transformer visualizer."
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient & Interactive AI Constellation Canvas -->
@@ -19,7 +21,7 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
 
     <!-- Main Content Area: Project Overview & Two Showcase Launchers -->
     <main
-      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-16"
     >
       <!-- Hero Section -->
       <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
@@ -27,7 +29,7 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
           class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
         >
           <span class="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse"></span>
-          <span>Next-Generation AI Developer Platform</span>
+          <span>Next Generation AI Developer Platform</span>
         </div>
 
         <h1
@@ -40,7 +42,7 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
           LLM Matrix Lab gives AI engineers, researchers, and developers
-          real-time clarity into model tokenization across Text, Vision, and
+          real time clarity into model tokenization across Text, Vision, and
           Audio, alongside interactive 3D WebGL visualizations of GPT
           Transformer neural architectures.
         </p>
@@ -52,7 +54,7 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            🤖 Multi-Model BPE Tokenization
+            🤖 Multi Model BPE Tokenization
           </span>
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
@@ -72,13 +74,19 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            🔒 100% Client-Side Privacy
+            🔒 100% Client Side Privacy
           </span>
         </div>
       </section>
 
       <!-- Primary Showcase Launcher Glass Folders Grid -->
       <ShowcaseFolders client:load currentLang="en" />
+
+      <!-- The Four Architectural Pillars of Modern AI Systems -->
+      <HomeArchitecturalPillars />
+
+      <!-- Why Tokenization & Matrix Computation Matter (Two Column Split Module) -->
+      <HomeMatrixMathBreakdown />
 
       <!-- Comprehensive Project Overview Details Box -->
       <section
@@ -126,8 +134,8 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
             </h3>
             <p>
               Step inside a Large Language Model. Our 3D WebGL engine visually
-              breaks down layer-by-layer how tokens pass through positional
-              encodings, multi-head self-attention mechanisms, linear
+              breaks down layer by layer how tokens pass through positional
+              encodings, multi head self attention mechanisms, linear
               projections, and logits distribution generation.
             </p>
           </div>
@@ -143,7 +151,7 @@ import ShowcaseFolders from "../components/ShowcaseFolders";
               Explore how vision models slice images into spatial 512x512 tile
               grids or ViT patches, and inspect how neural audio codecs like
               EnCodec and Descript DAC translate acoustic audio into discrete
-              multi-codebook RVQ vectors.
+              multi codebook RVQ vectors.
             </p>
           </div>
         </div>

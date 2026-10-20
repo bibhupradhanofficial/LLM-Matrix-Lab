@@ -1,0 +1,211 @@
+---
+// HomeMatrixMathBreakdown.astro
+// Why Tokenization & Matrix Computation Matter (Two Column Split Module)
+// Built in exact visual parity with CnnEducationalGuide and SelfAttentionMathBreakdown.
+---
+
+<section
+  id="matrix-math-breakdown"
+  class="w-full max-w-7xl mx-auto space-y-10 text-[#171717] reveal-init"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm interactive-badge"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Computational Mechanics</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Why Tokenization & Matrix Computation Matter
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      A comprehensive technical exploration of how subword granularity, quadratic attention scaling, and matrix multiply operations govern latency, memory, and cost in production machine learning systems.
+    </p>
+  </div>
+
+  <!-- Two Column Split Card -->
+  <article
+    class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6 interactive-card luminous-card"
+  >
+    <!-- Top Header Bar -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+        >
+          01
+        </span>
+        <h3 class="text-xl font-bold text-[#171717]">
+          Understanding Compute Scaling in Transformer Workloads
+        </h3>
+      </div>
+      <span
+        class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+      >
+        Complexity: O(s<sup>2</sup>) Attention + O(s) Feed Forward
+      </span>
+    </div>
+
+    <!-- Two Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Narrative and 3 Highlight Subcards -->
+      <div class="lg:col-span-7 space-y-5 text-sm text-[#4d4d4d] leading-relaxed">
+        <p>
+          In modern foundation models, text, vision patches, and audio frames are not evaluated as symbolic words or sensory waveforms. Everything is converted into discrete numerical tokens and mapped into high dimensional tensor matrices. The number of tokens produced by tokenization directly sets the sequence length dimension for every subsequent linear algebra operation in the neural network.
+        </p>
+
+        <p>
+          Inference workloads run in two distinct hardware phases: the prefill phase, which processes the input prompt through compute bound matrix multiplications, and the decode phase, which generates tokens one by one and is heavily bound by memory bandwidth. Understanding the mathematical relationship between token counts and matrix operations reveals why token efficiency is the primary driver of application performance:
+        </p>
+
+        <!-- 3 Colored Highlight Boxes -->
+        <div class="space-y-3.5 pt-1">
+          <!-- Box 1: Quadratic Attention Scaling O(N^2) -->
+          <div
+            class="p-4 rounded-xl border border-blue-200 bg-blue-50/50 space-y-1.5 transition-all hover:bg-blue-50"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-[#0070f3] uppercase tracking-wide">
+                1. Quadratic Attention Scaling O(s<sup>2</sup>)
+              </span>
+              <span class="text-[11px] font-mono text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded">
+                Attention Matrix [s &times; s]
+              </span>
+            </div>
+            <p class="text-xs text-[#444444] leading-relaxed">
+              Full multi head self attention computes affinities between every token and all preceding tokens via scaled dot product operations. Doubling prompt length from 4,000 to 8,000 tokens quadruples attention matrix calculations from 16 million to 64 million per head. Compact subword vocabularies keep token sequence lengths small, directly preventing this quadratic compute explosion.
+            </p>
+          </div>
+
+          <!-- Box 2: Key Value Cache Memory Footprint -->
+          <div
+            class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-1.5 transition-all hover:bg-emerald-50"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-emerald-700 uppercase tracking-wide">
+                2. Key Value Cache Memory Footprint
+              </span>
+              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded">
+                VRAM: 4 &times; b &times; s &times; L &times; d
+              </span>
+            </div>
+            <p class="text-xs text-[#444444] leading-relaxed">
+              During sequential generation, previously computed Key and Value vectors are cached in GPU High Bandwidth Memory to avoid recomputing past tokens. For a batch size of b across L layers with hidden size d, memory consumption scales linearly with sequence length s. At 32k context on a 70B parameter model, the Key Value cache consumes over 10 gigabytes of VRAM for each concurrent request.
+            </p>
+          </div>
+
+          <!-- Box 3: Deterministic Prefix Prompt Caching -->
+          <div
+            class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1.5 transition-all hover:bg-amber-50"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-amber-700 uppercase tracking-wide">
+                3. Deterministic Prefix Prompt Caching
+              </span>
+              <span class="text-[11px] font-mono text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded">
+                Up to 80% Faster TTFT
+              </span>
+            </div>
+            <p class="text-xs text-[#444444] leading-relaxed">
+              Because transformer attention outputs are deterministic for fixed prefixes, modern inference engines store precomputed Key Value tensors in high speed memory. When subsequent prompts share identical leading token sequences, servers bypass redundant matrix multiplications entirely. Preserving consistent token boundaries through stable tokenizers unlocks faster response latency and reduces API expenses by 50 to 90 percent.
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs text-[#666666] pt-1 leading-relaxed">
+          Optimizing subword representations, eliminating prompt redundancies, and inspecting matrix dimensions directly reduces GPU power consumption, accelerates inference throughput, and improves application margins across production AI deployments.
+        </p>
+      </div>
+
+      <!-- Right Column: Dark Terminal Container -->
+      <div
+        class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-4 font-mono text-xs border border-[#333333] shadow-inner"
+      >
+        <!-- Terminal Header -->
+        <div
+          class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+            <span class="ml-2 text-white font-semibold">Scaling Formulas</span>
+          </div>
+          <span class="text-[#50e3c2] text-[10px]">FLOP ENGINE</span>
+        </div>
+
+        <!-- Attention FLOP Scaling Formula Callout -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] text-[#888888] uppercase tracking-wider">
+            Layer Computation (FLOPs)
+          </span>
+          <div
+            class="bg-[#222222] p-3 rounded-lg border border-[#333333] text-[#50e3c2] font-semibold text-xs leading-relaxed break-all"
+          >
+            FLOPs = 4&middot;b&middot;s<sup>2</sup>&middot;d + 24&middot;b&middot;s&middot;d<sup>2</sup>
+          </div>
+        </div>
+
+        <!-- Variable Mapping Rows -->
+        <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+          <div class="flex justify-between border-b border-[#292929] pb-1">
+            <span class="text-[#888888]">b (Batch Size):</span>
+            <span class="text-white">Concurrent Sequences</span>
+          </div>
+          <div class="flex justify-between border-b border-[#292929] pb-1">
+            <span class="text-[#888888]">s (Sequence Length):</span>
+            <span class="text-white">Active Context Tokens</span>
+          </div>
+          <div class="flex justify-between border-b border-[#292929] pb-1">
+            <span class="text-[#888888]">d (Model Dimension):</span>
+            <span class="text-white">Hidden Vector Size (e.g., 4096)</span>
+          </div>
+          <div class="flex justify-between border-b border-[#292929] pb-1">
+            <span class="text-[#888888]">4&middot;b&middot;s<sup>2</sup>&middot;d:</span>
+            <span class="text-[#50e3c2]">Attention Q&middot;K<sup>T</sup> & A&middot;V</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#888888]">24&middot;b&middot;s&middot;d<sup>2</sup>:</span>
+            <span class="text-[#f5a623]">QKV Projections & FFN</span>
+          </div>
+        </div>
+
+        <!-- Hardware Operational Regimes -->
+        <div class="rounded-lg bg-[#222222] border border-[#333333] p-3 space-y-2 text-[11px]">
+          <div class="text-[#a1a1a1] uppercase text-[10px] tracking-wider border-b border-[#333333] pb-1 flex justify-between">
+            <span>Hardware Regimes</span>
+            <span class="text-[#50e3c2]">Bottlenecks</span>
+          </div>
+          <div class="space-y-1.5 text-[#cccccc]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-white font-medium">Prefill Phase:</span>
+              <span class="text-[#50e3c2] text-right">Compute Bound (Tensor Cores)</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-white font-medium">Decode Phase:</span>
+              <span class="text-[#f5a623] text-right">Memory Bandwidth Bound (HBM Bus)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Economic & Inference Impact Takeaway -->
+        <div class="rounded-lg bg-[#1f1f1f] border border-[#383838] p-3 space-y-1.5 text-[11px]">
+          <div class="text-[#f5a623] font-semibold flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#f5a623]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+            <span>Production Cost Impact</span>
+          </div>
+          <p class="text-[#a1a1a1] leading-relaxed">
+            Reducing prompt token counts by 25 percent across 100,000 inference calls eliminates 50 million processed tokens. This reduces memory pressure, shrinks Key Value cache allocations, and cuts commercial model inference costs by hundreds of dollars per day.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
