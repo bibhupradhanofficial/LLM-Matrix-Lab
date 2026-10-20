@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import ImageWorkbench from "../components/ImageWorkbench.astro";
 import Footer from "../components/Footer.astro";
+import ImageTokenizerGuide from "../components/guides/ImageTokenizerGuide.astro";
 
 const imageTokenizerKeywords =
   "image tokenizer, gpt tokenizer, vit base, vit model, vit_base_patch16_224, vision transformer, vision patch grid, multimodal vision tokenizer, openai 512x512 tile, image token calculator, vit patch16";
@@ -103,21 +104,15 @@ const pageSchema = {
           Vision Transformer (ViT base, vit_base_patch16_224, and ViT model) spatial patch grids with interactive canvas
           overlays and cost calculators.
         </p>
-
-        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
-        <div class="sr-only">
-          <h2>Direct Answer: What is the Image Tokenizer & ViT Vision Analyzer?</h2>
-          <p>
-            The <strong>Image Tokenizer</strong> is an interactive vision tool that
-            breaks down how multimodal Large Language Models (the <strong>GPT tokenizer</strong> vision pipeline) and <strong>Vision Transformer</strong> (ViT) architectures process visual data. Analyze standard <strong>ViT model</strong> topologies like <strong>ViT base</strong> (<strong>vit_base_patch16_224</strong>) spatial 16x16 patch grids, alongside OpenAI 512x512 high/low detail tile grids, resolution scaling, and token API costs for GPT-4o, Claude 3.5 Sonnet, and Gemini.
-          </p>
-        </div>
       </section>
 
       <!-- Image Tokenizer Workbench -->
       <section class="w-full flex-1">
         <ImageWorkbench />
       </section>
+
+      <!-- Comprehensive Static Educational Guide -->
+      <ImageTokenizerGuide />
     </main>
 
     <!-- Minimalist Footer -->

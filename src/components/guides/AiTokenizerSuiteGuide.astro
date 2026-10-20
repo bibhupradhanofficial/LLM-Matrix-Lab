@@ -1,0 +1,460 @@
+---
+// AiTokenizerSuiteGuide.astro
+// Comprehensive static educational guide for multi-modal AI tokenization suite
+// Built in exact visual parity with CnnEducationalGuide and SelfAttentionMathBreakdown.
+---
+
+<section
+  id="ai-tokenizer-suite-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Multimodal Architectural Deep Dive</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Multimodal AI Tokenization Architecture & Breakdown
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      A step by step mathematical derivation of how modern frontier models unify disparate sensory streams including subword text, spatial vision patches, and continuous acoustic audio waves into a shared transformer attention context.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Multimodal Modality & Sizing Cheat Sheet
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Frontier Omni Model Architecture</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Text Subwords</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">200k Vocab</div>
+        <div class="text-[11px] text-[#888888]">o200k Byte Level BPE</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vision Overview</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">85 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Base Low Res Thumbnail</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vision High Res Tile</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">170 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Per 512 &times; 512 Grid</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Audio Sampling</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">75 Hz</div>
+        <div class="text-[11px] text-[#888888]">Frames / Sec (RVQ)</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ViT Spatial Patch</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">16 &times; 16 px</div>
+        <div class="text-[11px] text-[#888888]">Linear Projection Patch</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Shared Context</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">128k - 2M</div>
+        <div class="text-[11px] text-[#888888]">Tokens Cross Modality</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Unified Multimodal Representation Pipeline -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Unifying Text, Vision, and Audio in a Single Sequence
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Unified Token Sequence: Z &isin; &Ropf;<sup>N &times; d</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            The defining breakthrough of modern omni models like GPT 4o, Claude 3.5 Sonnet, and Gemini 1.5 Pro is native multimodality. Earlier architectures relied on separate cascading pipelines: an offline convolutional vision network extracted image features, an external speech recognizer transcribed audio into plain text, and a text only transformer generated output.
+          </p>
+          <p>
+            Modern frontier systems eliminate this fragmentation by converting every sensory modality into continuous token embeddings that flow directly into a shared transformer attention backbone:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Text Subwords</span>
+              <p class="text-[#666666]">Byte level BPE assigns indices to subword strings, mapping directly to embedding rows.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Vision Patches</span>
+              <p class="text-[#666666]">Linear projections flatten 16x16 pixel blocks into continuous visual tokens.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. Neural Codecs</span>
+              <p class="text-[#666666]">Residual Vector Quantization discretizes sound waves into multi level codebook indices.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Omni Sequence Formulation</span>
+            <span class="text-[#50e3c2]">Step 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            Z_seq = [E_text ; E_vision ; E_audio]
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Text Token Length:</span>
+              <span>N_text tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Vision Tile Count:</span>
+              <span>85 + 170 &times; Tiles</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Audio Token Rate:</span>
+              <span>~75 tokens / sec</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Attention Complexity:</span>
+              <span class="text-[#50e3c2]">O((N_t + N_v + N_a)^2)</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            All modalities attend to each other natively through self attention matrix operations!
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Modality Discretization -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Mathematical Principles of Modality Discretization
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Projections: E &isin; &Ropf;<sup>(P^2 &middot; C) &times; d</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Each input modality uses a mathematically tailored transformation to convert real world continuous signals into discrete token slots suitable for transformer embeddings:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Text: Byte Pair Encoding (BPE):</strong>
+              <p class="text-[#666666] mt-0.5">Greedy frequency optimization merges adjacent bytes into subwords, minimizing token length while preventing out of vocabulary crashes.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Vision: 2D Patch Linear Projection:</strong>
+              <p class="text-[#666666] mt-0.5">Images are divided into regular P &times; P grids, flattened into vectors x_p, and mapped into d dimensional space via a projection matrix E with 2D positional embeddings.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Audio: Residual Vector Quantization (RVQ):</strong>
+              <p class="text-[#666666] mt-0.5">Audio encoders generate continuous feature vectors; RVQ successively approximates residuals across discrete codebooks to preserve timbre and pitch.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Projection Formulations</span>
+            <span class="text-[#50e3c2]">Step 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              Vision: z_0 = [x_p^1 E; ...; x_p^N E] + E_pos
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              Audio RVQ: q_k = argmin_c ||r_k - c||^2
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">ViT Patch Size P:</span>
+              <span>16 &times; 16 pixels</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">OpenAI Vision Tile:</span>
+              <span>512 &times; 512 pixels</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Token Equivalency:</span>
+              <span class="text-[#50e3c2]">1 Image Tile &approx; 120 Words</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Cross-Modal Token Budgets -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Cross Modal Token Budgets & Context Window Planning
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Planning: Token Sizing
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            When building applications that mix natural text with images, documents, and voice audio, token budgeting becomes vital for latency and cost control. While text uses roughly 0.75 words per token, media modalities consume tokens according to spatial and temporal dimensions:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">High Resolution Images:</strong>
+              <p class="text-[#666666]">
+                A 1080p image (1920 &times; 1080) decomposes into six 512 &times; 512 tiles, consuming 85 base + (6 &times; 170) = 1,105 tokens, equivalent to about 800 words of text.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Streaming Voice Audio:</strong>
+              <p class="text-[#666666]">
+                Continuous audio at 75 tokens per second uses 4,500 tokens per minute. A five minute conversation consumes 22,500 tokens in audio representation alone.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Budget Calculation Rule</span>
+            <span class="text-[#7928ca]">Step 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            Total = N_text + (85 + 170 &times; Tiles) + (R_audio &times; Sec)
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Single 1080p Photo:</span>
+              <span>1,105 tokens ($0.0028)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1 Minute Audio:</span>
+              <span>4,500 tokens</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Standard Context Fit:</span>
+              <span class="text-[#50e3c2]">Easily fits in 128k window</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Multimodal Architecture & Tokenizer Comparison
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Frontier Benchmark
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Model Family</th>
+              <th class="py-3 px-4">Text Tokenizer</th>
+              <th class="py-3 px-4">Vision Encoding</th>
+              <th class="py-3 px-4">Audio Pipeline</th>
+              <th class="py-3 px-4">Maximum Context</th>
+              <th class="py-3 px-4">Cross Modal Integration</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">GPT 4o</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">o200k_base (200k)</td>
+              <td class="py-3.5 px-4">512x512 tile grid (85 + 170/tile)</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Native omni codec</td>
+              <td class="py-3.5 px-4 font-mono">128,000</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Single unified model</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Claude 3.5 Sonnet</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">Anthropic BPE (65k)</td>
+              <td class="py-3.5 px-4">Dynamic tile patch projection</td>
+              <td class="py-3.5 px-4 text-[#888888]">External transcription</td>
+              <td class="py-3.5 px-4 font-mono">200,000</td>
+              <td class="py-3.5 px-4">Unified text vision transformer</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Gemini 1.5 Pro</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">SentencePiece (256k)</td>
+              <td class="py-3.5 px-4">Spatial patch projection (258/tile)</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Native neural audio</td>
+              <td class="py-3.5 px-4 font-mono text-[#10b981] font-bold">2,097,152</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Native multimodal mixture</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Llama 3.2 Vision</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">Tiktoken BPE (128k)</td>
+              <td class="py-3.5 px-4">ViT patch cross attention adapter</td>
+              <td class="py-3.5 px-4 text-[#888888]">Not supported</td>
+              <td class="py-3.5 px-4 font-mono">128,000</td>
+              <td class="py-3.5 px-4">Cross attention gated adapters</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Production Implementation Code: Multimodal API Calls
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Runtime: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>multimodal_call.py</span>
+          <span class="text-[#50e3c2]">openai sdk</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import base64
+from openai import OpenAI
+
+client = OpenAI()
+
+def analyze_multimodal_document(image_path: str, prompt_text: str):
+    with open(image_path, "rb") as f:
+        base64_image = base64.b64encode(f.read()).decode("utf-8")
+        
+    response = client.chat.completions.create(
+        model="gpt-4o",
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt_text},
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:image/jpeg;base64,{base64_image}",
+                            "detail": "high"
+                        }
+                    }
+                ]
+            }
+        ]
+    )
+    print("Usage breakdown:", response.usage)
+    return response.choices[0].message.content</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Engineering Frequently Asked Questions
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Multimodal Systems
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">How are image tokens billed compared to text tokens?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Most providers bill image tokens at the exact same per token rate as input text tokens. However, because a single high resolution image generates between 800 and 1,600 tokens, sending multiple images per prompt rapidly escalates request costs.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">What is the difference between native omni and adapter based vision?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Native omni models train text, vision, and audio jointly in the same transformer weights from pre training. Adapter based models (such as Llama 3.2 Vision) freeze a base text model and train cross attention projection layers to fuse external vision encoder outputs into intermediate layers.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Why does downsampling audio or images cause perceptual loss?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Aggressive spatial or temporal downsampling reduces token count, cutting compute cost. However, excessive downsampling removes fine typographical details in scanned document images and strips subtle phonetic consonants from acoustic voice audio.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Can prompts cache multimodal image and audio tokens?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Yes. Modern prompt caching features from Anthropic, OpenAI, and Google support prefix caching for image and audio tokens, yielding up to 80% to 90% cost savings for static document references and system media presets.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Key Architectural Takeaway</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      Native multimodal tokenization unifies text, vision, and audio into a singular continuous embedding sequence. By replacing brittle separate pipeline components with end to end cross attention, frontier models understand complex cross modal prompts with superior spatial and phonetic precision.
+    </p>
+  </div>
+</section>

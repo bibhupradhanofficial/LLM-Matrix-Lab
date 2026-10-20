@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import TokenEfficiencyWorkbench from "../components/TokenEfficiencyWorkbench.astro";
 import Footer from "../components/Footer.astro";
+import TokenEfficiencyGuide from "../components/guides/TokenEfficiencyGuide.astro";
 
 const tokenEfficiencyKeywords =
   "gpt tokenizer, gpt token efficiency, token efficiency, token efficiency assistant, token optimization, meta llama token optimization, deepseek token efficiency, prompt optimization, context window optimization, prompt cleaner, whitespace token reduction";
@@ -107,29 +108,15 @@ const pageSchema = {
           format overhead across JSON, YAML, Markdown, and XML, and view
           side-by-side visual diffs.
         </p>
-
-        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
-        <div class="sr-only">
-          <h2>Direct Answer: What is the Token Efficiency Assistant?</h2>
-          <p>
-            The <strong>Token Efficiency Assistant</strong> is a specialized <strong
-              >token optimization</strong
-            > tool designed to maximize <strong>token efficiency</strong> across modern
-            LLMs. It audits <strong>GPT token efficiency</strong> (using the <strong
-              >GPT tokenizer</strong
-            >), <strong>Meta Llama token optimization</strong>, and <strong
-              >DeepSeek token efficiency</strong
-            >. Clean redundant whitespace, inspect unicode token penalties, and
-            compare data serialization formats (JSON vs YAML vs Markdown vs XML)
-            to save context window capacity and reduce API spending.
-          </p>
-        </div>
       </section>
 
       <!-- Token Efficiency Assistant Workbench -->
       <section class="w-full flex-1">
         <TokenEfficiencyWorkbench />
       </section>
+
+      <!-- Comprehensive Static Educational Guide -->
+      <TokenEfficiencyGuide />
     </main>
 
     <!-- Minimalist Footer -->

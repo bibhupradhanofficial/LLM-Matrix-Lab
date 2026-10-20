@@ -5,6 +5,7 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Workbench from "../components/Workbench.astro";
 import ModelModal from "../components/ModelModal.astro";
 import Footer from "../components/Footer.astro";
+import TokenizerComparisonGuide from "../components/guides/TokenizerComparisonGuide.astro";
 
 const textTokenizerComparisonKeywords =
   "token counter, openai tokenizer, token calculator, gpt tokenizer, gemma tokenizer, meta llama tokenizer, text tokenizer comparison, tokenizer comparison, multi-model tokenizer, bpe comparison, llm pricing calculator, character to token ratio";
@@ -108,25 +109,15 @@ const pageSchema = {
           across OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, Meta Llama tokenizer, and DeepSeek models
           side-by-side.
         </p>
-
-        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
-        <div class="sr-only">
-          <h2>
-            Direct Answer: How does the Text Tokenizer Comparison tool work?
-          </h2>
-          <p>
-            The <strong>Text Tokenizer Comparison Workbench</strong> functions as a multi-model <strong>token counter</strong> and <strong>token calculator</strong> allowing developers
-            to compare the <strong>OpenAI tokenizer</strong> (GPT-4o, o1, GPT-3.5), <strong>GPT tokenizer</strong>, Google <strong>Gemma tokenizer</strong>, and <strong>Meta Llama tokenizer</strong> (Llama 3.1 & 3.2) side-by-side. Enter any text prompt
-            or code snippet to evaluate vocabulary differences, token counts, pricing
-            estimates, and tokenization efficiency across different model families.
-          </p>
-        </div>
       </section>
 
       <!-- Main Text Tokenizer Comparison Workbench -->
       <section class="w-full flex-1">
         <Workbench />
       </section>
+
+      <!-- Comprehensive Static Educational Guide -->
+      <TokenizerComparisonGuide />
     </main>
 
     <!-- Model Selection Search Modal Dialog -->

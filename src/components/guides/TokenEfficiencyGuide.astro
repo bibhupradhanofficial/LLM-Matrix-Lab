@@ -1,0 +1,443 @@
+---
+// TokenEfficiencyGuide.astro
+// Comprehensive static educational guide for prompt token optimization, whitespace compression, and context caching
+// Built in exact visual parity with CnnEducationalGuide and SelfAttentionMathBreakdown.
+---
+
+<section
+  id="token-efficiency-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Token Engineering & Optimization</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Prompt Token Optimization & Context Caching Breakdown
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      A step by step engineering and mathematical derivation of how to eliminate token waste, optimize serialization formats, leverage prefix KV prompt caching, and reduce API expenses by up to 50 percent.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Prompt Optimization & Efficiency Cheat Sheet
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Production Optimization Rules</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Pretty JSON Waste</div>
+        <div class="font-mono text-lg font-bold text-[#e11d48] mt-1">+35%</div>
+        <div class="text-[11px] text-[#888888]">Whitespace Overhead</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Prompt Caching</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">-50% to -90%</div>
+        <div class="text-[11px] text-[#888888]">Prefix Cache Discount</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">CSV Format Gain</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">-40%</div>
+        <div class="text-[11px] text-[#888888]">Tabular Density vs JSON</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Minification</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">~25%</div>
+        <div class="text-[11px] text-[#888888]">Whitespace Stripping</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Cache Min Threshold</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">1,024 tkns</div>
+        <div class="text-[11px] text-[#888888]">OpenAI & Anthropic</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ChatML Overhead</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">~4 tkns</div>
+        <div class="text-[11px] text-[#888888]">Per Turn Header Control</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: The Primary Causes of Prompt Token Waste -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            The Primary Causes of Prompt Token Waste
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Diagnostic: Token Audit
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            In production applications, prompt token volume directly drives operating expenses and latency. While developers spend months evaluating model weights, prompt audits routinely discover that 20 to 45 percent of token usage consists of avoidable formatting waste:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Whitespace Sprawl</span>
+              <p class="text-[#666666]">Indentation and trailing newlines fragment into multiple byte tokens.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Verbose JSON Keys</span>
+              <p class="text-[#666666]">Repeating dictionary keys across arrays wastes hundreds of tokens.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. History Loops</span>
+              <p class="text-[#666666]">Re sending unpruned multi turn conversations triggers quadratic accumulation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Waste Breakdown Equation</span>
+            <span class="text-[#50e3c2]">Step 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            Wasted = N_spaces + N_redundant_keys
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Pretty JSON (25 items):</span>
+              <span>1,240 tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Minified CSV Table:</span>
+              <span class="text-[#10b981]">520 tokens (-58%)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Monthly Waste at 10M Calls:</span>
+              <span class="text-[#e11d48]">$7,200 avoidable spend</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Economics of KV Cache Reuse -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            The Economics of Key Value Cache Reuse (Prompt Caching)
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Economics: 50% to 90% Discount
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Modern frontier providers including Anthropic, OpenAI, and DeepSeek support Key Value (KV) Prompt Caching. When an identical static prompt prefix exceeds a threshold (1,024 tokens in OpenAI; 2,048 in Claude), the provider caches the calculated attention keys and values on GPU VRAM:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Standard Execution Cost:</strong>
+              <p class="text-[#666666] mt-0.5">Cost_Uncached = (Tokens_System + Tokens_User) &middot; Rate_Standard.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Cached Execution Cost:</strong>
+              <p class="text-[#666666] mt-0.5">Cost_Cached = (Tokens_System &middot; Rate_Cached) + (Tokens_User &middot; Rate_Standard).</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Prefix Order Sensitivity:</strong>
+              <p class="text-[#666666] mt-0.5">KV caches are sequential prefix trees. Inserting a dynamic timestamp or user ID at the top of a prompt instantly invalidates all downstream cached tokens.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Cache Cost Equation</span>
+            <span class="text-[#50e3c2]">Step 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm font-bold">
+              Rate_Cached &approx; 0.10 &times; Rate_Standard
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">10k System Doc Standard:</span>
+              <span>$0.030 per request</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">10k System Doc Cached:</span>
+              <span class="text-[#10b981]">$0.003 per request</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Effective Savings:</span>
+              <span class="text-[#50e3c2]">90% cost cut &amp; 80% lower TTFT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Structural Prompt Layout & Static Prefix Anchoring -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Structural Prompt Layout &amp; Static Prefix Anchoring
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Architecture: Static First
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            To achieve high cache hit rates, prompt templates must be designed with strict hierarchical separation between static invariants and dynamic variables:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Static Anchor (Top):</strong>
+              <p class="text-[#666666]">
+                Place system instructions, database schemas, few shot examples, and domain documentation at the start. This content remains completely identical across calls.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Dynamic Tail (Bottom):</strong>
+              <p class="text-[#666666]">
+                Append dynamic user questions, current timestamps, and ephemeral conversation turns exclusively at the end of the sequence.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Prompt Hierarchy</span>
+            <span class="text-[#7928ca]">Step 3</span>
+          </div>
+          <div class="space-y-2 py-1 text-xs">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              [1. System Persona &amp; Rules] &larr; CACHED
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              [2. Database Schemas &amp; Docs] &larr; CACHED
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              [3. Dynamic User Query] &larr; UNCACHED
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Never place user IDs or timestamps above cached documentation blocks!
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Data Serialization Token Density Comparison: 25 Records
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Benchmark: Tabular Data
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Serialization Format</th>
+              <th class="py-3 px-4">Character Count</th>
+              <th class="py-3 px-4">Token Count (o200k)</th>
+              <th class="py-3 px-4">Token Inflation vs CSV</th>
+              <th class="py-3 px-4">Model Parsing Reliability</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Compact CSV Table</td>
+              <td class="py-3.5 px-4 font-mono">1,820 chars</td>
+              <td class="py-3.5 px-4 font-mono text-[#10b981] font-bold">480 tokens</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">0% (Baseline)</td>
+              <td class="py-3.5 px-4 text-[#10b981]">High (Structured tabular)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Markdown Grid Table</td>
+              <td class="py-3.5 px-4 font-mono">2,410 chars</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3]">560 tokens</td>
+              <td class="py-3.5 px-4 font-medium text-[#0070f3]">+16.6%</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Highest (Native LLM alignment)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Minified JSON (1 line)</td>
+              <td class="py-3.5 px-4 font-mono">3,120 chars</td>
+              <td class="py-3.5 px-4 font-mono text-[#f5a623]">780 tokens</td>
+              <td class="py-3.5 px-4 text-[#f5a623] font-medium">+62.5%</td>
+              <td class="py-3.5 px-4 text-[#10b981]">High (Schema strict)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Pretty Printed JSON (Indent 2)</td>
+              <td class="py-3.5 px-4 font-mono">4,950 chars</td>
+              <td class="py-3.5 px-4 font-mono text-[#e11d48] font-bold">1,240 tokens</td>
+              <td class="py-3.5 px-4 text-[#e11d48] font-bold">+158.3%</td>
+              <td class="py-3.5 px-4">High (Human readable)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Verbose XML Tagging</td>
+              <td class="py-3.5 px-4 font-mono">5,820 chars</td>
+              <td class="py-3.5 px-4 font-mono text-[#e11d48] font-bold">1,490 tokens</td>
+              <td class="py-3.5 px-4 text-[#e11d48] font-bold">+210.4%</td>
+              <td class="py-3.5 px-4">Moderate (Heavy tag bloat)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Production Implementation Code: Prefix Caching Optimization
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Runtime: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>cache_optimized_prompt.py</span>
+          <span class="text-[#50e3c2]">anthropic caching pattern</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import anthropic
+
+client = anthropic.Anthropic()
+
+# Load large static reference document once (e.g., API documentation)
+STATIC_SYSTEM_DOCS = "..." # Over 2,048 tokens
+
+def query_with_prompt_caching(user_query: str):
+    response = client.messages.create(
+        model="claude-3-5-sonnet-20241022",
+        max_tokens=1024,
+        system=[
+            {
+                "type": "text",
+                "text": STATIC_SYSTEM_DOCS,
+                "cache_control": {"type": "ephemeral"} # Instruct provider to cache
+            }
+        ],
+        messages=[
+            {"role": "user", "content": user_query}
+        ]
+    )
+    # Check cache performance
+    usage = response.usage
+    print(f"Tokens Cached: {getattr(usage, 'cache_read_input_tokens', 0)} | Uncached: {usage.input_tokens}")
+    return response.content[0].text</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Engineering Frequently Asked Questions
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Token Optimization
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">How long do prompt KV caches stay alive on provider GPUs?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Most providers retain KV caches for 5 to 10 minutes from the last request using that prefix. Each time a request hits the cache, its expiration timer resets, keeping the cache active continuously during steady traffic periods.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Does removing whitespace degrade LLM reasoning performance?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Removing unnecessary indentation from JSON data does not hurt accuracy because models parse curly braces and colons syntactically. However, Python code requires indentation for block semantics, so indentation should only be minimized, not stripped entirely.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Why does CSV format save so many tokens over JSON?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            JSON repeats key names like `"id":`, `"name":`, `"status":` for every single row in an array. CSV declares column headers once at the top, allowing the subsequent rows to contain only pure data values separated by single comma tokens.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Can chat history be compressed without losing conversational context?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Yes. Multi turn agents can use sliding window memory, periodically summarize older conversation turns into concise bullet points, or extract key entity states into a compact scratchpad while discarding old raw messages.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Key Architectural Takeaway</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      Prompt token efficiency is the highest ROI optimization in production AI engineering. By eliminating redundant whitespace, switching tabular payloads from pretty JSON to compact CSV or Markdown, and anchoring static reference documentation at the top of the prompt for KV cache reuse, teams cut API costs by up to 50% while accelerating response speeds.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,451 @@
+---
+// ImageTokenizerGuide.astro
+// Comprehensive static educational guide for vision patchification, tile grids, and multimodal image tokenization
+// Built in exact visual parity with CnnEducationalGuide and SelfAttentionMathBreakdown.
+---
+
+<section
+  id="image-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Computer Vision Deep Dive</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Image Tokenization & Vision Transformers Breakdown
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      A step by step mathematical derivation of how Vision Transformers and multimodal frontier models decompose two dimensional pixel matrices into discrete visual tokens via spatial patchification and high resolution tile grids.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Vision Tensor Dimension & Sizing Cheat Sheet
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">ViT & OpenAI Vision Architecture</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ViT Patch Size</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">16 &times; 16 px</div>
+        <div class="text-[11px] text-[#888888]">Non Overlapping Grid</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Base Low Res</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">85 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Fixed Overview Cost</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Tile Dimension</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">512 &times; 512 px</div>
+        <div class="text-[11px] text-[#888888]">High Detail Crop</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Tile Token Cost</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">170 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Per 512px Grid Sector</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ViT 224 Sequence</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">196 Tokens</div>
+        <div class="text-[11px] text-[#888888]">14 &times; 14 Patch Array</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Max Resolution</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">2048 &times; 2048</div>
+        <div class="text-[11px] text-[#888888]">Bounding Box Limit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Continuous Pixels to Discrete Vision Tokens -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            From Continuous Pixels to Discrete Vision Tokens
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Image Tensor: X &isin; &Ropf;<sup>H &times; W &times; C</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Standard Transformer blocks require a one dimensional sequence of input vectors. In 2020, the Vision Transformer (ViT) proved that standard attention layers could model 2D spatial relationships by slicing images into non overlapping square patches and treating them identically to subword tokens.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Patch Decomposition</span>
+              <p class="text-[#666666]">An image is divided into a grid of non overlapping P &times; P pixel squares.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Linear Projection</span>
+              <p class="text-[#666666]">Each flattened patch is projected into model dimension D via a learnable weight matrix.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. Position Encodings</span>
+              <p class="text-[#666666]">2D coordinate embeddings are added so the transformer knows patch layout.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Spatial Patch Count</span>
+            <span class="text-[#50e3c2]">Step 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            N = (H &times; W) / P^2
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Image Input Size:</span>
+              <span>224 &times; 224 pixels</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Patch Size P:</span>
+              <span>16 &times; 16 pixels</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Total Visual Tokens:</span>
+              <span class="text-[#50e3c2]">196 tokens (14 &times; 14)</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Treating patches as tokens allows vision models to leverage pretrained transformer blocks!
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Spatial Patch Projection -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Mathematical Formulation of Vision Patch Projection
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Equation: z_0 = [x_class; x_p E] + E_pos
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            The mathematical transformation of raw image pixels into transformer input embeddings consists of spatial flattening, linear matrix projection, and positional embedding addition:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Spatial Patch Flattening:</strong>
+              <p class="text-[#666666] mt-0.5">Each P &times; P RGB patch is unrolled into a flat vector x_p of length (P^2 &middot; C) = (16 &times; 16 &times; 3) = 768 scalars.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Linear Projection Embedding E:</strong>
+              <p class="text-[#666666] mt-0.5">A trainable weight matrix E projects the 768 element vector into model hidden dimension d_model.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Learnable Coordinate Encodings:</strong>
+              <p class="text-[#666666] mt-0.5">Positional encodings E_pos are summed with the patch embeddings to retain vertical and horizontal spatial awareness.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Projection Tensor Equation</span>
+            <span class="text-[#50e3c2]">Step 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm sm:text-base font-bold tracking-wide">
+              z_0 = [x_cls ; x_p^1 E ; ... ; x_p^N E] + E_pos
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Raw Patch Dimension:</span>
+              <span>16 &times; 16 &times; 3 = 768</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Projection Matrix E:</span>
+              <span>768 &times; 768 params</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Sequence Length:</span>
+              <span class="text-[#50e3c2]">196 + 1 (cls) = 197</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: OpenAI High-Detail Tile Grid Mechanics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            OpenAI High Detail Tile Grid Mechanics
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Calculation: 85 + (Tiles &times; 170)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Modern commercial multimodal models like GPT 4o do not downscale 4K photographs into a single blurry 224x224 thumbnail. Instead, they dynamically slice high resolution images into 512 &times; 512 pixel tile grids:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">1. Bounding Box Scaling:</strong>
+              <p class="text-[#666666]">
+                Images are fit within a 2048 &times; 2048 box, then the shortest side is scaled to 768 pixels while preserving original aspect ratios.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">2. High Res Grid Tiling:</strong>
+              <p class="text-[#666666]">
+                The image is partitioned into ceil(W/512) &times; ceil(H/512) tiles. Each tile costs 170 tokens, plus an 85 token base overview.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Tile Calculation Formula</span>
+            <span class="text-[#7928ca]">Step 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            Total Tokens = (Tiles &times; 170) + 85
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1024 &times; 1024 Image:</span>
+              <span>2 &times; 2 = 4 tiles (765 tokens)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1920 &times; 1080 Image:</span>
+              <span>4 &times; 2 = 8 tiles (1,445 tokens)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Low Detail Mode:</span>
+              <span class="text-[#50e3c2]">Fixed 85 tokens (Flat thumbnail)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Vision Tokenizer Comparison Across Industry Models
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Vision Benchmark
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Model Architecture</th>
+              <th class="py-3 px-4">Base Patch Size</th>
+              <th class="py-3 px-4">High Res Tiling Logic</th>
+              <th class="py-3 px-4">Token Cost per 1080p</th>
+              <th class="py-3 px-4">Max Aspect Ratio Distortion</th>
+              <th class="py-3 px-4">Architecture Type</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">GPT 4o</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">Dynamic ViT</td>
+              <td class="py-3.5 px-4">512 &times; 512 tile grid (170/tile + 85)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">1,105 tokens</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">None (Aspect preserved)</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Native Omni Transformer</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Claude 3.5 Sonnet</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">14 &times; 14 px</td>
+              <td class="py-3.5 px-4">Dynamic anchor tiles (max ~1,600 tkns)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">1,600 tokens</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">None (Adaptive crop)</td>
+              <td class="py-3.5 px-4">Unified Text Vision Backbone</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Gemini 1.5 Flash</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">Spatial Patch</td>
+              <td class="py-3.5 px-4">Uniform 258 tokens per image crop</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">258 tokens</td>
+              <td class="py-3.5 px-4">Minor letterboxing</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Native Multimodal MoE</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Standard ViT Base</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">16 &times; 16 px</td>
+              <td class="py-3.5 px-4">Fixed single 224x224 crop (196 tkns)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">196 tokens</td>
+              <td class="py-3.5 px-4 text-[#e11d48]">High (Forced downscale)</td>
+              <td class="py-3.5 px-4">Pure Vision Encoder</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Production Implementation Code: Vision Token Calculator
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Runtime: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>calculate_vision_tokens.py</span>
+          <span class="text-[#50e3c2]">pillow & math</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import math
+from PIL import Image
+
+def calculate_openai_image_tokens(width: int, height: int, detail: str = "high") -> int:
+    if detail == "low":
+        return 85
+        
+    # Step 1: Scale to fit inside 2048x2048
+    if width > 2048 or height > 2048:
+        scale = 2048 / max(width, height)
+        width = int(width * scale)
+        height = int(height * scale)
+        
+    # Step 2: Scale shortest side to 768px
+    shortest = min(width, height)
+    scale = 768 / shortest
+    width = int(width * scale)
+    height = int(height * scale)
+    
+    # Step 3: Count 512x512 tiles
+    tiles_w = math.ceil(width / 512)
+    tiles_h = math.ceil(height / 512)
+    total_tiles = tiles_w * tiles_h
+    
+    # Step 4: Compute final token budget
+    total_tokens = (total_tiles * 170) + 85
+    print(f"Tiles: {tiles_w}x{tiles_h} = {total_tiles} | Total Tokens: {total_tokens}")
+    return total_tokens
+
+calculate_openai_image_tokens(1920, 1080, "high")</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Engineering Frequently Asked Questions
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Vision Processing
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">When should I use Low Detail mode vs High Detail mode?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Use Low Detail mode (fixed 85 tokens) for general scene classification, dominant color identification, and broad object detection. High Detail mode is mandatory when reading text in documents, analyzing charts, or examining small visual anomalies.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Why does image resolution affect token costs so dramatically?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Because high resolution images require multiple 512x512 crops to preserve fine features. A 4K image generates up to 12 tiles (over 2,100 tokens), which increases inference latency and prompt billing proportionally.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">How do models know which patch belongs where in the 2D plane?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Transformers add learned 2D positional embeddings or Rotary Position Embeddings (RoPE) to every projected patch vector, providing the self attention layers with explicit horizontal and vertical coordinate information.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Does cropping an image before API submission save money?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Yes. Cropping out unneeded borders, white margins, or background noise directly reduces the number of 512 &times; 512 tiles required, saving 170 tokens for every tile eliminated.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Key Architectural Takeaway</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      Vision Transformers convert two dimensional images into discrete sequences by projecting non overlapping spatial patches into high dimensional embeddings. Modern dynamic tiling architectures preserve fine typographical and diagrammatic details without severe aspect ratio distortion.
+    </p>
+  </div>
+</section>

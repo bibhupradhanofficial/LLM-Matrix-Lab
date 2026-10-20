@@ -5,6 +5,7 @@ import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import Workbench from "../components/Workbench.astro";
 import ModelModal from "../components/ModelModal.astro";
 import Footer from "../components/Footer.astro";
+import TextTokenizerGuide from "../components/guides/TextTokenizerGuide.astro";
 
 const textTokenizerKeywords =
   "token counter, openai tokenizer, token calculator, gpt tokenizer, gemma tokenizer, meta llama tokenizer, text tokenizer, bpe tokenizer, tiktoken, subword segmentation, character to token ratio, token id inspector";
@@ -102,20 +103,15 @@ const pageSchema = {
         >
           Explore single-model token counter and token calculator metrics with Byte-Pair Encoding (BPE), token segmentation, character-to-token ratios, and raw byte mappings across OpenAI tokenizer, GPT tokenizer, Gemma tokenizer, and Meta Llama tokenizer.
         </p>
-
-        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
-        <div class="sr-only">
-          <h2>Direct Answer: What is the Text Tokenizer Workbench?</h2>
-          <p>
-            The <strong>Text Tokenizer</strong> is an interactive developer tool operating as a live <strong>token counter</strong> and <strong>token calculator</strong>. Test the <strong>OpenAI tokenizer</strong> (Tiktoken o200k_base / cl100k_base), <strong>GPT tokenizer</strong>, Google <strong>Gemma tokenizer</strong>, and <strong>Meta Llama tokenizer</strong> (Llama 3.1 & 3.2), alongside DeepSeek and Qwen models. Inspect token IDs, token boundaries with alternating colors, character-to-token compression ratios, and raw UTF-8 byte sequences.
-          </p>
-        </div>
       </section>
 
       <!-- Main Single Model Text Tokenizer Workbench -->
       <section class="w-full flex-1">
         <Workbench />
       </section>
+
+      <!-- Comprehensive Static Educational Guide -->
+      <TextTokenizerGuide />
     </main>
 
     <!-- Model Selection Search Modal Dialog -->

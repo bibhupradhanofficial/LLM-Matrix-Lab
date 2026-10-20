@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import HeroAtmosphere from "../components/HeroAtmosphere.astro";
 import AudioWorkbench from "../components/AudioWorkbench.astro";
 import Footer from "../components/Footer.astro";
+import AudioTokenizerGuide from "../components/guides/AudioTokenizerGuide.astro";
 
 const audioTokenizerKeywords =
   "audio tokenizer, gpt tokenizer, meta audiocraft, audiocraft, encodec, descript audio codec, wav2vec, mel-spectrogram, rvq codebook, acoustic codec, whisper tokenizer, audio frame rate";
@@ -104,29 +105,15 @@ const pageSchema = {
           Residual Vector Quantization (RVQ) across Meta AudioCraft, EnCodec,
           Descript Audio Codec, Wav2Vec, GPT tokenizer, and Whisper.
         </p>
-
-        <!-- AEO Direct Answer Unit (Visually hidden via sr-only for crawler/AEO indexing without cluttering UI) -->
-        <div class="sr-only">
-          <h2>Direct Answer: What is the Audio Tokenizer Visualizer?</h2>
-          <p>
-            The <strong>Audio Tokenizer Visualizer</strong> is an interactive audio
-            processing sandbox to understand how speech and sounds are discretized
-            into tokens. Inspect Mel-filterbanks and acoustic frame rates across
-            <strong>Meta AudioCraft</strong> (<strong>audiocraft</strong> / <strong
-              >encodec</strong
-            >), <strong>Descript Audio Codec</strong> (DAC), <strong
-              >Wav2Vec</strong
-            >, <strong>OpenAI Whisper</strong>, and the <strong
-              >GPT tokenizer</strong
-            > audio pipeline.
-          </p>
-        </div>
       </section>
 
       <!-- Audio Tokenizer Workbench -->
       <section class="w-full flex-1">
         <AudioWorkbench />
       </section>
+
+      <!-- Comprehensive Static Educational Guide -->
+      <AudioTokenizerGuide />
     </main>
 
     <!-- Minimalist Footer -->
