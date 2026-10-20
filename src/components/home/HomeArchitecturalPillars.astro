@@ -2,6 +2,262 @@
 // HomeArchitecturalPillars.astro
 // The Four Architectural Pillars of Modern AI Systems
 // Server rendered static educational component for the home page
+
+export interface Props {
+  lang?: "en" | "es" | "pt" | "ja";
+}
+
+const { lang = "en" } = Astro.props;
+const prefix = lang === "en" ? "" : `/${lang}`;
+
+const content = {
+  en: {
+    badge: "Foundational Architecture",
+    title: "The Four Architectural Pillars of Modern AI Systems",
+    subtitle: "A unified engineering overview of the discrete data pipelines, neural network tensor engines, and linear algebra operations that power large language models and multi modal perception.",
+    p1: {
+      tag: "Pillar 01",
+      category: "Discrete Tokens",
+      title: "Subword Text Tokenization",
+      desc: "Large language models do not consume raw Unicode characters directly. Instead, statistical algorithms like Byte Pair Encoding merge frequent character sequences into discrete integer IDs. This dynamic vocabulary balances token sequence length against dictionary size, preventing out of vocabulary errors through graceful byte level fallbacks.",
+      specs: [
+        { label: "Algorithm:", val: "Byte Pair Encoding", highlight: false },
+        { label: "Vocabulary Range:", val: "100k to 200k tokens", highlight: true },
+        { label: "Fallback Mode:", val: "Raw UTF 8 Bytes", highlight: false },
+        { label: "Execution Runtime:", val: "Client side WebAssembly", highlight: false },
+      ],
+      link1: "Single Model Tokenizer",
+      link2: "AI Tokenizer Suite",
+    },
+    p2: {
+      tag: "Pillar 02",
+      category: "Attention & Layers",
+      title: "3D Transformer Neural Engine",
+      desc: "The core engine of modern foundation models is the decoder only transformer. Discrete input tokens are projected into continuous vector embeddings, supplemented with positional frequencies, and transformed across dozens of attention blocks using Query, Key, and Value matrix multiplications and feed forward neural expansions.",
+      specs: [
+        { label: "Architecture:", val: "Decoder Only Transformer", highlight: false },
+        { label: "Attention Math:", val: "Scaled Dot Product", highlight: true },
+        { label: "Hidden Dimension:", val: "768 to 12,288 channels", highlight: false },
+        { label: "Visualization:", val: "Real time 3D WebGL", highlight: false },
+      ],
+      link1: "3D LLM Visualizer",
+      note: "Interactive WebGL Model Space",
+    },
+    p3: {
+      tag: "Pillar 03",
+      category: "Matrix Math & CNN",
+      title: "Deep Learning Matrix Operations",
+      desc: "Every neural transformation reduces to fundamental matrix arithmetic. From discrete two dimensional spatial convolutions and spatial feature pooling to dense feed forward projections, learnable parameter matrices capture statistical representations through backpropagation, chain rule calculus, and stochastic gradient descent.",
+      specs: [
+        { label: "Core Operator:", val: "Discrete 2D Convolution", highlight: false },
+        { label: "Optimizers:", val: "AdamW and SGD Momentum", highlight: true },
+        { label: "Nonlinearities:", val: "ReLU, GELU, and Softmax", highlight: false },
+        { label: "Hardware Primitive:", val: "General Matrix Multiply (GEMM)", highlight: false },
+      ],
+      link1: "CNN Interactive Explorer",
+      link2: "Neural Network Trainer",
+    },
+    p4: {
+      tag: "Pillar 04",
+      category: "Vision & Audio Codecs",
+      title: "Multimodal Discretization",
+      desc: "Extending transformer architectures to perception requires converting continuous pixels and audio pressure waves into discrete token vectors. Vision transformers divide images into 14 by 14 patches or 512 by 512 tiles, while neural audio codecs quantize acoustic waveforms via multi codebook Residual Vector Quantization.",
+      specs: [
+        { label: "Vision Tokenizer:", val: "ViT Patches and Spatial Tiles", highlight: false },
+        { label: "Audio Codecs:", val: "EnCodec and Descript DAC", highlight: true },
+        { label: "Quantization:", val: "Residual Vector Quantization", highlight: false },
+        { label: "Alignment:", val: "Unified Embedding Space", highlight: false },
+      ],
+      link1: "Vision Tokenizer",
+      link2: "Audio Codec Analyzer",
+    },
+  },
+  es: {
+    badge: "Arquitectura Fundamental",
+    title: "Los Cuatro Pilares Arquitectónicos de los Sistemas de IA Modernos",
+    subtitle: "Una visión unificada de ingeniería sobre los flujos de datos discretos, motores de tensores de redes neuronales y operaciones de álgebra lineal que impulsan los grandes modelos de lenguaje y la percepción multimodal.",
+    p1: {
+      tag: "Pilar 01",
+      category: "Tokens Discretos",
+      title: "Tokenización de Texto por Subpalabras",
+      desc: "Los modelos de lenguaje no procesan caracteres Unicode directamente. En su lugar, algoritmos estadísticos como Byte Pair Encoding fusionan secuencias frecuentes de caracteres en IDs enteros discretos. Este vocabulario dinámico equilibra la longitud de secuencia de tokens frente al tamaño del diccionario, evitando errores fuera de vocabulario mediante respaldos a nivel de bytes.",
+      specs: [
+        { label: "Algoritmo:", val: "Byte Pair Encoding", highlight: false },
+        { label: "Rango de Vocabulario:", val: "100k a 200k tokens", highlight: true },
+        { label: "Modo de Respaldo:", val: "Bytes UTF 8 sin Procesar", highlight: false },
+        { label: "Tiempo de Ejecución:", val: "WebAssembly del Lado del Cliente", highlight: false },
+      ],
+      link1: "Tokenizador de Modelo Único",
+      link2: "Suite de Tokenizadores de IA",
+    },
+    p2: {
+      tag: "Pilar 02",
+      category: "Atención y Capas",
+      title: "Motor Neuronal Transformer 3D",
+      desc: "El motor fundamental de los modelos de base modernos es el transformer de solo decodificador. Los tokens de entrada discretos se proyectan en incrustaciones vectoriales continuas, se complementan con frecuencias posicionales y se transforman a través de decenas de bloques de atención mediante multiplicaciones de matrices Query, Key y Value y expansiones neuronales feed forward.",
+      specs: [
+        { label: "Arquitectura:", val: "Transformer de Solo Decodificador", highlight: false },
+        { label: "Matemática de Atención:", val: "Producto Punto Escalado", highlight: true },
+        { label: "Dimensión Oculta:", val: "768 a 12,288 canales", highlight: false },
+        { label: "Visualización:", val: "WebGL 3D en Tiempo Real", highlight: false },
+      ],
+      link1: "Visualizador 3D de LLM",
+      note: "Espacio de Modelo WebGL Interactivo",
+    },
+    p3: {
+      tag: "Pilar 03",
+      category: "Matemática Matricial y CNN",
+      title: "Operaciones Matriciales de Aprendizaje Profundo",
+      desc: "Toda transformación neuronal se reduce a aritmética matricial fundamental. Desde convoluciones espaciales bidimensionales discretas y reducción de características espaciales hasta proyecciones feed forward densas, las matrices de parámetros aprendibles capturan representaciones estadísticas mediante retropropagación, cálculo de regla de la cadena y descenso de gradiente estocástico.",
+      specs: [
+        { label: "Operador Principal:", val: "Convolución 2D Discreta", highlight: false },
+        { label: "Optimizadores:", val: "AdamW y Momentum SGD", highlight: true },
+        { label: "No Linealidades:", val: "ReLU, GELU y Softmax", highlight: false },
+        { label: "Primitiva de Hardware:", val: "Multiplicación General de Matrices (GEMM)", highlight: false },
+      ],
+      link1: "Explorador Interactivo de CNN",
+      link2: "Entrenador de Redes Neuronales",
+    },
+    p4: {
+      tag: "Pilar 04",
+      category: "Códecs de Visión y Audio",
+      title: "Discretización Multimodal",
+      desc: "Extender las arquitecturas transformer a la percepción sensorial requiere convertir píxeles continuos y ondas de presión acústica en vectores de tokens discretos. Los transformers de visión dividen imágenes en parches de 14 por 14 o mosaicos de 512 por 512, mientras que los códecs de audio neuronal cuantifican formas de onda acústica mediante Cuantización Vectorial Residual multilibro de códigos.",
+      specs: [
+        { label: "Tokenizador de Visión:", val: "Parches ViT y Mosaicos Espaciales", highlight: false },
+        { label: "Códecs de Audio:", val: "EnCodec y Descript DAC", highlight: true },
+        { label: "Cuantización:", val: "Cuantización Vectorial Residual", highlight: false },
+        { label: "Alineación:", val: "Espacio de Incrustación Unificado", highlight: false },
+      ],
+      link1: "Tokenizador de Visión",
+      link2: "Analizador de Códecs de Audio",
+    },
+  },
+  pt: {
+    badge: "Arquitetura Fundamental",
+    title: "Os Quatro Pilares Arquitetônicos dos Sistemas de IA Modernos",
+    subtitle: "Uma visão unificada de engenharia sobre os pipelines de dados discretos, motores de tensores de redes neurais e operações de álgebra linear que potencializam grandes modelos de linguagem e percepção multimodal.",
+    p1: {
+      tag: "Pilar 01",
+      category: "Tokens Discretos",
+      title: "Tokenização de Texto por Subpalavras",
+      desc: "Grandes modelos de linguagem não processam caracteres Unicode diretamente. Em vez disso, algoritmos estatísticos como Byte Pair Encoding combinam sequências frequentes de caracteres em IDs inteiros discretos. Esse vocabulário dinâmico equilibra o comprimento da sequência de tokens com o tamanho do dicionário, evitando erros fora de vocabulário por meio de fallbacks no nível de bytes.",
+      specs: [
+        { label: "Algoritmo:", val: "Byte Pair Encoding", highlight: false },
+        { label: "Faixa de Vocabulário:", val: "100k a 200k tokens", highlight: true },
+        { label: "Modo de Fallback:", val: "Bytes UTF 8 Brutos", highlight: false },
+        { label: "Execução:", val: "WebAssembly no Lado do Cliente", highlight: false },
+      ],
+      link1: "Tokenizador de Modelo Único",
+      link2: "Suite de Tokenizadores de IA",
+    },
+    p2: {
+      tag: "Pilar 02",
+      category: "Atenção e Camadas",
+      title: "Motor Neural Transformer 3D",
+      desc: "O motor central dos modelos de base modernos é o transformer de apenas decodificador. Tokens de entrada discretos são projetados em embeddings vetoriais contínuos, complementados com frequências posicionais e transformados através de dezenas de blocos de atenção usando multiplicações de matrizes Query, Key e Value e expansões neurais feed forward.",
+      specs: [
+        { label: "Arquitetura:", val: "Transformer de Apenas Decodificador", highlight: false },
+        { label: "Matemática de Atenção:", val: "Produto Escalar Escalado", highlight: true },
+        { label: "Dimensão Oculta:", val: "768 a 12.288 canais", highlight: false },
+        { label: "Visualização:", val: "WebGL 3D em Tempo Real", highlight: false },
+      ],
+      link1: "Visualizador 3D de LLM",
+      note: "Espaço de Modelo WebGL Interativo",
+    },
+    p3: {
+      tag: "Pilar 03",
+      category: "Matemática Matricial e CNN",
+      title: "Operações Matriciais de Aprendizado Profundo",
+      desc: "Toda transformação neural se reduz à aritmética matricial fundamental. Desde convoluções espaciais bidimensionais discretas e agrupamento de recursos espaciais até projeções feed forward densas, matrizes de parâmetros aprendíveis capturam representações estatísticas por meio de retropropagação, cálculo de regra da cadeia e gradiente descendente estocástico.",
+      specs: [
+        { label: "Operador Principal:", val: "Convolução 2D Discreta", highlight: false },
+        { label: "Otimizadores:", val: "AdamW e SGD Momentum", highlight: true },
+        { label: "Não Linearidades:", val: "ReLU, GELU e Softmax", highlight: false },
+        { label: "Primitiva de Hardware:", val: "Multiplicação Geral de Matrizes (GEMM)", highlight: false },
+      ],
+      link1: "Explorador Interativo de CNN",
+      link2: "Treinador de Redes Neurais",
+    },
+    p4: {
+      tag: "Pilar 04",
+      category: "Codecs de Visão e Áudio",
+      title: "Discretização Multimodal",
+      desc: "Estender arquiteturas transformer à percepção sensorial requer converter pixels contínuos e ondas de pressão acústica em vetores de tokens discretos. Transformers de visão dividem imagens em patches de 14 por 14 ou ladrilhos de 512 por 512, enquanto codecs neurais de áudio quantizam formas de onda acústica via Quantização Vetorial Residual de múltiplos codebooks.",
+      specs: [
+        { label: "Tokenizador de Visão:", val: "Patches ViT e Ladrilhos Espaciais", highlight: false },
+        { label: "Codecs de Áudio:", val: "EnCodec e Descript DAC", highlight: true },
+        { label: "Quantização:", val: "Quantização Vetorial Residual", highlight: false },
+        { label: "Alinhamento:", val: "Espaço de Embedding Unificado", highlight: false },
+      ],
+      link1: "Tokenizador de Visão",
+      link2: "Analisador de Codecs de Áudio",
+    },
+  },
+  ja: {
+    badge: "基盤アーキテクチャ",
+    title: "最新AIシステムを支える4つのアーキテクチャ基柱",
+    subtitle: "大規模言語モデルやマルチモーダル知覚を駆動する離散データパイプライン、ニューラルネットワークテンソルエンジン、線形代数演算の統一エンジニアリング概要。",
+    p1: {
+      tag: "基柱 01",
+      category: "離散トークン",
+      title: "サブワードテキストトークン化",
+      desc: "大規模言語モデルは生のUnicode文字を直接処理しません。代わりにByte Pair Encodingなどの統計的アルゴリズムが高頻度の文字シーケンスを離散的な整数IDに統合します。この動的語彙により、シーケンス長と辞書サイズのバランスを保ち、バイトレベルのフォールバックで未知語エラーを防ぎます。",
+      specs: [
+        { label: "アルゴリズム:", val: "Byte Pair Encoding", highlight: false },
+        { label: "語彙サイズ範囲:", val: "100k 〜 200k トークン", highlight: true },
+        { label: "フォールバックモード:", val: "生 UTF 8 バイト", highlight: false },
+        { label: "実行ランタイム:", val: "クライアント側 WebAssembly", highlight: false },
+      ],
+      link1: "単一モデルトークナイザー",
+      link2: "AIトークナイザースイート",
+    },
+    p2: {
+      tag: "基柱 02",
+      category: "アテンションと層構造",
+      title: "3D Transformer ニューラルエンジン",
+      desc: "最新の基盤モデルの中核はDecoder Only Transformerです。離散入力トークンは連続ベクトル埋め込みに射影され、位置周波数情報が付加され、Query・Key・Value行列積とフィードフォワード展開による数十層のアテンションブロックを経て変換されます。",
+      specs: [
+        { label: "アーキテクチャ:", val: "Decoder Only Transformer", highlight: false },
+        { label: "アテンション数学:", val: "Scaled Dot Product", highlight: true },
+        { label: "隠れ層次元数:", val: "768 〜 12,288 チャネル", highlight: false },
+        { label: "可視化:", val: "リアルタイム 3D WebGL", highlight: false },
+      ],
+      link1: "3D LLM ビジュアライザー",
+      note: "インタラクティブ WebGL モデル空間",
+    },
+    p3: {
+      tag: "基柱 03",
+      category: "行列数学とCNN",
+      title: "ディープラーニング行列演算",
+      desc: "すべてのニューラル変換は根本的な行列演算に帰着します。離散2次元空間畳み込みやプーリングから密なフィードフォワード射影に至るまで、学習可能なパラメータ行列は逆伝播、連鎖律微分、確率的勾配降下法を通じて統計的表現を獲得します。",
+      specs: [
+        { label: "主要演算子:", val: "離散 2D 畳み込み", highlight: false },
+        { label: "オプティマイザ:", val: "AdamW および SGD Momentum", highlight: true },
+        { label: "非線形活性化関数:", val: "ReLU, GELU, Softmax", highlight: false },
+        { label: "ハードウェア基本命令:", val: "一般行列積 (GEMM)", highlight: false },
+      ],
+      link1: "CNN インタラクティブ探索",
+      link2: "ニューラルネットワーク学習器",
+    },
+    p4: {
+      tag: "基柱 04",
+      category: "ビジョン＆音声コーデック",
+      title: "マルチモーダル離散化",
+      desc: "Transformer アーキテクチャを知覚へと拡張するには、連続的な画素や音響気圧波を離散トークンベクトルへと変換する必要があります。Vision Transformer は画像を 14×14 パッチまたは 512×512 タイルに分割し、ニューラル音声コーデックは残差ベクトル量子化（RVQ）によって音響波形を量子化します。",
+      specs: [
+        { label: "画像トークナイザー:", val: "ViT パッチおよび空間タイル", highlight: false },
+        { label: "音声コーデック:", val: "EnCodec および Descript DAC", highlight: true },
+        { label: "量子化方式:", val: "残差ベクトル量子化 (RVQ)", highlight: false },
+        { label: "空間整列:", val: "統一埋め込み空間", highlight: false },
+      ],
+      link1: "ビジョントークナイザー",
+      link2: "音声コーデックアナライザー",
+    },
+  },
+};
+
+const c = content[lang] || content.en;
 ---
 
 <section
@@ -14,15 +270,15 @@
       class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm interactive-badge"
     >
       <span class="flex h-2 w-2 rounded-full bg-purple-600 animate-pulse"></span>
-      <span>Foundational Architecture</span>
+      <span>{c.badge}</span>
     </div>
     <h2
       class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
     >
-      The Four Architectural Pillars of Modern AI Systems
+      {c.title}
     </h2>
     <p class="text-base text-[#666666] leading-relaxed">
-      A unified engineering overview of the discrete data pipelines, neural network tensor engines, and linear algebra operations that power large language models and multi modal perception.
+      {c.subtitle}
     </p>
   </div>
 
@@ -38,57 +294,47 @@
             class="inline-flex items-center gap-1.5 rounded-full bg-purple-50 border border-purple-200 px-2.5 py-1 text-[11px] font-mono font-semibold text-purple-700"
           >
             <span class="h-1.5 w-1.5 rounded-full bg-purple-600"></span>
-            Pillar 01
+            {c.p1.tag}
           </span>
-          <span class="text-xs font-mono text-[#888888]">Discrete Tokens</span>
+          <span class="text-xs font-mono text-[#888888]">{c.p1.category}</span>
         </div>
 
         <div class="space-y-2">
           <h3 class="text-lg font-bold text-[#171717]">
-            Subword Text Tokenization
+            {c.p1.title}
           </h3>
           <p class="text-xs text-[#666666] leading-relaxed">
-            Large language models do not consume raw Unicode characters directly. Instead, statistical algorithms like Byte Pair Encoding merge frequent character sequences into discrete integer IDs. This dynamic vocabulary balances token sequence length against dictionary size, preventing out of vocabulary errors through graceful byte level fallbacks.
+            {c.p1.desc}
           </p>
         </div>
 
         <!-- Technical Specification Points -->
         <div class="space-y-2 pt-2 border-t border-[#f5f5f5]">
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Algorithm:</span>
-            <span class="font-semibold">Byte Pair Encoding</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Vocabulary Range:</span>
-            <span class="font-semibold text-purple-700">100k to 200k tokens</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Fallback Mode:</span>
-            <span class="font-semibold">Raw UTF 8 Bytes</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Execution Runtime:</span>
-            <span class="font-semibold">Client side WebAssembly</span>
-          </div>
+          {c.p1.specs.map((spec) => (
+            <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
+              <span class="text-[#888888]">{spec.label}</span>
+              <span class={`font-semibold ${spec.highlight ? "text-purple-700" : ""}`}>{spec.val}</span>
+            </div>
+          ))}
         </div>
       </div>
 
       <!-- Action Links -->
       <div class="pt-3 border-t border-[#f0f0f0] flex flex-col gap-2">
         <a
-          href="/text-tokenizer"
+          href={`${prefix}/text-tokenizer`}
           class="inline-flex items-center justify-between rounded-lg bg-[#fafafa] border border-[#ebebeb] px-3 py-2 text-xs font-medium text-[#171717] hover:bg-[#f0f0f0] hover:border-[#d0d0d0] transition-colors"
         >
-          <span>Single Model Tokenizer</span>
+          <span>{c.p1.link1}</span>
           <svg class="w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </a>
         <a
-          href="/ai-tokenizer"
+          href={`${prefix}/ai-tokenizer`}
           class="inline-flex items-center justify-between rounded-lg bg-white border border-[#ebebeb] px-3 py-2 text-xs font-medium text-purple-700 hover:bg-purple-50 hover:border-purple-200 transition-colors"
         >
-          <span>AI Tokenizer Suite</span>
+          <span>{c.p1.link2}</span>
           <svg class="w-3.5 h-3.5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -106,54 +352,44 @@
             class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-mono font-semibold text-emerald-700"
           >
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
-            Pillar 02
+            {c.p2.tag}
           </span>
-          <span class="text-xs font-mono text-[#888888]">Attention & Layers</span>
+          <span class="text-xs font-mono text-[#888888]">{c.p2.category}</span>
         </div>
 
         <div class="space-y-2">
           <h3 class="text-lg font-bold text-[#171717]">
-            3D Transformer Neural Engine
+            {c.p2.title}
           </h3>
           <p class="text-xs text-[#666666] leading-relaxed">
-            The core engine of modern foundation models is the decoder only transformer. Discrete input tokens are projected into continuous vector embeddings, supplemented with positional frequencies, and transformed across dozens of attention blocks using Query, Key, and Value matrix multiplications and feed forward neural expansions.
+            {c.p2.desc}
           </p>
         </div>
 
         <!-- Technical Specification Points -->
         <div class="space-y-2 pt-2 border-t border-[#f5f5f5]">
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Architecture:</span>
-            <span class="font-semibold">Decoder Only Transformer</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Attention Math:</span>
-            <span class="font-semibold text-emerald-700">Scaled Dot Product</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Hidden Dimension:</span>
-            <span class="font-semibold">768 to 12,288 channels</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Visualization:</span>
-            <span class="font-semibold">Real time 3D WebGL</span>
-          </div>
+          {c.p2.specs.map((spec) => (
+            <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
+              <span class="text-[#888888]">{spec.label}</span>
+              <span class={`font-semibold ${spec.highlight ? "text-emerald-700" : ""}`}>{spec.val}</span>
+            </div>
+          ))}
         </div>
       </div>
 
       <!-- Action Links -->
       <div class="pt-3 border-t border-[#f0f0f0] flex flex-col gap-2">
         <a
-          href="/llm-visualization"
+          href={`${prefix}/llm-visualization`}
           class="inline-flex items-center justify-between rounded-lg bg-[#fafafa] border border-[#ebebeb] px-3 py-2 text-xs font-medium text-[#171717] hover:bg-[#f0f0f0] hover:border-[#d0d0d0] transition-colors"
         >
-          <span>3D LLM Visualizer</span>
+          <span>{c.p2.link1}</span>
           <svg class="w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </a>
         <div class="px-3 py-1.5 text-[11px] text-[#888888] font-mono text-center">
-          Interactive WebGL Model Space
+          {c.p2.note}
         </div>
       </div>
     </article>
@@ -168,38 +404,28 @@
             class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-[11px] font-mono font-semibold text-blue-700"
           >
             <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-            Pillar 03
+            {c.p3.tag}
           </span>
-          <span class="text-xs font-mono text-[#888888]">Matrix Math & CNN</span>
+          <span class="text-xs font-mono text-[#888888]">{c.p3.category}</span>
         </div>
 
         <div class="space-y-2">
           <h3 class="text-lg font-bold text-[#171717]">
-            Deep Learning Matrix Operations
+            {c.p3.title}
           </h3>
           <p class="text-xs text-[#666666] leading-relaxed">
-            Every neural transformation reduces to fundamental matrix arithmetic. From discrete two dimensional spatial convolutions and spatial feature pooling to dense feed forward projections, learnable parameter matrices capture statistical representations through backpropagation, chain rule calculus, and stochastic gradient descent.
+            {c.p3.desc}
           </p>
         </div>
 
         <!-- Technical Specification Points -->
         <div class="space-y-2 pt-2 border-t border-[#f5f5f5]">
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Core Operator:</span>
-            <span class="font-semibold">Discrete 2D Convolution</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Optimizers:</span>
-            <span class="font-semibold text-blue-700">AdamW and SGD Momentum</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Nonlinearities:</span>
-            <span class="font-semibold">ReLU, GELU, and Softmax</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Hardware Primitive:</span>
-            <span class="font-semibold">General Matrix Multiply (GEMM)</span>
-          </div>
+          {c.p3.specs.map((spec) => (
+            <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
+              <span class="text-[#888888]">{spec.label}</span>
+              <span class={`font-semibold ${spec.highlight ? "text-blue-700" : ""}`}>{spec.val}</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -209,16 +435,16 @@
           href="/cnn"
           class="inline-flex items-center justify-between rounded-lg bg-[#fafafa] border border-[#ebebeb] px-3 py-2 text-xs font-medium text-[#171717] hover:bg-[#f0f0f0] hover:border-[#d0d0d0] transition-colors"
         >
-          <span>CNN Interactive Explorer</span>
+          <span>{c.p3.link1}</span>
           <svg class="w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </a>
         <a
-          href="/neural-network"
+          href={`${prefix}/neural-network`}
           class="inline-flex items-center justify-between rounded-lg bg-white border border-[#ebebeb] px-3 py-2 text-xs font-medium text-blue-700 hover:bg-blue-50 hover:border-blue-200 transition-colors"
         >
-          <span>Neural Network Trainer</span>
+          <span>{c.p3.link2}</span>
           <svg class="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -236,57 +462,47 @@
             class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-[11px] font-mono font-semibold text-amber-700"
           >
             <span class="h-1.5 w-1.5 rounded-full bg-amber-600"></span>
-            Pillar 04
+            {c.p4.tag}
           </span>
-          <span class="text-xs font-mono text-[#888888]">Vision & Audio Codecs</span>
+          <span class="text-xs font-mono text-[#888888]">{c.p4.category}</span>
         </div>
 
         <div class="space-y-2">
           <h3 class="text-lg font-bold text-[#171717]">
-            Multimodal Discretization
+            {c.p4.title}
           </h3>
           <p class="text-xs text-[#666666] leading-relaxed">
-            Extending transformer architectures to perception requires converting continuous pixels and audio pressure waves into discrete token vectors. Vision transformers divide images into 14 by 14 patches or 512 by 512 tiles, while neural audio codecs quantize acoustic waveforms via multi codebook Residual Vector Quantization.
+            {c.p4.desc}
           </p>
         </div>
 
         <!-- Technical Specification Points -->
         <div class="space-y-2 pt-2 border-t border-[#f5f5f5]">
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Vision Tokenizer:</span>
-            <span class="font-semibold">ViT Patches and Spatial Tiles</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Audio Codecs:</span>
-            <span class="font-semibold text-amber-700">EnCodec and Descript DAC</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Quantization:</span>
-            <span class="font-semibold">Residual Vector Quantization</span>
-          </div>
-          <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
-            <span class="text-[#888888]">Alignment:</span>
-            <span class="font-semibold">Unified Embedding Space</span>
-          </div>
+          {c.p4.specs.map((spec) => (
+            <div class="text-[11px] font-mono text-[#444444] flex items-center justify-between">
+              <span class="text-[#888888]">{spec.label}</span>
+              <span class={`font-semibold ${spec.highlight ? "text-amber-700" : ""}`}>{spec.val}</span>
+            </div>
+          ))}
         </div>
       </div>
 
       <!-- Action Links -->
       <div class="pt-3 border-t border-[#f0f0f0] flex flex-col gap-2">
         <a
-          href="/image-tokenizer"
+          href={`${prefix}/image-tokenizer`}
           class="inline-flex items-center justify-between rounded-lg bg-[#fafafa] border border-[#ebebeb] px-3 py-2 text-xs font-medium text-[#171717] hover:bg-[#f0f0f0] hover:border-[#d0d0d0] transition-colors"
         >
-          <span>Vision Tokenizer</span>
+          <span>{c.p4.link1}</span>
           <svg class="w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </a>
         <a
-          href="/audio-tokenizer"
+          href={`${prefix}/audio-tokenizer`}
           class="inline-flex items-center justify-between rounded-lg bg-white border border-[#ebebeb] px-3 py-2 text-xs font-medium text-amber-700 hover:bg-amber-50 hover:border-amber-200 transition-colors"
         >
-          <span>Audio Codec Analyzer</span>
+          <span>{c.p4.link2}</span>
           <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>

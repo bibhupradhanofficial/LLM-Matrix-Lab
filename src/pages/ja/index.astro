@@ -4,12 +4,14 @@ import Header from "../../components/Header.astro";
 import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
 import Footer from "../../components/Footer.astro";
 import ShowcaseFolders from "../../components/ShowcaseFolders";
+import HomeArchitecturalPillars from "../../components/home/HomeArchitecturalPillars.astro";
+import HomeMatrixMathBreakdown from "../../components/home/HomeMatrixMathBreakdown.astro";
 ---
 
 <Layout
   lang="ja"
-  title="LLM Matrix Lab: マルチモデル AI トークナイザー ＆ 3D LLM 可視化プラットフォーム"
-  description="LLM Matrix Lab は、マルチモデル AI トークナイザー（テキスト、画像、音声、プロンプト効率化）および 3D アニメーション LLM Transformer 可視化ツールを備えた開発者向けインタラクティブコンソールです。"
+  title="LLM Matrix Lab: マルチモーダルAIトークナイザー＆LLM可視化プラットフォーム"
+  description="マルチモデルAIトークナイザー（テキスト、画像、音声、効率化）および3D Transformer可視化ツールを備えた開発者向けインタラクティブコンソール。"
 >
   <div class="relative min-h-screen flex flex-col justify-between">
     <!-- Atmospheric Ambient Mesh Gradient & Interactive AI Constellation Canvas -->
@@ -20,7 +22,7 @@ import ShowcaseFolders from "../../components/ShowcaseFolders";
 
     <!-- Main Content Area: Project Overview & Two Showcase Launchers -->
     <main
-      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-16"
     >
       <!-- Hero Section -->
       <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
@@ -28,19 +30,19 @@ import ShowcaseFolders from "../../components/ShowcaseFolders";
           class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#666666] shadow-sm interactive-badge"
         >
           <span class="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse"></span>
-          <span>次世代 AI 開発・研究プラットフォーム</span>
+          <span>次世代AI開発者向けプラットフォーム</span>
         </div>
 
         <h1
           class="text-4xl font-extrabold tracking-tight text-[#171717] sm:text-6xl leading-[1.1]"
         >
-          LLM の内部構造とマルチモーダル トークン化を直感的に理解する
+          LLMの内部構造とマルチモーダル・トークン化を直感的に理解する
         </h1>
 
         <p
           class="text-base text-[#666666] leading-relaxed max-w-2xl mx-auto sm:text-lg"
         >
-          LLM Matrix Lab は、エンジニアや研究者向けに、テキスト、画像、音声のモデルトークン化をリアルタイムで可視化し、WebGL によるインタラクティブな 3D Transformer ニューラルネットワーク探索を提供します。
+          LLM Matrix Lab は、テキスト、画像、音声にわたるモデルトークン化のリアルタイムな可視化と、GPT Transformer ニューラルネットワークのインタラクティブな 3D WebGL レンダリングをエンジニアや研究者に提供します。
         </p>
 
         <!-- Feature Badges Bar -->
@@ -55,17 +57,17 @@ import ShowcaseFolders from "../../components/ShowcaseFolders";
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            🧊 3D WebGL Transformer エンジン
+            🧊 3D WebGL Transformer ニューラルエンジン
           </span>
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            🧠 インタラクティブ ニューラルネットワーク学習
+            🧠 インタラクティブなニューラルネットワーク学習器
           </span>
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
           >
-            ⚡ WebAssembly 高速処理
+            ⚡ WebAssembly による高速処理
           </span>
           <span
             class="inline-flex items-center gap-1.5 bg-white border border-[#ebebeb] px-3 py-1 rounded-full shadow-2xs interactive-badge"
@@ -78,66 +80,98 @@ import ShowcaseFolders from "../../components/ShowcaseFolders";
       <!-- Primary Showcase Launcher Glass Folders Grid -->
       <ShowcaseFolders client:load currentLang="ja" />
 
-      <!-- Quick Sub-Tools Navigation Strip -->
+      <!-- The Four Architectural Pillars of Modern AI Systems -->
+      <HomeArchitecturalPillars lang="ja" />
+
+      <!-- Why Tokenization & Matrix Computation Matter (Two Column Split Module) -->
+      <HomeMatrixMathBreakdown lang="ja" />
+
+      <!-- Comprehensive Project Overview Details Box -->
       <section
-        class="rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-xs space-y-6 reveal-init"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 reveal-init interactive-card luminous-card"
       >
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ebebeb] pb-4">
-          <div>
-            <h3 class="text-lg font-bold text-[#171717]">
-              専門特化ツール
-            </h3>
-            <p class="text-xs text-[#666666] font-mono mt-0.5">
-              最適化および分析ユーティリティへのクイックアクセス
-            </p>
-          </div>
-          <span class="text-xs font-mono text-[#888888]">100% ブラウザ完結ツール</span>
+        <div class="space-y-2 border-b border-[#f5f5f5] pb-6">
+          <span
+            class="text-xs font-mono uppercase font-semibold text-purple-600 tracking-wider"
+            >プラットフォーム・アーキテクチャと使命</span
+          >
+          <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
+            モデルの透明性とローカルプライバシーで開発者を支援
+          </h2>
+          <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
+            LLM Matrix Lab は、ニューラルネットワークのアーキテクチャ、マルチモーダルなトークン化処理パイプライン、ディープラーニングのテンソル計算をブラウザ上で直接解明するために設計されたオープンアクセスな教育・開発プラットフォームです。
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <a
-            href="/ja/text-tokenizer-comparison"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-purple-600">マトリックス</span>
-              <h4 class="text-sm font-semibold text-[#171717]">モデル比較</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#4d4d4d] leading-relaxed">
+          <!-- Pillar 1: Client Side Privacy -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+              <span>100% クライアント側プライバシー＆データ送信ゼロ</span>
+            </h3>
+            <p>
+              すべてのトークン化アルゴリズム、Byte Pair Encoding（BPE）マージ、3D WebGL ニューラルアニメーション、畳み込み行列演算は、WebAssembly を介して完全にローカルブラウザ環境内で実行されます。ユーザーのペイロードを外部クラウドに記録する商用APIとは異なり、LLM Matrix Lab は完全なデータ主権を保証します。プロンプト文字列、機密コード、画像、音声録音がネットワークを超えて送信されたり外部データベースに保存されることは一切ありません。
+            </p>
+          </div>
 
-          <a
-            href="/ja/token-efficiency"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-rose-600">コスト削減</span>
-              <h4 class="text-sm font-semibold text-[#171717]">トークン効率化</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+          <!-- Pillar 2: Frontier Model Support -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span>複数アーキテクチャのフロンティアモデル対応</span>
+            </h3>
+            <p>
+              最新の基盤モデルはそれぞれ異なるトークン語彙とトークナイザー仕様を採用しています。LLM Matrix Lab は OpenAI GPT 4o (o200k)、GPT 4 / 3.5 (cl100k)、Meta Llama 3 (128k)、DeepSeek V3 / R1、Qwen 2.5、Claude 3.5 Sonnet をネイティブにサポートします。開発者はトークンカウントの差異、文字圧縮率、異なる語彙間の効率性をリアルタイムで比較検証できます。
+            </p>
+          </div>
 
-          <a
-            href="/ja/image-tokenizer"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-emerald-600">ビジョン</span>
-              <h4 class="text-sm font-semibold text-[#171717]">画像トークナイザー</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+          <!-- Pillar 3: Spatial Intuition -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+              <span>ディープラーニング数学の空間的直感</span>
+            </h3>
+            <p>
+              機械学習の数式は代数表記だけでは抽象的になりがちです。LLM Matrix Lab は線形代数の演算をインタラクティブな視覚表現へと変換します。ユーザーは 3D 自己アテンションの Query・Key・Value テンソル伝播を観察し、動的な画像カーネルを用いた離散 2D 空間畳み込みフィルターを探索し、リアルタイムなブラウザ学習中の誤差逆伝播法による重み更新の様子をステップごとに確認できます。
+            </p>
+          </div>
 
-          <a
-            href="/ja/audio-tokenizer"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-amber-600">オーディオ</span>
-              <h4 class="text-sm font-semibold text-[#171717]">音声トークナイザー</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+          <!-- Pillar 4: Open Access Education -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+              <span>オープンアクセスな AI エンジニアリング教育</span>
+            </h3>
+            <p>
+              人工知能があらゆる分野に普及する中、未加工のプロンプト入力から最終的なロジット出力に至るまでの内部動作を理解することは、堅牢なソフトウェアを構築する上で不可欠です。最新のウェブ標準、TypeScript、標準的な数式定義に基づいて構築された LLM Matrix Lab は、学生、研究者、実務エンジニアに対して基盤モデルとマルチモーダル知覚システムの内部機構に関する透明で再現性の高い洞察を提供します。
+            </p>
+          </div>
+        </div>
+
+        <!-- Trust & Engineering Badges Strip -->
+        <div class="pt-6 border-t border-[#f5f5f5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-[#666666]">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+              クライアント側 WASM
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              リモートログ保存ゼロ
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              WebGL 3D エンジン
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+              オープンアクセス教育
+            </span>
+          </div>
+          <span class="text-[11px] text-[#888888]">
+            透明性、高速性、ローカルプライバシーを追求した設計。
+          </span>
         </div>
       </section>
     </main>

@@ -1,0 +1,632 @@
+---
+// src/components/guides/es/TextTokenizerGuide.astro
+// Guía educativa estática completa sobre tokenización de texto y Byte Pair Encoding
+---
+
+<section
+  id="text-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Desglose Matemático y Arquitectónico</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Tokenización de Texto y Desglose de Byte Pair Encoding
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      Una derivación algorítmica y de álgebra lineal paso a paso de cómo los grandes modelos de lenguaje transforman texto Unicode sin procesar en vectores de tokens discretos mediante Byte Pair Encoding, fusiones por rango y proyecciones de incrustación de alta dimensión.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div
+      class="flex items-center justify-between pb-4 border-b border-[#ebebeb]"
+    >
+      <div class="flex items-center gap-2">
+        <svg
+          class="w-5 h-5 text-[#0070f3]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+          ></path>
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Ficha de Referencia Rápida de Tokenización y Vocabulario
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]"
+        >Configuración Estándar de Transformer LLM</span
+      >
+    </div>
+
+    <div
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center"
+    >
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vocabulario Base</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">
+          256 Bytes
+        </div>
+        <div class="text-[11px] text-[#888888]">Flujo UTF 8 sin Procesar</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vocabulario cl100k</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">
+          100,277
+        </div>
+        <div class="text-[11px] text-[#888888]">GPT 4 y GPT 3.5</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vocabulario o200k</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">
+          200,019
+        </div>
+        <div class="text-[11px] text-[#888888]">Modelos GPT 4o y o1</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Ratio de Compresión</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">
+          ~0.75 p/t
+        </div>
+        <div class="text-[11px] text-[#888888]">Prosa Natural en Inglés</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Regla de Fusión BPE</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">
+          argmax(u,v)
+        </div>
+        <div class="text-[11px] text-[#888888]">Par Ordenado por Frecuencia</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vector de Incrustación</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">
+          W_E &isin; R^(V&times;d)
+        </div>
+        <div class="text-[11px] text-[#888888]">Proyección Alta Dimensión</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Subword Tokenization Foundations -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Comprendiendo el Pipeline de Tokenización de Subpalabras
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Entrada: S &isin; Cadena (Unicode)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed"
+        >
+          <p>
+            Los modelos neuronales de lenguaje modernos no leen caracteres, sílabas o palabras completas del mismo modo que los humanos. En su lugar, transforman texto Unicode sin procesar en identificadores numéricos discretos denominados tokens. Mientras que los primeros sistemas de procesamiento de lenguaje natural usaban vocabularios de palabras delimitados por espacios, ese enfoque generaba graves problemas de términos fuera de vocabulario y un consumo masivo de memoria.
+          </p>
+          <p>
+            Para resolver esta limitación, las arquitecturas modernas adoptan algoritmos de tokenización de subpalabras. La tokenización de subpalabras equilibra dinámicamente el tamaño del vocabulario con la longitud de la secuencia, preservando el contexto espacial y la densidad semántica:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div
+              class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1"
+            >
+              <span class="font-mono font-bold text-[#0070f3]"
+                >1. Palabras Atómicas</span
+              >
+              <p class="text-[#666666]">
+                Palabras frecuentes como matrix o compute existen como tokens completos únicos.
+              </p>
+            </div>
+            <div
+              class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1"
+            >
+              <span class="font-mono font-bold text-[#10b981]"
+                >2. Fragmentos de Subpalabras</span
+              >
+              <p class="text-[#666666]">
+                Términos infrecuentes se dividen en raíces constitutivas como token e ization.
+              </p>
+            </div>
+            <div
+              class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1"
+            >
+              <span class="font-mono font-bold text-[#f5a623]"
+                >3. Respaldo a Nivel de Bytes</span
+              >
+              <p class="text-[#666666]">
+                Emojis nuevos o alfabetos poco comunes se descomponen en bytes UTF 8 sin procesar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]"
+        >
+          <div
+            class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between"
+          >
+            <span>Principio de Proyección de Tokens</span>
+            <span class="text-[#50e3c2]">Paso 1</span>
+          </div>
+          <div
+            class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]"
+          >
+            T = Tokenizar(Texto, V, M)
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Texto de Entrada:</span>
+              <span>"LLM Matrix Lab"</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Fragmentos de Subpalabras:</span>
+              <span>["LL", "M", " Matrix", " Lab"]</span>
+            </div>
+            <div
+              class="flex justify-between font-bold text-white border-t border-[#333333] pt-1"
+            >
+              <span>IDs de Tokens (cl100k):</span>
+              <span class="text-[#50e3c2]">[4178, 44, 11892, 11868]</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Menos tokens significan menos multiplicaciones de matrices durante el cálculo de autoatención.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Byte Pair Encoding -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            La Matemática de las Fusiones Byte Pair Encoding (BPE)
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold"
+        >
+          Regla: par*(u, v) = argmax Conteo(u, v, D)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed"
+        >
+          <p>
+            Byte Pair Encoding es un algoritmo iterativo de compresión adaptado para modelos neuronales de lenguaje. En los LLM, BPE opera a nivel de bytes, inicializando con 256 tokens individuales de bytes para que cualquier símbolo Unicode, carácter de código o emoji pueda representarse sin errores de fuera de vocabulario.
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Conteo de Frecuencia de Pares:</strong>
+              <p class="text-[#666666] mt-0.5">
+                Escanea el corpus de entrenamiento para contar todas las coocurrencias de pares de símbolos adyacentes (u, v).
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Asignación de Rango de Fusión:</strong>
+              <p class="text-[#666666] mt-0.5">
+                El par de mayor frecuencia se fusiona en un solo token uv y se le asigna un rango entero secuencial.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Evaluación Determinista en Inferencia:</strong>
+              <p class="text-[#666666] mt-0.5">
+                Durante la inferencia, los flujos de bytes de entrada se verifican contra la tabla de rangos y se fusionan en estricto orden ascendente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]"
+        >
+          <div
+            class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between"
+          >
+            <span>Ecuación de Objetivo BPE</span>
+            <span class="text-[#50e3c2]">Paso 2</span>
+          </div>
+          <div
+            class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1"
+          >
+            <div
+              class="text-[#50e3c2] text-sm sm:text-base font-bold tracking-wide"
+            >
+              par*(u, v) = argmax_(u, v &isin; V) Conteo(u, v, D)
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Alfabeto Base:</span>
+              <span>256 bytes sin procesar</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Fusiones Iterativas:</span>
+              <span>k = 100,000 pasos</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Tamaño de Vocabulario Final:</span>
+              <span class="text-[#50e3c2]">256 + k tokens</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Las palabras comunes reciben rangos de fusión bajos, comprimiendo el texto en menos tokens.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Regex Pre-tokenization & Boundary Control -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Pre Tokenización por Regex y Control de Límites
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Motor: División por Expresión Regular
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed"
+        >
+          <p>
+            Antes de aplicar reglas de fusión BPE, los modelos de frontera ejecutan un pre tokenizador estricto por expresión regular. Esto divide el texto de entrada en bloques aislados para que la puntuación, los dígitos numéricos, los espacios en blanco y las contracciones nunca se fusionen a través de fronteras semánticas.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div
+              class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1"
+            >
+              <strong class="text-[#171717]">Protección de Contracciones:</strong>
+              <p class="text-[#666666]">
+                Las reglas aíslan contracciones para que los apóstrofes permanezcan asociados al sufijo en lugar del sustantivo precedente.
+              </p>
+            </div>
+            <div
+              class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1"
+            >
+              <strong class="text-[#171717]">Agrupación de Dígitos:</strong>
+              <p class="text-[#666666]">
+                Los números se segmentan en bloques de 1 a 3 dígitos para evitar que el razonamiento aritmético se degrade por fusiones multidígito arbitrarias.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]"
+        >
+          <div
+            class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between"
+          >
+            <span>Patrón Regex de GPT 4</span>
+            <span class="text-[#7928ca]">Paso 3</span>
+          </div>
+          <div
+            class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-[11px] break-all leading-normal"
+          >
+            (?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p&#123;L&#125;\p&#123;N&#125;]?(?:\p&#123;L&#125;)+|\p&#123;N&#125;&#123;1,3&#125;|
+            ?[^\s\p&#123;L&#125;\p&#123;N&#125;]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            La pre tokenización garantiza que las fusiones nunca crucen barreras de espacio en blanco o puntuación.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Matriz de Vocabularios y Arquitectura de Tokenizadores Líderes
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Comparativa: 4 Arquitecturas Principales
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr
+              class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]"
+            >
+              <th class="py-3 px-4">Familia de Modelos</th>
+              <th class="py-3 px-4">Nombre de Codificación</th>
+              <th class="py-3 px-4">Tamaño de Vocabulario</th>
+              <th class="py-3 px-4">Tipo de Algoritmo</th>
+              <th class="py-3 px-4">Eficiencia de Compresión</th>
+              <th class="py-3 px-4">Soporte Multilingüe</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]"
+                >GPT 4 / GPT 3.5</td
+              >
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]"
+                >cl100k_base</td
+              >
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]"
+                >100,277</td
+              >
+              <td class="py-3.5 px-4">BPE a nivel de bytes</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium"
+                >Alta (0.75 p/t)</td
+              >
+              <td class="py-3.5 px-4">Moderado (prioridad latina)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]"
+                >GPT 4o / o1</td
+              >
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]"
+                >o200k_base</td
+              >
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]"
+                >200,019</td
+              >
+              <td class="py-3.5 px-4">BPE a nivel de bytes</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium"
+                >Muy Alta (0.88 p/t)</td
+              >
+              <td class="py-3.5 px-4 text-[#10b981]"
+                >Superior (+30% no latino)</td
+              >
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]"
+                >Llama 3 / 3.1</td
+              >
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]"
+                >llama3</td
+              >
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]"
+                >128,256</td
+              >
+              <td class="py-3.5 px-4">BPE a nivel de bytes</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium"
+                >Muy Alta (0.85 p/t)</td
+              >
+              <td class="py-3.5 px-4">Extenso (Multilingüe)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]"
+                >Gemma / Gemma 2</td
+              >
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]"
+                >SentencePiece</td
+              >
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]"
+                >256,000</td
+              >
+              <td class="py-3.5 px-4">BPE con respaldo de bytes</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium"
+                >Extrema (0.91 p/t)</td
+              >
+              <td class="py-3.5 px-4 text-[#10b981]">Cobertura Global Profunda</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Código de Implementación en Producción: Python y Tiktoken
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]"
+        >
+          Entorno: Python 3.10+
+        </span>
+      </div>
+
+      <div
+        class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner"
+      >
+        <div
+          class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]"
+        >
+          <span>tokenizar_produccion.py</span>
+          <span class="text-[#50e3c2]">biblioteca tiktoken</span>
+        </div>
+        <pre
+          class="pt-3 leading-relaxed text-[#e6e6e6]"
+          is:raw>
+import tiktoken
+
+def inspeccionar_desglose_tokens(prompt: str, nombre_codificacion: str = "cl100k_base"):
+    enc = tiktoken.get_encoding(nombre_codificacion)
+    ids_tokens = enc.encode(prompt)
+    
+    print(f"Total de Tokens: {len(ids_tokens)}")
+    print("-" * 50)
+    for idx, token_id in enumerate(ids_tokens):
+        valor_bytes = enc.decode_single_token_bytes(token_id)
+        print(f"Token {idx:03d} | ID: {token_id:6d} | Texto: {repr(valor_bytes.decode('utf-8', errors='replace'))}")
+    return ids_tokens
+
+prompt_ejemplo = "LLM Matrix Lab permite inspección de subpalabras en tiempo real."
+inspeccionar_desglose_tokens(prompt_ejemplo)</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Preguntas Frecuentes de Ingeniería
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          Preguntas de Producción
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            ¿Por qué una sola palabra a veces se tokeniza en múltiples tokens?
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            Las palabras que aparecen con baja frecuencia en el corpus de entrenamiento o contienen mayúsculas inusuales, puntuación o afijos no reciben ranuras exclusivas en el vocabulario. El tokenizador las divide en subpalabras constitutivas más pequeñas o bytes para evitar errores de fuera de vocabulario.
+          </p>
+        </div>
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            ¿Cómo afecta el recuento de tokens al costo de inferencia y la latencia?
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            La atención en transformers opera con una complejidad temporal y espacial cuadrática O(N^2) respecto a la longitud de secuencia N. Duplicar la cantidad de tokens cuadruplica los requisitos de memoria de atención y FLOPS, incrementando directamente los costos de facturación de la API.
+          </p>
+        </div>
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            ¿Por qué los textos en idiomas distintos al inglés consumen más tokens?
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            Los tokenizadores antiguos asignaban más del 70% de las ranuras de fusión al idioma inglés. Alfabetos no latinos como devanagari, kanji japonés o árabe solían recurrir a bytes individuales UTF 8, requiriendo de 2 a 4 tokens por carácter. Vocabularios modernos como o200k asignan una distribución más amplia a otros idiomas.
+          </p>
+        </div>
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            ¿Por qué el espacio en blanco inicial es relevante para los IDs de tokens?
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            En los tokenizadores BPE, una palabra con un espacio precedente (como " hola") tiene un ID de token completamente diferente a la palabra sin espacio ("hola"). No considerar los espacios iniciales puede provocar discrepancias sutiles de tokenización al componer prompts de múltiples turnos.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div
+    class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm"
+  >
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg
+        class="w-4 h-4 text-[#0070f3]"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <span>Conclusión Arquitectónica Fundamental</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      La tokenización de subpalabras conecta el lenguaje humano natural con el cómputo neuronal continuo. Al combinar la pre tokenización por expresiones regulares con fusiones Byte Pair Encoding ordenadas por frecuencia, los modelos de lenguaje modernos logran una alta compresión de texto, garantizan cero fallos por vocabulario mediante respaldos a nivel de bytes y optimizan el presupuesto de cómputo de autoatención en pipelines de inferencia.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,460 @@
+---
+// AiTokenizerSuiteGuide.astro (ja)
+// マルチモーダルAIトークン化スイートに関する完全な静的教育ガイド
+// CnnEducationalGuide および SelfAttentionMathBreakdown と視覚的に完全一致。
+---
+
+<section
+  id="ai-tokenizer-suite-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>マルチモーダルアーキテクチャ徹底解説</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      マルチモーダルAIトークン化アーキテクチャと詳細解説
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      最先端のフロンティアモデルが、サブワードテキスト、空間画像パッチ、連続音響音声波形といった異種感覚データを、共通のトランスフォーマー自己注意コンテキストへと統合する数学的メカニズムを段階的に解説します。
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          マルチモーダル各感覚と次元の早見表
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">フロンティアオムニモデル設計仕様</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">テキストサブワード</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">200k 語彙</div>
+        <div class="text-[11px] text-[#888888]">o200kバイトレベルBPE</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">画像全体サムネイル</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">85 トークン</div>
+        <div class="text-[11px] text-[#888888]">低解像度全体把握</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">高解像度タイル</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">170 トークン</div>
+        <div class="text-[11px] text-[#888888]">512 &times; 512 グリッド毎</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">音声サンプリング</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">75 Hz</div>
+        <div class="text-[11px] text-[#888888]">フレーム/秒（RVQ）</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ViT空間パッチ</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">16 &times; 16 px</div>
+        <div class="text-[11px] text-[#888888]">線形射影パッチ</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">共有コンテキスト</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">128k から 2M</div>
+        <div class="text-[11px] text-[#888888]">モダリティ横断トークン</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Unified Multimodal Representation Pipeline -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            テキスト、画像、音声を単一のトークン系列へと統合
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          統合トークン系列: Z &isin; &Ropf;<sup>N &times; d</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            GPT 4o、Claude 3.5 Sonnet、Gemini 1.5 Proなどのオムニモデルにおける最大の進化は、ネイティブなマルチモーダル処理です。かつてのシステムは、外部CNNが画像特徴を抽出し、音声認識器が音声を文字起こしし、テキスト専用モデルが出力を生成するという分断されたパイプラインに頼っていました。
+          </p>
+          <p>
+            現在のフロンティアモデルは、あらゆる知覚データを連続的な埋め込みトークンへと変換し、共有されたトランスフォーマーの自己注意機構に直接入力します。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. テキストサブワード</span>
+              <p class="text-[#666666]">バイトレベルBPEにより部分文字列にインデックスを付与し、埋め込み行列の行に対応させます。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. ビジョンパッチ</span>
+              <p class="text-[#666666]">線形射影により16x16のピクセルブロックを平坦化し、連続的な視覚トークンとして扱います。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. ニューラルコーデック</span>
+              <p class="text-[#666666]">残差ベクトル量子化（RVQ）を用いて連続的な音波を離散コードブックIDへと離散化します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>オムニ系列の定式化</span>
+            <span class="text-[#50e3c2]">ステップ 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            Z_seq = [E_text ; E_vision ; E_audio]
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">テキストトークン長:</span>
+              <span>N_text トークン</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">画像タイル計算数:</span>
+              <span>85 + 170 &times; タイル数</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">音声トークンレート:</span>
+              <span>約75 トークン/秒</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>自己注意の計算量:</span>
+              <span class="text-[#50e3c2]">O((N_t + N_v + N_a)^2)</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            すべてのモダリティが自己注意行列を通じてネイティブに相互関係を学習します。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Modality Discretization -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            モダリティ離散化の数学的基礎
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          射影行列: E &isin; &Ropf;<sup>(P^2 &middot; C) &times; d</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            各感覚モダリティは、現実世界の連続信号をトランスフォーマーの埋め込み空間に適した離散トークンへと変換するために特化した数学的射影を用います。
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. テキスト: バイト対符号化（BPE）:</strong>
+              <p class="text-[#666666] mt-0.5">出現頻度に基づくマージにより系列長を圧縮し、辞書外未知語によるクラッシュを防止します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. ビジョン: 2次元パッチ線形射影:</strong>
+              <p class="text-[#666666] mt-0.5">画像をP掛けるPピクセルの正方形グリッドに分割し、ベクトルx_pへと平坦化した後、重み行列Eおよび2次元位置埋め込みを用いてd次元空間へ射影します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. 音声: 残差ベクトル量子化（RVQ）:</strong>
+              <p class="text-[#666666] mt-0.5">連続特徴量を抽出後、階層的な離散コードブックを用いて残差を逐次量子化し、音色やピッチ情報を保持します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>射影テンソル方程式</span>
+            <span class="text-[#50e3c2]">ステップ 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              視覚: z_0 = [x_p^1 E; ...; x_p^N E] + E_pos
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              音声RVQ: q_k = argmin_c ||r_k - c||^2
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">ViTパッチサイズ P:</span>
+              <span>16 &times; 16 ピクセル</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">OpenAIタイルサイズ:</span>
+              <span>512 &times; 512 ピクセル</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>トークン等価レート:</span>
+              <span class="text-[#50e3c2]">1画像タイル &approx; 約120単語</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Cross-Modal Token Budgets -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            モダリティ横断トークン予算とコンテキストウィンドウ設計
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          設計: トークン消費計算
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            テキスト、画像、音声を組み合わせた本番アプリケーションを構築する際、トークン予算の精査はAPIコストとレイテンシの管理に不可欠です。自然言語テキストが1トークンあたり約0.75単語を消費するのに対し、メディアデータは空間解像度や再生時間に応じて消費されます。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">高解像度画像:</strong>
+              <p class="text-[#666666]">
+                1080p（1920 &times; 1080）の画像は6枚の512 &times; 512タイルに分割され、基本の85トークンに6 &times; 170を加えた合計1,105トークン（テキスト約800語分）を消費します。
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">音声ストリーミング:</strong>
+              <p class="text-[#666666]">
+                毎秒75トークンのレートで処理される音声は、1分間で4,500トークンを消費します。5分間の対話音声だけで22,500トークンが必要となります。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>予算計算式</span>
+            <span class="text-[#7928ca]">ステップ 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            総トークン = N_text + (85 + 170 &times; タイル数) + (R_audio &times; 秒数)
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1080p 写真1枚:</span>
+              <span>1,105 トークン</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">音声1分間:</span>
+              <span>4,500 トークン</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>コンテキストへの適合:</span>
+              <span class="text-[#50e3c2]">128kウィンドウに容易に収容可能</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            マルチモーダルアーキテクチャおよびトークナイザー比較
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          最前線ベンチマーク
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">モデルファミリー</th>
+              <th class="py-3 px-4">テキスト語彙</th>
+              <th class="py-3 px-4">視覚エンコーディング</th>
+              <th class="py-3 px-4">音声処理機構</th>
+              <th class="py-3 px-4">最大コンテキスト</th>
+              <th class="py-3 px-4">マルチモーダル統合方式</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">GPT 4o</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">o200k_base (200k)</td>
+              <td class="py-3.5 px-4">512x512 タイル（85 + 170/枚）</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">ネイティブオムニコーデック</td>
+              <td class="py-3.5 px-4 font-mono">128,000</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">単一統合モデル</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Claude 3.5 Sonnet</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">Anthropic BPE (65k)</td>
+              <td class="py-3.5 px-4">動的アンカータイル射影</td>
+              <td class="py-3.5 px-4 text-[#888888]">外部音声認識併用</td>
+              <td class="py-3.5 px-4 font-mono">200,000</td>
+              <td class="py-3.5 px-4">テキスト・視覚統合トランスフォーマー</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Gemini 1.5 Pro</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">SentencePiece (256k)</td>
+              <td class="py-3.5 px-4">空間パッチ射影（258/タイル）</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">ネイティブニューラル音声</td>
+              <td class="py-3.5 px-4 font-mono text-[#10b981] font-bold">2,097,152</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">ネイティブMoE混合</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Llama 3.2 Vision</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">Tiktoken BPE (128k)</td>
+              <td class="py-3.5 px-4">ViT相互注意アダプター</td>
+              <td class="py-3.5 px-4 text-[#888888]">非対応</td>
+              <td class="py-3.5 px-4 font-mono">128,000</td>
+              <td class="py-3.5 px-4">相互注意ゲート付きアダプター</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            本番実装コード例: マルチモーダルAPI呼び出し
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          実行環境: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>multimodal_call.py</span>
+          <span class="text-[#50e3c2]">openai sdk</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import base64
+from openai import OpenAI
+
+client = OpenAI()
+
+def analyze_multimodal_document(image_path: str, prompt_text: str):
+    with open(image_path, "rb") as f:
+        base64_image = base64.b64encode(f.read()).decode("utf-8")
+        
+    response = client.chat.completions.create(
+        model="gpt-4o",
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt_text},
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:image/jpeg;base64,{base64_image}",
+                            "detail": "high"
+                        }
+                    }
+                ]
+            }
+        ]
+    )
+    print("消費トークン明細:", response.usage)
+    return response.choices[0].message.content</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            エンジニアリングFAQ（よくある質問）
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          マルチモーダル設計
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">画像トークンはテキストトークンとどのように課金が異なりますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            主要プロバイダーの多くは、画像トークンを入力テキストトークンと全く同じ単価で課金します。ただし高解像度の画像1枚で800から1,600トークンが発生するため、複数画像を同時に送信するとリクエストあたりのコストが急激に跳ね上がります。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">ネイティブオムニ型とアダプター型の違いは何ですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            ネイティブオムニモデルは事前学習の最初から同一トランスフォーマーの重み内でテキスト、視覚、音声を結合して学習します。一方アダプター型モデル（例: Llama 3.2 Vision）は既存のテキストLLMを凍結し、中間層に外部視覚エンコーダー出力を注入する相互注意層を追加学習させます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">解像度やサンプリングを下げると知覚的な劣化が起こる理由は？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            空間または時間のダウンサンプリングはトークン数を削減し計算コストを抑えますが、過剰な圧縮を行うとスキャン文書内の微小な文字情報が消滅したり、音声中の繊細な子音成分が欠落してしまいます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">画像や音声トークンもプロンプトキャッシュできますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            はい。Anthropic、OpenAI、Googleの最新プロンプトキャッシュ機能は画像や音声トークンのプレフィックスキャッシュに対応しており、頻繁に参照される固定文書やシステム設定において80%から90%の大幅なコスト削減が可能です。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>アーキテクチャの重要ポイント</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      ネイティブマルチモーダルトークン化は、テキスト、画像、音声を単一の連続埋め込み系列へと統一します。個別で脆弱な外部変換器を排除し、エンドツーエンドの自己注意機構を採用することで、最先端モデルは複雑なモダリティ横断プロンプトを極めて高い幾何学的および音響的精度で理解できます。
+    </p>
+  </div>
+</section>

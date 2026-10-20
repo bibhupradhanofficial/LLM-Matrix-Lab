@@ -1,0 +1,447 @@
+---
+// AudioTokenizerGuide.astro (ja)
+// 音響音声およびニューラル離散音声トークン化に関する完全な静的教育ガイド
+// CnnEducationalGuide および SelfAttentionMathBreakdown と視覚的に完全一致。
+---
+
+<section
+  id="audio-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>音響ニューラルコーデック徹底解説</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      音声トークン化とニューラルコーデックの仕組み
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      現代の音声や音楽モデルが、短時間フーリエ変換（STFT）、メルフィルタバンク、残差ベクトル量子化（RVQ）を通じて、高次元の連続波形データを離散的な音声トークンへと圧縮する数学的および信号処理の導出プロセス。
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          音声信号およびトークン化早見表
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">音響コーデック設定</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">生音声サンプリングレート</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">44,100 Hz</div>
+        <div class="text-[11px] text-[#888888]">秒間連続サンプル数</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Whisper STFTレート</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">100 Hz</div>
+        <div class="text-[11px] text-[#888888]">フレーム/秒（ホップ幅10ms）</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">EnCodecフレームレート</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">75 Hz</div>
+        <div class="text-[11px] text-[#888888]">コードブックごとのトークン/秒</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">メルチャネル数</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">80 / 128</div>
+        <div class="text-[11px] text-[#888888]">フィルタバンク周波数ビン</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">RVQコードブック数</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">8 - 32</div>
+        <div class="text-[11px] text-[#888888]">残差量子化段数</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">目標ビットレート</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">1.5 - 6 kbps</div>
+        <div class="text-[11px] text-[#888888]">極めて高い音響忠実度</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Continuous Waves to Discrete Codebooks -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            生音声信号の極めて高い次元性の克服
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          音声波形: x(t) &isin; &Ropf;
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            CD品質の音声は1チャネルあたり毎秒44,100サンプルを記録し、毎秒88,200個の連続実数値を生成します。生の音声サンプルをそのまま自己注意層に入力すると、計算量がシーケンス長の2乗に比例するO(N^2)の特性により、GPUメモリが瞬時に枯渇します。
+          </p>
+          <p>
+            音声データをLLM内で計算可能にするため、エンジニアは以下の基礎的なトークン化アプローチを採用しています:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. スペクトル特徴量</span>
+              <p class="text-[#666666]">短時間フーリエ変換により、時系列波形を100フレーム/秒の80チャネル対数メルスペクトログラムへと変換します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. 潜在空間エンコーダー</span>
+              <p class="text-[#666666]">ストライド付き1次元畳み込み層により、生音声を320倍から640倍にダウンサンプリングします。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. 離散RVQ</span>
+              <p class="text-[#666666]">多段階コードブックのベクトル量子化により、連続潜在ベクトルを整数のトークンID配列へとマッピングします。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>圧縮係数の原理</span>
+            <span class="text-[#50e3c2]">ステップ 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            比率 = サンプルレート / トークンレート
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">生サンプル数 / 秒:</span>
+              <span>24,000 サンプル</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">トークン数 / 秒 (EnCodec):</span>
+              <span>75 トークン</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>圧縮係数:</span>
+              <span class="text-[#50e3c2]">シーケンス長を320倍圧縮</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            数分間に及ぶ連続音声を標準的な128kコンテキストウィンドウ内に収容可能にします。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Mel Filterbanks and RVQ -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            メル尺度と残差ベクトル量子化（RVQ）の数学的基礎
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          RVQ: q_k = argmin ||r_k - c||^2
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            人間の聴覚系は音の周波数を対数的に知覚し、低音域の微小な差異を高精度に識別する一方で、高音域を粗い知覚帯域として知覚します:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. メル尺度への変換:</strong>
+              <p class="text-[#666666] mt-0.5">関係式 m = 2595 &middot; log10(1 + f / 700) を用いて、線形のヘルツ周波数を人間の聴覚特性に即した帯域に変換します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. 短時間フーリエ変換（STFT）:</strong>
+              <p class="text-[#666666] mt-0.5">移動窓を適用したフーリエ変換により、連続波形を時間と周波数のスペクトログラムに変換します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. 残差ベクトル量子化（RVQ）:</strong>
+              <p class="text-[#666666] mt-0.5">複数のコードブックが近似残差 r_k を段階的に量子化することで、少数のトークンで音色や抑揚を精緻に保持します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>RVQ残差イテレーション</span>
+            <span class="text-[#50e3c2]">ステップ 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              q_1 = argmin_c ||z - c_1||^2
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              r_1 = z - q_1 &rarr; q_2 = argmin_c ||r_1 - c_2||^2
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">コードブック要素数:</span>
+              <span>1,024 ベクトル (10 ビット)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">標準量子化段数 K:</span>
+              <span>8 から 32 コードブック</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>75Hzでのビットレート:</span>
+              <span class="text-[#50e3c2]">6 kbps (75 &times; 8 &times; 10 bps)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Time-Frequency Windowing Mechanics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            時間周波数ウィンドウィングとSTFTの動作機構
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          STFT: 窓幅 = 25ms, ホップ幅 = 10ms
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Whisperなどの音声認識プラットフォームや音声トランスフォーマーでは、スペクトル計算を行う前に、境界でのスペクトル漏れを防ぐためハン窓関数（Hann window）を適用します:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">窓幅 (25ms):</strong>
+              <p class="text-[#666666]">
+                16kHzサンプリングの場合、25ミリ秒の窓は400サンプルの音声を切り出し、人間の声道の音響分析に最適な解像度を提供します。
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">ホップ幅 (10ms):</strong>
+              <p class="text-[#666666]">
+                10ミリ秒ごとに窓をスライドさせることで、隣接フレーム同士に60%の重複を持たせ、毎秒100枚のスペクトルフレームを生成します。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>スペクトル次元算定規則</span>
+            <span class="text-[#7928ca]">ステップ 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            フレーム数 = floor((サンプル数 - N_fft) / ホップ幅) + 1
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Whisperでの30秒音声:</span>
+              <span>480,000 サンプル</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">スペクトログラム形状:</span>
+              <span>80 チャネル &times; 3,000 フレーム</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>エンコーダーによる圧縮:</span>
+              <span class="text-[#50e3c2]">1,500 トークンへと圧縮</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            ニューラル音声コーデックのアーキテクチャ比較
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          コーデックベンチマーク
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">コーデックアーキテクチャ</th>
+              <th class="py-3 px-4">入力サンプリングレート</th>
+              <th class="py-3 px-4">フレームレート</th>
+              <th class="py-3 px-4">RVQコードブック数</th>
+              <th class="py-3 px-4">目標ビットレート</th>
+              <th class="py-3 px-4">主な用途</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Meta EnCodec</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">24 kHz / 48 kHz</td>
+              <td class="py-3.5 px-4 font-mono">75 Hz</td>
+              <td class="py-3.5 px-4 font-mono">8 - 32 コードブック</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">1.5, 3, 6, 12 kbps</td>
+              <td class="py-3.5 px-4">AudioCraftでの音声および音楽生成</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Descript DAC</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">44.1 kHz</td>
+              <td class="py-3.5 px-4 font-mono">86 Hz</td>
+              <td class="py-3.5 px-4 font-mono">9 コードブック</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">8 kbps</td>
+              <td class="py-3.5 px-4 text-[#10b981]">高忠実度音楽およびナレーション生成</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Google SoundStream</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">24 kHz</td>
+              <td class="py-3.5 px-4 font-mono">50 Hz</td>
+              <td class="py-3.5 px-4 font-mono">3 - 8 コードブック</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">3 - 6 kbps</td>
+              <td class="py-3.5 px-4">低遅延リアルタイム音声通話</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">OpenAI Whisper</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">16 kHz</td>
+              <td class="py-3.5 px-4 font-mono">100 Hz (STFT)</td>
+              <td class="py-3.5 px-4 text-[#888888]">なし（連続メル特徴量）</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">80 チャネル</td>
+              <td class="py-3.5 px-4">音声認識および多言語文字起こし</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            本番環境向け実装コード: Torchaudioによるメルスペクトログラム
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          実行環境: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>audio_spectrogram.py</span>
+          <span class="text-[#50e3c2]">torchaudio transforms</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import torch
+import torchaudio.transforms as T
+
+def generate_whisper_mel_spectrogram(waveform: torch.Tensor, sample_rate: int = 16000):
+    mel_transform = T.MelSpectrogram(
+        sample_rate=sample_rate,
+        n_fft=400,
+        win_length=400,
+        hop_length=160,
+        n_mels=80,
+        power=2.0
+    )
+    mel_spec = mel_transform(waveform)
+    log_mel_spec = torch.log(torch.clamp(mel_spec, min=1e-5))
+    print(f"Log-Mel Spectrogram Shape: {log_mel_spec.shape}")
+    return log_mel_spec
+
+# 16kHzで3秒分のダミー音声を生成
+dummy_audio = torch.randn(1, 16000 * 3)
+generate_whisper_mel_spectrogram(dummy_audio)</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            オーディオエンジニアリングFAQ
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          ニューラルオーディオ
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">なぜRVQは巨大な単一コードブックではなく複数のコードブックを使用するのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            多様な音響情報を単一のコードブックで表現するには2の80乗個のベクトルが必要となり、計算およびメモリの観点から実現不可能です。10ビットのコードブックを8段積み重ねることで、わずか8,192個の保存ベクトルで同等の表現力を達成できます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">セマンティック音声トークンと音響音声トークンの違いは何ですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            HuBERTやw2v-BERTが生成するセマンティックトークンは、声のトーンや環境ノイズを排除して純粋な言語的意味を抽出します。一方、EnCodecやDACなどの音響トークンは、話者の声質、感情の抑揚、部屋の残響特性まで忠実に保持します。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">なぜ音声認識では16kHzサンプリングが標準として多用されるのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            ナイキストの標本化定理により、16kHzのサンプリングレートは8kHzまでの周波数成分を完全に再現できます。人間の日常会話における主要なフォルマント周波数は4kHz未満に集中しているため、16kHzを採用することで不要な高周波計算を省きつつ十分な明瞭度を確保できます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">最新のフロンティアOmniモデルはどのようにリアルタイムで音声を合成していますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            最新モデルは、テキストトークンと並行してRVQコードブックのインデックスを自己回帰的に予測します。生成された離散コードは軽量な畳み込みデコーダーに渡され、一般的なGPU上で数ミリ秒以内に連続波形へと逆変換されます。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>重要なアーキテクチャの要点</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      ニューラル音声トークン化は、畳み込みエンコーダーと多段階の残差ベクトル量子化により、連続音声信号の膨大な情報密度を劇的に削減します。毎秒44,100個の連続サンプルを100個未満の離散トークンへと凝縮することで、トランスフォーマーは極めて低い遅延で自然な抑揚の音声を理解および生成することが可能になります。
+    </p>
+  </div>
+</section>

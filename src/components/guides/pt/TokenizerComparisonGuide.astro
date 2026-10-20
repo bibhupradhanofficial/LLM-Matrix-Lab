@@ -1,0 +1,455 @@
+---
+// TokenizerComparisonGuide.astro (pt)
+// Guia educativo estático abrangente sobre comparação entre tokenizadores e análise de benchmark
+// Construído em exata paridade visual com CnnEducationalGuide e SelfAttentionMathBreakdown.
+---
+
+<section
+  id="tokenizer-comparison-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Imersão em Testes de Desempenho</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Comparação de Tokenizadores e Análise de Benchmark entre Modelos
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      Uma análise matemática e comparativa passo a passo de como prompts idênticos produzem contagens de tokens distintas, ocupação divergente da janela de contexto e faturas de API sensivelmente variáveis entre os principais modelos de fronteira.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Tabela de Referência Rápida de Vocabulário e Métricas Comparativas
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Matriz Empírica de Comparação</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vocabulário GPT 4o</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">200,019</div>
+        <div class="text-[11px] text-[#888888]">o200k_base</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vocabulário Llama 3</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">128,256</div>
+        <div class="text-[11px] text-[#888888]">TikToken BPE</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Vocabulário Gemma 2</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">256,000</div>
+        <div class="text-[11px] text-[#888888]">SentencePiece</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Compressão em Inglês</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">4.4 c/t</div>
+        <div class="text-[11px] text-[#888888]">Caracteres por Token</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Compressão em Código</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">3.8 c/t</div>
+        <div class="text-[11px] text-[#888888]">Python e TypeScript</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Ganho Multilíngue</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">+30%</div>
+        <div class="text-[11px] text-[#888888]">o200k contra cl100k</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: The Mechanics of Tokenizer Divergence -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Por Que Prompts Idênticos Resultam em Contagens Diferentes de Tokens
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Variação: &Delta;Tokens &ne; 0
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Ao fornecer o mesmo texto de teste para GPT 4o, Llama 3 e Gemma 2, cada motor computa uma quantidade distinta de tokens. Um comando que consome 820 tokens no GPT 4 pode tomar 910 tokens no Llama 3 ou apenas 740 tokens no Gemma 2. Esta divergência decorre de três opções de projeto adotadas durante o pré treinamento:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Tamanho do Vocabulário</span>
+              <p class="text-[#666666]">Dicionários extensos comprimem locuções inteiras em tokens unitários reduzindo o total.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Dados de Treinamento</span>
+              <p class="text-[#666666]">Coleções densas em códigos ou línguas orientais priorizam fusões de construções técnicas.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. Expressões Regulares</span>
+              <p class="text-[#666666]">Os pré tokenizadores estabelecem cortes rígidos em pontuação, algarismos e espaços.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Regra de Divergência</span>
+            <span class="text-[#50e3c2]">Passo 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            N_tokens = |BPE(S, V_alvo)|
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">cl100k (GPT 4):</span>
+              <span>820 tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">llama3 (Meta):</span>
+              <span>910 tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">o200k (GPT 4o):</span>
+              <span class="text-[#10b981]">745 tokens (economia de 9.1%)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Compromisso em Memória VRAM:</span>
+              <span class="text-[#50e3c2]">V &times; d_modelo parâmetros</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Compression Ratio Metrics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Avaliação de Eficiência: Razão de Compressão de Tokens
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Métricas: CR_char e CR_palavra
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            No tratamento de linguagem natural o rendimento de um tokenizador é medido pelas taxas de compressão em caracteres e palavras. Taxas superiores reduzem a sobrecarga quadrática nas matrizes de autoatenção e diminuem o tempo de inferência:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Razão de Compressão por Caracteres (CR_char):</strong>
+              <p class="text-[#666666] mt-0.5">Calculada pela divisão do total de caracteres de entrada pelo total de tokens emitidos. Tokenizadores modernos em prosa comum alcançam de 4.2 a 4.6 caracteres por token.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Razão de Compressão por Palavras (CR_palavra):</strong>
+              <p class="text-[#666666] mt-0.5">Calculada pela divisão do total de palavras pelos tokens gerados. Em português padrão atinge-se aproximadamente 0.75 a 0.85 palavras por token.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Impacto Financeiro e Operacional:</strong>
+              <p class="text-[#666666] mt-0.5">Um aumento de 20 por cento na taxa de compressão representa uma redução direta de 20 por cento na fatura de tokens e menor tempo de espera na geração.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Formulação de Compressão</span>
+            <span class="text-[#50e3c2]">Passo 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              CR_char = Comprimento(Caracteres) / N_tokens
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              CR_palavra = Total(Palavras) / N_tokens
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1,000 Caracteres em Português:</span>
+              <span>Aproximadamente 235 tokens (o200k)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1,000 Caracteres em Python:</span>
+              <span>Aproximadamente 263 tokens (o200k)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Ganho Computacional:</span>
+              <span class="text-[#50e3c2]">Cálculo de Atenção &prop; N^2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Pre-tokenization Regex & Number Grouping -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Divisão por Expressões Regulares e Representação Numérica
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Sintaxe: Análise de Regex
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            A etapa de pré tokenização segmenta o texto antes da aplicação das regras de fusão BPE. O modo como números e espaços são agrupados condiciona a capacidade matemática e a leitura de código:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Agrupamento de Dígitos:</strong>
+              <p class="text-[#666666]">
+                Tokenizadores antigos dividiam cada algarismo isoladamente. As codificações contemporâneas o200k agrupam números em blocos de um a três dígitos, economizando tokens sem prejudicar a interpretação posicional.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Unificação de Espaços e Recuos:</strong>
+              <p class="text-[#666666]">
+                Sistemas modernos codificam blocos de dois, quatro ou oito espaços como tokens unitários contínuos, eliminando desperdício em códigos Python ou estruturas aninhadas em JSON.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Regra Regex de Segmentação</span>
+            <span class="text-[#7928ca]">Passo 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            \p&#123;N&#125;&#123;1,3&#125; contra \d
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Número "123456":</span>
+              <span>2 tokens no o200k ("123", "456")</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Número no GPT 2:</span>
+              <span>6 tokens ("1", "2", "3", "4", "5", "6")</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Economia de Tokens:</span>
+              <span class="text-[#50e3c2]">Redução de 67% nos dígitos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Avaliação Multidomínio entre Modelos: Amostra com 1,000 Palavras
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Benchmark Empírico
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Domínio do Teste</th>
+              <th class="py-3 px-4">GPT 4o (o200k)</th>
+              <th class="py-3 px-4">GPT 4 (cl100k)</th>
+              <th class="py-3 px-4">Llama 3.1 (128k)</th>
+              <th class="py-3 px-4">Gemma 2 (256k)</th>
+              <th class="py-3 px-4">Modelo Mais Eficiente</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Prosa Padrão (1,000 palavras)</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,280</td>
+              <td class="py-3.5 px-4 font-mono">1,340</td>
+              <td class="py-3.5 px-4 font-mono">1,310</td>
+              <td class="py-3.5 px-4 font-mono">1,260</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Gemma 2 (-6%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Código Python e Guias</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,410</td>
+              <td class="py-3.5 px-4 font-mono">1,580</td>
+              <td class="py-3.5 px-4 font-mono">1,490</td>
+              <td class="py-3.5 px-4 font-mono">1,430</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-11%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Cargas Úteis JSON</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,120</td>
+              <td class="py-3.5 px-4 font-mono">1,290</td>
+              <td class="py-3.5 px-4 font-mono">1,180</td>
+              <td class="py-3.5 px-4 font-mono">1,150</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-13%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Multilíngue (Português e Hindi)</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,820</td>
+              <td class="py-3.5 px-4 font-mono">2,410</td>
+              <td class="py-3.5 px-4 font-mono">2,050</td>
+              <td class="py-3.5 px-4 font-mono">1,890</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-24%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Demonstrações Matemáticas</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,650</td>
+              <td class="py-3.5 px-4 font-mono">1,820</td>
+              <td class="py-3.5 px-4 font-mono">1,720</td>
+              <td class="py-3.5 px-4 font-mono">1,680</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-9%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Código de Implementação em Produção: Script de Teste Comparativo
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Ambiente: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>benchmark_tokenizers.py</span>
+          <span class="text-[#50e3c2]">tiktoken benchmark</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import tiktoken
+
+def compare_encodings(text: str):
+    encodings = ["cl100k_base", "o200k_base"]
+    results = {}
+    
+    for name in encodings:
+        enc = tiktoken.get_encoding(name)
+        tokens = enc.encode(text)
+        results[name] = {
+            "token_count": len(tokens),
+            "char_compression": len(text) / len(tokens),
+            "vocab_size": enc.n_vocab
+        }
+    
+    print(f"Benchmark comparativo para {len(text)} caracteres:")
+    for enc, data in results.items():
+        print(f"[{enc:12s}] {data['token_count']} tokens | {data['char_compression']:.2f} car/tok | vocab: {data['vocab_size']:,}")
+    return results
+
+sample = "LLM Matrix Lab fornece avaliações comparativas em tempo real entre tokenizadores."
+compare_encodings(sample)</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Perguntas Frequentes de Engenharia de Tokenizadores
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Economia de Tokenizadores
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Por que a extensão do vocabulário afeta a memória de vídeo VRAM?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            A matriz de incorporação de entrada e a camada de projeção softmax final escalam proporcionalmente ao tamanho do vocabulário: Parâmetros = 2 vezes V vezes d_modelo. Dobrar o vocabulário de 100 mil para 200 mil termos em um modelo com 4,096 dimensões adiciona cerca de 800 milhões de parâmetros restritos às matrizes de incorporação.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">É possível converter contagens de tokens diretamente entre modelos?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Não é recomendável. Dado que divisões de termos, limites de subpalavras e regras de fusão diferem entre fornecedores, uma medição observada no GPT 4 não equivale à contagem do Llama 3 ou do Claude 3.5 sem a execução empírica do tokenizador real.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Por que o vocabulário o200k base supera o cl100k base em código?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            O vocabulário o200k foi treinado com uma fatia muito maior de repositórios de software e termos técnicos, mapeando palavras reservadas frequentes, identificadores em camelCase e recuos com espaçamento repetitivo em tokens únicos.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Como os tokenizadores reagem a novos emojis ou símbolos não vistos?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            O algoritmo BPE a nível de bytes assegura que qualquer glifo unicode não registrado se decomponha em seus bytes isolados de 0 a 255 em UTF 8, evitando interrupções na inferência decorrentes de termos fora do vocabulário.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Conclusão Arquitetural Chave</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      O projeto do tokenizador é uma alavanca fundamental para a eficiência de todo o modelo. A adoção de vocabulários contemporâneos como o200k base diminui o comprimento das sequências entre 15% e 30% em programação e textos multilíngues, aliviando o esforço de atenção quadrática e barateando custos de processamento na mesma medida.
+    </p>
+  </div>
+</section>

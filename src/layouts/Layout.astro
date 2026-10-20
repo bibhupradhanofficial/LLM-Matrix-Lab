@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import MatrixCursor from "../components/MatrixCursor.astro";
-import { getLangFromUrl, type SupportedLanguage } from "../i18n/ui";
+import { getLangFromUrl, getHreflangList, type SupportedLanguage } from "../i18n/ui";
 
 interface Props {
   title?: string;
@@ -27,6 +27,7 @@ const {
 } = Astro.props;
 
 const currentLang = propLang || getLangFromUrl(Astro.url);
+const hreflangLinks = getHreflangList(Astro.url);
 
 const siteUrl = "https://llmmatrixlab.com";
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "G-H4D39SMTTZ";
@@ -229,6 +230,11 @@ const globalSiteSchema = {
       content={keywords || "LLM, Tokenizer, AI Tokenizer, LLM Visualization, Neural Network Visualization, LLM Tokenizer, BPE Tokenizer, OpenAI Tiktoken, Llama 3 Tokenizer, DeepSeek Tokenizer, 3D LLM Visualization, Transformer Architecture, Neural Network, Vision Tokenizer, Audio Tokenizer, Prompt Optimization"}
     />
     <link rel="canonical" href={canonicalUrl} />
+    {
+      hreflangLinks.map((link) => (
+        <link rel="alternate" hreflang={link.lang} href={link.href} />
+      ))
+    }
     <meta name="theme-color" content="#171717" />
 
     <!-- Search Engine Directives -->

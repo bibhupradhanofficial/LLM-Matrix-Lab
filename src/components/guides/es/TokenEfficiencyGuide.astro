@@ -1,0 +1,443 @@
+---
+// TokenEfficiencyGuide.astro (es)
+// Guía educativa estática completa sobre optimización de tokens en peticiones, compresión de espacios y caché de contexto
+// Construida en exacta paridad visual con CnnEducationalGuide y SelfAttentionMathBreakdown.
+---
+
+<section
+  id="token-efficiency-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Ingeniería y Optimización de Tokens</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Optimización de Tokens en Peticiones y Caché de Contexto
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      Una derivación matemática y de ingeniería paso a paso sobre cómo eliminar el desperdicio de tokens, optimizar formatos de serialización, aprovechar el almacenamiento en caché de prefijos KV y reducir los gastos de API hasta en un 50 por ciento.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Tabla de Referencia Rápida de Optimización y Eficiencia de Peticiones
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Reglas de Optimización en Producción</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Exceso de JSON con Formato</div>
+        <div class="font-mono text-lg font-bold text-[#e11d48] mt-1">+35%</div>
+        <div class="text-[11px] text-[#888888]">Sobrecarga por Espacios</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Caché de Petición</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">-50% a -90%</div>
+        <div class="text-[11px] text-[#888888]">Descuento por Prefijo KV</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Ganancia con CSV</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">-40%</div>
+        <div class="text-[11px] text-[#888888]">Densidad frente a JSON</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Minificación</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">~25%</div>
+        <div class="text-[11px] text-[#888888]">Eliminación de Sangrías</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Umbral Mínimo Caché</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">1,024 tkns</div>
+        <div class="text-[11px] text-[#888888]">OpenAI y Anthropic</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Sobrecarga de Turno</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">~4 tkns</div>
+        <div class="text-[11px] text-[#888888]">Control de Encabezados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: The Primary Causes of Prompt Token Waste -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Causas Principales del Desperdicio de Tokens en Peticiones
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Diagnóstico: Auditoría de Tokens
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            En plataformas desplegadas en producción, el volumen de tokens consumido influye directamente en los costos operativos y en la latencia. Mientras los equipos técnicos evalúan minuciosamente los modelos, las auditorías de peticiones revelan habitualmente que entre el 20 y el 45 por ciento del uso de tokens corresponde a redundancias evitables:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Espacios Excesivos</span>
+              <p class="text-[#666666]">Sangrías prolongadas y saltos de línea reiterados se fragmentan en múltiples tokens de bytes.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Claves JSON Verbosas</span>
+              <p class="text-[#666666]">Repetir nombres de propiedades en cada elemento de un arreglo desperdicia cientos de tokens.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. Historial No Podado</span>
+              <p class="text-[#666666]">Reenviar interacciones pasadas sin recortar genera una acumulación cuadrática de tokens.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Ecuación de Desperdicio</span>
+            <span class="text-[#50e3c2]">Paso 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            Desperdicio = N_espacios + N_claves_redundantes
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">JSON con Formato (25 filas):</span>
+              <span>1,240 tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Tabla CSV Minificada:</span>
+              <span class="text-[#10b981]">520 tokens (ahorro del 58%)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Desperdicio Mensual (10M de llamadas):</span>
+              <span class="text-[#e11d48]">Gasto evitable considerable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Economics of KV Cache Reuse -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Economía de la Reutilización de Caché Clave Valor (Caché de Peticiones)
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Economía: Descuentos de 50% a 90%
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Los proveedores de frontera como Anthropic, OpenAI y DeepSeek admiten almacenamiento en caché de peticiones Key Value. Cuando un prefijo estático e idéntico supera un umbral fijado en 1,024 tokens en OpenAI o 2,048 en Claude, el proveedor conserva en la memoria VRAM las claves y valores de atención ya calculados:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Costo Estándar Sin Caché:</strong>
+              <p class="text-[#666666] mt-0.5">Costo_Normal = (Tokens_Sistema + Tokens_Usuario) por Tarifa_Estándar.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Costo Optimizado Con Caché:</strong>
+              <p class="text-[#666666] mt-0.5">Costo_Caché = (Tokens_Sistema por Tarifa_Caché) + (Tokens_Usuario por Tarifa_Estándar).</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Sensibilidad al Orden del Prefijo:</strong>
+              <p class="text-[#666666] mt-0.5">Las cachés KV operan como árboles de prefijos estrictos. Incluir marcas temporales dinámicas en el encabezado invalida de inmediato toda la memoria caché posterior.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Ecuación de Costo en Caché</span>
+            <span class="text-[#50e3c2]">Paso 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm font-bold">
+              Tarifa_Caché &approx; 0.10 &times; Tarifa_Estándar
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">10k Tokens de Sistema Sin Caché:</span>
+              <span>$0.030 por invocación</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">10k Tokens de Sistema Con Caché:</span>
+              <span class="text-[#10b981]">$0.003 por invocación</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Ahorro Práctico:</span>
+              <span class="text-[#50e3c2]">90% de reducción de costo y latencia reducida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Structural Prompt Layout & Static Prefix Anchoring -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Estructuración de Peticiones y Anclaje Estático de Prefijos
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Arquitectura: Estructura Primero
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Para conseguir tasas elevadas de acierto en caché, las plantillas de peticiones deben diseñarse con una división rigurosa entre invariantes estáticos y variables dinámicas:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Anclaje Estático (Encabezado):</strong>
+              <p class="text-[#666666]">
+                Coloca directrices de comportamiento, esquemas de bases de datos, ejemplos demostrativos y documentación de referencia al inicio. Este contenido permanece totalmente invariable entre llamadas consecutivas.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Cola Dinámica (Final):</strong>
+              <p class="text-[#666666]">
+                Añade consultas del usuario, marcas de tiempo y turnos recientes exclusivamente al cierre de la secuencia para preservar la validez del prefijo inicial.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Jerarquía de Petición</span>
+            <span class="text-[#7928ca]">Paso 3</span>
+          </div>
+          <div class="space-y-2 py-1 text-xs">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              [1. Reglas y Rol del Sistema] &larr; EN CACHÉ
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              [2. Esquemas y Documentos de Referencia] &larr; EN CACHÉ
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              [3. Consulta Dinámica del Usuario] &larr; SIN CACHÉ
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Nunca sitúes identificadores dinámicos o fechas antes de bloques de documentación estática.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Comparativa de Densidad en Formatos de Serialización: Muestra de 25 Registros
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Prueba: Datos Tabulares
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Formato de Serialización</th>
+              <th class="py-3 px-4">Caracteres</th>
+              <th class="py-3 px-4">Tokens (o200k)</th>
+              <th class="py-3 px-4">Sobrecarga frente a CSV</th>
+              <th class="py-3 px-4">Fiabilidad de Interpretación</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Tabla CSV Compacta</td>
+              <td class="py-3.5 px-4 font-mono">1,820 car</td>
+              <td class="py-3.5 px-4 font-mono text-[#10b981] font-bold">480 tokens</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">0% (Referencia base)</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Alta (Estructura tabular estricta)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Tabla Markdown</td>
+              <td class="py-3.5 px-4 font-mono">2,410 car</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3]">560 tokens</td>
+              <td class="py-3.5 px-4 font-medium text-[#0070f3]">+16.6%</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Máxima (Alineación nativa con LLM)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">JSON Minificado (1 línea)</td>
+              <td class="py-3.5 px-4 font-mono">3,120 car</td>
+              <td class="py-3.5 px-4 font-mono text-[#f5a623]">780 tokens</td>
+              <td class="py-3.5 px-4 text-[#f5a623] font-medium">+62.5%</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Alta (Esquema estricto)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">JSON con Sangría (Indent 2)</td>
+              <td class="py-3.5 px-4 font-mono">4,950 car</td>
+              <td class="py-3.5 px-4 font-mono text-[#e11d48] font-bold">1,240 tokens</td>
+              <td class="py-3.5 px-4 text-[#e11d48] font-bold">+158.3%</td>
+              <td class="py-3.5 px-4">Alta (Legible para humanos)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Etiquetado XML Extenso</td>
+              <td class="py-3.5 px-4 font-mono">5,820 car</td>
+              <td class="py-3.5 px-4 font-mono text-[#e11d48] font-bold">1,490 tokens</td>
+              <td class="py-3.5 px-4 text-[#e11d48] font-bold">+210.4%</td>
+              <td class="py-3.5 px-4">Moderada (Sobrecarga de etiquetas)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Código de Implementación en Producción: Optimización con Caché de Prefijo
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Entorno: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>cache_optimized_prompt.py</span>
+          <span class="text-[#50e3c2]">patrón de caché en anthropic</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import anthropic
+
+client = anthropic.Anthropic()
+
+# Cargar documento estático amplio una sola vez
+STATIC_SYSTEM_DOCS = "..." # Más de 2,048 tokens
+
+def query_with_prompt_caching(user_query: str):
+    response = client.messages.create(
+        model="claude-3-5-sonnet-20241022",
+        max_tokens=1024,
+        system=[
+            {
+                "type": "text",
+                "text": STATIC_SYSTEM_DOCS,
+                "cache_control": {"type": "ephemeral"} # Indicar al proveedor almacenar en caché
+            }
+        ],
+        messages=[
+            {"role": "user", "content": user_query}
+        ]
+    )
+    # Comprobar rendimiento del caché
+    usage = response.usage
+    print(f"Tokens en Caché: {getattr(usage, 'cache_read_input_tokens', 0)} | Sin Caché: {usage.input_tokens}")
+    return response.content[0].text</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Preguntas Frecuentes de Optimización de Tokens
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Optimización de Tokens
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Cuánto tiempo permanece activo el caché KV en las GPUs del proveedor?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            La mayor parte de los proveedores conserva los estados KV entre cinco y diez minutos desde la última petición que utilizó dicho prefijo. Cada nueva consulta recibida que acierte en el caché reinicia el contador de caducidad, prolongando su vigencia de forma continua bajo tráfico regular.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Eliminar espacios en blanco perjudica la precisión de razonamiento del modelo?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Eliminar sangrías innecesarias en estructuras de datos JSON no altera en absoluto la precisión porque los transformadores interpretan llaves y dos puntos sintácticamente. En contraposición el código Python requiere sangrías para delimitar bloques, por lo que en dicho lenguaje los espacios solo deben racionalizarse sin ser suprimidos en su totalidad.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Por qué el formato CSV ahorra tantos tokens frente a JSON?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            JSON repite los identificadores de propiedades en cada fila del arreglo. El formato CSV declara los encabezados de columna únicamente una vez al inicio, permitiendo que las filas subsiguientes contengan exclusivamente los valores de datos separados por comas.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Se puede comprimir el historial de diálogo sin perder contexto temático?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Totalmente. Las aplicaciones conversacionales avanzadas implementan ventanas deslizantes de memoria, sintetizan periódicamente turnos previos en resúmenes estructurados o extraen estados de entidades hacia un bloc de notas conciso descartando los mensajes históricos extensos.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Conclusión Arquitectónica Clave</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      La eficiencia en tokens dentro de las peticiones ofrece el mayor retorno de inversión en la ingeniería de inteligencia artificial moderna. Al suprimir espacios redundantes, sustituir arreglos JSON por tablas CSV compactas y anclar documentación estática al inicio de la petición para reutilizar cachés KV, los equipos reducen sus costos de API hasta en un 50% mientras aceleran las respuestas de forma inmediata.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,451 @@
+---
+// ImageTokenizerGuide.astro (ja)
+// 空間パッチ分割、タイルグリッド、マルチモーダル画像トークン化に関する完全な静的教育ガイド
+// CnnEducationalGuide および SelfAttentionMathBreakdown と視覚的に完全一致。
+---
+
+<section
+  id="image-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>コンピュータビジョン徹底解説</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      画像トークン化とVision Transformerの仕組み
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      Vision Transformer（ViT）およびマルチモーダルフロンティアモデルが、空間パッチ分割や高解像度タイルグリッドを通じて、2次元ピクセル行列を離散的な視覚トークンへと分解する数学的導出プロセス。
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          ビジョンテンソル次元およびサイズ早見表
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">ViTおよびOpenAI Visionアーキテクチャ</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ViTパッチサイズ</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">16 &times; 16 px</div>
+        <div class="text-[11px] text-[#888888]">非重複グリッド</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">基本低解像度コスト</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">85トークン</div>
+        <div class="text-[11px] text-[#888888]">全体概要固定コスト</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">タイル寸法</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">512 &times; 512 px</div>
+        <div class="text-[11px] text-[#888888]">高詳細クロップ</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">タイルトークンコスト</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">170トークン</div>
+        <div class="text-[11px] text-[#888888]">512pxグリッド区画ごと</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ViT 224シーケンス長</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">196トークン</div>
+        <div class="text-[11px] text-[#888888]">14 &times; 14 パッチ配列</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">最大解像度</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">2048 &times; 2048</div>
+        <div class="text-[11px] text-[#888888]">バウンディングボックス上限</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Continuous Pixels to Discrete Vision Tokens -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            連続ピクセルから離散視覚トークンへの変換
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          画像テンソル: X &isin; &Ropf;<sup>H &times; W &times; C</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            標準的なトランスフォーマーブロックは1次元の入力ベクトルシーケンスを前提とします。2020年に登場したVision Transformer（ViT）は、画像を重複のない正方形パッチへと分割し、サブワードトークンと同様に処理することで、標準的な自己注意層が2次元の空間的相関関係を直接学習できることを実証しました。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. パッチ分割</span>
+              <p class="text-[#666666]">原画像をP &times; Pピクセルの正方形グリッドへと分割します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. 線形射影</span>
+              <p class="text-[#666666]">各パッチを展開し、学習可能な重み行列によってモデルの内部次元Dへと射影します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. 位置エンコーディング</span>
+              <p class="text-[#666666]">トランスフォーマーがパッチの空間的幾何配置を認識できるよう、2次元座標の埋め込みを加算します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>空間パッチ数</span>
+            <span class="text-[#50e3c2]">ステップ 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            N = (H &times; W) / P^2
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">画像入力サイズ:</span>
+              <span>224 &times; 224 ピクセル</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">パッチサイズ P:</span>
+              <span>16 &times; 16 ピクセル</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>合計視覚トークン数:</span>
+              <span class="text-[#50e3c2]">196 トークン (14 &times; 14)</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            パッチをトークンとして扱うことで、視覚モデルが事前学習済みトランスフォーマー構造を直接活用できます。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Spatial Patch Projection -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            空間パッチ射影の数学的定式化
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          方程式: z_0 = [x_class; x_p E] + E_pos
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            未加工ピクセルからトランスフォーマーのベクトル表現への数学的変換は、色チャネルの平坦化、射影行列の積、および位置埋め込みベクトルの加算で構成されます:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. 空間パッチの平坦化:</strong>
+              <p class="text-[#666666] mt-0.5">各P &times; PのRGBパッチは、長さ (P^2 &middot; C) = (16 &times; 16 &times; 3) = 768 の1次元ベクトル x_p へと展開されます。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. 線形射影行列 E:</strong>
+              <p class="text-[#666666] mt-0.5">学習可能な重み行列Eが、768次元の平坦化パッチをモデルの隠れ次元 d_model へと射影します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. 学習可能位置ベクトル:</strong>
+              <p class="text-[#666666] mt-0.5">垂直および水平方向の幾何学的向きを保持するため、射影されたベクトルに位置埋め込み E_pos が加算されます。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>射影テンソル方程式</span>
+            <span class="text-[#50e3c2]">ステップ 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm sm:text-base font-bold tracking-wide">
+              z_0 = [x_cls ; x_p^1 E ; ... ; x_p^N E] + E_pos
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">未加工パッチ次元:</span>
+              <span>16 &times; 16 &times; 3 = 768</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">射影行列 E:</span>
+              <span>768 &times; 768 パラメータ</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>シーケンス長:</span>
+              <span class="text-[#50e3c2]">196 + 1 (cls) = 197</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: OpenAI High-Detail Tile Grid Mechanics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            OpenAIの高詳細タイルグリッド機構
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          計算式: 85 + (タイル数 &times; 170)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            GPT 4oなどの最新商用フロンティアモデルは、高解像度画像を低品質なサムネイルへと縮小しません。その代わりに、画像を512 &times; 512ピクセルのタイルグリッドへと動的に分割して処理します:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">1. バウンディングボックスへの収容:</strong>
+              <p class="text-[#666666]">
+                入力画像はまず2048 &times; 2048ピクセルの枠内に収まるようアスペクト比を維持して縮小され、次に最短辺が768ピクセルになるようリサイズされます。
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">2. 詳細タイルグリッド:</strong>
+              <p class="text-[#666666]">
+                画像は ceil(幅/512) &times; ceil(高さ/512) のタイルに分割されます。各タイルは170トークンを消費し、画像全体の概要を表す基本85トークンが加算されます。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>タイル予算算定式</span>
+            <span class="text-[#7928ca]">ステップ 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            合計トークン数 = (タイル数 &times; 170) + 85
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1024 &times; 1024 画像:</span>
+              <span>2 &times; 2 = 4 タイル (765 トークン)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1920 &times; 1080 画像:</span>
+              <span>4 &times; 2 = 8 タイル (1,445 トークン)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>低詳細モード:</span>
+              <span class="text-[#50e3c2]">一律固定 85 トークン</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            商用モデルにおけるビジョントークナイザーの比較
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          視覚的ベンチマーク
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">モデルアーキテクチャ</th>
+              <th class="py-3 px-4">基本パッチサイズ</th>
+              <th class="py-3 px-4">高精細タイル処理</th>
+              <th class="py-3 px-4">トークンコスト (1080p)</th>
+              <th class="py-3 px-4">アスペクト比保持</th>
+              <th class="py-3 px-4">アーキテクチャ分類</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">GPT 4o</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">動的ViT</td>
+              <td class="py-3.5 px-4">512 &times; 512 グリッド (170/タイル + 85)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">1,105 トークン</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">完全保持 (歪みなし)</td>
+              <td class="py-3.5 px-4 text-[#10b981]">ネイティブOmniトランスフォーマー</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Claude 3.5 Sonnet</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">14 &times; 14 px</td>
+              <td class="py-3.5 px-4">アンカー付き動的タイル (最大1,600トークン)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">1,600 トークン</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">極めて良好 (適応クロップ)</td>
+              <td class="py-3.5 px-4">統合テキストビジョン構造</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Gemini 1.5 Flash</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">空間パッチ</td>
+              <td class="py-3.5 px-4">クロップあたり一律258トークン</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">258 トークン</td>
+              <td class="py-3.5 px-4">レターボックスパディング</td>
+              <td class="py-3.5 px-4 text-[#10b981]">ネイティブマルチモーダルMoE</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">標準ViT Base</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">16 &times; 16 px</td>
+              <td class="py-3.5 px-4">224 &times; 224 固定切り出し (196トークン)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">196 トークン</td>
+              <td class="py-3.5 px-4 text-[#e11d48]">低い (強制リサイズ)</td>
+              <td class="py-3.5 px-4">ビジョン専用エンコーダー</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            本番環境向け実装コード: ビジョントークン計算機
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          実行環境: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>calculate_vision_tokens.py</span>
+          <span class="text-[#50e3c2]">pillow と math</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import math
+from PIL import Image
+
+def calculate_openai_image_tokens(width: int, height: int, detail: str = "high") -> int:
+    if detail == "low":
+        return 85
+        
+    # ステップ 1: 2048x2048枠内に収まるよう縮小
+    if width > 2048 or height > 2048:
+        scale = 2048 / max(width, height)
+        width = int(width * scale)
+        height = int(height * scale)
+        
+    # ステップ 2: 最短辺を768pxにスケーリング
+    shortest = min(width, height)
+    scale = 768 / shortest
+    width = int(width * scale)
+    height = int(height * scale)
+    
+    # ステップ 3: 512x512タイルの枚数を算出
+    tiles_w = math.ceil(width / 512)
+    tiles_h = math.ceil(height / 512)
+    total_tiles = tiles_w * tiles_h
+    
+    # ステップ 4: 最終トークン予算を計算
+    total_tokens = (total_tiles * 170) + 85
+    print(f"Tiles: {tiles_w}x{tiles_h} = {total_tiles} | Total Tokens: {total_tokens}")
+    return total_tokens
+
+calculate_openai_image_tokens(1920, 1080, "high")</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            ビジョンエンジニアリングFAQ
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          ビジョン推論処理
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">低詳細モードと高詳細モードはどのように使い分けるべきですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            85トークン固定の低詳細モードは、大まかなシーン分類、色調パレットの検出、大まかな物体認識に最適です。契約書や領収書からの文字抽出、精緻な回路図の分析、微細な欠陥検出を行う場合は、高詳細モードの選択が必須となります。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">なぜ幾何学的解像度がトークン課金を大幅に引き上げるのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            高解像度写真の微細なディテールを維持するためには、多数の512 &times; 512ピクセルタイルが必要となるためです。4K品質の画像では最大12枚のタイルが生成され、合計2,100トークン以上を消費するため、推論レイテンシとAPIコストが著しく増大します。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">モデルは各パッチの正確な空間位置をどのように把握しているのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Vision Transformerは、射影された各パッチベクトルに対して学習可能な2次元位置ベクトル、またはRoPEなどの回転位置埋め込みを加算します。これにより自己注意層が縦横の直交座標情報を明示的に把握できます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">API送信前に画像を前処理でクロップするとコスト削減になりますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            大きな削減効果があります。不要な余白や単色背景、無関係な領域をトリミングして画像寸法を縮小することで、必要な512 &times; 512タイルの枚数を直接減らすことができ、削減されたタイル1枚あたり170トークンを節約できます。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>重要なアーキテクチャの要点</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      Vision Transformerは、隣接する空間パッチを高次元ベクトル空間へと射影することにより、2次元画像を離散シーケンスへと変換します。最新の動的グリッド機構は、元画像のアスペクト比を歪ませることなく、精緻なタイポグラフィや微小な図面情報を忠実に保持します。
+    </p>
+  </div>
+</section>

@@ -2,6 +2,165 @@
 // HomeMatrixMathBreakdown.astro
 // Why Tokenization & Matrix Computation Matter (Two Column Split Module)
 // Built in exact visual parity with CnnEducationalGuide and SelfAttentionMathBreakdown.
+
+export interface Props {
+  lang?: "en" | "es" | "pt" | "ja";
+}
+
+const { lang = "en" } = Astro.props;
+
+const content = {
+  en: {
+    badge: "Computational Mechanics",
+    title: "Why Tokenization & Matrix Computation Matter",
+    subtitle: "A comprehensive technical exploration of how subword granularity, quadratic attention scaling, and matrix multiply operations govern latency, memory, and cost in production machine learning systems.",
+    cardTitle: "Understanding Compute Scaling in Transformer Workloads",
+    complexity: "Complexity: O(s²) Attention + O(s) Feed Forward",
+    p1: "In modern foundation models, text, vision patches, and audio frames are not evaluated as symbolic words or sensory waveforms. Everything is converted into discrete numerical tokens and mapped into high dimensional tensor matrices. The number of tokens produced by tokenization directly sets the sequence length dimension for every subsequent linear algebra operation in the neural network.",
+    p2: "Inference workloads run in two distinct hardware phases: the prefill phase, which processes the input prompt through compute bound matrix multiplications, and the decode phase, which generates tokens one by one and is heavily bound by memory bandwidth. Understanding the mathematical relationship between token counts and matrix operations reveals why token efficiency is the primary driver of application performance:",
+    box1: {
+      title: "1. Quadratic Attention Scaling O(s²)",
+      badge: "Attention Matrix [s × s]",
+      desc: "Full multi head self attention computes affinities between every token and all preceding tokens via scaled dot product operations. Doubling prompt length from 4,000 to 8,000 tokens quadruples attention matrix calculations from 16 million to 64 million per head. Compact subword vocabularies keep token sequence lengths small, directly preventing this quadratic compute explosion.",
+    },
+    box2: {
+      title: "2. Key Value Cache Memory Footprint",
+      badge: "VRAM: 4 × b × s × L × d",
+      desc: "During sequential generation, previously computed Key and Value vectors are cached in GPU High Bandwidth Memory to avoid recomputing past tokens. For a batch size of b across L layers with hidden size d, memory consumption scales linearly with sequence length s. At 32k context on a 70B parameter model, the Key Value cache consumes over 10 gigabytes of VRAM for each concurrent request.",
+    },
+    box3: {
+      title: "3. Feed Forward GEMM FLOPS & Projection Dimension",
+      badge: "Ops: 2 × s × d × 4d",
+      desc: "Feed forward blocks expand token representations to four times the hidden dimension before projecting them back down. For every token processed, two dense General Matrix Multiplies (GEMM) execute approximately 16 × d² floating point operations. Inefficient tokenization amplifies this massive FLOPS requirement across every step of inference.",
+    },
+    termTitle: "attention-scaling.sh",
+    termComment: "# Scaled Dot Product Self Attention",
+    formula: "Attention(Q, K, V) = softmax((Q × Kᵀ) / √d_k) × V",
+    params: [
+      { key: "Q:", val: "Query Projection Matrix [s × d_k]" },
+      { key: "K:", val: "Key Projection Matrix [s × d_k]" },
+      { key: "V:", val: "Value Projection Matrix [s × d_v]" },
+      { key: "d_k:", val: "Per head attention projection dimension" },
+      { key: "QKᵀ:", val: "Quadratic token affinity matrix [s × s]" },
+      { key: "Softmax:", val: "Normalizes row scores to sum to 1.0" },
+    ],
+    takeawayTitle: "Key Architectural Takeaway:",
+    takeawayText: "Reducing input token counts by 20% through efficient BPE tokenization does not just lower API bills; it reduces Key Value cache footprint by 20% and decreases quadratic attention matrix computation by 36%.",
+  },
+  es: {
+    badge: "Mecánica Computacional",
+    title: "¿Por Qué Importan la Tokenización y el Cálculo Matricial?",
+    subtitle: "Una exploración técnica exhaustiva de cómo la granularidad de subpalabras, el escalado cuadrático de atención y las operaciones de multiplicación matricial determinan la latencia, la memoria y el costo en sistemas de producción.",
+    cardTitle: "Comprendiendo el Escalado de Cómputo en Modelos Transformer",
+    complexity: "Complejidad: O(s²) Atención + O(s) Feed Forward",
+    p1: "En los modelos de base modernos, el texto, los parches de visión y los fotogramas de audio no se evalúan como palabras simbólicas ni formas de onda sensoriales. Todo se convierte en tokens numéricos discretos y se proyecta en matrices tensoriales de alta dimensión. La cantidad de tokens producidos determina directamente la dimensión de longitud de secuencia para cada operación posterior de álgebra lineal.",
+    p2: "Las cargas de inferencia operan en dos fases de hardware distintas: la fase de prellenado (prefill), que procesa el prompt de entrada mediante multiplicaciones matriciales limitadas por cómputo, y la fase de decodificación (decode), que genera tokens uno por uno y está fuertemente limitada por el ancho de banda de memoria. Comprender la relación matemática entre el conteo de tokens y las operaciones matriciales demuestra por qué la eficiencia de tokens es el motor principal del rendimiento:",
+    box1: {
+      title: "1. Escalado Cuadrático de Atención O(s²)",
+      badge: "Matriz de Atención [s × s]",
+      desc: "La autoatención multicabezal completa calcula afinidades entre cada token y todos los tokens anteriores mediante operaciones de producto punto escalado. Duplicar la longitud del prompt de 4,000 a 8,000 tokens cuadruplica los cálculos de matrices de atención de 16 millones a 64 millones por cabezal. Los vocabularios compactos de subpalabras reducen las longitudes de secuencia, evitando directamente esta explosión de cómputo cuadrático.",
+    },
+    box2: {
+      title: "2. Huella de Memoria de la Caché Key Value",
+      badge: "VRAM: 4 × b × s × L × d",
+      desc: "Durante la generación secuencial, los vectores Key y Value previamente calculados se almacenan en la memoria de alto ancho de banda (HBM) de la GPU para evitar recalcular tokens pasados. Para un tamaño de lote b a lo largo de L capas con dimensión oculta d, el consumo de memoria escala linealmente con la longitud de secuencia s. Con un contexto de 32k en un modelo de 70B, la caché KV consume más de 10 gigabytes de VRAM por cada petición concurrente.",
+    },
+    box3: {
+      title: "3. FLOPS GEMM y Dimensión de Proyección Feed Forward",
+      badge: "Operaciones: 2 × s × d × 4d",
+      desc: "Los bloques feed forward expanden las representaciones de tokens a cuatro veces su dimensión oculta antes de contraerlas nuevamente. Para cada token procesado, dos multiplicaciones generales de matrices densas (GEMM) ejecutan aproximadamente 16 × d² operaciones de punto flotante. La tokenización ineficiente amplifica innecesariamente este volumen masivo de FLOPS en cada paso de inferencia.",
+    },
+    termTitle: "terminal-atencion.sh",
+    termComment: "# Cálculo de Autoatención Escalada",
+    formula: "Atencion(Q, K, V) = softmax((Q × Kᵀ) / √d_k) × V",
+    params: [
+      { key: "Q:", val: "Matriz Query [secuencia × d_k]" },
+      { key: "K:", val: "Matriz Key [secuencia × d_k]" },
+      { key: "V:", val: "Matriz Value [secuencia × d_v]" },
+      { key: "d_k:", val: "Dimensión de proyección por cabezal" },
+      { key: "QKᵀ:", val: "Matriz de afinidad cuadrática [s × s]" },
+      { key: "Softmax:", val: "Normaliza puntuaciones de fila a 1.0" },
+    ],
+    takeawayTitle: "Conclusión de Arquitectura:",
+    takeawayText: "Reducir el recuento de tokens de entrada en un 20% mediante tokenización BPE eficiente no solo reduce los costos de API, sino que disminuye el tamaño de la caché KV en un 20% y reduce el cómputo de la matriz de atención cuadrática en un 36%.",
+  },
+  pt: {
+    badge: "Mecânica Computacional",
+    title: "Por Que a Tokenização e o Cálculo Matricial Importam",
+    subtitle: "Uma exploração técnica abrangente sobre como a granularidade de subpalavras, o escalonamento quadrático de atenção e operações de multiplicação de matrizes regem a latência, a memória e o custo em sistemas de produção.",
+    cardTitle: "Compreendendo o Escalonamento de Computação em Modelos Transformer",
+    complexity: "Complexidade: O(s²) Atenção + O(s) Feed Forward",
+    p1: "Nos modelos de base modernos, texto, patches de visão e quadros de áudio não são avaliados como palavras simbólicas ou formas de onda sensoriais. Tudo é convertido em tokens numéricos discretos e mapeado em matrizes tensoriais de alta dimensão. A contagem de tokens define diretamente a dimensão de comprimento de sequência para cada operação subsequente de álgebra linear.",
+    p2: "Cargas de inferência operam em duas fases distintas de hardware: a fase de prefill, que processa o prompt de entrada por meio de multiplicações matriciais limitadas por computação, e a fase de decodificação (decode), que gera tokens individualmente e é fortemente limitada pela largura de banda de memória. Compreender essa relação matemática revela por que a eficiência de tokens é o principal motor de desempenho:",
+    box1: {
+      title: "1. Escalonamento Quadrático de Atenção O(s²)",
+      badge: "Matriz de Atenção [s × s]",
+      desc: "A autoatenção multi-cabeça completa calcula afinidades entre cada token e todos os tokens anteriores por meio de operações de produto escalar escalado. Dobrar o prompt de 4.000 para 8.000 tokens quadruplica os cálculos matriciais de 16 milhões para 64 milhões por cabeça. Vocabulários compactos mantêm as sequências curtas, evitando diretamente essa explosão quadrática de computação.",
+    },
+    box2: {
+      title: "2. Pegada de Memória do Cache Key Value",
+      badge: "VRAM: 4 × b × s × L × d",
+      desc: "Durante a geração sequencial, vetores Key e Value calculados anteriormente são armazenados em cache na memória GPU de alta largura de banda para evitar recomputações. Para um tamanho de lote b em L camadas com dimensão oculta d, a memória escala linearmente com a sequência s. Em contexto de 32k em modelo 70B, o cache KV consome mais de 10 gigabytes de VRAM por requisição concorrente.",
+    },
+    box3: {
+      title: "3. FLOPS GEMM e Dimensão de Projeção Feed Forward",
+      badge: "Operações: 2 × s × d × 4d",
+      desc: "Os blocos feed forward expandem as representações de tokens para quatro vezes a dimensão oculta antes de contraí-las novamente. Para cada token, duas multiplicações gerais de matrizes (GEMM) executam cerca de 16 × d² operações de ponto flutuante. Tokenizações ineficientes amplificam desnecessariamente esse volume massivo de FLOPS em cada etapa de inferência.",
+    },
+    termTitle: "terminal-atencao.sh",
+    termComment: "# Cálculo de Autoatenção Escalada",
+    formula: "Atencao(Q, K, V) = softmax((Q × Kᵀ) / √d_k) × V",
+    params: [
+      { key: "Q:", val: "Matriz Query [sequência × d_k]" },
+      { key: "K:", val: "Matriz Key [sequência × d_k]" },
+      { key: "V:", val: "Matriz Value [sequência × d_v]" },
+      { key: "d_k:", val: "Dimensão de projeção por cabeça" },
+      { key: "QKᵀ:", val: "Matriz de afinidade quadrática [s × s]" },
+      { key: "Softmax:", val: "Normaliza pontuações de linha para 1.0" },
+    ],
+    takeawayTitle: "Conclusão de Engenharia:",
+    takeawayText: "Reduzir a contagem de tokens de entrada em 20% com tokenização BPE eficiente não apenas reduz custos de API, mas diminui o tamanho do cache KV em 20% e reduz o cômputo da matriz de atenção quadrática em 36%.",
+  },
+  ja: {
+    badge: "計算メカニズム",
+    title: "なぜトークン化と行列計算が重要なのか",
+    subtitle: "サブワード粒度、二次関数的アテンションスケーリング、行列積演算が、本番環境の機械学習システムにおいてレイテンシ・メモリ・コストをいかに決定づけるかを徹底解説。",
+    cardTitle: "Transformer ワークロードにおける計算量スケーリングの理解",
+    complexity: "計算量: O(s²) アテンション + O(s) フィードフォワード",
+    p1: "最新の基盤モデルにおいて、テキストや画像パッチ、音声フレームは記号的な単語や物理波形として直接評価されることはありません。すべてが離散的な数値トークンに変換され、高次元テンソル行列へと射影されます。トークン化によって生成されるトークン数は、ニューラルネットワーク内のあらゆる後続の線形代数演算におけるシーケンス長次元を直接決定づけます。",
+    p2: "推論ワークロードは2つの明確なハードウェアフェーズで実行されます。入力プロンプトを行列積演算（演算制約）で並列処理する Prefill フェーズと、トークンを1つずつ生成する（メモリ帯域幅制約）Decode フェーズです。トークン数と行列演算の数学的関係を理解することで、なぜトークン効率化がアプリケーション性能の最大の決定要因となるのかが明らかになります:",
+    box1: {
+      title: "1. 二次関数的アテンションスケーリング O(s²)",
+      badge: "アテンション行列 [s × s]",
+      desc: "完全なマルチヘッド自己アテンションは、スケーリングされた内積演算によって各トークンと先行する全トークンとの親和性を計算します。プロンプト長を4,000から8,000トークンに倍増させると、ヘッドあたりのアテンション行列計算量は1,600万から6,400万へと4倍に膨張します。効率的なサブワード語彙によってシーケンス長を短縮することは、この計算量爆発を直接防止します。",
+    },
+    box2: {
+      title: "2. Key Value キャッシュのメモリフットプリント",
+      badge: "VRAM消費: 4 × b × s × L × d",
+      desc: "逐次トークン生成中、過去トークンの再計算を回避するため、計算済みの Key および Value ベクトルは GPU の高帯域幅メモリ（HBM）にキャッシュされます。バッチサイズ b、レイヤー数 L、隠れ層次元 d の場合、メモリ消費量はシーケンス長 s に比例して線形にスケールします。70B パラメータモデルで 32k コンテキストの場合、KV キャッシュは同時リクエストあたり 10GB 以上の VRAM を消費します。",
+    },
+    box3: {
+      title: "3. フィードフォワード GEMM FLOPS と射影次元",
+      badge: "浮動小数点演算: 2 × s × d × 4d",
+      desc: "フィードフォワードブロックは、トークン表現を隠れ層次元の4倍に拡張した後に元の次元に再縮小します。処理される各トークンについて、2つの密な一般行列積（GEMM）が約 16 × d² 回の浮動小数点演算を実行します。非効率なトークン化は、毎回の推論ステップでこの膨大な FLOPS を無意味に増幅させます。",
+    },
+    termTitle: "attention-terminal.sh",
+    termComment: "# スケールド内積自己アテンション計算",
+    formula: "Attention(Q, K, V) = softmax((Q × Kᵀ) / √d_k) × V",
+    params: [
+      { key: "Q:", val: "Query射影行列 [s × d_k]" },
+      { key: "K:", val: "Key射影行列 [s × d_k]" },
+      { key: "V:", val: "Value射影行列 [s × d_v]" },
+      { key: "d_k:", val: "ヘッドあたりアテンション射影次元" },
+      { key: "QKᵀ:", val: "二次トークン親和性行列 [s × s]" },
+      { key: "Softmax:", val: "行スコアの和を1.0に正規化" },
+    ],
+    takeawayTitle: "アーキテクチャ上の重要結論:",
+    takeawayText: "効率的な BPE トークン化によって入力トークン数を 20% 削減すると、API コストが 20% 削減されるだけでなく、KV キャッシュフットプリントが 20% 削減され、二次関数的アテンション行列計算量は 36% 削減されます。",
+  },
+};
+
+const c = content[lang] || content.en;
 ---
 
 <section
@@ -14,15 +173,15 @@
       class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm interactive-badge"
     >
       <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
-      <span>Computational Mechanics</span>
+      <span>{c.badge}</span>
     </div>
     <h2
       class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
     >
-      Why Tokenization & Matrix Computation Matter
+      {c.title}
     </h2>
     <p class="text-base text-[#666666] leading-relaxed">
-      A comprehensive technical exploration of how subword granularity, quadratic attention scaling, and matrix multiply operations govern latency, memory, and cost in production machine learning systems.
+      {c.subtitle}
     </p>
   </div>
 
@@ -41,13 +200,13 @@
           01
         </span>
         <h3 class="text-xl font-bold text-[#171717]">
-          Understanding Compute Scaling in Transformer Workloads
+          {c.cardTitle}
         </h3>
       </div>
       <span
         class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
       >
-        Complexity: O(s<sup>2</sup>) Attention + O(s) Feed Forward
+        {c.complexity}
       </span>
     </div>
 
@@ -56,11 +215,11 @@
       <!-- Left Column: Narrative and 3 Highlight Subcards -->
       <div class="lg:col-span-7 space-y-5 text-sm text-[#4d4d4d] leading-relaxed">
         <p>
-          In modern foundation models, text, vision patches, and audio frames are not evaluated as symbolic words or sensory waveforms. Everything is converted into discrete numerical tokens and mapped into high dimensional tensor matrices. The number of tokens produced by tokenization directly sets the sequence length dimension for every subsequent linear algebra operation in the neural network.
+          {c.p1}
         </p>
 
         <p>
-          Inference workloads run in two distinct hardware phases: the prefill phase, which processes the input prompt through compute bound matrix multiplications, and the decode phase, which generates tokens one by one and is heavily bound by memory bandwidth. Understanding the mathematical relationship between token counts and matrix operations reveals why token efficiency is the primary driver of application performance:
+          {c.p2}
         </p>
 
         <!-- 3 Colored Highlight Boxes -->
@@ -71,14 +230,14 @@
           >
             <div class="flex items-center justify-between">
               <span class="font-mono font-bold text-xs text-[#0070f3] uppercase tracking-wide">
-                1. Quadratic Attention Scaling O(s<sup>2</sup>)
+                {c.box1.title}
               </span>
               <span class="text-[11px] font-mono text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded">
-                Attention Matrix [s &times; s]
+                {c.box1.badge}
               </span>
             </div>
             <p class="text-xs text-[#444444] leading-relaxed">
-              Full multi head self attention computes affinities between every token and all preceding tokens via scaled dot product operations. Doubling prompt length from 4,000 to 8,000 tokens quadruples attention matrix calculations from 16 million to 64 million per head. Compact subword vocabularies keep token sequence lengths small, directly preventing this quadratic compute explosion.
+              {c.box1.desc}
             </p>
           </div>
 
@@ -88,121 +247,74 @@
           >
             <div class="flex items-center justify-between">
               <span class="font-mono font-bold text-xs text-emerald-700 uppercase tracking-wide">
-                2. Key Value Cache Memory Footprint
+                {c.box2.title}
               </span>
               <span class="text-[11px] font-mono text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded">
-                VRAM: 4 &times; b &times; s &times; L &times; d
+                {c.box2.badge}
               </span>
             </div>
             <p class="text-xs text-[#444444] leading-relaxed">
-              During sequential generation, previously computed Key and Value vectors are cached in GPU High Bandwidth Memory to avoid recomputing past tokens. For a batch size of b across L layers with hidden size d, memory consumption scales linearly with sequence length s. At 32k context on a 70B parameter model, the Key Value cache consumes over 10 gigabytes of VRAM for each concurrent request.
+              {c.box2.desc}
             </p>
           </div>
 
-          <!-- Box 3: Deterministic Prefix Prompt Caching -->
+          <!-- Box 3: Feed Forward GEMM FLOPS -->
           <div
             class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1.5 transition-all hover:bg-amber-50"
           >
             <div class="flex items-center justify-between">
               <span class="font-mono font-bold text-xs text-amber-700 uppercase tracking-wide">
-                3. Deterministic Prefix Prompt Caching
+                {c.box3.title}
               </span>
               <span class="text-[11px] font-mono text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded">
-                Up to 80% Faster TTFT
+                {c.box3.badge}
               </span>
             </div>
             <p class="text-xs text-[#444444] leading-relaxed">
-              Because transformer attention outputs are deterministic for fixed prefixes, modern inference engines store precomputed Key Value tensors in high speed memory. When subsequent prompts share identical leading token sequences, servers bypass redundant matrix multiplications entirely. Preserving consistent token boundaries through stable tokenizers unlocks faster response latency and reduces API expenses by 50 to 90 percent.
+              {c.box3.desc}
             </p>
           </div>
         </div>
-
-        <p class="text-xs text-[#666666] pt-1 leading-relaxed">
-          Optimizing subword representations, eliminating prompt redundancies, and inspecting matrix dimensions directly reduces GPU power consumption, accelerates inference throughput, and improves application margins across production AI deployments.
-        </p>
       </div>
 
-      <!-- Right Column: Dark Terminal Container -->
-      <div
-        class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-4 font-mono text-xs border border-[#333333] shadow-inner"
-      >
+      <!-- Right Column: Dark Terminal Mathematical Breakdown -->
+      <div class="lg:col-span-5 rounded-2xl bg-[#171717] text-white p-6 space-y-5 border border-[#333333] shadow-inner font-mono">
         <!-- Terminal Header -->
-        <div
-          class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex items-center justify-between"
-        >
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333]">
           <div class="flex items-center gap-1.5">
             <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="ml-2 text-white font-semibold">Scaling Formulas</span>
           </div>
-          <span class="text-[#50e3c2] text-[10px]">FLOP ENGINE</span>
+          <span class="text-[11px] text-[#888888]">{c.termTitle}</span>
         </div>
 
-        <!-- Attention FLOP Scaling Formula Callout -->
-        <div class="space-y-1.5">
-          <span class="text-[11px] text-[#888888] uppercase tracking-wider">
-            Layer Computation (FLOPs)
-          </span>
-          <div
-            class="bg-[#222222] p-3 rounded-lg border border-[#333333] text-[#50e3c2] font-semibold text-xs leading-relaxed break-all"
-          >
-            FLOPs = 4&middot;b&middot;s<sup>2</sup>&middot;d + 24&middot;b&middot;s&middot;d<sup>2</sup>
+        <!-- Formula Section -->
+        <div class="space-y-2">
+          <span class="text-[11px] text-[#888888]">{c.termComment}</span>
+          <div class="p-3 rounded-lg bg-[#222222] border border-[#333333] text-xs text-[#50e3c2] leading-relaxed break-all">
+            {c.formula}
           </div>
         </div>
 
-        <!-- Variable Mapping Rows -->
-        <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
-          <div class="flex justify-between border-b border-[#292929] pb-1">
-            <span class="text-[#888888]">b (Batch Size):</span>
-            <span class="text-white">Concurrent Sequences</span>
-          </div>
-          <div class="flex justify-between border-b border-[#292929] pb-1">
-            <span class="text-[#888888]">s (Sequence Length):</span>
-            <span class="text-white">Active Context Tokens</span>
-          </div>
-          <div class="flex justify-between border-b border-[#292929] pb-1">
-            <span class="text-[#888888]">d (Model Dimension):</span>
-            <span class="text-white">Hidden Vector Size (e.g., 4096)</span>
-          </div>
-          <div class="flex justify-between border-b border-[#292929] pb-1">
-            <span class="text-[#888888]">4&middot;b&middot;s<sup>2</sup>&middot;d:</span>
-            <span class="text-[#50e3c2]">Attention Q&middot;K<sup>T</sup> & A&middot;V</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-[#888888]">24&middot;b&middot;s&middot;d<sup>2</sup>:</span>
-            <span class="text-[#f5a623]">QKV Projections & FFN</span>
+        <!-- Matrix Parameter Breakdown -->
+        <div class="space-y-2.5 text-xs">
+          <span class="text-[11px] text-[#888888]"># Tensor Dimensions & Variables</span>
+          <div class="space-y-1.5 text-[11px]">
+            {c.params.map((param) => (
+              <div class="flex items-baseline justify-between gap-2 border-b border-[#262626] pb-1">
+                <span class="text-[#f5a623]">{param.key}</span>
+                <span class="text-[#cccccc] text-right">{param.val}</span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <!-- Hardware Operational Regimes -->
-        <div class="rounded-lg bg-[#222222] border border-[#333333] p-3 space-y-2 text-[11px]">
-          <div class="text-[#a1a1a1] uppercase text-[10px] tracking-wider border-b border-[#333333] pb-1 flex justify-between">
-            <span>Hardware Regimes</span>
-            <span class="text-[#50e3c2]">Bottlenecks</span>
-          </div>
-          <div class="space-y-1.5 text-[#cccccc]">
-            <div class="flex items-start justify-between gap-2">
-              <span class="text-white font-medium">Prefill Phase:</span>
-              <span class="text-[#50e3c2] text-right">Compute Bound (Tensor Cores)</span>
-            </div>
-            <div class="flex items-start justify-between gap-2">
-              <span class="text-white font-medium">Decode Phase:</span>
-              <span class="text-[#f5a623] text-right">Memory Bandwidth Bound (HBM Bus)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Economic & Inference Impact Takeaway -->
-        <div class="rounded-lg bg-[#1f1f1f] border border-[#383838] p-3 space-y-1.5 text-[11px]">
-          <div class="text-[#f5a623] font-semibold flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-[#f5a623]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-            <span>Production Cost Impact</span>
-          </div>
-          <p class="text-[#a1a1a1] leading-relaxed">
-            Reducing prompt token counts by 25 percent across 100,000 inference calls eliminates 50 million processed tokens. This reduces memory pressure, shrinks Key Value cache allocations, and cuts commercial model inference costs by hundreds of dollars per day.
+        <!-- Computational Takeaway Callout -->
+        <div class="pt-2 border-t border-[#333333] space-y-1.5">
+          <span class="text-[11px] text-[#0070f3] font-semibold">{c.takeawayTitle}</span>
+          <p class="text-[11px] text-[#aaaaaa] leading-relaxed font-sans">
+            {c.takeawayText}
           </p>
         </div>
       </div>

@@ -1,0 +1,597 @@
+---
+// TextTokenizerGuide.astro (ja)
+// 単一モデルテキストトークン化に関する完全な静的教育ガイド
+// CnnEducationalGuide および SelfAttentionMathBreakdown と視覚的に完全一致。
+---
+
+<section
+  id="text-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>数学的およびアーキテクチャの徹底解説</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      テキストトークン化とバイト対符号化 BPE の徹底解説
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      大規模言語モデルがバイト対符号化（Byte Pair Encoding）、頻度順のマージルール、高次元埋め込み射影を通じて、未加工のUnicodeテキストを離散的なサブワードトークンベクトルへと変換する仕組みを、線形代数とアルゴリズムの観点から段階的に解説します。
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div
+      class="flex items-center justify-between pb-4 border-b border-[#ebebeb]"
+    >
+      <div class="flex items-center gap-2">
+        <svg
+          class="w-5 h-5 text-[#0070f3]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+          ></path>
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          トークン化と語彙次元の早見表
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]"
+        >標準LLMトランスフォーマー構成</span
+      >
+    </div>
+
+    <div
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center"
+    >
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">基本語彙数</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">
+          256 バイト
+        </div>
+        <div class="text-[11px] text-[#888888]">未加工UTF 8ストリーム</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">cl100k 語彙数</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">
+          100,277
+        </div>
+        <div class="text-[11px] text-[#888888]">GPT 4 および GPT 3.5</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">o200k 語彙数</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">
+          200,019
+        </div>
+        <div class="text-[11px] text-[#888888]">GPT 4o および o1 モデル</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">圧縮比率</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">
+          約0.75 単語/トークン
+        </div>
+        <div class="text-[11px] text-[#888888]">英語自然文基準</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">BPEマージ則</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">
+          argmax(u,v)
+        </div>
+        <div class="text-[11px] text-[#888888]">最高頻度ペア統合</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">埋め込みベクトル</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">
+          d = 4096
+        </div>
+        <div class="text-[11px] text-[#888888]">連続隠れ次元空間</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Raw Characters to Byte-Level BPE -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            未加工のUnicode文字からバイトレベルBPEへの変換
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          ステップ1: サブワード分割
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed"
+        >
+          <p>
+            トランスフォーマーは生のテキスト文字を直接読み取るわけではありません。数学的にはトークンと呼ばれる離散的な整数IDの配列を処理します。完全な単語単位の辞書では未知語に対応できず、文字単位の分割では文章が過剰に長くなって自己注意機構の2乗計算量が急増してしまいます。
+          </p>
+          <p>
+            バイトレベルのByte Pair Encoding（BPE）は、256個のUTF 8バイトを最小単位として出発し、学習データ内で最も頻繁に出現する隣接シンボルのペアを反復的に統合することで、この課題を完全に解決します。
+          </p>
+          <div
+            class="rounded-xl bg-[#fafafa] border border-[#ebebeb] p-4 space-y-2 text-xs"
+          >
+            <div class="font-mono font-semibold text-[#171717]">
+              貪欲法によるBPEマージアルゴリズム:
+            </div>
+            <ol class="list-decimal list-inside space-y-1 text-[#666666]">
+              <li>テキスト文字列を個別のUTF 8バイト列へと分解する。</li>
+              <li>コーパス全体で隣接するすべてのシンボルペアの出現回数を集計する。</li>
+              <li>最も出現頻度が高いペアを1つの新しいトークンとしてマージする。</li>
+              <li>指定された語彙サイズVに到達するまでこの手順を繰り返す。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]"
+        >
+          <div
+            class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between"
+          >
+            <span>サブワードマージの流れ</span>
+            <span class="text-[#50e3c2]">ステップ 1</span>
+          </div>
+          <div class="space-y-1.5 text-[12px]">
+            <div class="text-[#888888]">入力テキスト: "tokenization"</div>
+            <div class="text-[#cccccc]">UTF 8バイト列: [116, 111, 107, 101, 110, 105, 122, 97, 116, 105, 111, 110]</div>
+            <div class="text-[#50e3c2] pt-1">
+              マージ1: ('t', 'o') &rarr; "to" (ID: 1542)
+            </div>
+            <div class="text-[#50e3c2]">
+              マージ2: ('k', 'e', 'n') &rarr; "ken" (ID: 8931)
+            </div>
+            <div class="text-[#50e3c2]">
+              マージ3: ("to", "ken") &rarr; "token" (ID: 11241)
+            </div>
+            <div class="text-[#f5a623] pt-1 font-semibold">
+              最終分割: ["token", "ization"]
+            </div>
+            <div class="text-[#888888] text-[11px]">
+              12バイトの生データがわずか2個のトークンに圧縮されます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: The BPE Compression Metric & Vocabulary Trade-off -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            BPE圧縮効率指標と語彙サイズのトレードオフ
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold"
+        >
+          数式: r_comp = N_chars / N_tokens
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed"
+        >
+          <p>
+            トークナイザーの性能は圧縮率によって定量化されます。つまり1つの出力トークンの中に平均してどれだけの文字や単語が収まっているかを示します。
+          </p>
+          <p>
+            語彙サイズを32,000（Llama 1初期）から100,277（GPT 4 cl100k）、さらに200,019（GPT 4o o200k）へと拡張することで、系列長の大幅な削減が実現されました。系列長が短縮されると自己注意機構の2乗計算負荷が劇的に低下し、推論速度が著しく向上します。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <div class="font-bold text-[#171717]">巨大語彙の利点:</div>
+              <p class="text-[#666666] mt-1">
+                系列長が短くなりコンテキスト消費が半減。API利用料が低減し、日本語や中国語、プログラミング言語での処理効率が劇的に改善されます。
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <div class="font-bold text-[#171717]">巨大語彙の課題:</div>
+              <p class="text-[#666666] mt-1">
+                埋め込みテーブルのサイズが拡大しGPUのVRAMを消費。パラメータ数は入力層と最終Softmax層でV掛けるd_modelだけ増大します。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]"
+        >
+          <div
+            class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between"
+          >
+            <span>圧縮率の計算式</span>
+            <span class="text-[#50e3c2]">ステップ 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm sm:text-base font-bold tracking-wide">
+              r_comp = |S_text| / |Tokens(S_text)|
+            </div>
+            <div class="text-[11px] text-[#888888]">
+              圧縮比率が高いほど、同じ文章を表現するトークン数が少なくなります。
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">英語散文 (o200k):</span>
+              <span>4.4 文字/トークン</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Pythonコード (o200k):</span>
+              <span>3.8 文字/トークン</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>多言語テキストの改善幅:</span>
+              <span class="text-[#50e3c2]">cl100k比較で最大30%削減</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: From Token IDs to Continuous High-Dimensional Vectors -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            離散トークンIDから高次元の連続埋め込みベクトルへ
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold"
+        >
+          射影: E = W_embed[id] &isin; &Ropf;<sup>d</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed"
+        >
+          <p>
+            BPEアルゴリズムによってテキストが整数の配列に変換された後、各トークンIDはトランスフォーマーの第1自己注意層へ渡すために連続ベクトルへと射影されます。
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. 埋め込みルックアップテーブル:</strong>
+              <p class="text-[#666666] mt-0.5">サイズがV掛けるd_modelの学習可能な重み行列W_embedであり、各行が1つのトークンの意味的表現を格納します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. 位置情報のエンコーディング:</strong>
+              <p class="text-[#666666] mt-0.5">トランスフォーマー自身には順序の概念がないため、正弦波の位置埋め込みや回転位置埋め込み（RoPE）が加算され、語順を識別可能にします。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. 入力テンソル x_0:</strong>
+              <p class="text-[#666666] mt-0.5">合成された入力テンソル x_0 = W_embed[id] + pos_emb が、最初のクエリ・キー・バリュー射影層へと渡されます。</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]"
+        >
+          <div
+            class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between"
+          >
+            <span>入力埋め込みテンソル</span>
+            <span class="text-[#50e3c2]">ステップ 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            X_in = EmbeddingLookup(Tokens, W_embed) + P
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">語彙サイズ V:</span>
+              <span>200,019 トークン</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">隠れ層次元数 d:</span>
+              <span>4,096 次元</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>埋め込みパラメータ総数:</span>
+              <span class="text-[#50e3c2]">約8億1900万パラメータ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Tokenizer Comparison Matrix Table -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            主要モデルファミリーのトークナイザー比較表
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          技術仕様ベンチマーク
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr
+              class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]"
+            >
+              <th class="py-3 px-4">モデル系列</th>
+              <th class="py-3 px-4">トークナイザー名称</th>
+              <th class="py-3 px-4">語彙サイズ</th>
+              <th class="py-3 px-4">基礎アルゴリズム</th>
+              <th class="py-3 px-4">コード圧縮効率</th>
+              <th class="py-3 px-4">日本語・多言語効率</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">
+                GPT 4o および o1
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">
+                o200k_base
+              </td>
+              <td class="py-3.5 px-4 font-mono">200,019</td>
+              <td class="py-3.5 px-4">バイトレベルBPE</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">極めて高い</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">極めて高い（+30%向上）</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">
+                GPT 4 および GPT 3.5
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">
+                cl100k_base
+              </td>
+              <td class="py-3.5 px-4 font-mono">100,277</td>
+              <td class="py-3.5 px-4">バイトレベルBPE</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">高い</td>
+              <td class="py-3.5 px-4 text-[#666666]">標準的</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">
+                Llama 3 および Llama 3.1
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">
+                tiktoken-llama
+              </td>
+              <td class="py-3.5 px-4 font-mono">128,256</td>
+              <td class="py-3.5 px-4">Tiktoken BPE</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">極めて高い</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">非常に高い</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">
+                Gemma 2 および Gemma
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#10b981]">
+                SentencePiece
+              </td>
+              <td class="py-3.5 px-4 font-mono">256,000</td>
+              <td class="py-3.5 px-4">Unigram / BPE</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">高い</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">極めて高い</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">GPT 2</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#888888]">r50k</td>
+              <td class="py-3.5 px-4 font-mono">50,257</td>
+              <td class="py-3.5 px-4">初期BPE</td>
+              <td class="py-3.5 px-4 text-[#e11d48]">低い</td>
+              <td class="py-3.5 px-4 text-[#e11d48]">非常に非効率（1文字数トークン）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Python Code Example -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            本番実装コード例: Tiktokenによるトークン境界の検証
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]"
+        >
+          実行環境: Python 3.10+
+        </span>
+      </div>
+
+      <div
+        class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner"
+      >
+        <div
+          class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]"
+        >
+          <span>bpe_tokenizer.py</span>
+          <span class="text-[#50e3c2]">tiktoken fast bpe</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import tiktoken
+
+def inspect_token_boundaries(prompt: str, encoding_name: str = "o200k_base"):
+    enc = tiktoken.get_encoding(encoding_name)
+    token_ids = enc.encode(prompt)
+    
+    print(f"入力テキスト: {prompt}")
+    print(f"総トークン数: {len(token_ids)}")
+    print(f"圧縮比率: {len(prompt) / len(token_ids):.2f} 文字/トークン\n")
+    
+    print("各トークンの境界とバイト表現:")
+    for i, token_id in enumerate(token_ids):
+        raw_bytes = enc.decode_single_token_bytes(token_id)
+        print(f"  トークン [{i:02d}] ID: {token_id:<6} -> {raw_bytes}")
+
+sample_text = "LLM Matrix Lab: バイト対符号化の高度な解析ツール"
+inspect_token_boundaries(sample_text)</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article
+      class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold"
+          >
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            エンジニアリングFAQ（よくある質問）
+          </h3>
+        </div>
+        <span
+          class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]"
+        >
+          設計の疑問点
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            絵文字や特殊文字が複数のトークンに分割されるのはなぜですか？
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            絵文字や珍しい記号はUTF 8において3から4バイトを要します。語彙の学習コーパスにおいてその絵文字自体が独立した単一トークンとしてマージされていない場合、個々のバイト値に分解され最大4個のトークンを消費することになります。
+          </p>
+        </div>
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            特殊トークン &lt;|endoftext|&gt; の役割は何ですか？
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            これは文書の終端や対話ターンの境界をモデルに伝える制御用マーカーです。通常のバイトマージで生成されるのではなく、語彙テーブルに意図的に登録された特別な境界識別子として機能します。
+          </p>
+        </div>
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            単語の先頭の空白がトークンに含まれる理由は何ですか？
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            現代のサブワードトークナイザーは、先行する空白文字を後ろの単語と一体化して登録します（例: " world"）。これにより、単語間の半角スペースのためだけに独立したトークンを消費する無駄を防ぐことができます。
+          </p>
+        </div>
+        <div
+          class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2"
+        >
+          <h4 class="font-bold text-[#171717]">
+            トークン分割はモデルの算術計算精度にどのような影響を与えますか？
+          </h4>
+          <p class="text-[#666666] leading-relaxed">
+            大きな数値が不規則な桁数のブロックに分断されると、自己注意層は計算を行う前にまず各位の数値を再構築しなければならず、算術処理における誤答や幻覚を引き起こす要因となります。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div
+    class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm"
+  >
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg
+        class="w-4 h-4 text-[#0070f3]"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+        ></path>
+      </svg>
+      <span>アーキテクチャの重要ポイント</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      バイトレベルのBPEは、可変長の自然言語文字列とトランスフォーマーの固定次元テンソル計算とを結ぶ不可欠な架け橋です。語彙サイズと系列長とのバランスを最適化することにより、未知語によるクラッシュを完全に排除しつつ、日本語やプログラミング言語など多様なデータにおいて最高水準の推論効率を実現しています。
+    </p>
+  </div>
+</section>

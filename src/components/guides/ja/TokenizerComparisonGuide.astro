@@ -1,0 +1,455 @@
+---
+// TokenizerComparisonGuide.astro (ja)
+// モデル間トークナイザー比較とベンチマーク分析に関する完全な静的教育ガイド
+// CnnEducationalGuide および SelfAttentionMathBreakdown と視覚的に完全一致。
+---
+
+<section
+  id="tokenizer-comparison-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>ベンチマーク徹底解説</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      モデル間トークナイザー比較とベンチマーク分析
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      同一のプロンプトが主要フロンティアモデル間でまったく異なるトークン数、コンテキストウィンドウ消費量、API課金をもたらす理由についての段階的な数学的および比較分析。
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          モデル間語彙および指標早見表
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">実証的比較マトリクス</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">GPT 4o 語彙サイズ</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">200,019</div>
+        <div class="text-[11px] text-[#888888]">o200k_base</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Llama 3 語彙サイズ</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">128,256</div>
+        <div class="text-[11px] text-[#888888]">TikToken BPE</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Gemma 2 語彙サイズ</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">256,000</div>
+        <div class="text-[11px] text-[#888888]">SentencePiece</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">英語文字圧縮比</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">4.4 c/t</div>
+        <div class="text-[11px] text-[#888888]">文字数 / トークン</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">コード圧縮比</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">3.8 c/t</div>
+        <div class="text-[11px] text-[#888888]">PythonおよびTypeScript</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">多言語効率向上</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">+30%</div>
+        <div class="text-[11px] text-[#888888]">o200kとcl100kの比較</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: The Mechanics of Tokenizer Divergence -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            同一プロンプトが異なるトークン数を生むメカニズム
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          分散: &Delta;Tokens &ne; 0
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            GPT 4o、Llama 3、Gemma 2に同一のプロンプトを入力した際、各モデルは異なるトークン数を返します。GPT 4で820トークンを要するテキストが、Llama 3では910トークン、Gemma 2では740トークンとなることがあります。この乖離は事前学習における3つの明確な工学的トレードオフに直結しています:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. 語彙サイズ</span>
+              <p class="text-[#666666]">大規模な語彙はフレーズ全体を単一トークンへと圧縮し、シーケンス長を短縮します。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. 学習コーパス</span>
+              <p class="text-[#666666]">コードやアジア圏言語の比率が高いコーパスは、専門的な構文に独立したマージランクを割り当てます。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. 正規表現分割</span>
+              <p class="text-[#666666]">プリトークナイザーは句読点、数値、空白の境界を厳格に制御します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>分散の原理</span>
+            <span class="text-[#50e3c2]">ステップ 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            N_tokens = |BPE(S, V_target)|
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">cl100k (GPT 4):</span>
+              <span>820 tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">llama3 (Meta):</span>
+              <span>910 tokens</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">o200k (GPT 4o):</span>
+              <span class="text-[#10b981]">745 tokens (約9.1%削減)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>埋め込みメモリのトレードオフ:</span>
+              <span class="text-[#50e3c2]">V &times; d_model パラメータ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Compression Ratio Metrics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            トークン効率の測定: 文字および単語の圧縮比率
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          指標: CR_char と CR_word
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            自然言語処理工学において、トークナイザーの効率性は文字および単語の圧縮率によって定量化されます。圧縮比率の向上は、自己注意機構の二次関数的FLOPsを直接削減し、推論レイテンシを短縮します:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. 文字圧縮比 (CR_char):</strong>
+              <p class="text-[#666666] mt-0.5">総入力文字数を総出力トークン数で除算して算出します。現代の英語トークナイザーは1トークンあたり4.2から4.6文字を目標とします。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. 単語圧縮比 (CR_word):</strong>
+              <p class="text-[#666666] mt-0.5">総単語数を総出力トークン数で除算します。英語の自然文では通常1トークンあたり約0.75単語となります。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. コストへの影響:</strong>
+              <p class="text-[#666666] mt-0.5">圧縮比が20パーセント向上すると、課金対象トークン数が直接20パーセント削減され、生成レイテンシも低減します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>圧縮計算式</span>
+            <span class="text-[#50e3c2]">ステップ 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              CR_char = Length(Characters) / N_tokens
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              CR_word = Count(Words) / N_tokens
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1,000文字の英文:</span>
+              <span>約227トークン (o200k)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1,000文字のPythonコード:</span>
+              <span>約263トークン (o200k)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>二次関数の高速化:</span>
+              <span class="text-[#50e3c2]">Attention FLOPs &prop; N^2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Pre-tokenization Regex & Number Grouping -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            正規表現プリトークン化と数値表現の処理
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          構文: 正規表現パース
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            正規表現によるプリトークン化は、BPEマージルールが実行される前に入力文字列を分割します。数値や空白の取り扱いは、モデルの数学的推論能力やコード解析力に直接影響を与えます:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">数値のグループ化:</strong>
+              <p class="text-[#666666]">
+                従来のトークナイザーは各桁を個別のトークンに分割していました。現代のo200kトークナイザーは数値を1桁から3桁の塊にグループ化し、位取りを損なうことなく数式内のトークン消費を大幅に節約します。
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">インデントの集約:</strong>
+              <p class="text-[#666666]">
+                現代のトークナイザーは2文字、4文字、8文字の空白の並びを単一トークンとしてエンコードし、PythonやJSONのインデントによるトークン浪費を防ぎます。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>正規表現分割規則</span>
+            <span class="text-[#7928ca]">ステップ 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            \p&#123;N&#125;&#123;1,3&#125; と \d
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">数値 "123456":</span>
+              <span>o200kでは2トークン ("123", "456")</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">GPT 2での数値:</span>
+              <span>6トークン ("1", "2", "3", "4", "5", "6")</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>トークン削減効果:</span>
+              <span class="text-[#50e3c2]">数値トークン数を約67%削減</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            領域別ベンチマーク比較: 1,000語での性能検証
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          実証的ベンチマーク
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">ベンチマーク領域</th>
+              <th class="py-3 px-4">GPT 4o (o200k)</th>
+              <th class="py-3 px-4">GPT 4 (cl100k)</th>
+              <th class="py-3 px-4">Llama 3.1 (128k)</th>
+              <th class="py-3 px-4">Gemma 2 (256k)</th>
+              <th class="py-3 px-4">効率の優位性</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">英語散文 (1,000語)</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,280</td>
+              <td class="py-3.5 px-4 font-mono">1,340</td>
+              <td class="py-3.5 px-4 font-mono">1,310</td>
+              <td class="py-3.5 px-4 font-mono">1,260</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Gemma 2 (-6%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Pythonコードとドキュメント</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,410</td>
+              <td class="py-3.5 px-4 font-mono">1,580</td>
+              <td class="py-3.5 px-4 font-mono">1,490</td>
+              <td class="py-3.5 px-4 font-mono">1,430</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-11%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">JSON構造化データ</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,120</td>
+              <td class="py-3.5 px-4 font-mono">1,290</td>
+              <td class="py-3.5 px-4 font-mono">1,180</td>
+              <td class="py-3.5 px-4 font-mono">1,150</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-13%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">多言語テキスト (スペイン語とヒンディー語)</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,820</td>
+              <td class="py-3.5 px-4 font-mono">2,410</td>
+              <td class="py-3.5 px-4 font-mono">2,050</td>
+              <td class="py-3.5 px-4 font-mono">1,890</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-24%)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">数学の証明文</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3] font-bold">1,650</td>
+              <td class="py-3.5 px-4 font-mono">1,820</td>
+              <td class="py-3.5 px-4 font-mono">1,720</td>
+              <td class="py-3.5 px-4 font-mono">1,680</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">GPT 4o (-9%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            本番環境向け実装コード: トークナイザー比較ベンチマーク
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          実行環境: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>benchmark_tokenizers.py</span>
+          <span class="text-[#50e3c2]">tiktoken benchmark</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import tiktoken
+
+def compare_encodings(text: str):
+    encodings = ["cl100k_base", "o200k_base"]
+    results = {}
+    
+    for name in encodings:
+        enc = tiktoken.get_encoding(name)
+        tokens = enc.encode(text)
+        results[name] = {
+            "token_count": len(tokens),
+            "char_compression": len(text) / len(tokens),
+            "vocab_size": enc.n_vocab
+        }
+    
+    print(f"Benchmark for {len(text)} characters:")
+    for enc, data in results.items():
+        print(f"[{enc:12s}] {data['token_count']} tokens | {data['char_compression']:.2f} chars/token | vocab: {data['vocab_size']:,}")
+    return results
+
+sample = "LLM Matrix Lab provides real-time cross-tokenizer comparative benchmarks."
+compare_encodings(sample)</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            エンジニアリングFAQ
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          トークナイザー経済学
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">なぜ語彙サイズがGPUメモリに影響を与えるのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            トランスフォーマーの埋め込み層と出力ソフトマックス層はいずれも語彙サイズに比例して線形に拡大します（パラメータ数 = 2 &times; V &times; d_model）。次元数4,096のモデルで語彙を10万から20万に倍増させると、埋め込みテーブルだけで約8億個のパラメータが追加されます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">トークン数はモデル間で直接換算できますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            換算できません。トークンの境界、マージ順位、語彙インデックスはモデルファミリーごとに根本的に異なるため、実際のトークナイザー処理を実行せずにGPT 4のトークン数をLlama 3やClaude 3.5のトークン数と同等とみなすことは不可能です。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">なぜo200k baseはコード領域でcl100k baseよりも優れているのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            o200kの語彙はソースコードや技術ドキュメントの割合を高めて学習されており、一般的なプログラミングキーワード、キャメルケースの識別子、反復するインデントパターンに対して単一トークンが割り当てられているためです。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">トークナイザーは未知の絵文字や特殊文字をどのように処理しますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            バイトレベルBPEは、あらゆるUnicode文字をそれを構成するUTF 8バイト（各値は0から255）へと分解することを保証するため、未知の記号によって語彙外エラーが発生することはありません。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>重要なアーキテクチャの要点</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      トークナイザーの設計はモデル効率を左右する極めて強力な要素です。o200k baseのように拡張された最新の語彙を採用することで、コードや多言語テキストにおけるシーケンス長が15%から30%短縮され、自己注意機構の計算負荷とAPI利用コストが直接削減されます。
+    </p>
+  </div>
+</section>

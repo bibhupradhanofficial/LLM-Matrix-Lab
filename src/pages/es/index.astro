@@ -4,6 +4,8 @@ import Header from "../../components/Header.astro";
 import HeroAtmosphere from "../../components/HeroAtmosphere.astro";
 import Footer from "../../components/Footer.astro";
 import ShowcaseFolders from "../../components/ShowcaseFolders";
+import HomeArchitecturalPillars from "../../components/home/HomeArchitecturalPillars.astro";
+import HomeMatrixMathBreakdown from "../../components/home/HomeMatrixMathBreakdown.astro";
 ---
 
 <Layout
@@ -20,7 +22,7 @@ import ShowcaseFolders from "../../components/ShowcaseFolders";
 
     <!-- Main Content Area: Project Overview & Two Showcase Launchers -->
     <main
-      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-12"
+      class="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-6 lg:px-8 py-12 space-y-16"
     >
       <!-- Hero Section -->
       <section class="text-center max-w-4xl mx-auto space-y-5 reveal-init">
@@ -81,66 +83,98 @@ import ShowcaseFolders from "../../components/ShowcaseFolders";
       <!-- Primary Showcase Launcher Glass Folders Grid -->
       <ShowcaseFolders client:load currentLang="es" />
 
-      <!-- Quick Sub-Tools Navigation Strip -->
+      <!-- The Four Architectural Pillars of Modern AI Systems -->
+      <HomeArchitecturalPillars lang="es" />
+
+      <!-- Why Tokenization & Matrix Computation Matter (Two Column Split Module) -->
+      <HomeMatrixMathBreakdown lang="es" />
+
+      <!-- Comprehensive Project Overview Details Box -->
       <section
-        class="rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-xs space-y-6 reveal-init"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 reveal-init interactive-card luminous-card"
       >
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ebebeb] pb-4">
-          <div>
-            <h3 class="text-lg font-bold text-[#171717]">
-              Herramientas de Especialización
-            </h3>
-            <p class="text-xs text-[#666666] font-mono mt-0.5">
-              Acceso rápido a utilidades de optimización y análisis
-            </p>
-          </div>
-          <span class="text-xs font-mono text-[#888888]">Herramientas 100% en el Navegador</span>
+        <div class="space-y-2 border-b border-[#f5f5f5] pb-6">
+          <span
+            class="text-xs font-mono uppercase font-semibold text-purple-600 tracking-wider"
+            >Arquitectura y Misión de la Plataforma</span
+          >
+          <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
+            Empoderando a Desarrolladores con Transparencia de Modelos y Privacidad Local
+          </h2>
+          <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
+            LLM Matrix Lab es una plataforma de desarrollo de acceso abierto y laboratorio educativo diseñado para desmitificar las arquitecturas de redes neuronales, flujos de tokenización multimodal y cómputo de tensores de aprendizaje profundo directamente en tu navegador.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <a
-            href="/es/text-tokenizer-comparison"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-purple-600">Matriz</span>
-              <h4 class="text-sm font-semibold text-[#171717]">Comparación de Modelos</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#4d4d4d] leading-relaxed">
+          <!-- Pillar 1: Client Side Privacy -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+              <span>100% Privacidad del Lado del Cliente y Cero Egresos de Datos</span>
+            </h3>
+            <p>
+              Todos los algoritmos de tokenización, fusiones Byte Pair Encoding, animaciones neuronales 3D WebGL y cálculos matriciales convolucionales se ejecutan íntegramente dentro de tu navegador mediante WebAssembly. A diferencia de APIs comerciales de tokenizadores que registran datos en servidores remotos, LLM Matrix Lab garantiza soberanía total de datos. Ningún texto de prompt, código propietario, imagen o grabación de audio se transmite ni persiste externamente.
+            </p>
+          </div>
 
-          <a
-            href="/es/token-efficiency"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-rose-600">Ahorro</span>
-              <h4 class="text-sm font-semibold text-[#171717]">Eficiencia de Tokens</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+          <!-- Pillar 2: Frontier Model Support -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span>Compatibilidad con Modelos de Frontera Multi-Arquitectura</span>
+            </h3>
+            <p>
+              Los modelos fundacionales modernos emplean vocabularios de tokens y algoritmos fundamentalmente distintos. LLM Matrix Lab proporciona compatibilidad nativa para OpenAI GPT 4o (o200k), GPT 4 y GPT 3.5 (cl100k), Meta Llama 3 (128k), DeepSeek V3 y R1, Qwen 2.5 y Claude 3.5 Sonnet. Los desarrolladores pueden evaluar disparidades de conteo de tokens, ratios de compresión de caracteres y eficiencia entre vocabularios en tiempo real.
+            </p>
+          </div>
 
-          <a
-            href="/es/image-tokenizer"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-emerald-600">Visión</span>
-              <h4 class="text-sm font-semibold text-[#171717]">Tokenizador de Imágenes</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+          <!-- Pillar 3: Spatial Intuition -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+              <span>Intuición Espacial para la Matemática del Aprendizaje Profundo</span>
+            </h3>
+            <p>
+              Las ecuaciones de aprendizaje automático suelen parecer abstractas cuando solo se presentan como fórmulas algebraicas. LLM Matrix Lab transforma las operaciones de álgebra lineal en representaciones visuales interactivas. Los usuarios pueden observar los tensores Query, Key y Value de autoatención 3D, explorar filtros de convolución espacial 2D en vivo y ver las actualizaciones de pesos por retropropagación paso a paso.
+            </p>
+          </div>
 
-          <a
-            href="/es/audio-tokenizer"
-            class="flex items-center justify-between p-4 rounded-2xl border border-[#ebebeb] bg-[#fafafa] hover:bg-white hover:border-[#171717] hover:shadow-md transition-all group"
-          >
-            <div class="space-y-1">
-              <span class="text-xs font-mono font-medium text-amber-600">Audio</span>
-              <h4 class="text-sm font-semibold text-[#171717]">Tokenizador de Audio</h4>
-            </div>
-            <span class="text-[#888888] group-hover:text-[#171717] group-hover:translate-x-1 transition-all">→</span>
-          </a>
+          <!-- Pillar 4: Open Access Education -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+              <span>Educación en Ingeniería de IA de Acceso Abierto</span>
+            </h3>
+            <p>
+              A medida que la inteligencia artificial se vuelve omnipresente, comprender qué sucede entre el prompt inicial del usuario y el logit final es esencial para construir software robusto. Desarrollado con estándares web modernos, TypeScript y formulaciones matemáticas estándar, LLM Matrix Lab brinda a estudiantes, investigadores e ingenieros de producción una visión transparente y reproducible del funcionamiento interno de los modelos de base.
+            </p>
+          </div>
+        </div>
+
+        <!-- Trust & Engineering Badges Strip -->
+        <div class="pt-6 border-t border-[#f5f5f5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-[#666666]">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+              WASM del Lado del Cliente
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Cero Registro Remoto
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              Motor 3D WebGL
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+              Educación de Acceso Abierto
+            </span>
+          </div>
+          <span class="text-[11px] text-[#888888]">
+            Diseñado para transparencia, velocidad y privacidad local.
+          </span>
         </div>
       </section>
     </main>

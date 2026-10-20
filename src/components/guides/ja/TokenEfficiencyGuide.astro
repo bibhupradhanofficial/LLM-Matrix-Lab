@@ -1,0 +1,443 @@
+---
+// TokenEfficiencyGuide.astro (ja)
+// プロンプトトークン最適化、空白圧縮、コンテキストキャッシュに関する完全な静的教育ガイド
+// CnnEducationalGuide および SelfAttentionMathBreakdown と視覚的に完全一致。
+---
+
+<section
+  id="token-efficiency-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>トークンエンジニアリングと最適化</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      プロンプトトークン最適化とコンテキストキャッシュの仕組み
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      トークンの浪費を排除し、シリアライズ形式を最適化し、プレフィックスKVキャッシュを活用して、API利用コストを最大50%削減するための段階的なエンジニアリングおよび数学的導出プロセス。
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          プロンプト最適化および効率化早見表
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">本番運用向け最適化ルール</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">整形JSONの浪費</div>
+        <div class="font-mono text-lg font-bold text-[#e11d48] mt-1">+35%</div>
+        <div class="text-[11px] text-[#888888]">空白文字オーバーヘッド</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">プロンプトキャッシュ割引</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">-50% から -90%</div>
+        <div class="text-[11px] text-[#888888]">プレフィックスキャッシュ割引</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">CSV形式による削減</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">-40%</div>
+        <div class="text-[11px] text-[#888888]">JSON比での表形式データ密度</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ミニファイ効果</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">約25%</div>
+        <div class="text-[11px] text-[#888888]">インデントや改行の除去</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">キャッシュ最小閾値</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">1,024 tkns</div>
+        <div class="text-[11px] text-[#888888]">OpenAIおよびAnthropic</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">ターン制御オーバーヘッド</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">約4 tkns</div>
+        <div class="text-[11px] text-[#888888]">ChatMLヘッダー制御</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: The Primary Causes of Prompt Token Waste -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            プロンプトにおけるトークン浪費の主な要因
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          診断: トークン監査
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            本番環境アプリケーションにおいて、プロンプトのトークン消費量は運用コストとレイテンシに直結します。モデルの選定や重みの比較に数ヶ月を費やす一方で、実際のプロンプト監査を実施すると、トークン消費の20%から45%が回避可能なフォーマット上の冗長性に起因していることが判明します:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. 過剰な空白文字</span>
+              <p class="text-[#666666]">過度なインデントや連続する改行コードは、複数のバイトトークンへと細分化されます。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. 冗長なJSONキー名</span>
+              <p class="text-[#666666]">配列内の全要素で同じオブジェクトキーを反復すると、数百トークンが無駄に消費されます。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. 刈り取られない会話履歴</span>
+              <p class="text-[#666666]">過去の履歴を要約せずにそのまま再送し続けると、コンテキストが二次関数的に肥大化します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>浪費の内訳算定式</span>
+            <span class="text-[#50e3c2]">ステップ 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            浪費トークン = N_spaces + N_redundant_keys
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">整形済みJSON (25行):</span>
+              <span>1,240 トークン</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">ミニファイ済みCSVテーブル:</span>
+              <span class="text-[#10b981]">520 トークン (約58%削減)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>月間1,000万リクエストでの浪費:</span>
+              <span class="text-[#e11d48]">多大な不要コストの発生</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Economics of KV Cache Reuse -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Key Valueキャッシュ再利用の経済性（プロンプトキャッシュ）
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          コスト構造: 50%から90%の割引
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Anthropic、OpenAI、DeepSeekなどの先端プロバイダーは、KV（Key Value）プロンプトキャッシュをサポートしています。静的で完全に一致するプレフィックスが所定の閾値（OpenAIでは1,024トークン、Claudeでは2,048トークン）を超えると、プロバイダーはGPUのVRAM上に計算済みの注意機構キャッシュを保持します:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. キャッシュなしの通常コスト:</strong>
+              <p class="text-[#666666] mt-0.5">通常コスト = (システムトークン + ユーザートークン) &times; 標準レート。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. キャッシュ利用時の最適化コスト:</strong>
+              <p class="text-[#666666] mt-0.5">キャッシュコスト = (システムトークン &times; キャッシュレート) + (ユーザートークン &times; 標準レート)。</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. プレフィックス順序の重要性:</strong>
+              <p class="text-[#666666] mt-0.5">KVキャッシュは厳密なプレフィックス木構造で管理されます。先頭に動的なタイムスタンプを挿入すると、それ以降のすべてのキャッシュが無効化されます。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>キャッシュコスト計算式</span>
+            <span class="text-[#50e3c2]">ステップ 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm font-bold">
+              キャッシュレート &approx; 0.10 &times; 標準レート
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1万トークンのシステムプロンプト（通常）:</span>
+              <span>1リクエストあたり $0.030</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">1万トークンのシステムプロンプト（キャッシュ）:</span>
+              <span class="text-[#10b981]">1リクエストあたり $0.003</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>実質的なメリット:</span>
+              <span class="text-[#50e3c2]">約90%のコスト削減と生成開始の高速化</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Structural Prompt Layout & Static Prefix Anchoring -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            プロンプト構造の階層化と静的プレフィックスの固定
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          アーキテクチャ: 構造の優先
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            高いキャッシュヒット率を達成するためには、プロンプトテンプレートを静的不変要素と動的可変要素に厳格に分離して設計する必要があります:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">静的アンカー（先頭部分）:</strong>
+              <p class="text-[#666666]">
+                システム指示、データベーススキーマ、出力フォーマットのルール、Few-shotの具体例を先頭に配置します。この部分は連続するAPI呼び出し間で完全に不変である必要があります。
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">動的末尾（末尾部分）:</strong>
+              <p class="text-[#666666]">
+                ユーザーの入力質問、実行時のタイムスタンプ、直近の会話ターンは、必ずプロンプトの末尾にのみ配置し、先頭のプレフィックスキャッシュを保護します。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>プロンプト階層構造</span>
+            <span class="text-[#7928ca]">ステップ 3</span>
+          </div>
+          <div class="space-y-2 py-1 text-xs">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              [1. システムの役割と制約規則] &larr; キャッシュ対象
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              [2. スキーマおよび参照ドキュメント] &larr; キャッシュ対象
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              [3. 動的なユーザー質問] &larr; 非キャッシュ
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            静的ドキュメントブロックの前に動的なIDや日時を決して配置してはなりません。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            シリアライズ形式の密度比較: 25件のレコードサンプル
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          ベンチマーク: 表形式データ
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">シリアライズ形式</th>
+              <th class="py-3 px-4">文字数</th>
+              <th class="py-3 px-4">トークン数 (o200k)</th>
+              <th class="py-3 px-4">CSV比オーバーヘッド</th>
+              <th class="py-3 px-4">モデル解釈信頼性</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">コンパクトCSV表</td>
+              <td class="py-3.5 px-4 font-mono">1,820 文字</td>
+              <td class="py-3.5 px-4 font-mono text-[#10b981] font-bold">480 トークン</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">0% (基準値)</td>
+              <td class="py-3.5 px-4 text-[#10b981]">高い (厳密な表構造)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Markdown表</td>
+              <td class="py-3.5 px-4 font-mono">2,410 文字</td>
+              <td class="py-3.5 px-4 font-mono text-[#0070f3]">560 トークン</td>
+              <td class="py-3.5 px-4 font-medium text-[#0070f3]">+16.6%</td>
+              <td class="py-3.5 px-4 text-[#10b981]">極めて高い (LLMの事前学習と高い親和性)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">ミニファイJSON (1行)</td>
+              <td class="py-3.5 px-4 font-mono">3,120 文字</td>
+              <td class="py-3.5 px-4 font-mono text-[#f5a623]">780 トークン</td>
+              <td class="py-3.5 px-4 text-[#f5a623] font-medium">+62.5%</td>
+              <td class="py-3.5 px-4 text-[#10b981]">高い (厳密なスキーマ)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">インデント付きJSON (スペース2)</td>
+              <td class="py-3.5 px-4 font-mono">4,950 文字</td>
+              <td class="py-3.5 px-4 font-mono text-[#e11d48] font-bold">1,240 トークン</td>
+              <td class="py-3.5 px-4 text-[#e11d48] font-bold">+158.3%</td>
+              <td class="py-3.5 px-4">高い (人間可読)</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">冗長なXMLタグ形式</td>
+              <td class="py-3.5 px-4 font-mono">5,820 文字</td>
+              <td class="py-3.5 px-4 font-mono text-[#e11d48] font-bold">1,490 トークン</td>
+              <td class="py-3.5 px-4 text-[#e11d48] font-bold">+210.4%</td>
+              <td class="py-3.5 px-4">中程度 (タグのオーバーヘッド大)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            本番環境向け実装コード: プロンプトキャッシュの活用
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          実行環境: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>cache_optimized_prompt.py</span>
+          <span class="text-[#50e3c2]">anthropic prompt caching</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import anthropic
+
+client = anthropic.Anthropic()
+
+# 静的な大規模ドキュメントを定義
+STATIC_SYSTEM_DOCS = "..." # 2,048トークン以上
+
+def query_with_prompt_caching(user_query: str):
+    response = client.messages.create(
+        model="claude-3-5-sonnet-20241022",
+        max_tokens=1024,
+        system=[
+            {
+                "type": "text",
+                "text": STATIC_SYSTEM_DOCS,
+                "cache_control": {"type": "ephemeral"} # プロバイダーにキャッシュ保持を指示
+            }
+        ],
+        messages=[
+            {"role": "user", "content": user_query}
+        ]
+    )
+    # キャッシュの動作状況を確認
+    usage = response.usage
+    print(f"Cached Tokens: {getattr(usage, 'cache_read_input_tokens', 0)} | Non-cached: {usage.input_tokens}")
+    return response.content[0].text</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            トークン最適化FAQ
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          トークン最適化
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">プロバイダーのGPU上でKVキャッシュはどのくらいの時間保持されますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            多くの主要プロバイダーでは、そのプレフィックスを使用した最後のリクエストから5分から10分間KV状態を保持します。同じプレフィックスを持つ新しいリクエストが届くたびに有効期限タイマーがリセットされるため、継続的なトラフィックがある環境ではキャッシュが維持され続けます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">空白文字やインデントを削除してもモデルの推論精度は低下しませんか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            JSONなどの構造化データにおいて不要なインデントを削除しても、トランスフォーマーは波括弧やコロンによって構文を完全に把握できるため、精度への悪影響は一切ありません。ただしPythonコードはブロック構造をインデントに依存しているため、空白の完全な除去ではなく適切な正規化に留める必要があります。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">なぜCSV形式はJSONと比較してこれほど大幅にトークンを節約できるのですか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            JSONは配列内のすべての要素においてプロパティ名を繰り返し記述します。一方、CSV形式は最上部のヘッダー行で列名を一度だけ宣言し、以降の行にはカンマで区切られた値のみが並ぶため、構造的な冗長性が最小限に抑えられます。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">会話履歴のコンテキストを失わずにトークン数を圧縮する方法はありますか？</h4>
+          <p class="text-[#666666] leading-relaxed">
+            非常に効果的な方法があります。先進的な対話システムでは、スライディングウィンドウの導入、過去ターンの定期的な構造化要約、または重要なエンティティ情報のみをキーバリュー形式で抜き出すスクラッチパッド手法を採用し、生の会話ログを刈り取ることでトークン消費を抑制しています。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>重要なアーキテクチャの要点</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      プロンプトにおけるトークン効率の改善は、現代のAIエンジニアリングにおいて最も投資対効果の高い施策です。余分な空白の削除、JSON配列からコンパクトなCSV表への置き換え、そして静的ドキュメントを先頭に固定してKVキャッシュを再利用することにより、モデルの応答速度を向上させながらAPIコストを最大50%削減することが可能です。
+    </p>
+  </div>
+</section>

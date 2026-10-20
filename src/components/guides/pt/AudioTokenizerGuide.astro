@@ -1,0 +1,447 @@
+---
+// AudioTokenizerGuide.astro (pt)
+// Guia educativo estático abrangente sobre voz acústica e tokenização neural discreta de áudio
+// Construído em exata paridade visual com CnnEducationalGuide e SelfAttentionMathBreakdown.
+---
+
+<section
+  id="audio-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Imersão em Códecs Neurais Acústicos</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Tokenização de Áudio e Códecs Neurais
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      Uma derivação matemática e de processamento de sinais passo a passo de como os modelos modernos de voz e áudio comprimem ondas contínuas de alta dimensão em tokens discretos através de Transformadas de Fourier de Tempo Curto, bancos de filtros Mel e Quantização Vetorial Residual.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Tabela de Referência Rápida de Sinais de Áudio e Tokenização
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Configuração de Códecs Acústicos</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Amostragem em Bruto</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">44,100 Hz</div>
+        <div class="text-[11px] text-[#888888]">Amostras por Segundo</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">STFT no Whisper</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">100 Hz</div>
+        <div class="text-[11px] text-[#888888]">Quadros por Segundo (Salto 10ms)</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Quadros EnCodec</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">75 Hz</div>
+        <div class="text-[11px] text-[#888888]">Tokens por Segundo por Livro</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Canais Mel</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">80 / 128</div>
+        <div class="text-[11px] text-[#888888]">Faixas Espectrais de Filtro</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Livros RVQ</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">8 a 32</div>
+        <div class="text-[11px] text-[#888888]">Quantizadores Residuais</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Taxa de Bits Alvo</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">1.5 a 6 kbps</div>
+        <div class="text-[11px] text-[#888888]">Fidelidade Sonora Impecável</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Continuous Waves to Discrete Codebooks -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Superando a Elevada Dimensionalidade de Sinais Sonoros
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Onda Acústica: x(t) &isin; &Ropf;
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            O formato de áudio com padrão de CD opera a 44,100 amostras escalares por segundo para cada canal, gerando 88,200 valores contínuos a cada segundo decorrido. Encaminhar amostras sonoras brutas diretamente para camadas de autoatenção esgota de pronto a memória de vídeo VRAM pela expansão quadrática O(N^2).
+          </p>
+          <p>
+            Com a finalidade de tornar arquivos sonoros processáveis em transformadores, os desenvolvedores aplicam duas técnicas basilares:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Decomposição Espectral</span>
+              <p class="text-[#666666]">A STFT projeta formas de onda em espectrogramas log Mel de 80 canais a 100 quadros por segundo.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Codificadores Latentes</span>
+              <p class="text-[#666666]">Redes neurais convolucionais com passos diminuem a frequência amostral de 320 a 640 vezes.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. Quantização RVQ</span>
+              <p class="text-[#666666]">Múltiplos livros de códigos atribuem vetores contínuos a índices inteiros em camadas sucessivas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Princípio da Taxa de Compressão</span>
+            <span class="text-[#50e3c2]">Passo 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            Razão = Taxa_Amostras / Taxa_Tokens
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Amostras por Segundo:</span>
+              <span>24,000 amostras</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Tokens por Segundo (EnCodec):</span>
+              <span>75 tokens</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Redução da Sequência:</span>
+              <span class="text-[#50e3c2]">Fator de compressão de 320 vezes</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Viabiliza o envio de trechos contínuos de conversação dentro de janelas usuais de 128k tokens.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Mel Filterbanks and RVQ -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Fundamentos Matemáticos da Escala Mel e RVQ
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          RVQ: q_k = argmin ||r_k - c||^2
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            O canal auditivo humano assimila frequências sonoras de maneira logarítmica percebendo variações pequenas em tons graves com alta precisão e agrupando frequências agudas em faixas perceptivas mais amplas:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Projeção na Escala Mel:</strong>
+              <p class="text-[#666666] mt-0.5">A fórmula m = 2595 por log10(1 + f / 700) converte a escala linear de hercios em faixas perceptivas do ouvido humano.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Transformada de Fourier de Tempo Curto (STFT):</strong>
+              <p class="text-[#666666] mt-0.5">Transformadas de Fourier aplicadas sequencialmente em janelas móveis convertem sinais contínuos em espectrogramas de tempo e frequência.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Quantização Vetorial Residual (RVQ):</strong>
+              <p class="text-[#666666] mt-0.5">Diversos livros de códigos quantizam progressivamente o resíduo de aproximação r_k para reter nuances de timbre e entonação vocal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Passo Residual RVQ</span>
+            <span class="text-[#50e3c2]">Passo 2</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#50e3c2]">
+              q_1 = argmin_c ||z - c_1||^2
+            </div>
+            <div class="bg-[#222222] p-2 rounded border border-[#333333] text-[#f5a623]">
+              r_1 = z - q_1 &rarr; q_2 = argmin_c ||r_1 - c_2||^2
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Vetores por Livro:</span>
+              <span>1,024 entradas (10 bits)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Estágios Típicos K:</span>
+              <span>De 8 a 32 livros de códigos</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Fluxo de Bits a 75 Hz:</span>
+              <span class="text-[#50e3c2]">6 kbps (75 &times; 8 &times; 10 bps)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: Time-Frequency Windowing Mechanics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Janelas Temporais e Operação Espectral da STFT
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          STFT: Janela = 25ms, Passo = 10ms
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Em arquiteturas como Whisper e transformadores acústicos as gravações contínuas são processadas com curvas de suavização de Hann para eliminar descontinuidades de borda antes do cálculo espectral:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Duração da Janela (25ms):</strong>
+              <p class="text-[#666666]">
+                Sob uma amostragem de 16 kHz uma janela de 25 milissegundos isola 400 amostras proporcionando resolução conveniente para o trato vocal humano.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">Deslocamento de Passo (10ms):</strong>
+              <p class="text-[#666666]">
+                Avançar 10 milissegundos produz 100 quadros espectrais por segundo com 60 por cento de sobreposição entre blocos contíguos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Fórmula de Quadros Espectrais</span>
+            <span class="text-[#7928ca]">Passo 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            Quadros = floor((Amostras - N_fft) / Tamanho_Passo) + 1
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">30 Segundos no Whisper:</span>
+              <span>480,000 amostras</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Estrutura do Espectrograma:</span>
+              <span>80 canais &times; 3,000 quadros</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Redução pelo Codificador:</span>
+              <span class="text-[#50e3c2]">Comprimido a 1,500 tokens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Comparativo Arquitetural de Códecs Neurais de Áudio
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Benchmark de Códecs
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Arquitetura do Códec</th>
+              <th class="py-3 px-4">Amostragem de Entrada</th>
+              <th class="py-3 px-4">Taxa de Quadros</th>
+              <th class="py-3 px-4">Livros RVQ</th>
+              <th class="py-3 px-4">Taxa de Bits Alvo</th>
+              <th class="py-3 px-4">Uso Predominante</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Meta EnCodec</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">24 kHz / 48 kHz</td>
+              <td class="py-3.5 px-4 font-mono">75 Hz</td>
+              <td class="py-3.5 px-4 font-mono">8 a 32 livros</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">1.5, 3, 6, 12 kbps</td>
+              <td class="py-3.5 px-4">Geração Sonora no AudioCraft</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Descript DAC</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">44.1 kHz</td>
+              <td class="py-3.5 px-4 font-mono">86 Hz</td>
+              <td class="py-3.5 px-4 font-mono">9 livros</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">8 kbps</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Música e Locuções em Alta Fidelidade</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Google SoundStream</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">24 kHz</td>
+              <td class="py-3.5 px-4 font-mono">50 Hz</td>
+              <td class="py-3.5 px-4 font-mono">3 a 8 livros</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">3 a 6 kbps</td>
+              <td class="py-3.5 px-4">Transmissão Vocal em Tempo Real</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">OpenAI Whisper</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">16 kHz</td>
+              <td class="py-3.5 px-4 font-mono">100 Hz (STFT)</td>
+              <td class="py-3.5 px-4 text-[#888888]">Nenhum (Mel Contínuo)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">80 canais</td>
+              <td class="py-3.5 px-4">Reconhecimento e Tradução de Fala</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Código de Implementação em Produção: Espectrograma Mel com Torchaudio
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Ambiente: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>audio_spectrogram.py</span>
+          <span class="text-[#50e3c2]">torchaudio transforms</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import torch
+import torchaudio.transforms as T
+
+def generate_whisper_mel_spectrogram(waveform: torch.Tensor, sample_rate: int = 16000):
+    mel_transform = T.MelSpectrogram(
+        sample_rate=sample_rate,
+        n_fft=400,
+        win_length=400,
+        hop_length=160,
+        n_mels=80,
+        power=2.0
+    )
+    mel_spec = mel_transform(waveform)
+    log_mel_spec = torch.log(torch.clamp(mel_spec, min=1e-5))
+    print(f"Estrutura do Espectrograma Log-Mel: {log_mel_spec.shape}")
+    return log_mel_spec
+
+# Simular 3 segundos de áudio a 16 kHz
+dummy_audio = torch.randn(1, 16000 * 3)
+generate_whisper_mel_spectrogram(dummy_audio)</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Perguntas Frequentes de Engenharia Sonora
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Áudio Neural
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Por que RVQ adota múltiplos livros em vez de um único livro amplo?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Um único livro apto a representar a multiplicidade acústica demandaria 2 elevado a 80 vetores, tornando-se computacionalmente inexequível. Empilhar oito livros de 10 bits obtém idêntica capacidade representativa armazenando unicamente 8,192 vetores.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Qual a diferença entre tokens acústicos e tokens semânticos?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Tokens semânticos (produzidos por HuBERT ou w2v-BERT) registram as palavras pronunciadas descartando o tom da voz. Tokens acústicos (gerados por EnCodec ou DAC) capturam o timbre vocal, as oscilações de pitch e as características acústicas do ambiente.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Por que a taxa de 16 kHz é consagrada em modelos de reconhecimento de fala?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Pelo teorema amostral de Nyquist-Shannon a taxa de 16 kHz contempla frequências sonoras de até 8 kHz. Como as frequências formantes da dicção humana se localizam quase exclusivamente abaixo de 4 kHz, os 16 kHz oferecem nitidez integral economizando processamento agudo supérfluo.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">Como os modelos omni geram fala sintetizada em tempo real?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Os modelos omni projetam os índices inteiros dos livros RVQ de maneira autorregressiva. Estes códigos são sintetizados por um vocodificador convolucional leve que reproduz formas de onda em milissegundos nas placas aceleradoras.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Conclusão Arquitetural Chave</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      A tokenização neural de áudio resolve o desafio da extrema densidade das ondas acústicas por intermédio de codificadores convolucionais e Quantização Vetorial Residual em múltiplos níveis. Ao comprimir 44,100 amostras sonoras por segundo em menos de 100 tokens discretos, os transformadores atuais processam e sintetizam a fala humana com inflexão autêntica e resposta imediata.
+    </p>
+  </div>
+</section>

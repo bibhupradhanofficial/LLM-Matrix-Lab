@@ -1,122 +1,258 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- 1. Home Console -->
+  <!-- English Routes -->
   <url>
     <loc>https://llmmatrixlab.com/</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 2. AI Tokenizer Suite -->
   <url>
     <loc>https://llmmatrixlab.com/ai-tokenizer</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 3. Text Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/text-tokenizer</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 4. Text Tokenizer Comparison -->
   <url>
     <loc>https://llmmatrixlab.com/text-tokenizer-comparison</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 5. Vision / Image Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/image-tokenizer</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 6. Audio Tokenizer -->
   <url>
     <loc>https://llmmatrixlab.com/audio-tokenizer</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 7. Token Efficiency Assistant -->
   <url>
     <loc>https://llmmatrixlab.com/token-efficiency</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 8. Neural Network Visualizer -->
   <url>
     <loc>https://llmmatrixlab.com/neural-network</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 9. 3D LLM Visualizer -->
   <url>
     <loc>https://llmmatrixlab.com/llm-visualization</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 10. CNN Convolution Operation Visualizer -->
   <url>
     <loc>https://llmmatrixlab.com/cnn</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 11. About Page -->
   <url>
     <loc>https://llmmatrixlab.com/about</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 11. Contact & Feedback -->
   <url>
     <loc>https://llmmatrixlab.com/contact</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 12. FAQs & Knowledge Base -->
   <url>
     <loc>https://llmmatrixlab.com/faqs</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 13. Privacy Policy -->
   <url>
     <loc>https://llmmatrixlab.com/privacy</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 14. Terms of Service -->
   <url>
     <loc>https://llmmatrixlab.com/terms</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 15. Technical Guides Index -->
   <url>
     <loc>https://llmmatrixlab.com/guides</loc>
     <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 16. Technical Guides: Byte Pair Encoding -->
   <url>
     <loc>https://llmmatrixlab.com/guides/understanding-byte-pair-encoding</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 17. Technical Guides: Transformer Self Attention & KV Cache -->
   <url>
     <loc>https://llmmatrixlab.com/guides/transformer-attention-and-kv-cache-math</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 18. Technical Guides: CNN Spatial Convolutions -->
   <url>
     <loc>https://llmmatrixlab.com/guides/convolutional-neural-networks-and-matrix-kernels</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
-
-  <!-- 19. Technical Guides: Multimodal Tokenization -->
   <url>
     <loc>https://llmmatrixlab.com/guides/multimodal-tokenization-vision-and-audio</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+
+  <!-- Spanish (es) Routes -->
+  <url>
+    <loc>https://llmmatrixlab.com/es</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/ai-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/text-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/text-tokenizer-comparison</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/image-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/audio-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/token-efficiency</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/neural-network</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/llm-visualization</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/about</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/contact</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/faqs</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/privacy</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/es/terms</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+
+  <!-- Portuguese (pt) Routes -->
+  <url>
+    <loc>https://llmmatrixlab.com/pt</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/ai-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/text-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/text-tokenizer-comparison</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/image-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/audio-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/token-efficiency</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/neural-network</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/llm-visualization</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/about</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/contact</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/faqs</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/privacy</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/pt/terms</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+
+  <!-- Japanese (ja) Routes -->
+  <url>
+    <loc>https://llmmatrixlab.com/ja</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/ai-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/text-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/text-tokenizer-comparison</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/image-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/audio-tokenizer</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/token-efficiency</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/neural-network</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/llm-visualization</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/about</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/contact</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/faqs</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/privacy</loc>
+    <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/ja/terms</loc>
+    <lastmod>2026-10-20</lastmod>
   </url>
 </urlset>

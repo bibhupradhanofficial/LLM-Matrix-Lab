@@ -1,0 +1,451 @@
+---
+// ImageTokenizerGuide.astro (es)
+// Guía educativa estática completa sobre división en parches, cuadrículas de mosaicos y tokenización de imágenes multimodal
+// Construida en exacta paridad visual con CnnEducationalGuide y SelfAttentionMathBreakdown.
+---
+
+<section
+  id="image-tokenizer-guide"
+  class="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-[#ebebeb] space-y-10 text-[#171717]"
+>
+  <!-- Section Header -->
+  <div class="space-y-3 text-center max-w-3xl mx-auto">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1.5 text-xs font-mono font-medium text-[#171717] shadow-sm"
+    >
+      <span class="flex h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
+      <span>Inmersión en Visión Artificial</span>
+    </div>
+    <h2
+      class="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+    >
+      Tokenización de Imágenes y Transformadores de Visión
+    </h2>
+    <p class="text-base text-[#666666] leading-relaxed">
+      Una deducción matemática paso a paso de cómo los Vision Transformers y los modelos multimodales de frontera descomponen matrices bidimensionales de píxeles en tokens visuales discretos mediante división en parches espaciales y cuadrículas de mosaicos de alta resolución.
+    </p>
+  </div>
+
+  <!-- Quick Dimension Reference Matrix Cheat Sheet -->
+  <div class="rounded-xl border border-[#ebebeb] bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-[#ebebeb]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-base font-semibold text-[#171717]">
+          Tabla de Referencia Rápida de Dimensiones y Tensores de Visión
+        </h3>
+      </div>
+      <span class="text-xs font-mono text-[#888888]">Arquitectura ViT y Visión de OpenAI</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4 text-center">
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Tamaño de Parche ViT</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">16 &times; 16 px</div>
+        <div class="text-[11px] text-[#888888]">Cuadrícula Sin Solapamiento</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Base Baja Resolución</div>
+        <div class="font-mono text-lg font-bold text-[#0070f3] mt-1">85 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Costo de Visión Global</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Dimensión de Mosaico</div>
+        <div class="font-mono text-lg font-bold text-[#f5a623] mt-1">512 &times; 512 px</div>
+        <div class="text-[11px] text-[#888888]">Recorte de Alto Detalle</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Costo por Mosaico</div>
+        <div class="font-mono text-lg font-bold text-[#171717] mt-1">170 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Por Sector de 512px</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Secuencia ViT 224</div>
+        <div class="font-mono text-lg font-bold text-[#10b981] mt-1">196 Tokens</div>
+        <div class="text-[11px] text-[#888888]">Matriz de 14 &times; 14 Parches</div>
+      </div>
+      <div class="rounded-lg bg-[#fafafa] p-3 border border-[#ebebeb]">
+        <div class="text-xs font-medium text-[#666666]">Resolución Máxima</div>
+        <div class="font-mono text-lg font-bold text-[#7928ca] mt-1">2048 &times; 2048</div>
+        <div class="text-[11px] text-[#888888]">Límite de Escalamiento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walkthrough Modules -->
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Module 1: Continuous Pixels to Discrete Vision Tokens -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            01
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            De Píxeles Continuos a Tokens Visuales Discretos
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Tensor de Imagen: X &isin; &Ropf;<sup>H &times; W &times; C</sup>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Los bloques de transformador convencionales exigen secuencias unidimensionales de vectores de entrada. En 2020 el modelo Vision Transformer demostró que las capas clásicas de atención podían modelar correlaciones espaciales bidimensionales dividiendo las imágenes en parches cuadrados contiguos sin solapamiento y procesándolos con la misma naturaleza que los tokens textuales.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#0070f3]">1. Partición en Parches</span>
+              <p class="text-[#666666]">La imagen original se segmenta en una cuadrícula regular de recortes cuadrados de P por P píxeles.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#10b981]">2. Proyección Lineal</span>
+              <p class="text-[#666666]">Cada parche aplanado se proyecta hacia la dimensión interna del modelo mediante una matriz de pesos.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <span class="font-mono font-bold text-[#f5a623]">3. Codificación de Posición</span>
+              <p class="text-[#666666]">Se suman incrustaciones de coordenadas espaciales para que el transformador comprenda la disposición geométrica.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Conteo de Parches Espaciales</span>
+            <span class="text-[#50e3c2]">Paso 1</span>
+          </div>
+          <div class="text-sm font-semibold text-[#50e3c2] py-2 bg-[#222222] px-3 rounded border border-[#333333]">
+            N = (H &times; W) / P^2
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#cccccc]">
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Dimensión de Entrada:</span>
+              <span>224 &times; 224 píxeles</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#888888]">Tamaño de Parche P:</span>
+              <span>16 &times; 16 píxeles</span>
+            </div>
+            <div class="flex justify-between font-bold text-white border-t border-[#333333] pt-1">
+              <span>Tokens Visuales Totales:</span>
+              <span class="text-[#50e3c2]">196 tokens (14 &times; 14)</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#888888] pt-1">
+            Interpretar los parches espaciales como tokens permite a los sistemas visuales aprovechar directamente bloques de transformador preentrenados.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2: Mathematics of Spatial Patch Projection -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            02
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Formulación Matemática de la Proyección de Parches
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Ecuación: z_0 = [x_class; x_p E] + E_pos
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            El procesamiento matemático de píxeles en bruto hacia representaciones vectoriales del transformador abarca el aplanamiento de canales de color, la multiplicación matricial de proyección y la suma de vectores posicionales:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">1. Aplanamiento de Parche Espacial:</strong>
+              <p class="text-[#666666] mt-0.5">Cada parche RGB de P por P se desenrolla en un vector plano x_p de longitud (P^2 &middot; C) = (16 &times; 16 &times; 3) = 768 valores escalares.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">2. Matriz de Proyección Lineal E:</strong>
+              <p class="text-[#666666] mt-0.5">Una matriz de ponderaciones entrenable E proyecta el vector de 768 dimensiones hacia la dimensión oculta del modelo d_model.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa]">
+              <strong class="text-[#171717]">3. Vectores de Posición Entrenables:</strong>
+              <p class="text-[#666666] mt-0.5">Las incrustaciones posicionales E_pos se suman a los vectores proyectados para preservar la orientación vertical y horizontal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Ecuación Tensorial de Proyección</span>
+            <span class="text-[#50e3c2]">Paso 2</span>
+          </div>
+          <div class="p-3 bg-[#0d0d0d] rounded-lg border border-[#333333] text-center space-y-1">
+            <div class="text-[#50e3c2] text-sm sm:text-base font-bold tracking-wide">
+              z_0 = [x_cls ; x_p^1 E ; ... ; x_p^N E] + E_pos
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Dimensión de Parche en Bruto:</span>
+              <span>16 &times; 16 &times; 3 = 768</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Matriz de Proyección E:</span>
+              <span>768 &times; 768 parámetros</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Longitud de Secuencia:</span>
+              <span class="text-[#50e3c2]">196 + 1 (cls) = 197</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3: OpenAI High-Detail Tile Grid Mechanics -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            03
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Mecánica de Mosaicos de Alta Resolución de OpenAI
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3] font-semibold">
+          Cálculo: 85 + (Mosaicos &times; 170)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4 text-sm text-[#4d4d4d] leading-relaxed">
+          <p>
+            Los modelos comerciales contemporáneos como GPT 4o no reducen fotografías de alta definición a miniaturas borrosas. En su lugar segmentan dinámicamente las imágenes en cuadrículas de mosaicos de 512 por 512 píxeles:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">1. Ajuste al Recuadro Límite:</strong>
+              <p class="text-[#666666]">
+                Las imágenes se escalan para encajar en un recuadro de 2048 por 2048 píxeles y posteriormente su lado más corto se ajusta a 768 píxeles conservando la proporción original.
+              </p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#ebebeb] bg-[#fafafa] space-y-1">
+              <strong class="text-[#171717]">2. Cuadrícula de Mosaicos de Detalle:</strong>
+              <p class="text-[#666666]">
+                La imagen se divide en ceil(Ancho/512) por ceil(Alto/512) sectores. Cada sector demanda 170 tokens sumados a una vista general básica de 85 tokens.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-[#171717] text-white p-5 space-y-3 font-mono text-xs border border-[#333333]">
+          <div class="text-[#a1a1a1] uppercase text-[11px] tracking-wider border-b border-[#333333] pb-2 flex justify-between">
+            <span>Fórmula de Presupuesto por Mosaicos</span>
+            <span class="text-[#7928ca]">Paso 3</span>
+          </div>
+          <div class="p-2.5 bg-[#222222] rounded border border-[#333333] text-[#50e3c2] text-xs font-bold text-center">
+            Tokens Totales = (Mosaicos &times; 170) + 85
+          </div>
+          <div class="space-y-1.5 text-[11px] text-[#cccccc] pt-1">
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Imagen de 1024 &times; 1024:</span>
+              <span>2 &times; 2 = 4 mosaicos (765 tokens)</span>
+            </div>
+            <div class="flex justify-between border-b border-[#262626] pb-1">
+              <span class="text-[#888888]">Imagen de 1920 &times; 1080:</span>
+              <span>4 &times; 2 = 8 mosaicos (1,445 tokens)</span>
+            </div>
+            <div class="flex justify-between font-bold text-white pt-0.5">
+              <span>Modalidad de Bajo Detalle:</span>
+              <span class="text-[#50e3c2]">Costo fijo de 85 tokens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 4: Comparison Matrix Table -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            04
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Comparativa de Tokenizadores de Visión en Modelos Comerciales
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Prueba Visual
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#ebebeb] text-[#171717] font-semibold bg-[#fafafa]">
+              <th class="py-3 px-4">Arquitectura del Modelo</th>
+              <th class="py-3 px-4">Tamaño de Parche Base</th>
+              <th class="py-3 px-4">Lógica de Mosaicos de Alta Definición</th>
+              <th class="py-3 px-4">Costo en Tokens (1080p)</th>
+              <th class="py-3 px-4">Preservación de Proporciones</th>
+              <th class="py-3 px-4">Tipo de Arquitectura</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ebebeb] text-[#4d4d4d]">
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">GPT 4o</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#0070f3]">ViT Dinámico</td>
+              <td class="py-3.5 px-4">Cuadrícula 512 &times; 512 (170 por mosaico + 85)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">1,105 tokens</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Exacta (Sin distorsión)</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Transformador Omni Nativo</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Claude 3.5 Sonnet</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#f5a623]">14 &times; 14 px</td>
+              <td class="py-3.5 px-4">Mosaicos dinámicos con anclaje (máximo 1,600 tokens)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">1,600 tokens</td>
+              <td class="py-3.5 px-4 text-[#10b981] font-medium">Excelente (Recorte adaptativo)</td>
+              <td class="py-3.5 px-4">Estructura Unificada Texto Visión</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">Gemini 1.5 Flash</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#7928ca]">Parche Espacial</td>
+              <td class="py-3.5 px-4">Costo uniforme de 258 tokens por recorte</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#10b981]">258 tokens</td>
+              <td class="py-3.5 px-4">Ajuste con barras de relleno</td>
+              <td class="py-3.5 px-4 text-[#10b981]">Mezcla de Expertos Multimodal Nativa</td>
+            </tr>
+            <tr class="hover:bg-[#fafafa] transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-[#171717]">ViT Base Estándar</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-[#171717]">16 &times; 16 px</td>
+              <td class="py-3.5 px-4">Recorte fijo único de 224x224 (196 tokens)</td>
+              <td class="py-3.5 px-4 font-mono font-medium text-[#171717]">196 tokens</td>
+              <td class="py-3.5 px-4 text-[#e11d48]">Deficiente (Reducción forzada)</td>
+              <td class="py-3.5 px-4">Codificador Exclusivo de Visión</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Module 5: Production Implementation Code -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            05
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Código de Implementación en Producción: Calculadora de Tokens de Visión
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#0070f3]">
+          Entorno: Python 3.10+
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-[#171717] text-white p-5 border border-[#333333] font-mono text-xs overflow-x-auto shadow-inner">
+        <div class="flex items-center justify-between pb-3 border-b border-[#333333] text-[#888888] text-[11px]">
+          <span>calculate_vision_tokens.py</span>
+          <span class="text-[#50e3c2]">pillow y math</span>
+        </div>
+        <pre class="pt-3 leading-relaxed text-[#e6e6e6]" is:raw>
+import math
+from PIL import Image
+
+def calculate_openai_image_tokens(width: int, height: int, detail: str = "high") -> int:
+    if detail == "low":
+        return 85
+        
+    # Paso 1: Escalar para contener dentro de 2048x2048
+    if width > 2048 or height > 2048:
+        scale = 2048 / max(width, height)
+        width = int(width * scale)
+        height = int(height * scale)
+        
+    # Paso 2: Escalar lado más corto a 768px
+    shortest = min(width, height)
+    scale = 768 / shortest
+    width = int(width * scale)
+    height = int(height * scale)
+    
+    # Paso 3: Contabilizar mosaicos de 512x512
+    tiles_w = math.ceil(width / 512)
+    tiles_h = math.ceil(height / 512)
+    total_tiles = tiles_w * tiles_h
+    
+    # Paso 4: Calcular presupuesto final de tokens
+    total_tokens = (total_tiles * 170) + 85
+    print(f"Mosaicos: {tiles_w}x{tiles_h} = {total_tiles} | Tokens Totales: {total_tokens}")
+    return total_tokens
+
+calculate_openai_image_tokens(1920, 1080, "high")</pre>
+      </div>
+    </article>
+
+    <!-- Module 6: Engineering FAQs -->
+    <article class="rounded-2xl border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ebebeb]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-white font-mono text-sm font-semibold">
+            06
+          </span>
+          <h3 class="text-xl font-bold text-[#171717]">
+            Preguntas Frecuentes de Ingeniería de Visión
+          </h3>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center rounded-md bg-[#fafafa] border border-[#ebebeb] px-2.5 py-1 text-xs font-mono text-[#666666]">
+          Procesamiento de Visión
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Cuándo conviene elegir el modo de bajo detalle frente al de alto detalle?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            El modo de bajo detalle con un costo fijo de 85 tokens resulta ideal para catalogación general de escenas, detección de gamas cromáticas y clasificación de objetos voluminosos. El modo de alto detalle es estrictamente indispensable cuando se requiere extraer texto de contratos, examinar diagramas técnicos o identificar alteraciones visuales diminutas.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Por qué la resolución geométrica eleva tanto la factura en tokens?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Las capturas fotográficas amplias demandan múltiples sectores de 512 por 512 píxeles para retener la definición original. Una imagen en calidad 4K puede requerir hasta 12 mosaicos totalizando más de 2,100 tokens, lo que aumenta la latencia de inferencia y el consumo de saldo de la API.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Cómo determina el modelo la localización espacial exacta de cada parche?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Los transformadores de visión añaden vectores de posición bidimensionales aprendidos o esquemas de codificación posicional rotatoria RoPE a cada vector proyectado, dotando a las capas de autoatención de información explícita sobre coordenadas cartesianas verticales y horizontales.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border border-[#ebebeb] bg-[#fafafa] space-y-2">
+          <h4 class="font-bold text-[#171717]">¿Genera ahorros económicos recortar una imagen antes de remitirla a la API?</h4>
+          <p class="text-[#666666] leading-relaxed">
+            Absolutamente. Suprimir bordes superfluos, áreas en blanco o fondos neutros disminuye directamente el número de mosaicos requeridos de 512 por 512 píxeles, logrando un ahorro de 170 tokens por cada mosaico prescindible.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Educational Summary Callout -->
+  <div class="rounded-xl border border-[#ebebeb] bg-[#fafafa] p-6 text-sm text-[#4d4d4d] space-y-2 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-[#171717]">
+      <svg class="w-4 h-4 text-[#0070f3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Conclusión Arquitectónica Clave</span>
+    </div>
+    <p class="leading-relaxed text-xs sm:text-sm">
+      Los Vision Transformers convierten imágenes bidimensionales en secuencias discretas proyectando parches espaciales contiguos hacia espacios vectoriales de alta dimensión. Los mecanismos modernos de cuadrícula dinámica preservan detalles tipográficos y esquemas gráficos finos sin provocar distorsiones agresivas en la escala de aspecto original.
+    </p>
+  </div>
+</section>
