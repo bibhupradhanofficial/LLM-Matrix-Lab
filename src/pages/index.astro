@@ -90,70 +90,90 @@ import HomeMatrixMathBreakdown from "../components/home/HomeMatrixMathBreakdown.
 
       <!-- Comprehensive Project Overview Details Box -->
       <section
-        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-6 reveal-init interactive-card luminous-card"
+        class="rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-sm space-y-8 reveal-init interactive-card luminous-card"
       >
         <div class="space-y-2 border-b border-[#f5f5f5] pb-6">
           <span
             class="text-xs font-mono uppercase font-semibold text-purple-600 tracking-wider"
-            >About LLM Matrix Lab</span
+            >Platform Architecture & Mission</span
           >
           <h2 class="text-2xl font-bold tracking-tight text-[#171717]">
-            Empowering Developers with Model Transparency
+            Empowering Developers with Model Transparency & Local Privacy
           </h2>
           <p class="text-sm text-[#666666] leading-relaxed max-w-3xl">
-            LLM Matrix Lab is a visual workbench designed to demystify how
-            modern AI systems process inputs across modalities and generate
-            response tokens.
+            LLM Matrix Lab is an open access developer platform and educational workbench designed to demystify neural network architectures, multi modal tokenization pipelines, and deep learning tensor computations directly in your browser.
           </p>
         </div>
 
-        <div
-          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#4d4d4d] leading-relaxed"
-        >
-          <div class="space-y-3">
-            <h3
-              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
-            >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#4d4d4d] leading-relaxed">
+          <!-- Pillar 1: Client Side Privacy -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
               <span class="h-2 w-2 rounded-full bg-purple-500"></span>
-              <span>Subword Tokenization (BPE)</span>
+              <span>100% Client Side Privacy & Zero Data Egress</span>
             </h3>
             <p>
-              Different model families (OpenAI GPT-4o, Meta Llama 3, DeepSeek,
-              Qwen) use distinct token vocabularies. LLM Matrix Lab runs native
-              WebAssembly tokenizers directly in your browser, enabling instant
-              cost and token count analysis with zero data egress.
+              All tokenization algorithms, Byte Pair Encoding merges, 3D WebGL neural animations, and convolutional matrix computations execute entirely inside your local browser runtime via WebAssembly. Unlike commercial tokenizer APIs that log user payloads on remote cloud servers, LLM Matrix Lab guarantees complete data sovereignty. No prompt strings, proprietary code snippets, uploaded vision images, or acoustic audio recordings are ever transmitted across network boundaries or persisted in external databases.
             </p>
           </div>
 
-          <div class="space-y-3">
-            <h3
-              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
-            >
+          <!-- Pillar 2: Frontier Model Support -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
               <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              <span>3D Transformer Architecture</span>
+              <span>Cross Architecture Frontier Model Support</span>
             </h3>
             <p>
-              Step inside a Large Language Model. Our 3D WebGL engine visually
-              breaks down layer by layer how tokens pass through positional
-              encodings, multi head self attention mechanisms, linear
-              projections, and logits distribution generation.
+              Modern foundation models use fundamentally different token vocabularies and tokenizer recipes. LLM Matrix Lab provides native support for OpenAI GPT 4o (o200k), GPT 4 and GPT 3.5 (cl100k), Meta Llama 3 (128k), DeepSeek V3 and R1, Qwen 2.5, and Claude 3.5 Sonnet. Developers can evaluate token count disparities, character compression ratios, and cross vocabulary efficiency in real time, identifying how tokenization design directly influences context window limits and downstream API billing.
             </p>
           </div>
 
-          <div class="space-y-3">
-            <h3
-              class="text-sm font-semibold text-[#171717] flex items-center gap-2"
-            >
+          <!-- Pillar 3: Spatial Intuition -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
               <span class="h-2 w-2 rounded-full bg-blue-500"></span>
-              <span>Vision & Audio Codecs</span>
+              <span>Spatial Intuition for Deep Learning Math</span>
             </h3>
             <p>
-              Explore how vision models slice images into spatial 512x512 tile
-              grids or ViT patches, and inspect how neural audio codecs like
-              EnCodec and Descript DAC translate acoustic audio into discrete
-              multi codebook RVQ vectors.
+              Machine learning equations often seem abstract when presented solely as algebraic notation. LLM Matrix Lab translates linear algebra operations into interactive visual representations. Users can observe 3D self attention Query Key Value tensor passes, explore discrete 2D spatial convolution filters with live image kernels, inspect feature map pooling, and watch backpropagation weight updates occur step by step during real time browser based neural network training.
             </p>
           </div>
+
+          <!-- Pillar 4: Open Access Education -->
+          <div class="rounded-2xl border border-[#ebebeb] bg-[#fafafa] p-6 space-y-3 transition hover:shadow-xs">
+            <h3 class="text-sm font-semibold text-[#171717] flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+              <span>Open Access AI Engineering Education</span>
+            </h3>
+            <p>
+              As artificial intelligence becomes ubiquitous, understanding what happens between the raw user prompt and the final output logit is essential for building robust software. Built using modern web standards, TypeScript, and standard mathematical formulations, LLM Matrix Lab provides students, research scientists, and production engineers with transparent, reproducible insights into the internal mechanics of foundation models and multimodal perception systems.
+            </p>
+          </div>
+        </div>
+
+        <!-- Trust & Engineering Badges Strip -->
+        <div class="pt-6 border-t border-[#f5f5f5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-[#666666]">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
+              Client Side WASM
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Zero Remote Logging
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              WebGL 3D Engine
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fafafa] border border-[#ebebeb] px-3 py-1 font-medium text-[#171717]">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+              Open Access Education
+            </span>
+          </div>
+          <span class="text-[11px] text-[#888888]">
+            Architected for transparency, speed, and local privacy.
+          </span>
         </div>
       </section>
     </main>
