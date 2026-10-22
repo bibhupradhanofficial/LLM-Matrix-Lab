@@ -373,10 +373,20 @@ const inactiveClass =
   </div>
 </header>
 
-<!-- Mobile Navigation Slide-Down Drawer -->
+<!-- Mobile Navigation Backdrop Overlay -->
+<div
+  id="mobile-nav-backdrop"
+  class="fixed inset-0 top-16 z-40 hidden md:hidden bg-black/40 backdrop-blur-xs transition-opacity duration-200"
+  aria-hidden="true"
+></div>
+
+<!-- Mobile Navigation Viewport Popup Drawer -->
 <div
   id="mobile-nav-drawer"
-  class="hidden md:hidden border-b border-[#ebebeb] bg-white/95 backdrop-blur-xl px-4 py-4 shadow-lg animate-slide-down"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t("nav.toggleMenu")}
+  class="fixed top-16 inset-x-0 z-50 hidden md:hidden max-h-[calc(100vh-4rem)] max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[#ebebeb] bg-white/98 backdrop-blur-2xl px-4 py-4 shadow-2xl animate-slide-down"
 >
   <nav class="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
     <!-- Main Route Links -->
@@ -738,13 +748,52 @@ const inactiveClass =
     }
   }
 
+  function updateHeader() {
+    const header = document.getElementById("main-site-header");
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    if (!header) return;
+    const isMenuOpen = menuBtn?.getAttribute("aria-expanded") === "true";
+    const isScrolled = window.scrollY > 12;
+    if (isScrolled || isMenuOpen) {
+      header.classList.remove("border-transparent", "bg-transparent");
+      header.classList.add(
+        "border-[#ebebeb]",
+        "bg-white/95",
+        "backdrop-blur-md",
+        "shadow-sm",
+      );
+    } else {
+      header.classList.remove(
+        "border-[#ebebeb]",
+        "bg-white/95",
+        "backdrop-blur-md",
+        "shadow-sm",
+      );
+      header.classList.add("border-transparent", "bg-transparent");
+    }
+  }
+
   function setupMobileMenu() {
     const menuBtn = document.getElementById("mobile-menu-btn");
     const drawer = document.getElementById("mobile-nav-drawer");
+    const backdrop = document.getElementById("mobile-nav-backdrop");
     const hamburgerIcon = document.getElementById("hamburger-icon");
     const closeIcon = document.getElementById("close-icon");
+    const header = document.getElementById("main-site-header");
 
     if (!menuBtn || !drawer) return;
+
+    // Reset any previous body scroll lock from earlier page views
+    document.body.style.overflow = "";
+    document.body.classList.remove("overflow-hidden");
+
+    // Clean up previous event bindings if re-running on view transitions
+    if ((menuBtn as any)._menuAbort) {
+      (menuBtn as any)._menuAbort.abort();
+    }
+    const ac = new AbortController();
+    (menuBtn as any)._menuAbort = ac;
+    const signal = ac.signal;
 
     let isOpen = false;
 
@@ -754,39 +803,57 @@ const inactiveClass =
 
       if (isOpen) {
         drawer?.classList.remove("hidden");
+        backdrop?.classList.remove("hidden");
         hamburgerIcon?.classList.add("hidden");
         closeIcon?.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        document.body.classList.add("overflow-hidden");
       } else {
         drawer?.classList.add("hidden");
+        backdrop?.classList.add("hidden");
         hamburgerIcon?.classList.remove("hidden");
         closeIcon?.classList.add("hidden");
+        document.body.style.overflow = "";
+        document.body.classList.remove("overflow-hidden");
       }
+
+      updateHeader();
     }
 
-    menuBtn.addEventListener("click", () => toggleMenu());
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMenu();
+    }, { signal });
 
-    // Close menu when clicking any navigation link
+    if (backdrop) {
+      backdrop.addEventListener("click", () => toggleMenu(false), { signal });
+    }
+
+    // Close menu when clicking any navigation link inside drawer
     drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => toggleMenu(false));
+      link.addEventListener("click", () => toggleMenu(false), { signal });
     });
+
+    // Close menu when clicking header navigation links (such as logo)
+    if (header) {
+      header.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => toggleMenu(false), { signal });
+      });
+    }
 
     // Close on escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen) {
         toggleMenu(false);
       }
-    });
+    }, { signal });
 
-    // Close when clicking outside header
-    document.addEventListener("click", (e) => {
-      if (
-        isOpen &&
-        !drawer.contains(e.target as Node) &&
-        !menuBtn.contains(e.target as Node)
-      ) {
+    // Close menu if viewport expands to desktop size
+    window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+      if (e.matches && isOpen) {
         toggleMenu(false);
       }
-    });
+    }, { signal });
   }
 
   function setupLanguageDropdown() {
@@ -847,31 +914,7 @@ const inactiveClass =
   }
 
   function setupHeaderScrollState() {
-    const header = document.getElementById("main-site-header");
-    if (!header) return;
-
-    function updateHeader() {
-      if (!header) return;
-      const isScrolled = window.scrollY > 12;
-      if (isScrolled) {
-        header.classList.remove("border-transparent", "bg-transparent");
-        header.classList.add(
-          "border-[#ebebeb]",
-          "bg-white/95",
-          "backdrop-blur-md",
-          "shadow-sm",
-        );
-      } else {
-        header.classList.remove(
-          "border-[#ebebeb]",
-          "bg-white/95",
-          "backdrop-blur-md",
-          "shadow-sm",
-        );
-        header.classList.add("border-transparent", "bg-transparent");
-      }
-    }
-
+    window.removeEventListener("scroll", updateHeader);
     window.addEventListener("scroll", updateHeader, { passive: true });
     updateHeader();
   }
