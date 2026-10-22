@@ -7,6 +7,7 @@ export const en = {
   "nav.llmVisualization": "LLM Visualization",
   "nav.about": "About",
   "nav.guides": "Guides",
+  "nav.articles": "Articles",
   "nav.textTokenizer": "Text Tokenizer",
   "nav.textTokenizerComparison": "Text Tokenizer Comparison",
   "nav.imageTokenizer": "Image Tokenizer",

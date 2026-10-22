@@ -1,23 +1,24 @@
 ---
-// src/pages/guides/index.astro
+// src/pages/articles/index.astro
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
 
-// Query all guides sorted by publishedDate descending
-const allGuides = await getCollection("guides");
-const sortedGuides = allGuides.sort(
+// Query all articles sorted by publishedDate descending
+const allArticles = await getCollection("articles");
+const sortedArticles = allArticles.sort(
   (a, b) => new Date(b.data.publishedDate).getTime() - new Date(a.data.publishedDate).getTime()
 );
 
-const featuredGuide = sortedGuides.find((g) => g.data.featured) || sortedGuides[0];
-const regularGuides = sortedGuides.filter((g) => g.id !== featuredGuide?.id);
+const featuredArticle = sortedArticles.find((a) => a.data.featured) || sortedArticles[0];
+const regularArticles = sortedArticles.filter((a) => a.id !== featuredArticle?.id);
 
 const categories = [
   "All",
   "Tokenization",
   "Transformers",
+  "Neural Networks",
   "Computer Vision",
   "Multimodal",
 ];
@@ -25,9 +26,9 @@ const categories = [
 const schemaJson = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Technical Guides & Deep Learning Articles | LLM Matrix Lab",
+  "name": "Technical Articles & Deep Learning Engineering | LLM Matrix Lab",
   "description": "Authoritative engineering articles exploring Byte Pair Encoding subword tokenization, Transformer self attention linear algebra, CNN spatial matrix convolutions, and multimodal neural codecs.",
-  "url": "https://llmmatrixlab.com/guides",
+  "url": "https://llmmatrixlab.com/articles",
   "publisher": {
     "@type": "Organization",
     "name": "LLM Matrix Lab",
@@ -38,7 +39,7 @@ const schemaJson = {
 ---
 
 <Layout
-  title="Technical Guides & Deep Learning Articles | LLM Matrix Lab"
+  title="Technical Articles & Deep Learning Engineering | LLM Matrix Lab"
   description="Authoritative, in depth engineering articles exploring Byte Pair Encoding subword tokenization, Transformer self attention linear algebra, CNN spatial matrix convolutions, and multimodal neural codecs."
   schemaJson={schemaJson}
 >
@@ -64,7 +65,7 @@ const schemaJson = {
         </div>
 
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#171717] max-w-4xl mx-auto leading-tight">
-          Technical Guides & Deep Learning Articles
+          Technical Articles & Deep Learning Engineering
         </h1>
 
         <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed">
@@ -93,7 +94,7 @@ const schemaJson = {
       </div>
 
       <!-- Featured Article Spotlight -->
-      {featuredGuide && (
+      {featuredArticle && (
         <section class="featured-spotlight-section">
           <div class="relative overflow-hidden rounded-3xl border border-[#ebebeb] bg-white p-8 sm:p-10 shadow-xs hover:shadow-md transition-all duration-300">
             <!-- Subtle Top Corner Gradient Accent -->
@@ -102,37 +103,37 @@ const schemaJson = {
             <div class="relative space-y-6">
               <div class="flex flex-wrap items-center gap-3">
                 <span class="inline-flex items-center rounded-md bg-[#171717] px-2.5 py-1 text-xs font-semibold text-white">
-                  Featured Guide
+                  Featured Article
                 </span>
                 <span class="inline-flex items-center rounded-md border border-[#ebebeb] bg-[#f5f5f5] px-2.5 py-1 text-xs font-mono font-medium text-[#666666]">
-                  {featuredGuide.data.category}
+                  {featuredArticle.data.category}
                 </span>
                 <span class="text-xs font-mono text-[#888888]">
-                  {featuredGuide.data.readTime}
+                  {featuredArticle.data.readTime}
                 </span>
                 <span class="text-xs text-[#888888]">
-                  • Published {featuredGuide.data.publishedDate}
+                  • Published {featuredArticle.data.publishedDate}
                 </span>
               </div>
 
               <div class="space-y-3 max-w-4xl">
                 <a
-                  href={`/guides/${featuredGuide.id}`}
+                  href={`/articles/${featuredArticle.id}`}
                   class="group inline-block"
                 >
                   <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#171717] group-hover:text-[#0070f3] transition-colors leading-snug">
-                    {featuredGuide.data.title}
+                    {featuredArticle.data.title}
                   </h2>
                 </a>
                 <p class="text-sm sm:text-base text-[#666666] leading-relaxed max-w-3xl">
-                  {featuredGuide.data.description}
+                  {featuredArticle.data.description}
                 </p>
               </div>
 
               <!-- Tags and Actions -->
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-[#ebebeb]">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  {featuredGuide.data.tags.map((tag) => (
+                  {featuredArticle.data.tags.map((tag) => (
                     <span class="rounded-md bg-[#f5f5f5] px-2 py-0.5 text-[11px] font-mono text-[#666666] border border-[#ebebeb]">
                       #{tag}
                     </span>
@@ -140,23 +141,23 @@ const schemaJson = {
                 </div>
 
                 <div class="flex items-center gap-3">
-                  {featuredGuide.data.relatedToolUrl && (
+                  {featuredArticle.data.relatedToolUrl && (
                     <a
-                      href={featuredGuide.data.relatedToolUrl}
+                      href={featuredArticle.data.relatedToolUrl}
                       class="inline-flex items-center gap-1.5 rounded-xl border border-[#ebebeb] bg-[#fafafa] px-3.5 py-2 text-xs font-medium text-[#171717] hover:bg-[#f0f0f0] transition-colors"
                     >
                       <svg class="h-3.5 w-3.5 text-[#0070f3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="5 3 19 12 5 21 5 3"></polygon>
                       </svg>
-                      <span>{featuredGuide.data.relatedToolLabel || "Open Workbench"}</span>
+                      <span>{featuredArticle.data.relatedToolLabel || "Open Workbench"}</span>
                     </a>
                   )}
 
                   <a
-                    href={`/guides/${featuredGuide.id}`}
+                    href={`/articles/${featuredArticle.id}`}
                     class="inline-flex items-center gap-2 rounded-xl bg-[#171717] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-black transition-colors"
                   >
-                    <span>Read Full Guide</span>
+                    <span>Read Full Article</span>
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
@@ -173,51 +174,51 @@ const schemaJson = {
       <section class="space-y-6">
         <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
           <h2 class="text-xl font-semibold tracking-tight text-[#171717]">
-            All Articles & Technical Guides
+            All Articles & Technical Publications
           </h2>
           <span class="text-xs font-mono text-[#888888]">
-            {allGuides.length} Publications
+            {allArticles.length} Publications
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="guides-grid">
-          {sortedGuides.map((guide) => (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="articles-grid">
+          {sortedArticles.map((article) => (
             <article
               class="guide-article-card group flex flex-col justify-between rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 hover:border-[#171717]/20"
-              data-category={guide.data.category}
+              data-category={article.data.category}
             >
               <div class="space-y-4">
                 <!-- Meta Pill Bar -->
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span class="inline-flex items-center rounded-md border border-[#ebebeb] bg-[#f5f5f5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#666666]">
-                    {guide.data.category}
+                    {article.data.category}
                   </span>
                   <span class="font-mono text-[#888888] text-[11px]">
-                    {guide.data.readTime}
+                    {article.data.readTime}
                   </span>
                 </div>
 
                 <!-- Headline -->
-                <a href={`/guides/${guide.id}`} class="block">
+                <a href={`/articles/${article.id}`} class="block">
                   <h3 class="text-lg font-semibold tracking-tight text-[#171717] group-hover:text-[#0070f3] transition-colors leading-snug">
-                    {guide.data.title}
+                    {article.data.title}
                   </h3>
                 </a>
 
                 <!-- Excerpt -->
                 <p class="text-xs sm:text-sm text-[#666666] line-clamp-3 leading-relaxed">
-                  {guide.data.description}
+                  {article.data.description}
                 </p>
               </div>
 
               <!-- Card Footer -->
               <div class="pt-5 mt-6 border-t border-[#ebebeb] flex items-center justify-between gap-2 text-xs">
                 <span class="text-[#888888] font-mono text-[11px]">
-                  {guide.data.publishedDate}
+                  {article.data.publishedDate}
                 </span>
 
                 <a
-                  href={`/guides/${guide.id}`}
+                  href={`/articles/${article.id}`}
                   class="inline-flex items-center gap-1 font-medium text-[#171717] group-hover:text-[#0070f3] transition-colors"
                 >
                   <span>Read Article</span>
@@ -242,7 +243,7 @@ const schemaJson = {
             Explore the Interactive Workbenches
           </h2>
           <p class="text-sm text-[#666666] leading-relaxed">
-            Every technical concept in our guides can be explored through client side simulations with live WebAssembly computation and real time 3D graphics.
+            Every technical concept in our articles can be explored through client side simulations with live WebAssembly computation and real time 3D graphics.
           </p>
         </div>
 

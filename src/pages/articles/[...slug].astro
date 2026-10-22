@@ -1,42 +1,43 @@
 ---
-// src/pages/guides/[...slug].astro
+// src/pages/articles/[...slug].astro
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import "katex/dist/katex.min.css";
 
 export async function getStaticPaths() {
-  const guides = await getCollection("guides");
-  return guides.map((guide) => ({
-    params: { slug: guide.id },
-    props: { guide },
+  const articles = await getCollection("articles");
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
   }));
 }
 
-const { guide } = Astro.props;
-const { Content, headings } = await render(guide);
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
 
 // Filter table of contents for H2 and H3 headings
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
-// Get related guides for bottom recommendations
-const allGuides = await getCollection("guides");
-const relatedGuides = allGuides
-  .filter((g) => g.id !== guide.id)
+// Get related articles for bottom recommendations
+const allArticles = await getCollection("articles");
+const relatedArticles = allArticles
+  .filter((a) => a.id !== article.id)
   .slice(0, 2);
 
 const siteUrl = "https://llmmatrixlab.com";
-const canonicalUrl = `${siteUrl}/guides/${guide.id}`;
+const canonicalUrl = `${siteUrl}/articles/${article.id}`;
 
 const schemaJson = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": guide.data.title,
-  "description": guide.data.description,
-  "datePublished": guide.data.publishedDate,
+  "headline": article.data.title,
+  "description": article.data.description,
+  "datePublished": article.data.publishedDate,
   "author": {
     "@type": "Person",
-    "name": guide.data.author,
+    "name": article.data.author,
     "url": "https://llmmatrixlab.com/about"
   },
   "publisher": {
@@ -49,16 +50,16 @@ const schemaJson = {
     "@type": "WebPage",
     "@id": canonicalUrl
   },
-  "keywords": guide.data.tags.join(", "),
-  "articleSection": guide.data.category
+  "keywords": article.data.tags.join(", "),
+  "articleSection": article.data.category
 };
 ---
 
 <Layout
-  title={`${guide.data.title} | LLM Matrix Lab`}
-  description={guide.data.description}
+  title={`${article.data.title} | LLM Matrix Lab`}
+  description={article.data.description}
   canonicalUrl={canonicalUrl}
-  keywords={guide.data.tags.join(", ")}
+  keywords={article.data.tags.join(", ")}
   type="article"
   schemaJson={schemaJson}
 >
@@ -72,32 +73,32 @@ const schemaJson = {
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono text-[#888888]">
           <a href="/" class="hover:text-[#171717] transition-colors">Home</a>
           <span>/</span>
-          <a href="/guides" class="hover:text-[#171717] transition-colors">Guides</a>
+          <a href="/articles" class="hover:text-[#171717] transition-colors">Articles</a>
           <span>/</span>
-          <span class="text-[#171717] truncate max-w-[240px] sm:max-w-none">{guide.data.title}</span>
+          <span class="text-[#171717] truncate max-w-[240px] sm:max-w-none">{article.data.title}</span>
         </nav>
 
         <!-- Meta Badges -->
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="inline-flex items-center rounded-md border border-[#ebebeb] bg-[#f5f5f5] px-2.5 py-1 text-xs font-mono font-medium text-[#666666]">
-            {guide.data.category}
+            {article.data.category}
           </span>
           <span class="inline-flex items-center rounded-md bg-[#171717]/5 px-2.5 py-1 text-xs font-mono text-[#4d4d4d]">
-            {guide.data.readTime}
+            {article.data.readTime}
           </span>
           <span class="text-xs text-[#888888] font-mono">
-            Published {guide.data.publishedDate}
+            Published {article.data.publishedDate}
           </span>
         </div>
 
         <!-- Headline -->
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#171717] leading-tight max-w-4xl">
-          {guide.data.title}
+          {article.data.title}
         </h1>
 
         <!-- Subtitle / Excerpt -->
         <p class="text-base sm:text-lg text-[#666666] leading-relaxed max-w-3xl">
-          {guide.data.description}
+          {article.data.description}
         </p>
 
         <!-- Author Byline -->
@@ -106,7 +107,7 @@ const schemaJson = {
             M
           </div>
           <div>
-            <span class="font-medium text-[#171717]">{guide.data.author}</span>
+            <span class="font-medium text-[#171717]">{article.data.author}</span>
             <span class="block text-[11px] text-[#888888]">LLM Matrix Lab Research & Editorial</span>
           </div>
         </div>
@@ -120,7 +121,7 @@ const schemaJson = {
         <aside class="hidden lg:block lg:col-span-4 space-y-6">
           <div class="sticky top-24 space-y-6">
             <!-- Interactive Workbench Callout Card -->
-            {guide.data.relatedToolUrl && (
+            {article.data.relatedToolUrl && (
               <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-xs space-y-3">
                 <div class="flex items-center gap-2 text-xs font-mono text-[#0070f3] font-semibold">
                   <span class="h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
@@ -133,70 +134,47 @@ const schemaJson = {
                   Test the mathematical principles discussed in this article with our client side visualizers.
                 </p>
                 <a
-                  href={guide.data.relatedToolUrl}
+                  href={article.data.relatedToolUrl}
                   class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#171717] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-black transition-colors"
                 >
-                  <span>{guide.data.relatedToolLabel || "Launch Visualizer"}</span>
+                  <span>{article.data.relatedToolLabel || "Launch Visualizer"}</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
                 </a>
               </div>
             )}
 
-            <!-- Table of Contents Container -->
+            <!-- Sticky Table of Contents Card -->
             {tocHeadings.length > 0 && (
-              <div class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-xs space-y-3">
-                <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#888888]">
+              <nav aria-label="Table of Contents" class="rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-xs space-y-3">
+                <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#888888] pb-1 border-b border-[#ebebeb]">
                   Table of Contents
-                </h3>
-                <nav class="space-y-1 text-xs" id="table-of-contents-nav">
+                </h4>
+                <ul class="space-y-1.5 text-xs">
                   {tocHeadings.map((heading) => (
-                    <a
-                      href={`#${heading.slug}`}
-                      class={`toc-link block py-1.5 transition-colors leading-snug hover:text-[#0070f3] ${
-                        heading.depth === 3
-                          ? "pl-3 text-[#666666] border-l border-[#ebebeb]"
-                          : "text-[#171717] font-medium"
-                      }`}
-                    >
-                      {heading.text}
-                    </a>
+                    <li>
+                      <a
+                        href={`#${heading.slug}`}
+                        class={`toc-link block transition-colors leading-relaxed hover:text-[#0070f3] ${
+                          heading.depth === 3
+                            ? "pl-3 text-[#666666] border-l border-[#ebebeb]"
+                            : "font-medium text-[#171717]"
+                        }`}
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
                   ))}
-                </nav>
-              </div>
+                </ul>
+              </nav>
             )}
           </div>
         </aside>
 
-        <!-- Right Main Column: Article Content (lg:col-span-8) -->
+        <!-- Right Column: Rendered Technical Markdown Content (lg:col-span-8) -->
         <div class="lg:col-span-8 space-y-10">
-          <!-- Mobile Workbench Callout (Visible on small screens only) -->
-          {guide.data.relatedToolUrl && (
-            <div class="block lg:hidden rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-xs space-y-3">
-              <div class="flex items-center gap-2 text-xs font-mono text-[#0070f3] font-semibold">
-                <span class="h-2 w-2 rounded-full bg-[#0070f3] animate-pulse"></span>
-                <span>Interactive Laboratory</span>
-              </div>
-              <h3 class="text-sm font-semibold text-[#171717]">
-                Experience this concept live
-              </h3>
-              <a
-                href={guide.data.relatedToolUrl}
-                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#171717] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-black transition-colors"
-              >
-                <span>{guide.data.relatedToolLabel || "Launch Visualizer"}</span>
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          )}
-
-          <!-- Article Markdown Render Body with Custom Typography Styles -->
-          <article class="guide-content-prose rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-xs space-y-6">
+          <article class="guide-content-prose rounded-3xl border border-[#ebebeb] bg-white p-6 sm:p-10 shadow-xs">
             <Content />
           </article>
 
@@ -206,7 +184,7 @@ const schemaJson = {
               Topic Tags & Keywords
             </h4>
             <div class="flex flex-wrap items-center gap-2">
-              {guide.data.tags.map((tag) => (
+              {article.data.tags.map((tag) => (
                 <span class="rounded-md border border-[#ebebeb] bg-[#f5f5f5] px-2.5 py-1 text-xs font-mono text-[#4d4d4d]">
                   #{tag}
                 </span>
@@ -224,36 +202,36 @@ const schemaJson = {
                 About LLM Matrix Lab Editorial
               </h4>
               <p class="text-xs text-[#666666] leading-relaxed">
-                LLM Matrix Lab publishes open access, reproducible machine learning guides designed to demystify neural network architectures, subword tokenizers, and matrix operations through rigorous mathematics and interactive simulations.
+                LLM Matrix Lab publishes open access, reproducible machine learning articles designed to demystify neural network architectures, subword tokenizers, and matrix operations through rigorous mathematics and interactive simulations.
               </p>
             </div>
           </div>
 
-          <!-- Related Reading Guides Grid -->
-          {relatedGuides.length > 0 && (
+          <!-- Related Reading Articles Grid -->
+          {relatedArticles.length > 0 && (
             <section class="space-y-4 pt-4">
               <h3 class="text-lg font-semibold tracking-tight text-[#171717]">
                 Continue Reading
               </h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {relatedGuides.map((relGuide) => (
+                {relatedArticles.map((relArticle) => (
                   <a
-                    href={`/guides/${relGuide.id}`}
+                    href={`/articles/${relArticle.id}`}
                     class="group rounded-2xl border border-[#ebebeb] bg-white p-5 shadow-xs hover:border-[#171717]/20 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                   >
                     <div class="space-y-2">
                       <span class="inline-block rounded-md bg-[#f5f5f5] border border-[#ebebeb] px-2 py-0.5 text-[10px] font-mono text-[#666666]">
-                        {relGuide.data.category}
+                        {relArticle.data.category}
                       </span>
                       <h4 class="text-sm font-semibold text-[#171717] group-hover:text-[#0070f3] transition-colors leading-snug">
-                        {relGuide.data.title}
+                        {relArticle.data.title}
                       </h4>
                       <p class="text-xs text-[#666666] line-clamp-2 leading-relaxed">
-                        {relGuide.data.description}
+                        {relArticle.data.description}
                       </p>
                     </div>
                     <div class="pt-3 mt-3 border-t border-[#ebebeb] flex items-center justify-between text-[11px] font-mono text-[#888888]">
-                      <span>{relGuide.data.readTime}</span>
+                      <span>{relArticle.data.readTime}</span>
                       <span class="text-[#171717] group-hover:text-[#0070f3] font-sans font-medium">Read →</span>
                     </div>
                   </a>
@@ -271,7 +249,7 @@ const schemaJson = {
 
 <style is:global>
   /* =========================================================================
-     Guide Content Prose Styling (Strictly Adheres to DESIGN.md Vercel Tokens)
+     Article Content Prose Styling (Strictly Adheres to DESIGN.md Vercel Tokens)
      ========================================================================= */
 
   .guide-content-prose {
@@ -428,6 +406,32 @@ const schemaJson = {
 
   .guide-content-prose tr:nth-child(even) td {
     background-color: #fafafa;
+  }
+
+  .guide-content-prose figure {
+    margin: 2.25rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .guide-content-prose figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.875rem;
+    border: 1px solid #ebebeb;
+    background-color: #ffffff;
+    padding: 0.875rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .guide-content-prose figcaption {
+    margin-top: 0.875rem;
+    font-size: 0.8125rem;
+    color: #666666;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 42rem;
   }
 
   .guide-content-prose a {

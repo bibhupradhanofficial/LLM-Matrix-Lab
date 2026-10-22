@@ -62,24 +62,28 @@
     <lastmod>2026-10-20</lastmod>
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/guides</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>https://llmmatrixlab.com/articles</loc>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/guides/understanding-byte-pair-encoding</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>https://llmmatrixlab.com/articles/understanding-byte-pair-encoding</loc>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/guides/transformer-attention-and-kv-cache-math</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>https://llmmatrixlab.com/articles/transformer-attention-and-kv-cache-math</loc>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/guides/convolutional-neural-networks-and-matrix-kernels</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>https://llmmatrixlab.com/articles/convolutional-neural-networks-and-matrix-kernels</loc>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
-    <loc>https://llmmatrixlab.com/guides/multimodal-tokenization-vision-and-audio</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>https://llmmatrixlab.com/articles/multimodal-tokenization-vision-and-audio</loc>
+    <lastmod>2026-10-22</lastmod>
+  </url>
+  <url>
+    <loc>https://llmmatrixlab.com/articles/understanding-lstms-and-recurrent-neural-networks</loc>
+    <lastmod>2026-10-22</lastmod>
   </url>
 
   <!-- Spanish (es) Routes -->

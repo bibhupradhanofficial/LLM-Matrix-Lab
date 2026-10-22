@@ -7,6 +7,7 @@ export const ja = {
   "nav.llmVisualization": "LLM 3D 可視化",
   "nav.about": "概要",
   "nav.guides": "技術ガイド",
+  "nav.articles": "記事",
   "nav.textTokenizer": "テキストトークナイザー",
   "nav.textTokenizerComparison": "トークナイザー比較",
   "nav.imageTokenizer": "画像トークナイザー",
