@@ -30,7 +30,7 @@ const currentLang = propLang || getLangFromUrl(Astro.url);
 const hreflangLinks = getHreflangList(Astro.url);
 
 const siteUrl = "https://llmmatrixlab.com";
-const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "G-H4D39SMTTZ";
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "";
 
 // Build Breadcrumb List based on current pathname and locale
 const pathname = Astro.url.pathname.replace(/\/$/, "");

@@ -268,4 +268,4 @@ Where:
 - `/ja/privacy` - プライバシーポリシー
 - `/ja/terms` - 利用規約
 
-Copyright (c) 2026 Bibhu Pradhan. All rights reserved.
+License: MIT License — Copyright (c) 2026 Bibhu Pradhan (see LICENSE and NOTICE for third-party attributions).

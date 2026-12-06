@@ -2,7 +2,16 @@
   "name": "llm-matrix-lab",
   "version": "1.0.0",
   "description": "Interactive Multi-Model AI Tokenizer & 3D LLM Neural Architecture Playground built with Astro 5, Tailwind CSS v4, and Pure TypeScript",
-  "private": true,
+  "license": "MIT",
+  "author": "Bibhu Pradhan <contact@llmmatrixlab.com> (https://github.com/bibhupradhanofficial)",
+  "homepage": "https://llmmatrixlab.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bibhupradhanofficial/token-matrix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bibhupradhanofficial/token-matrix/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -12,8 +21,7 @@
     "check": "astro check",
     "test": "vitest run",
     "download-models": "tsx src/scripts/download.ts",
-    "indexnow": "tsx src/scripts/indexnow.ts",
-    "postbuild": "npm run indexnow"
+    "indexnow": "tsx src/scripts/indexnow.ts"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.2",

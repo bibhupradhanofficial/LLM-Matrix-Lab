@@ -1,0 +1,23 @@
+THIRD-PARTY SOFTWARE NOTICES AND ATTRIBUTIONS
+
+LLM Matrix Lab incorporates or adapts components and assets from the following
+projects, each subject to its respective license and copyright notice:
+
+1. tiktokenizer (https://github.com/dqbd/tiktokenizer)
+   Copyright (c) 2023 Tat Dat Duong
+   Licensed under the MIT License.
+
+2. llm-viz — 3D Transformer Visualizer (https://github.com/bbycroft/llm-viz)
+   Copyright (c) 2023 Brendan Bycroft
+   Licensed under the MIT License.
+   Includes Cephes Math Library excerpts in src/components/llm-viz/wasm/math.odin:
+   Copyright (c) 1984, 1985, 1987, 1988, 1989, 1992 Stephen L. Moshier.
+
+3. LSTM & RNN Educational Diagrams (public/images/articles/lstm/)
+   Diagrams created by Christopher Olah (2015), "Understanding LSTM Networks"
+   (https://colah.github.io/posts/2015-08-Understanding-LSTMs/).
+
+4. Pre-downloaded HuggingFace Tokenizer Definitions (public/hf/)
+   Tokenizer JSON and config files for open-weight models (Llama 3, CodeLlama,
+   Qwen 2.5, DeepSeek-R1, Gemma, Phi-2, Falcon, Yi, Whisper) remain subject to
+   their respective upstream model licenses and terms of use.

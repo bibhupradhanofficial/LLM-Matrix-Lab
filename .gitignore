@@ -1,5 +1,6 @@
 # Build output
 dist/
+src/components/llm-viz/wasm/main-native
 
 # Generated types & cache
 .astro/

@@ -2,15 +2,14 @@ import "dotenv/config";
 import { promises as fs } from "fs";
 import { resolve } from "path";
 
-const HOST = "llmmatrixlab.com";
-const DEFAULT_KEY = "9f2b8a7c4e1d035682fa19e4bc67d8a0";
+const HOST = process.env.INDEXNOW_HOST?.trim() || "llmmatrixlab.com";
 const ENDPOINTS = [
   "https://api.indexnow.org/IndexNow",
   "https://yandex.com/indexnow",
   "https://www.bing.com/indexnow",
 ];
 
-async function getIndexNowKey(): Promise<string> {
+async function getIndexNowKey(): Promise<string | null> {
   if (process.env.INDEXNOW_KEY && process.env.INDEXNOW_KEY.trim()) {
     return process.env.INDEXNOW_KEY.trim();
   }
@@ -22,13 +21,13 @@ async function getIndexNowKey(): Promise<string> {
     const keyFile = files.find((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
     if (keyFile) {
       const content = await fs.readFile(resolve(publicDir, keyFile), "utf-8");
-      return content.trim();
+      return content.trim() || null;
     }
   } catch (err) {
-    // Ignore directory read error and fallback
+    // Ignore directory read error and return null
   }
 
-  return DEFAULT_KEY;
+  return null;
 }
 
 async function extractUrlsFromSitemap(): Promise<string[]> {
@@ -66,6 +65,11 @@ export async function submitIndexNow() {
   console.log("🚀 Starting IndexNow protocol submission...");
 
   const key = await getIndexNowKey();
+  if (!key) {
+    console.warn("⚠️ Skipping IndexNow submission: INDEXNOW_KEY is not set and no key file was found in public/.");
+    return;
+  }
+
   const urlList = await extractUrlsFromSitemap();
   const keyLocation = `https://${HOST}/${key}.txt`;
 
