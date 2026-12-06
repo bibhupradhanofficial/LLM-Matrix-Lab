@@ -4,6 +4,8 @@
 
 Live site: [https://llmmatrixlab.com](https://llmmatrixlab.com)
 
+![LLM Matrix Lab Preview](public/images/home-page.png)
+
 ---
 
 ## Features
@@ -56,16 +58,16 @@ Open [http://localhost:4321](http://localhost:4321) in your browser.
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts the Astro development server at `http://localhost:4321` |
-| `npm run build` | Builds the static production site into `dist/` |
-| `npm run preview` | Previews the built `dist/` bundle locally |
-| `npm test` | Runs the Vitest unit test suite |
-| `npm run check` | Runs Astro & TypeScript diagnostics (`astro check`) |
-| `npm run download-models` | Downloads/updates HuggingFace `tokenizer.json` files into `public/hf/` |
-| `npm run indexnow` | Submits `public/sitemap.xml` URLs via IndexNow (requires `INDEXNOW_KEY`) |
-| `npm run deploy` | Builds and deploys `dist/` to Cloudflare Pages via Wrangler |
+| Command                     | Description                                                                  |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`             | Starts the Astro development server at `http://localhost:4321`             |
+| `npm run build`           | Builds the static production site into `dist/`                             |
+| `npm run preview`         | Previews the built `dist/` bundle locally                                  |
+| `npm test`                | Runs the Vitest unit test suite                                              |
+| `npm run check`           | Runs Astro & TypeScript diagnostics (`astro check`)                        |
+| `npm run download-models` | Downloads/updates HuggingFace `tokenizer.json` files into `public/hf/`   |
+| `npm run indexnow`        | Submits `public/sitemap.xml` URLs via IndexNow (requires `INDEXNOW_KEY`) |
+| `npm run deploy`          | Builds and deploys `dist/` to Cloudflare Pages via Wrangler                |
 
 ---
 
