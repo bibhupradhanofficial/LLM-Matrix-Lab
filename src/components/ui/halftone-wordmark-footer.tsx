@@ -44,6 +44,8 @@ export interface HalftoneWordmarkFooterProps {
   meta?: string
   /** Link columns along the top. */
   columns?: FooterColumn[]
+  /** Show the llms.txt link on the left of the bottom bar. Defaults to true. */
+  llmsTxt?: boolean
   /** Show the back-to-top link. It scrolls the window to 0. Defaults to true. */
   backToTop?: boolean
   /** Starting colours. Defaults to "night". */
@@ -156,16 +158,28 @@ const HWF_CSS = `
 .hwf-brand span { opacity: .45; }
 .hwf-col h3 { margin: 0; font: inherit; opacity: .4; font-weight: 500; }
 .hwf-col ul { list-style: none; margin: 0; padding: 0; }
-.hwf-col a, .hwf-up {
+.hwf-col a, .hwf-up, .hwf-llms {
   color: inherit; text-decoration: none; opacity: .78; background: none; border: 0; padding: 0;
   font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
   background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px;
-  background-repeat: no-repeat; background-position: 0 100%; transition: opacity .25s ease, background-size .35s cubic-bezier(.2,.7,.1,1);
+  background-repeat: no-repeat; background-position: 0 100%; transition: opacity .25s ease, background-size .35s cubic-bezier(.2,.7,.1,1), color .25s ease;
 }
-.hwf-col a:hover, .hwf-up:hover { opacity: 1; background-size: 100% 1px; color: #0070f3; }
-.hwf-col a:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; opacity: 1; }
+.hwf-llms {
+  display: inline-flex; align-items: center; gap: 5px; text-transform: none;
+}
+.hwf-llms svg {
+  flex-shrink: 0; transition: transform .25s ease;
+}
+.hwf-llms:hover svg {
+  transform: translate(1.5px, -1.5px);
+}
+.hwf-up {
+  margin-left: auto;
+}
+.hwf-col a:hover, .hwf-up:hover, .hwf-llms:hover { opacity: 1; background-size: 100% 1px; color: #0070f3; }
+.hwf-col a:focus-visible, .hwf-up:focus-visible, .hwf-llms:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; opacity: 1; }
 .hwf-rule {
-  position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 16px;
+  position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   margin: clamp(36px, 4.5vw, 56px) clamp(20px, 3.4vw, 44px) 0; padding-top: 0;
   border-top: none;
   font-family: var(--hwf-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
@@ -176,7 +190,8 @@ const HWF_CSS = `
   .hwf-brand { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hwf-col a, .hwf-up { transition: none; }
+  .hwf-col a, .hwf-up, .hwf-llms, .hwf-llms svg { transition: none; }
+  .hwf-llms:hover svg { transform: none; }
 }
 `
 
@@ -185,6 +200,7 @@ export default function HalftoneWordmarkFooter({
   label = "Halden Studio",
   meta = "©2026 · Oslo / Lisbon",
   columns = DEFAULT_COLUMNS,
+  llmsTxt = true,
   backToTop = true,
   preset = "matrix",
   palette,
@@ -501,6 +517,31 @@ export default function HalftoneWordmarkFooter({
         ))}
       </div> */}
       <div className="hwf-rule">
+        {llmsTxt ? (
+          <a
+            href="/llms.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hwf-llms"
+            aria-label="Open llms.txt Markdown overview in a new tab"
+          >
+            <span>llms.txt</span>
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 8.5L8.5 3.5" />
+              <path d="M4 3.5H8.5V8" />
+            </svg>
+          </a>
+        ) : null}
         {backToTop ? (
           <button type="button" className="hwf-up" onClick={toTop}>
             Back to top ↑

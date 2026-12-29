@@ -2,7 +2,7 @@
 
 > Interactive Multi-Model AI Tokenizer & 3D LLM Neural Architecture Playground
 
-LLM Matrix Lab is a visual developer console designed for AI engineers, prompt architects, and researchers. It provides real-time client-side subword tokenization (BPE/WordPiece/SentencePiece) across OpenAI, Llama 3, DeepSeek, and Qwen model families, interactive 3D WebGL Transformer neural network visualization, vision tile canvas analysis, acoustic audio codec tokenization, and in-browser neural network training sandboxes.
+LLM Matrix Lab is a visual developer console designed for AI engineers, prompt architects, and researchers. It provides real-time client-side subword tokenization (BPE/WordPiece/SentencePiece) across OpenAI, Llama 3, DeepSeek, and Qwen model families, interactive 3D WebGL Transformer neural network visualization, vision tile canvas analysis, acoustic audio codec tokenization, 2D CNN convolution sandboxes, and in-browser neural network training labs.
 
 - Website: https://llmmatrixlab.com
 - Full Documentation: https://llmmatrixlab.com/llms-full.txt
@@ -20,7 +20,20 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
 - [3D LLM Visualizer](https://llmmatrixlab.com/llm-visualization): Step-by-step interactive 3D WebGL animation of GPT-style Transformer neural networks (Token Embedding, QKV Self-Attention, Feedforward MLP, Softmax Probabilities).
 - [CNN Convolution Visualizer](https://llmmatrixlab.com/cnn): Interactive 2D discrete convolution sandbox for CNNs with MNIST & Fashion-MNIST datasets, custom 3x3 kernels (Sobel, Prewitt, Laplacian, Blur), live Frobenius inner products, and sliding receptive fields.
 - [Neural Network Visualizer](https://llmmatrixlab.com/neural-network): In-browser deep learning sandbox to construct network topologies, inspect forward propagation, step through gradient backpropagation, draw digits on an MNIST canvas, and analyze loss curves.
+- [Technical Articles Hub](https://llmmatrixlab.com/articles): Long-form mathematical and architectural guides covering tokenization, attention, convolutions, multimodal representations, and recurrent networks.
 - [Technical FAQs & Knowledge Base](https://llmmatrixlab.com/faqs): Comprehensive reference guide covering LLM mechanics, subword algorithms, GELU activation functions, backpropagation math, and chat template token overhead.
+- [About & Technical Specs](https://llmmatrixlab.com/about): Platform overview, interactive capabilities, and engineering background.
+- [Contact](https://llmmatrixlab.com/contact): Feedback, bug reports, and feature request channels.
+- [Privacy Policy](https://llmmatrixlab.com/privacy): Client-side execution guarantees and browser memory disclosures.
+- [Terms of Service](https://llmmatrixlab.com/terms): Permitted use and open educational disclaimers.
+
+## Technical Articles
+
+- [Understanding Byte Pair Encoding in Modern Large Language Models](https://llmmatrixlab.com/articles/understanding-byte-pair-encoding): How subword tokenization transforms raw text into discrete integers, covering frequency statistics, byte-level fallbacks, and vocabulary compression.
+- [Transformer Self Attention and Key Value Cache Linear Algebra](https://llmmatrixlab.com/articles/transformer-attention-and-kv-cache-math): Derivation of scaled dot-product attention, projection matrices, softmax normalization, and key-value cache memory scaling in autoregressive transformers.
+- [Convolutional Neural Networks: Discrete Spatial Convolutions and Feature Extraction](https://llmmatrixlab.com/articles/convolutional-neural-networks-and-matrix-kernels): Mathematical deep dive into 2D discrete convolutions, Frobenius inner products, kernel weights, spatial feature maps, and pooling operations.
+- [Multimodal Tokenization: Vision Patch Embeddings and Acoustic Audio Codecs](https://llmmatrixlab.com/articles/multimodal-tokenization-vision-and-audio): How multimodal AI models discretize non-text media via ViT patch projections, OpenAI tile decomposition, and RVQ audio codecs.
+- [Understanding Recurrent Neural Networks and LSTM Cells](https://llmmatrixlab.com/articles/understanding-lstms-and-recurrent-neural-networks): Derivation of recurrent loops, vanishing gradients, constant error carousels, gating mechanisms, and LSTM cell equations.
 
 ## Multilingual Portals (Spanish, Portuguese & Japanese)
 
@@ -33,7 +46,6 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
   - [Tokenizador de Audio](https://llmmatrixlab.com/es/audio-tokenizer)
   - [Asistente de Eficiencia](https://llmmatrixlab.com/es/token-efficiency)
   - [Visualizador 3D de LLM](https://llmmatrixlab.com/es/llm-visualization)
-  - [Visualizador de Convolución CNN](https://llmmatrixlab.com/es/cnn)
   - [Red Neuronal Interactiva](https://llmmatrixlab.com/es/neural-network)
   - [Preguntas Frecuentes (FAQs)](https://llmmatrixlab.com/es/faqs)
 
@@ -46,7 +58,6 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
   - [Tokenizador de Áudio](https://llmmatrixlab.com/pt/audio-tokenizer)
   - [Eficiência de Tokens](https://llmmatrixlab.com/pt/token-efficiency)
   - [Visualizador 3D de LLM](https://llmmatrixlab.com/pt/llm-visualization)
-  - [Visualizador de Convolução CNN](https://llmmatrixlab.com/pt/cnn)
   - [Rede Neural Interativa](https://llmmatrixlab.com/pt/neural-network)
   - [Perguntas Frequentes (FAQs)](https://llmmatrixlab.com/pt/faqs)
 
@@ -59,7 +70,6 @@ LLM Matrix Lab is a visual developer console designed for AI engineers, prompt a
   - [音声トークナイザー](https://llmmatrixlab.com/ja/audio-tokenizer)
   - [トークン効率化アシスタント](https://llmmatrixlab.com/ja/token-efficiency)
   - [3D LLM 可視化](https://llmmatrixlab.com/ja/llm-visualization)
-  - [CNN 畳み込み演算可視化](https://llmmatrixlab.com/ja/cnn)
   - [ニューラルネットワーク 可視化](https://llmmatrixlab.com/ja/neural-network)
   - [よくある質問 (FAQs)](https://llmmatrixlab.com/ja/faqs)
 
