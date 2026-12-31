@@ -1,271 +1,236 @@
 # LLM Matrix Lab - Full Technical Specification & Machine-Readable Knowledge Base
 
-Website: https://llmmatrixlab.com
-Author: Bibhu Pradhan (https://github.com/bibhupradhanofficial)
-Repository: https://github.com/bibhupradhanofficial/token-matrix
-Privacy: 100% In-Browser Execution (WebAssembly Tiktoken WASM + WebGL + Canvas API)
+- Website: https://llmmatrixlab.com
+- Curated Index: https://llmmatrixlab.com/llms.txt
+- Author: Bibhu Pradhan (https://github.com/bibhupradhanofficial)
+- Repository: https://github.com/bibhupradhanofficial/LLM-Matrix-Lab
+- Privacy: 100% Client-Side Execution (WebAssembly Tiktoken WASM + WebGL2 + HTML5 Canvas)
 
 ---
 
 # SECTION 1: ARCHITECTURE OVERVIEW & PLATFORM CAPABILITIES
 
-LLM Matrix Lab is a visual developer console and learning sandbox for Large Language Model (LLM) subword tokenization, multimodal codecs (Vision & Audio), 3D Transformer neural architecture visualization, and deep learning training dynamics.
+LLM Matrix Lab is an open-source, 100% client-side visual developer console and interactive learning sandbox for Large Language Model (LLM) subword tokenization, multimodal codecs (Vision & Audio), 3D Transformer architecture visualization, 2D Convolutional Neural Networks (CNNs), and Multi-Layer Perceptron (MLP) training dynamics.
 
-All computation runs locally in the user's web browser using client-side WebAssembly, HTML5 Canvas, and WebGL. Zero prompt text, image files, or audio recordings are uploaded to remote servers, providing total enterprise privacy and zero-latency performance.
+All computation runs locally in the browser using WebAssembly, WebGL2, the Web Audio API, and HTML5 Canvas. No prompt text, source code, uploaded images, or audio files are transmitted to external servers.
 
 ---
 
 # SECTION 2: SUBWORD TOKENIZATION ALGORITHMS (BPE, WORDPIECE, SENTENCEPIECE)
 
 ## 2.1 What is a Tokenizer?
-A tokenizer translates raw, unstructured text strings into discrete numerical integer sequences (vocabulary token IDs) that artificial neural networks can process.
+A tokenizer translates raw text strings into discrete integer token IDs drawn from a model's vocabulary so neural networks can map them to embedding vectors.
 
 ## 2.2 Byte-Pair Encoding (BPE)
-- **Used By**: OpenAI (GPT-4o, GPT-4, GPT-3.5-Turbo), Meta (Llama 2, Llama 3).
-- **Algorithm**:
-  1. Starts with a base vocabulary of individual bytes (256 values) or characters.
-  2. Iteratively counts adjacent token pairs in a training corpus.
-  3. Replaces the most frequent adjacent pair with a new merged token.
-  4. Repeats until reaching target vocabulary size (e.g. 100,000 or 200,000 tokens).
+1. Initializes a base vocabulary from individual bytes (256 UTF-8 byte values) or characters.
+2. Iteratively counts adjacent symbol pairs across a training corpus.
+3. Merges the most frequent adjacent pair into a new subword token.
+4. Repeats until reaching the target vocabulary size.
 
-## 2.3 OpenAI Encoding Vocabularies
-- `o200k_base` (GPT-4o, GPT-4o-mini): 200,000 token vocabulary. Optimized for non-English languages, reducing multilingual token counts by 15–30%.
-- `cl100k_base` (GPT-4, GPT-3.5-Turbo): 100,000 token vocabulary.
-- `p50k_base` / `r50k_base`: 50,000 token vocabularies used by legacy GPT-3 and Codex models.
+## 2.3 Supported OpenAI Encodings & Models
+- `o200k_base` (GPT-4o): 200,019-token vocabulary optimized for code and multilingual compression.
+- `cl100k_base` (GPT-4, GPT-4-32k, GPT-4-1106-preview, GPT-3.5-Turbo, `text-embedding-3-*`, `text-embedding-ada-002`): 100,277-token vocabulary.
+- `p50k_base`, `p50k_edit`, `r50k_base`, and `gpt2`: 50,257–50,281 token vocabularies for legacy GPT-3 and Codex models.
 
-## 2.4 Open-Source Model Encodings
-- **Meta Llama 3**: 128,000 token BPE vocabulary built on BPE with native UTF-8 byte fallbacks.
-- **Qwen 2.5**: 151,643 token BPE vocabulary optimized for code and multilingual text.
-- **DeepSeek R1 / DeepSeek V3**: 128,000 token BPE vocabulary with specialized reasoning control tokens (`<thought>`, `</thought>`).
+## 2.4 Supported Open-Weight Tokenizers
+- **Meta Llama 3**: `meta-llama/Meta-Llama-3-8B`, `meta-llama/Meta-Llama-3-70B` (128k BPE vocabulary with UTF-8 byte fallback).
+- **CodeLlama**: `codellama/CodeLlama-7b-hf`, `codellama/CodeLlama-70b-hf`.
+- **Qwen 2.5**: `Qwen/Qwen2.5-72B` (151k+ vocabulary optimized for multilingual text and code).
+- **DeepSeek R1**: `deepseek-ai/DeepSeek-R1` (128k BPE vocabulary with reasoning control tokens).
+- **Additional Models**: `google/gemma-7b`, `microsoft/phi-2`, `tiiuae/falcon-7b`, `01-ai/Yi-6B`, and `openai/whisper-tiny`.
 
 ## 2.5 ChatML Templates & Special Tokens
-Chat APIs structure conversations into ChatML templates:
+Chat APIs wrap conversation turns in structured templates such as ChatML:
 `<|im_start|>system\nYou are a helpful AI.<|im_end|>\n<|im_start|>user\nHello!<|im_end|>\n<|im_start|>assistant\n`
-Every conversation turn adds role markers, structural formatting tokens, and special control tokens (`<|endoftext|>`, `<|im_start|>`, `<|im_end|>`).
+Each turn introduces role markers and control tokens (e.g., `<|endoftext|>`, `<|im_start|>`, `<|im_end|>`) that count toward prompt token usage.
 
 ---
 
 # SECTION 3: MULTIMODAL TOKENIZATION (VISION & AUDIO)
 
 ## 3.1 Vision Tile & Patch Grids
-Vision Language Models (VLMs) process image inputs by converting pixel arrays into token embeddings.
+Vision Language Models (VLMs) convert 2D images into token sequences using tile decomposition or spatial patch projection:
 
 ### OpenAI Vision Scaling Rules (GPT-4o / GPT-4 Vision):
-1. **High-Resolution Mode**:
-   - Rescale image to fit within a 2048x2048 square.
-   - Scale shortest side to 768px.
-   - Count number of 512x512 pixel tiles required to cover the image.
-   - Each 512x512 tile costs 170 tokens.
-   - Add 85 base tokens for the overview image.
-   - Total Cost Formula: `Total Tokens = (Number of 512x512 Tiles * 170) + 85`.
-
-2. **Low-Resolution Mode**:
-   - Fixed cost of 85 tokens regardless of image dimensions.
+1. **High-Detail Mode**:
+   - Rescale the image to fit within a `2048x2048` bounding box while preserving aspect ratio.
+   - Normalize the shortest side to `512px` in the tile grid calculator and tile into `512x512` pixel squares.
+   - Each `512x512` tile costs `170` tokens, plus `85` base overview tokens.
+   - Formula: `Total Tokens = (Tiles * 170) + 85`.
+2. **Low-Detail Mode**:
+   - Fixed cost of `85` tokens regardless of image dimensions.
 
 ### Vision Transformers (ViT / CLIP):
-- Image size `H x W` is divided into non-overlapping spatial patches of size `P x P` (typically `16x16` or `14x14`).
-- Number of Patches = `(H / P) * (W / P)`.
-- Each patch is flattened into a vector of length `P * P * C` (where C is channels) and linearly projected into the model embedding space.
+- An image of size `H x W` is divided into non-overlapping square patches of size `P x P` (typically `16x16` or `14x14`).
+- Patch count = `ceil(H / P) * ceil(W / P)`, plus `1` `[CLS]` token.
+- Each patch is flattened into a vector of length `P * P * C` and linearly projected into the transformer embedding space.
 
 ## 3.2 Audio Speech Codecs
-Speech models process continuous audio waveforms by slicing them into discrete acoustic frames.
-
-1. **OpenAI Whisper**:
-   - Computes 80-channel log-mel spectrograms from 16kHz audio.
-   - Uses a 25ms window with 10ms frame shift, producing 100 spectrogram frames per second.
-   - Convolutions reduce frame rate to 50Hz (50 audio tokens per second of speech).
-
-2. **Residual Vector Quantization (RVQ) Codecs (EnCodec & Descript DAC)**:
-   - Uses an encoder neural network to compress raw audio into low-rate continuous embeddings.
-   - Applies multi-stage Residual Vector Quantization (RVQ) across N codebooks (e.g. 8 to 9 codebook layers).
-   - Generates discrete acoustic tokens at 75–86Hz for high-fidelity speech synthesis and audio language modeling.
+The Audio Tokenizer estimates frame counts, token rates, and cost across six acoustic architectures:
+1. **OpenAI Whisper (`whisper-large-v3`)**: 128-bin Mel spectrogram at 16kHz downsampled via Conv1D (`20ms` hop, `50` tokens/sec).
+2. **OpenAI GPT-4o Audio / Realtime**: Multimodal acoustic frames at 24kHz (`40ms` hop, `25` tokens/sec).
+3. **Meta EnCodec (`24kHz / 6kbps`)**: Residual Vector Quantization (RVQ) producing `75` frames/sec across `8` codebook layers (`600` tokens/sec).
+4. **Meta Wav2Vec 2.0 / HuBERT**: Self-supervised temporal CNN at 16kHz (`20ms` stride, `50` tokens/sec).
+5. **Descript Audio Codec (`DAC 44.1kHz`)**: `86` frames/sec across `9` RVQ codebook layers (`774` tokens/sec).
+6. **Google Gemini Audio / SpeechPaLM**: Conformer acoustic encoder at 16kHz (`40ms` hop, `25` tokens/sec).
 
 ---
 
 # SECTION 4: 3D TRANSFORMER NEURAL ARCHITECTURE
 
-The 3D LLM Visualizer in LLM Matrix Lab animates the exact layer-by-layer forward pass of a GPT-style autoregressive Transformer:
+The 3D LLM Visualizer animates a GPT-style autoregressive Transformer forward pass using WebGL2 and Odin-compiled WebAssembly:
 
-1. **Input Tokenization & Embedding Lookup**:
-   - Discrete token integer IDs are mapped to dense embedding vectors of dimension `d_model` (e.g., 768, 4096).
-
-2. **Positional Encoding / RoPE (Rotary Position Embedding)**:
-   - Adds spatial/sequential order awareness to token vectors using sinusoidal functions or complex rotation matrices.
-
+1. **Token Embedding Lookup**: Maps integer token IDs to dense vectors of dimension `d_model`.
+2. **Positional Encoding**: Adds sequence-order information to token embeddings.
 3. **Multi-Head Self-Attention (MHSA)**:
-   - Computes Query ($Q$), Key ($K$), and Value ($V$) projections:
+   - Linear projections for Query ($Q$), Key ($K$), and Value ($V$):
      $$Q = X W_Q, \quad K = X W_K, \quad V = X W_V$$
-   - Attention Weights:
+   - Scaled Dot-Product Attention:
      $$\text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V$$
-   - Multi-head projections allow the model to simultaneously attend to information from different representation subspaces at different sequence positions.
-
 4. **Layer Normalization & Residual Connections**:
-   - Pre-LN or Post-LN stabilizes gradient flow:
-     $$X_{\text{out}} = \text{LayerNorm}(X + \text{SubLayer}(X))$$
-
-5. **Feed-Forward Network (FFN / MLP)**:
-   - Expands embedding dimension (typically $4 \times d_{\text{model}}$) using non-linear activation functions:
-     $$\text{FFN}(X) = \text{GELU}(X W_1 + b_1) W_2 + b_2$$
-   - GELU (Gaussian Error Linear Unit) smooths activations compared to ReLU, preventing dead neurons.
-
-6. **Logits & Softmax Token Sampling**:
-   - Final hidden layer state is projected onto the vocabulary dimension ($V$).
-   - Softmax computes probability distribution $P(w_i | w_{<i})$:
-     $$P(w_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
-   - Temperature ($T$), Top-K, and Top-P (Nucleus) sampling select the output token.
+   $$X_{\text{out}} = \text{LayerNorm}(X + \text{SubLayer}(X))$$
+5. **Feed-Forward Network (MLP)**:
+   $$\text{FFN}(X) = \text{GELU}(X W_1 + b_1) W_2 + b_2$$
+6. **Logits & Softmax Sampling**:
+   - Projects final hidden states onto the vocabulary dimension $V$ and computes token probabilities:
+     $$P(w_i \mid w_{<i}) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
 
 ---
 
 # SECTION 5: NEURAL NETWORK TRAINING & BACKPROPAGATION
 
-The Neural Network Visualizer provides an in-browser sandbox for multi-layer perceptrons (MLP):
+The Neural Network Sandbox implements an interactive in-browser Multi-Layer Perceptron (MLP) engine supporting **XOR**, **Iris**, **Auto MPG**, and **MNIST** (including freehand digit drawing):
 
 1. **Forward Pass**:
    - $z^{[l]} = W^{[l]} a^{[l-1]} + b^{[l]}$
-   - $a^{[l]} = g(z^{[l]})$ where $g(\cdot)$ is ReLU, GELU, Sigmoid, or Tanh.
-
+   - $a^{[l]} = g(z^{[l]})$ where supported activations $g(\cdot)$ are **ReLU**, **Sigmoid**, **Tanh**, **Softmax**, and **Linear**.
 2. **Loss Functions**:
-   - Mean Squared Error (MSE): $L = \frac{1}{2} \sum (y - \hat{y})^2$
-   - Binary / Categorical Cross-Entropy: $L = -\sum y \log(\hat{y})$
-
-3. **Backpropagation via Calculus Chain Rule**:
-   - Output Layer Error: $\delta^{[L]} = \nabla_a L \odot g'(z^{[L]})$
+   - Mean Squared Error (MSE): $L = \frac{1}{2N} \sum_i (y_i - \hat{y}_i)^2$
+   - Cross-Entropy: $L = -\frac{1}{N} \sum_i \left[ y_i \log(\hat{y}_i) + (1 - y_i)\log(1 - \hat{y}_i) \right]$
+3. **Backpropagation via Chain Rule**:
+   - Output Layer Error: $\delta^{[L]} = \nabla_a L \odot g'(z^{[L]})$ (simplifying to $\hat{y} - y$ for Cross-Entropy with Softmax or Sigmoid).
    - Hidden Layer Error: $\delta^{[l]} = (W^{[l+1]})^T \delta^{[l+1]} \odot g'(z^{[l]})$
-   - Weight Gradient: $\frac{\partial L}{\partial W^{[l]}} = \delta^{[l]} (a^{[l-1]})^T$
-   - Bias Gradient: $\frac{\partial L}{\partial b^{[l]}} = \delta^{[l]}$
-
-4. **Optimizers**:
-   - SGD: $W \leftarrow W - \eta \frac{\partial L}{\partial W}$
-   - AdamW: Adaptive moment estimation with decoupled weight decay regularization.
+   - Gradients: $\frac{\partial L}{\partial W^{[l]}} = \delta^{[l]} (a^{[l-1]})^T$, $\quad \frac{\partial L}{\partial b^{[l]}} = \delta^{[l]}$
+4. **Optimizer (Stochastic Gradient Descent)**:
+   - $W^{[l]} \leftarrow W^{[l]} - \eta \frac{\partial L}{\partial W^{[l]}}$, $\quad b^{[l]} \leftarrow b^{[l]} - \eta \frac{\partial L}{\partial b^{[l]}}$
 
 ---
 
 # SECTION 6: PROMPT TOKEN EFFICIENCY GUIDELINES
 
-1. **Whitespace & Formatting**:
-   - Extra spaces, repeated newlines, and trailing tabs add unnecessary tokens.
-   - Non-ASCII punctuation (smart quotes `“ ”`, em-dashes `—`) can split single tokens into multiple byte tokens in older encodings.
-
-2. **Data Payload Structures**:
-   - **JSON**: Verbose syntax (`"key": "value"`, brackets, quotes). High token overhead.
-   - **YAML**: Clean key-value pairs without quotes or brackets. Typically 15–25% fewer tokens than JSON.
-   - **Markdown / CSV**: Compact tabular formatting for list items and tabular data. Highest toke3. **System Prompt Optimization**:
-   - Reusable instructions should be placed in system messages to leverage prompt caching in modern API providers (Anthropic, OpenAI, DeepSeek).
+1. **Whitespace & Unicode Normalization**:
+   - Repeated spaces, redundant blank lines, and trailing tabs inflate token counts without adding semantic signal.
+   - Smart quotes (`“ ”`), em-dashes (`—`), and non-ASCII symbols can split into extra byte tokens compared to plain ASCII punctuation.
+2. **Structured Payload Formats**:
+   - **JSON**: Verbose syntax (`"key": "value"`, braces, quotes) with higher token overhead.
+   - **YAML**: Indentation-based key-value syntax without braces or quotes; typically uses fewer tokens than JSON.
+   - **Markdown / CSV**: Compact formatting for lists and tabular data, offering high token efficiency.
+3. **System Prompt Caching**:
+   - Place static instructions and schemas at the start of system messages so APIs that support prompt caching can reuse cached KV prefixes.
 
 ---
 
-# SECTION 7: CONVOLUTIONAL NEURAL NETWORKS (CNNS) & 2D CONVOLUTION OPERATIONS
+# SECTION 7: CONVOLUTIONAL NEURAL NETWORKS (CNNs) — CONVOLUTION & MAX POOLING
 
-The CNN Visualizer provides an interactive playground to dissect discrete 2D spatial convolution operations across real computer vision datasets (MNIST, Fashion-MNIST) and arbitrary user-drawn input matrices:
+The CNN Visualizer provides interactive **2D Convolution** and **Max Pooling** modes over `28x28` MNIST, Fashion-MNIST, and user-drawn pixel matrices:
 
-## 7.1 Mathematical Foundation: Discrete 2D Cross-Correlation & Convolution
-In deep learning, 2D convolution is implemented as discrete cross-correlation with a learnable filter kernel $K$ of spatial dimensions $k_h \times k_w$:
+## 7.1 Discrete 2D Convolution (Cross-Correlation)
+For an input matrix $I$, learnable kernel $K$ of size $k_h \times k_w$, stride $s$, and bias $b$:
 $$S(i, j) = (I * K)(i, j) = \sum_{m=0}^{k_h-1} \sum_{n=0}^{k_w-1} I(i \cdot s + m, j \cdot s + n) K(m, n) + b$$
-Where:
-- $I$: Input feature matrix (e.g., $28 \times 28$ grayscale pixels normalized to $[0, 1]$ or $[0, 255]$).
-- $K$: 2D filter kernel matrix (e.g., $3 \times 3$).
-- $s$: Convolution stride step size.
-- $b$: Scalar bias term.
-- $S(i, j)$: Output scalar activation at coordinate $(i, j)$ in the resulting feature map.
 
-## 7.2 Output Spatial Dimension Equation
-The spatial resolution of the output feature map $O \times O$ is determined by:
+## 7.2 Output Spatial Dimension Formula
 $$O = \left\lfloor \frac{W - K + 2P}{S} \right\rfloor + 1$$
-Where:
-- $W$: Input width/height.
-- $K$: Kernel filter width/height.
-- $P$: Zero-padding amount added to each spatial border.
-- $S$: Stride (step size).
+- **Valid Padding ($P = 0$)**: No zero border; spatial size shrinks by $K - 1$ when $S = 1$ (e.g., `28x28` → `26x26` for a `3x3` kernel).
+- **Same Padding ($P = \lfloor (K - 1) / 2 \rfloor = 1$)**: Pads borders with zeros (`28x28` → `30x30`) to preserve spatial resolution when $S = 1$.
 
-## 7.3 Zero-Padding Modes (Valid vs. Same)
-1. **Valid Padding ($P = 0$)**:
-   - No zero-padding is applied to the image borders.
-   - The kernel only computes inner products where the entire receptive field fits completely inside the input grid.
-   - Dimension shrinks by $K - 1$ pixels (e.g., $28 \times 28 \rightarrow 26 \times 26$ with a $3 \times 3$ kernel and $S = 1$).
-2. **Same Padding ($P = \lfloor (K - 1) / 2 \rfloor = 1$)**:
-   - A 1-pixel border of zeros wraps the input matrix ($28 \times 28 \rightarrow 30 \times 30$).
-   - Output spatial resolution matches the input ($28 \times 28 \rightarrow 28 \times 28$ when $S = 1$).
-   - Critical for deep architectures (ResNet, VGG) to prevent spatial collapse across many consecutive convolution layers.
+## 7.3 Built-In 3x3 Filter Kernels
+- **Edge & Prewitt (`top`, `bottom`, `left`, `right`)**: Discrete first-order directional edge detectors.
+- **Sobel (`top`, `bottom`, `left`, `right`)**: Center-weighted gradient filters (e.g., `top`: `[[-1, -2, -1], [0, 0, 0], [1, 2, 1]]`) for noise-resilient edge detection.
+- **Laplacian / Ridge Detection**: `[[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]` — omnidirectional second-order edge detector.
+- **Sharpen**: `[[0, -1, 0], [-1, 5, -1], [0, -1, 0]]` — accentuates high-frequency detail.
+- **Gaussian Blur (`3x3`)**: $\frac{1}{16} [[1, 2, 1], [2, 4, 2], [1, 2, 1]]$ — isotropic smoothing filter.
+- **Box Blur (`3x3`)**: $\frac{1}{9} [[1, 1, 1], [1, 1, 1], [1, 1, 1]]$ — uniform neighborhood average.
+- **Emboss**: `[[-2, -1, 0], [-1, 1, 1], [0, 1, 2]]` — diagonal relief highlight.
+- **Identity & Custom**: Pass-through filter and user-editable `3x3` numeric weights.
 
-## 7.4 Standard 3x3 Computer Vision Filter Kernels
-- **Sobel Horizontal ($G_x$)**: $[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]$ — Computes horizontal spatial gradient with central smoothing.
-- **Sobel Vertical ($G_y$)**: $[[-1, -2, -1], [0, 0, 0], [1, 2, 1]]$ — Computes vertical spatial gradient.
-- **Prewitt Horizontal**: $[[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]]$ — Uniform discrete edge differentiator.
-- **Laplacian Ridge / Edge Detector**: $[[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]$ — Second-order omnidirectional spatial derivative.
-- **Sharpen**: $[[0, -1, 0], [-1, 5, -1], [0, -1, 0]]$ — High-pass filter accentuating high-frequency detail.
-- **Gaussian Blur ($3 \times 3$)**: $\frac{1}{16} [[1, 2, 1], [2, 4, 2], [1, 2, 1]]$ — Low-pass smoothing filter removing noise.
-- **Identity**: $[[0, 0, 0], [0, 1, 0], [0, 0, 0]]$ — Preserves input image unchanged.
+## 7.4 Spatial Max Pooling
+Slides a configurable pooling window ($F_h \times F_w$) with independent vertical and horizontal strides ($S_h, S_w$), extracting the maximum activation $\max_{(m,n) \in \text{window}} I(i \cdot S_h + m, j \cdot S_w + n)$ for spatial downsampling and local translation invariance.
 
 ---
 
-# SECTION 8: CANONICAL ROUTES & NAVIGATION
- 
+# SECTION 8: CANONICAL ROUTES & TECHNICAL ARTICLES
+
 ## 8.1 English Routes (Default)
-- `/` - Home Overview & Primary Showcase Launchers
-- `/ai-tokenizer` - AI Tokenizer Suite Console
-- `/text-tokenizer` - Single-Model BPE Text Tokenizer & ChatML Builder
-- `/text-tokenizer-comparison` - Multi-Model Efficiency & Cost Comparison Console
-- `/image-tokenizer` - Vision Patch Grid Canvas Visualizer
-- `/audio-tokenizer` - Acoustic Audio & RVQ Tokenizer Visualizer
-- `/token-efficiency` - Prompt Optimization & Format Token Cleaner
-- `/llm-visualization` - Interactive 3D WebGL LLM Transformer Engine
-- `/cnn` - Interactive CNN Convolution Operation & Feature Map Visualizer
-- `/neural-network` - In-Browser Neural Network Training & Backprop Sandbox
-- `/faqs` - Technical Knowledge Base & Answer Engine Reference
-- `/about` - Platform Architecture & Developer Credits
-- `/contact` - Contact & Feedback Portal
-- `/privacy` - 100% Client-Side Privacy Policy
-- `/terms` - Terms of Service
+- https://llmmatrixlab.com/ — Home Overview & Showcase Launchers
+- https://llmmatrixlab.com/ai-tokenizer — AI Tokenizer Suite Console
+- https://llmmatrixlab.com/text-tokenizer — Single-Model BPE Text Tokenizer & ChatML Builder
+- https://llmmatrixlab.com/text-tokenizer-comparison — Multi-Model Efficiency & Cost Comparison Console
+- https://llmmatrixlab.com/image-tokenizer — Vision Tile & ViT Patch Grid Visualizer
+- https://llmmatrixlab.com/audio-tokenizer — Acoustic Audio & RVQ Codebook Visualizer
+- https://llmmatrixlab.com/token-efficiency — Prompt Optimization & Format Token Cleaner
+- https://llmmatrixlab.com/llm-visualization — Interactive 3D WebGL LLM Transformer Visualizer
+- https://llmmatrixlab.com/cnn — Interactive 2D CNN Convolution & Max Pooling Visualizer
+- https://llmmatrixlab.com/neural-network — In-Browser Neural Network Training & Backpropagation Sandbox
+- https://llmmatrixlab.com/articles — Technical Articles Hub
+- https://llmmatrixlab.com/faqs — Technical Knowledge Base & FAQs
+- https://llmmatrixlab.com/about — Platform Architecture & Developer Credits
+- https://llmmatrixlab.com/contact — Contact & Feedback
+- https://llmmatrixlab.com/privacy — Client-Side Privacy Policy
+- https://llmmatrixlab.com/terms — Terms of Service
 
-## 8.2 Spanish Routes (/es)
-- `/es` - Consola Principal (Spanish Home)
-- `/es/ai-tokenizer` - Suite de Tokenización de IA
-- `/es/text-tokenizer` - Tokenizador de Texto BPE
-- `/es/text-tokenizer-comparison` - Comparación Multimodelo
-- `/es/image-tokenizer` - Tokenizador de Visión
-- `/es/audio-tokenizer` - Tokenizador de Audio
-- `/es/token-efficiency` - Eficiencia de Tokens
-- `/es/llm-visualization` - Visualizador 3D de LLM
-- `/es/cnn` - Visualizador de Convolución CNN
-- `/es/neural-network` - Red Neuronal Interactiva
-- `/es/faqs` - Preguntas Frecuentes (FAQs)
-- `/es/about` - Acerca de la Plataforma
-- `/es/contact` - Contacto y Soporte
-- `/es/privacy` - Política de Privacidad
-- `/es/terms` - Términos de Servicio
+## 8.2 Technical Articles
+- https://llmmatrixlab.com/articles/understanding-byte-pair-encoding — Understanding Byte Pair Encoding in Modern Large Language Models
+- https://llmmatrixlab.com/articles/transformer-attention-and-kv-cache-math — Transformer Self Attention and Key Value Cache Linear Algebra
+- https://llmmatrixlab.com/articles/convolutional-neural-networks-and-matrix-kernels — Convolutional Neural Networks: Discrete Spatial Convolutions and Feature Extraction
+- https://llmmatrixlab.com/articles/multimodal-tokenization-vision-and-audio — Multimodal Tokenization: Vision Patch Embeddings and Acoustic Audio Codecs
+- https://llmmatrixlab.com/articles/understanding-lstms-and-recurrent-neural-networks — Understanding Recurrent Neural Networks and LSTM Cells
 
-## 8.3 Portuguese Routes (/pt)
-- `/pt` - Console Inicial (Portuguese Home)
-- `/pt/ai-tokenizer` - Suíte de Tokenizadores de IA
-- `/pt/text-tokenizer` - Tokenizador de Texto BPE
-- `/pt/text-tokenizer-comparison` - Comparação Multimodelo
-- `/pt/image-tokenizer` - Tokenizador de Imagens
-- `/pt/audio-tokenizer` - Tokenizador de Áudio
-- `/pt/token-efficiency` - Eficiência de Tokens
-- `/pt/llm-visualization` - Visualizador 3D de LLM
-- `/pt/cnn` - Visualizador de Convolução CNN
-- `/pt/neural-network` - Rede Neural Interativa
-- `/pt/faqs` - Perguntas Frecuentes (FAQs)
-- `/pt/about` - Sobre a Plataforma
-- `/pt/contact` - Contato e Suporte
-- `/pt/privacy` - Política de Privacidade
-- `/pt/terms` - Termos de Serviço
+## 8.3 Spanish Routes (/es)
+- https://llmmatrixlab.com/es — Consola Principal
+- https://llmmatrixlab.com/es/ai-tokenizer — Suite de Tokenización de IA
+- https://llmmatrixlab.com/es/text-tokenizer — Tokenizador de Texto BPE
+- https://llmmatrixlab.com/es/text-tokenizer-comparison — Comparación Multimodelo
+- https://llmmatrixlab.com/es/image-tokenizer — Tokenizador de Visión
+- https://llmmatrixlab.com/es/audio-tokenizer — Tokenizador de Audio
+- https://llmmatrixlab.com/es/token-efficiency — Eficiencia de Tokens
+- https://llmmatrixlab.com/es/llm-visualization — Visualizador 3D de LLM
+- https://llmmatrixlab.com/es/neural-network — Red Neuronal Interactiva
+- https://llmmatrixlab.com/es/faqs — Preguntas Frecuentes (FAQs)
+- https://llmmatrixlab.com/es/about — Acerca de la Plataforma
+- https://llmmatrixlab.com/es/contact — Contacto y Soporte
+- https://llmmatrixlab.com/es/privacy — Política de Privacidad
+- https://llmmatrixlab.com/es/terms — Términos de Servicio
 
-## 8.4 Japanese Routes (/ja)
-- `/ja` - ホーム コンソール (Japanese Home)
-- `/ja/ai-tokenizer` - AI トークナイザー スイート
-- `/ja/text-tokenizer` - テキスト トークナイザー BPE
-- `/ja/text-tokenizer-comparison` - トークナイザー比較コンソール
-- `/ja/image-tokenizer` - 画像トークナイザー
-- `/ja/audio-tokenizer` - 音声トークナイザー
-- `/ja/token-efficiency` - トークン効率化アシスタント
-- `/ja/llm-visualization` - 3D LLM 可視化
-- `/ja/cnn` - CNN 畳み込み演算可視化
-- `/ja/neural-network` - ニューラルネットワーク 可視化
-- `/ja/faqs` - よくある質問 (FAQs)
-- `/ja/about` - プラットフォームについて
-- `/ja/contact` - お問い合わせ ＆ サポート
-- `/ja/privacy` - プライバシーポリシー
-- `/ja/terms` - 利用規約
+## 8.4 Portuguese Routes (/pt)
+- https://llmmatrixlab.com/pt — Console Inicial
+- https://llmmatrixlab.com/pt/ai-tokenizer — Suíte de Tokenizadores de IA
+- https://llmmatrixlab.com/pt/text-tokenizer — Tokenizador de Texto BPE
+- https://llmmatrixlab.com/pt/text-tokenizer-comparison — Comparação Multimodelo
+- https://llmmatrixlab.com/pt/image-tokenizer — Tokenizador de Imagens
+- https://llmmatrixlab.com/pt/audio-tokenizer — Tokenizador de Áudio
+- https://llmmatrixlab.com/pt/token-efficiency — Eficiência de Tokens
+- https://llmmatrixlab.com/pt/llm-visualization — Visualizador 3D de LLM
+- https://llmmatrixlab.com/pt/neural-network — Rede Neural Interativa
+- https://llmmatrixlab.com/pt/faqs — Perguntas Frecuentes (FAQs)
+- https://llmmatrixlab.com/pt/about — Sobre a Plataforma
+- https://llmmatrixlab.com/pt/contact — Contato e Suporte
+- https://llmmatrixlab.com/pt/privacy — Política de Privacidade
+- https://llmmatrixlab.com/pt/terms — Termos de Serviço
+
+## 8.5 Japanese Routes (/ja)
+- https://llmmatrixlab.com/ja — ホーム コンソール
+- https://llmmatrixlab.com/ja/ai-tokenizer — AI トークナイザー スイート
+- https://llmmatrixlab.com/ja/text-tokenizer — テキスト トークナイザー BPE
+- https://llmmatrixlab.com/ja/text-tokenizer-comparison — トークナイザー比較コンソール
+- https://llmmatrixlab.com/ja/image-tokenizer — 画像トークナイザー
+- https://llmmatrixlab.com/ja/audio-tokenizer — 音声トークナイザー
+- https://llmmatrixlab.com/ja/token-efficiency — トークン効率化アシスタント
+- https://llmmatrixlab.com/ja/llm-visualization — 3D LLM 可視化
+- https://llmmatrixlab.com/ja/neural-network — ニューラルネットワーク 可視化
+- https://llmmatrixlab.com/ja/faqs — よくある質問 (FAQs)
+- https://llmmatrixlab.com/ja/about — プラットフォームについて
+- https://llmmatrixlab.com/ja/contact — お問い合わせ ＆ サポート
+- https://llmmatrixlab.com/ja/privacy — プライバシーポリシー
+- https://llmmatrixlab.com/ja/terms — 利用規約
 
 License: MIT License — Copyright (c) 2026 Bibhu Pradhan (see LICENSE and NOTICE for third-party attributions).
