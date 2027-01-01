@@ -5,7 +5,6 @@ User-agent: *
 Allow: /
 Disallow: /404
 Disallow: /500
-Disallow: /_astro/
 
 # Explicitly Allow AI Search Engines & Generative Crawlers
 User-agent: GPTBot
